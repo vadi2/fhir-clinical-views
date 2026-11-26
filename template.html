@@ -170,6 +170,7 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .mm-tog text { fill: var(--muted); font: 600 12px var(--font); }
 .mm-edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
 .mm-detail { margin-top: 12px; border: 1px solid var(--line); padding: 12px 14px; min-height: 64px; display: grid; gap: 6px; }
+.mm-detail[hidden] { display: none; }
 .mm-detail .hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
 .mm-detail p { margin: 0; max-width: 80ch; }
 .mm-detail .muted { color: var(--muted); }
@@ -468,7 +469,7 @@ function renderMindmap(pane, m) {
       <button class="tbtn" id="mm-exp">Expand all</button>
       <button class="tbtn" id="mm-col">Collapse all</button></div>
     <div class="mm-box" id="mm-box"></div>
-    <div class="mm-detail" id="mm-detail"><span class="muted">Select a data element to see what it holds.</span></div>`;
+    <div class="mm-detail" id="mm-detail" hidden></div>`;
   const draw = () => drawMindmap(pane.querySelector('#mm-box'), m, pane.querySelector('#mm-detail'));
   const zk = tree(m).uid;
   const zoomTo = z => { mmZoomBy[zk] = mmZoom = Math.max(.4, Math.min(1.8, z)); draw(); };
@@ -579,9 +580,9 @@ function drawMindmap(box, m, detail) {
   const svg = box.querySelector('svg');
   const act = e => {
     const t = e.target.closest('[data-tog]');
-    if (t) { const id = t.dataset.tog; mmCollapsed[id] ? delete mmCollapsed[id] : (mmCollapsed[id] = true); drawMindmap(box, m, detail); box.querySelector(`[data-tog="${id}"]`)?.focus(); return; }
+    if (t) { const id = t.dataset.tog; mmCollapsed[id] ? delete mmCollapsed[id] : (mmCollapsed[id] = true); drawMindmap(box, m, detail); box.querySelector(`[data-tog="${id}"]`)?.focus({ preventScroll: true }); return; }
     const g = e.target.closest('.mm-node');
-    if (g) { mmSel = g.dataset.uid; drawMindmap(box, m, detail); showDetail(detail, findNode(m, mmSel)); box.querySelector(`.mm-node[data-uid="${mmSel}"]`)?.focus(); }
+    if (g) { mmSel = g.dataset.uid; svg.querySelector('.mm-node.sel')?.classList.remove('sel'); g.classList.add('sel'); showDetail(detail, findNode(m, mmSel)); }
   };
   svg.addEventListener('click', act);
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e); } });
@@ -589,6 +590,7 @@ function drawMindmap(box, m, detail) {
 }
 function showDetail(el, n) {
   if (!n) return;
+  el.hidden = false;
   const kids = n.children ? `<p class="muted">${n.children.length} element${n.children.length > 1 ? 's' : ''}: ${n.children.map(c => esc(c.label)).join(', ')}</p>` : '';
   el.innerHTML = `<div class="hd">${icon(n.type)} ${esc(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
