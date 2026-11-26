@@ -681,7 +681,7 @@ if (MODE === 'standalone') {
 }
 readHash();
 render();
-if (MODE === 'profile') {
+if (MODE === 'profile' && !ROOT.closest('#tabs-clinical')) {
   // the template's profile tabs are fixed in its layout, so add the view as one more tab once they exist
   const toTab = () => {
     const tabs = document.getElementById('tabs'), list = tabs && tabs.querySelector(':scope > ul'), $ = window.jQuery;
