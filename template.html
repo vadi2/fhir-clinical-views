@@ -78,6 +78,12 @@ button { font: inherit; color: inherit; }
 .views button { border: 1px solid transparent; border-bottom: none; background: transparent; padding: 6px 14px; border-radius: 4px 4px 0 0; cursor: pointer; color: var(--bar-ink); white-space: nowrap; }
 .views button[aria-selected="true"] { background: var(--panel); border-color: var(--line); font-weight: 600; margin-bottom: -1px; }
 .views .all { margin-left: auto; align-self: center; padding: 0 4px 6px; font-size: 13px; }
+.views .scope { margin-left: auto; align-self: center; display: inline-flex; padding-bottom: 6px; }
+.views .scope + .all { margin-left: 12px; }
+.views .scope button { border: 1px solid var(--line); background: var(--panel); padding: 2px 10px; border-radius: 0; font-size: 12px; color: var(--ink); }
+.views .scope button:first-child { border-radius: 3px 0 0 3px; }
+.views .scope button:last-child { border-radius: 0 3px 3px 0; border-left: none; }
+.views .scope button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .pane { padding: 18px; min-width: 0; }
 
 /* type icons */
@@ -310,9 +316,12 @@ function tags(n, withRef = true) {
 }
 function walk(n, fn, depth = 0, parent = null) { fn(n, depth, parent); (n.children || []).forEach(c => walk(c, fn, depth + 1, n)); }
 
-let state = { model: (ROOT && ROOT.dataset.cvModel) || MODELS[0].id, view: MODE === 'profile' ? 'data' : 'overview', paths: false, example: false, step: 0 };
-try { const s = JSON.parse(localStorage.getItem('clinical-views') || '{}'); if (typeof s.paths === 'boolean') state.paths = s.paths; } catch (e) {}
-function save() { try { localStorage.setItem('clinical-views', JSON.stringify({ paths: state.paths })); } catch (e) {} }
+let state = { model: (ROOT && ROOT.dataset.cvModel) || MODELS[0].id, view: MODE === 'profile' ? 'data' : 'overview', paths: false, all: false, example: false, step: 0 };
+try { const s = JSON.parse(localStorage.getItem('clinical-views') || '{}'); if (typeof s.paths === 'boolean') state.paths = s.paths; if (typeof s.all === 'boolean') state.all = s.all; } catch (e) {}
+function save() { try { localStorage.setItem('clinical-views', JSON.stringify({ paths: state.paths, all: state.all })); } catch (e) {} }
+// the key elements, or every element of the profile
+const tree = m => state.all && m.all ? m.all : m.root;
+const SCOPED = ['data', 'mindmap', 'form'];
 
 const VIEWS = Object.fromEntries(MODELS.map(m => [m.id, [...(MODE === 'profile' ? [] : ['overview']), 'data', 'mindmap', 'form', ...(m.steps ? ['exchange'] : [])]]));
 const VIEW_NAMES = { overview: 'Overview', data: 'Data', mindmap: 'Mind map', form: 'Form preview', exchange: 'Exchange' };
@@ -348,6 +357,9 @@ function render() {
      <span class="status">${esc(cap(m.status))}${m.experimental ? ' · experimental' : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
     `<button role="tab" aria-selected="${v === state.view}" data-view="${v}">${VIEW_NAMES[v]}</button>`).join('') +
+    (m.all && SCOPED.includes(state.view) ? `<span class="scope" role="group" aria-label="Elements shown">
+      <button data-scope="key" aria-pressed="${!state.all}" title="The elements this profile requires, supports or changes">Key elements</button>
+      <button data-scope="all" aria-pressed="${state.all}" title="Every element this profile allows">All elements</button></span>` : '') +
     (MODE === 'profile' && ROOT.dataset.cvAll ? `<a class="all" href="${href(ROOT.dataset.cvAll)}#${encodeURIComponent(m.id)}">All clinical views</a>` : '');
   const pane = document.getElementById('pane');
   ({ overview: renderOverview, data: renderData, mindmap: renderMindmap, form: renderForm, exchange: renderExchange })[state.view](pane, m);
@@ -363,6 +375,8 @@ document.getElementById('models').addEventListener('change', e => {
   state.model = e.target.value; if (!VIEWS[state.model].includes(state.view)) state.view = VIEWS[state.model][0]; render();
 });
 document.getElementById('views').addEventListener('click', e => {
+  const s = e.target.closest('button[data-scope]');
+  if (s) { state.all = s.dataset.scope === 'all'; save(); render(); return; }
   const b = e.target.closest('button[data-view]'); if (!b) return;
   state.view = b.dataset.view; render();
 });
@@ -416,8 +430,9 @@ function consHtml(n) {
 }
 function renderData(pane, m) {
   let rows = '';
-  walk(m.root, (n, d) => {
-    if (n === m.root) return;
+  const r = tree(m);
+  walk(r, (n, d) => {
+    if (n === r) return;
     const path = state.paths && n.path ? `<div class="path">${esc(n.path)}</div>` : '';
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
@@ -441,7 +456,7 @@ function renderData(pane, m) {
 
 // ---------- mind map ----------
 const mmCollapsed = {};
-MODELS.forEach(m => walk(m.root, n => { if (n.collapsed) mmCollapsed[n.uid] = true; }));
+MODELS.forEach(m => [m.root, m.all].forEach(r => r && walk(r, n => { if (n.collapsed) mmCollapsed[n.uid] = true; })));
 const mmZoomBy = {}; let mmZoom = 1, mmSel = null;
 const measureCtx = document.createElement('canvas').getContext('2d');
 function textW(s, font) { measureCtx.font = font; return measureCtx.measureText(s).width; }
@@ -455,28 +470,30 @@ function renderMindmap(pane, m) {
     <div class="mm-box" id="mm-box"></div>
     <div class="mm-detail" id="mm-detail"><span class="muted">Select a data element to see what it holds.</span></div>`;
   const draw = () => drawMindmap(pane.querySelector('#mm-box'), m, pane.querySelector('#mm-detail'));
-  const zoomTo = z => { mmZoomBy[m.id] = mmZoom = Math.max(.4, Math.min(1.8, z)); draw(); };
+  const zk = tree(m).uid;
+  const zoomTo = z => { mmZoomBy[zk] = mmZoom = Math.max(.4, Math.min(1.8, z)); draw(); };
   pane.querySelector('#mm-in').onclick = () => zoomTo(mmZoom + .15);
   pane.querySelector('#mm-out').onclick = () => zoomTo(mmZoom - .15);
-  pane.querySelector('#mm-exp').onclick = () => { walk(m.root, n => { delete mmCollapsed[n.uid]; }); draw(); };
-  pane.querySelector('#mm-col').onclick = () => { m.root.children.forEach(c => { if (c.children) mmCollapsed[c.uid] = true; }); draw(); };
+  pane.querySelector('#mm-exp').onclick = () => { walk(tree(m), n => { delete mmCollapsed[n.uid]; }); draw(); };
+  pane.querySelector('#mm-col').onclick = () => { tree(m).children.forEach(c => { if (c.children) mmCollapsed[c.uid] = true; }); draw(); };
   const box = pane.querySelector('#mm-box');
-  mmZoom = mmZoomBy[m.id] ?? 1;
+  mmZoom = mmZoomBy[zk] ?? 1;
   const size = draw();
-  if (mmZoomBy[m.id] === undefined) zoomTo(Math.min(1, (box.clientWidth - 4) / size.W, (box.clientHeight - 4) / size.Ht));
+  if (mmZoomBy[zk] === undefined) zoomTo(Math.min(1, (box.clientWidth - 4) / size.W, (box.clientHeight - 4) / size.Ht));
   requestAnimationFrame(() => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = (box.scrollHeight - box.clientHeight) / 2; });
   if (mmSel) showDetail(pane.querySelector('#mm-detail'), findNode(m, mmSel));
 }
-function findNode(m, uid) { let r = null; walk(m.root, n => { if (n.uid === uid) r = n; }); return r; }
+function findNode(m, uid) { let r = null; walk(tree(m), n => { if (n.uid === uid) r = n; }); return r; }
 
 function drawMindmap(box, m, detail) {
+  const top = tree(m);
   const ROW = 34, H = 26, GAPX = 46, PAD = 30;
   const FONT = '500 13px "IBM Plex Sans", system-ui, sans-serif', FONTB = '600 13px "IBM Plex Sans", system-ui, sans-serif';
   const vis = n => n.children && n.children.length && !mmCollapsed[n.uid] ? n.children : [];
   const leaves = n => { const c = vis(n); return c.length ? c.reduce((a, x) => a + leaves(x), 0) : 1; };
   const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT)) + 24 + (n.type === 'group' ? 0 : 26) + (n.children ? 0 : 0);
 
-  const tops = m.root.children;
+  const tops = top.children;
   const total = tops.reduce((a, c) => a + leaves(c), 0);
   const right = [], left = [];
   let acc = 0;
@@ -497,7 +514,7 @@ function drawMindmap(box, m, detail) {
       items.push({ n, d, y, parent });
       return y;
     };
-    list.forEach(n => place(n, 0, m.root));
+    list.forEach(n => place(n, 0, top));
     const off = (row - 1) * ROW / 2;
     const colX = [];
     let x = 0;
@@ -508,7 +525,7 @@ function drawMindmap(box, m, detail) {
     });
     return { items, width: x - GAPX, rows: row };
   }
-  const rootW = Math.ceil(textW(m.root.label, '600 17px "IBM Plex Sans", system-ui, sans-serif')) + 48, rootH = 44;
+  const rootW = Math.ceil(textW(top.label, '600 17px "IBM Plex Sans", system-ui, sans-serif')) + 48, rootH = 44;
   const R = layoutSide(right, 1), Lf = layoutSide(left, -1);
   const gap0 = 70;
   const halfH = Math.max(R.rows, Lf.rows, 2) * ROW / 2 + PAD;
@@ -518,7 +535,7 @@ function drawMindmap(box, m, detail) {
   const W = cx + rootW / 2 + rightExt + PAD, Ht = halfH * 2;
 
   const pos = new Map();
-  pos.set(m.root, { x: cx - rootW / 2, y: cy - rootH / 2, w: rootW, h: rootH, cx, cy });
+  pos.set(top, { x: cx - rootW / 2, y: cy - rootH / 2, w: rootW, h: rootH, cx, cy });
   for (const it of R.items) { const x = cx + rootW / 2 + gap0 + it.x; pos.set(it.n, { x, y: cy + it.y - H / 2, w: it.w, h: H, cy: cy + it.y, dir: 1 }); }
   for (const it of Lf.items) { const x = cx - rootW / 2 - gap0 - it.x - it.w; pos.set(it.n, { x, y: cy + it.y - H / 2, w: it.w, h: H, cy: cy + it.y, dir: -1 }); }
 
@@ -526,7 +543,7 @@ function drawMindmap(box, m, detail) {
   const all = [...R.items, ...Lf.items];
   for (const it of all) {
     const p = pos.get(it.parent), c = pos.get(it.n), dir = c.dir;
-    const isRoot = it.parent === m.root;
+    const isRoot = it.parent === top;
     let sx = dir > 0 ? p.x + p.w : p.x;
     if (!isRoot && it.parent.children) sx += dir * 14;
     const sy = isRoot ? p.cy : p.cy;
@@ -535,9 +552,9 @@ function drawMindmap(box, m, detail) {
     edges += `<path class="mm-edge" d="M${sx},${sy} C${mx},${sy} ${mx},${ey} ${ex},${ey}"/>`;
   }
   const nodeSvg = (n, p) => {
-    const cls = n === m.root ? 'root' : n.type === 'group' ? 'group' : n.type === 'link' ? 'link' : 'leaf';
+    const cls = n === top ? 'root' : n.type === 'group' ? 'group' : n.type === 'link' ? 'link' : 'leaf';
     const sel = mmSel === n.uid ? ' sel' : '';
-    if (n === m.root) return `<g class="mm-node root${sel}" data-uid="${esc(n.uid)}"><rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}"/><text x="${p.cx}" y="${p.cy + 6}" text-anchor="middle">${esc(n.label)}</text></g>`;
+    if (n === top) return `<g class="mm-node root${sel}" data-uid="${esc(n.uid)}"><rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}"/><text x="${p.cx}" y="${p.cy + 6}" text-anchor="middle">${esc(n.label)}</text></g>`;
     let g = `<g class="mm-node ${cls}${sel}" data-uid="${esc(n.uid)}" tabindex="0" role="button" aria-label="${esc(n.label)}"><title>${esc(n.label)} - ${esc(TYPES[n.type][1])}${n.card ? ', ' + esc(n.card) : ''}</title>`;
     g += `<rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="4"/>`;
     let tx = p.x + 12;
@@ -555,7 +572,7 @@ function drawMindmap(box, m, detail) {
     }
     return g;
   };
-  nodes += nodeSvg(m.root, pos.get(m.root));
+  nodes += nodeSvg(top, pos.get(top));
   for (const it of all) nodes += nodeSvg(it.n, pos.get(it.n));
 
   box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * mmZoom}" height="${Ht * mmZoom}" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Mind map of ${esc(m.title)}">${edges}${nodes}</svg>`;
@@ -633,7 +650,7 @@ function renderForm(pane, m) {
   pane.innerHTML = `<div class="toolbar">
       <button class="tbtn" id="opt-ex">${state.example ? 'Clear example data' : 'Fill with example data'}</button>
       <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> mandatory · [min..max] how many times an element may occur</span></div>
-    <div class="form">${m.root.children.map(c => formNode(c, 1)).join('')}</div>`;
+    <div class="form">${tree(m).children.map(c => formNode(c, 1)).join('')}</div>`;
   pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
   pane.querySelector('.form').addEventListener('click', e => {
     const h = e.target.closest('.fh'); if (!h) return;

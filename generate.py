@@ -778,8 +778,9 @@ class Build:
 class Profile:
     """Turns one profile's snapshot into clinician-facing nodes."""
 
-    def __init__(self, build, pid, cfg, sd=None):
+    def __init__(self, build, pid, cfg, sd=None, everything=False):
         self.b, self.pid, self.cfg = build, pid, cfg
+        self.everything = everything
         sd = sd or build.sd(pid)
         self.sd = sd
         self.els = sd['snapshot']['element']
@@ -794,7 +795,7 @@ class Profile:
         self.hide = set(cfg.get('hide', []))
         self.expand = set(cfg.get('expand', []))
         for k, v in cfg.get('types', {}).items():
-            if v not in TYPE_MAP.values():
+            if v not in TYPE_MAP.values() and not everything:
                 print(f"warning: {pid}: types {k} = {v!r} ignored; use one of {', '.join(sorted(set(TYPE_MAP.values())))}", file=sys.stderr)
         self.flatten = set(cfg.get('flatten', []))
         self.collapsed = set(cfg.get('collapsed', []))
@@ -844,6 +845,8 @@ class Profile:
             return True
         if is_tech(e) and not (e.get('min', 0) >= 1 and e['path'].count('.') == 1 and e['path'].split('.')[-1] in ROOT_TECH):
             return False
+        if self.everything:
+            return True
         if self.no_ms and any(d == eid or d.startswith(eid + '.') or d.startswith(eid + ':') for d in self.diff):
             return True
         root = self.els[0]['id']
@@ -1446,6 +1449,7 @@ class Profile:
                   if e['id'] + x['id'][len(root):] in self.by_id else x for x in els]
         sub = Profile(self.b, ext['id'], {}, sd=dict(ext, snapshot={'element': merged}))
         sub.ext_stack = self.ext_stack + (ext.get('url'),)
+        sub.everything = self.everything
         objs = self.resolve([self.example], e['id'].split('.')[1:], e['id'].split('.')[0]) if self.example else []
         sub.example = {'extension': [x for o in objs if isinstance(o, dict) for x in o.get('extension', [])],
                        'contained': self.example.get('contained', []), 'language': self.example.get('language')} if objs else None
@@ -2122,37 +2126,43 @@ def walk(n, fn):
 def build_view(b, view, shared=None):
     profiles = {}
 
+    def config(pid):
+        cfg = dict((shared or {}).get(pid, {}))
+        for k, v in view.get('profiles', {}).get(pid, {}).items():
+            if isinstance(v, dict) and isinstance(cfg.get(k), dict):
+                v = {**cfg[k], **v}
+            elif isinstance(v, list) and isinstance(cfg.get(k), list):
+                v = cfg[k] + [x for x in v if x not in cfg[k]]
+            cfg[k] = v
+        return cfg
+
     def prof(pid):
         if pid not in profiles:
-            cfg = dict((shared or {}).get(pid, {}))
-            for k, v in view.get('profiles', {}).get(pid, {}).items():
-                if isinstance(v, dict) and isinstance(cfg.get(k), dict):
-                    v = {**cfg[k], **v}
-                elif isinstance(v, list) and isinstance(cfg.get(k), list):
-                    v = cfg[k] + [x for x in v if x not in cfg[k]]
-                cfg[k] = v
-            profiles[pid] = Profile(b, pid, cfg)
+            profiles[pid] = Profile(b, pid, config(pid))
         return profiles[pid]
 
     main = prof(view['profile'])
-    sections = []
     owner = {}
 
     def own(n, p):
         walk(n, lambda x: owner.setdefault(id(x), (p, x)))
-    if not view.get('sections'):
-        root = main.els[0]['id']
-        for e in main.children(root):
-            if main.visible(e):
-                n = main.node(e['id'])
-                main.prune_fx(n)
-                sections.append(n)
-                own(n, main)
+
+    def top(p):
+        out = []
+        root = p.els[0]['id']
+        for e in p.children(root):
+            if p.visible(e):
+                n = p.node(e['id'])
+                p.prune_fx(n)
+                out.append(n)
+                own(n, p)
                 if not n.get('children'):
-                    for x in main.leaf_extensions(e['id']):
-                        main.prune_fx(x)
-                        sections.append(x)
-                        own(x, main)
+                    for x in p.leaf_extensions(e['id']):
+                        p.prune_fx(x)
+                        out.append(x)
+                        own(x, p)
+        return out
+    sections = [] if view.get('sections') else top(main)
     for s in view.get('sections', []):
         p = prof(s.get('from', view['profile']))
         if p is not main and not s.get('element') and not p.cfg.get('example'):
@@ -2259,6 +2269,13 @@ def build_view(b, view, shared=None):
         'examplePage': b.example_page(main.example_ref),
         'root': {'label': view.get('rootLabel', view['title']), 'type': 'group', 'card': '1..1', 'children': sections},
     })
+    if view['kind'] != 'use-case':
+        # every element of the profile, for those who want more than the supported ones
+        whole = Profile(b, main.pid, config(main.pid), everything=True)
+        whole.example, whole.example_ref = main.example, main.example_ref
+        everything = top(whole)
+        if everything != sections:
+            model['all'] = dict(model['root'], children=everything)
     if view.get('steps'):
         model['steps'] = view['steps']
     if view['kind'] == 'use-case':
@@ -2266,17 +2283,23 @@ def build_view(b, view, shared=None):
         refs = list(dict.fromkeys(r for r in [main.example_ref] + [p.example_ref for p in profiles.values()] if r))
         if len(refs) > 1:
             model['examples'] = [[r, b.example_page(r, main.example)] for r in refs]
-    shown = {}
-    walk(model['root'], lambda n: n.get('path') and shown.setdefault((id(owner.get(id(n), (None,))[0]), n['path']), []).append(n))
+    trees = [model['root']] + ([model['all']] if 'all' in model else [])
+    shown = [{} for _ in trees]
+    for t, sh in zip(trees, shown):
+        walk(t, lambda n: n.get('path') and sh.setdefault((id(owner.get(id(n), (None,))[0]), n['path']), []).append(n))
+    if 'all' in model:
+        # the whole profile's nodes belong to its own Profile; rules are matched against the main one
+        for k in [k for k in shown[1] if k[0] == id(whole)]:
+            shown[1].setdefault((id(main), k[1]), []).extend(shown[1].pop(k))
     rules = []
     for p in [main] + [p for p in profiles.values() if p is not main]:
         head = '' if p is main else b.short(p.sd.get('title') or p.pid) + ': '
         for eid, text in p.rules():
-            hit, cur = [], eid
-            while not hit and '.' in cur:
-                last = cur.rpartition('.')[2]
-                hit = shown.get((id(p), cur)) or (shown.get((id(p), cur.rpartition(':')[0])) if ':' in last else None) or []
-                cur = cur.rpartition('.')[0]
+            for sh in shown[1:]:
+                for n in hits(sh, p, eid):
+                    if 'Rule: ' + text not in n.get('values', []):
+                        n.setdefault('values', []).append('Rule: ' + text)
+            hit = hits(shown[0], p, eid)
             named = eid
             while not hit and named.count('.') > 1 and [t.get('code') for t in (p.by_id.get(named.rpartition('.')[0]) or {}).get('type', [])] not in ([], ['BackboneElement'], ['Element']):
                 named = named.rpartition('.')[0]
@@ -2294,8 +2317,19 @@ def build_view(b, view, shared=None):
         nonlocal uid
         n['uid'] = f"{view['id']}-{uid}"
         uid += 1
-    walk(model['root'], assign)
+    for t in trees:
+        walk(t, assign)
     return model
+
+
+def hits(shown, p, eid):
+    """The nodes a rule on an element is shown at: the element, or else the nearest shown one above it."""
+    hit, cur = [], eid
+    while not hit and '.' in cur:
+        last = cur.rpartition('.')[2]
+        hit = shown.get((id(p), cur)) or (shown.get((id(p), cur.rpartition(':')[0])) if ':' in last else None) or []
+        cur = cur.rpartition('.')[0]
+    return hit
 
 
 def auto_view(b, sd):
