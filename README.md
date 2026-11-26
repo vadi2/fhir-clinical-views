@@ -36,3 +36,27 @@ All keys are optional.
 Per-profile settings: `labels`, `descriptions` (element id to text), `show`, `hide`, `expand`, `flatten`, `collapsed`, `attach`, `types`, `values`, `example`. A `types` value is one of `text`, `coded`, `id`, `quantity`, `count`, `decimal`, `ratio`, `date`, `datetime`, `time`, `period`, `bool` or `link`.
 
 A view has `id`, `title`, `sub`, `icon`, `kind` (`profile` for one profile, `use-case` for a use case), `profile`, overview text (`concept`, `description`, `purpose`, `use`, `misuse`, `keywords`), optional `sections` to group elements, `coverage` (more profiles whose elements must all be placed), `profiles` overrides (merged into the shared settings) and `steps` for the exchange view. The UZ Core guide's [`views.json`](https://github.com/uzinfocom-org/digital-health-ig/blob/clinical-views/scripts/clinical-views/views.json) has worked examples of both kinds.
+
+The labels and descriptions above may be one text, or a map from language to text such as `{"en": "Pulse", "sv": "Puls"}`, as may the overview text, `title`, `intro` and step text. `strings` overrides the interface wording per language, e.g. `{"sv": {"views": "Vyer"}}`; the keys are those of the `I18N` table in `template.html`.
+
+## Languages
+
+The views are built in every language the guide lists in its `i18n-default-lang` and `i18n-lang` parameters, or in the languages `--lang` gives, the guide's own first. In another language than the guide's own, the text comes from the translation extensions (`http://hl7.org/fhir/StructureDefinition/translation`) on the profiles, value sets and code systems and from the `designation`s of codes, so the views show the translations the guide already has: a profile's title and description, an element's short text as its label (when the profile gives no label and the translation differs from the original), its definition as the description, and the displays of its codes. Text with no translation, and the wording the script makes up itself, such as labels made from element names, stays in the original.
+
+The interface (view names, buttons, hints) is translated by the script in the page for English, Swedish, Russian and Uzbek, picked by the data's language or else the page's `<html lang>`; other languages fall back to English unless `strings` gives them.
+
+Without `--ig` there is one standalone page per language: `-o` for the guide's own language and, for each other one, `-o` with the language before the extension (`clinical-views.sv.html`). With `--ig` the guide's own language goes to `ASSETS/<id>.js` as before and every other one to `ASSETS/<lang>/<id>.js`; the includes then pick the data of the page's language when it loads.
+
+## Moving to the IG Publisher
+
+The IG Publisher can build the same views itself (an opt-in feature that is not in a released publisher yet), with the base2 template showing them as a Clinical View tab on each profile's page. Its code is a port of this script and its tests are this script's output on the same fixtures, so a guide gets the same views either way. Until a guide's publisher and template have the feature, this script is the way to have the views; after that it is a choice, and the script stays useful for standalone pages, for the page with every profile and for use-case views, which the publisher does not make.
+
+To move a guide from the script to the publisher:
+
+1. Use a publisher and a template with the feature: the base2 template or one based on it, released or pinned to a version that has the Clinical View tab.
+2. Move `views.json` into `input/` (the publisher only reads configuration from there, so that a watch build rebuilds when it changes) and add `path-clinical-views` with its path to the IG's parameters, e.g. `input/clinical-views.json`, or just `clinical-views` with `true` when there is no configuration. In an R5 guide these codes are not yet in the HL7 tools code system, so the publisher warns that they are unknown.
+3. Remove what the script made: the `--ig` assets folder (`input/images/clinical-views/` here), the `clinical-view-*.html` and `clinical-views.html` includes and their `{% include %}` lines in the profiles' intros, and the CI job that reran the script.
+4. Decide about the page with every profile and the use-case views: the publisher gives each profile's page its view only, so keep `clinical-views.md` with the script run for it alone, or drop it and the links to it.
+5. Build both ways once and compare the tabs: the views should match, except that the publisher's tab is part of the template rather than added when the page loads.
+
+Going back is the same steps in reverse: remove the parameter, run the script with `--ig` and the configuration where it was, and put the includes back. The configuration file is the same for both.

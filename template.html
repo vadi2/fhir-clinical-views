@@ -275,11 +275,134 @@ const ROOT = document.querySelector('.cv');
 const MODE = (ROOT && ROOT.dataset.cv) || 'standalone';
 const IG = MODE === 'standalone' ? DATA.meta.igUrl : '';
 const TGT = MODE === 'standalone' ? ' target="_blank" rel="noopener"' : '';
-const TYPES = {
-  text: ['T', 'Text'], coded: ['≡', 'Coded text (chosen from a list)'], quantity: ['Q', 'Quantity with unit'], count: ['#', 'Count'], decimal: ['#', 'Number'], ratio: ['½', 'Ratio'],
-  date: ['D', 'Date'], datetime: ['DT', 'Date and time'], time: ['⏲', 'Time'], period: ['↔', 'Period (from - to)'],
-  id: ['ID', 'Identifier'], bool: ['✓', 'Yes / no'], link: ['→', 'Link to another record'], group: ['▤', 'Group of elements']
+// ---------- interface text ----------
+// {0}, {1} are filled in by t(); a guide can override or add languages with "strings" in its configuration
+const I18N = {
+  en: {
+    'type.text': 'Text', 'type.coded': 'Coded text (chosen from a list)', 'type.quantity': 'Quantity with unit', 'type.count': 'Count', 'type.decimal': 'Number', 'type.ratio': 'Ratio',
+    'type.date': 'Date', 'type.datetime': 'Date and time', 'type.time': 'Time', 'type.period': 'Period (from - to)', 'type.id': 'Identifier', 'type.bool': 'Yes / no',
+    'type.link': 'Link to another record', 'type.group': 'Group of elements',
+    'bind.required': 'Must be from', 'bind.extensible': 'From this list where it has a fitting code', 'bind.preferred': 'Preferably from', 'bind.example': 'For example from',
+    'bind.maximum': 'Never outside', 'bind.minimum': 'Must at least support', 'bind.current': 'New records from', 'bind.ui': 'Offered to users from', 'bind.starter': 'Commonly from',
+    'bind.component': 'Partly from', 'bind.also': 'Also from', 'bind.when': 'When {0}, {1}',
+    grouping: 'Grouping for readability', mandatory: 'Mandatory', optional: 'Optional', repeats: 'Repeats', mustSupport: 'Must support', mustSupportTitle: 'Systems must be able to send and receive this',
+    'view.overview': 'Overview', 'view.data': 'Data', 'view.mindmap': 'Mind map', 'view.form': 'Form preview', 'view.exchange': 'Exchange', views: 'View', models: 'Clinical model',
+    keyElements: 'Key elements', keyTitle: 'The elements this profile requires, supports or changes', allElements: 'All elements', allTitle: 'Every element this profile allows',
+    elementsShown: 'Elements shown', allViews: 'All clinical views', otherProfiles: 'Other profiles', profile: 'Profile', chooseProfile: 'Choose a profile',
+    useCase: 'Use case - combines several profiles', experimental: 'experimental',
+    concept: 'Concept', description: 'Description', purpose: 'Purpose', use: 'Use', misuse: 'Misuse', rules: 'Rules', keywords: 'Keywords',
+    dataElements: 'data elements', mandatoryCount: 'mandatory', mustSupportCount: 'must support', resource: 'FHIR resource', basedOn: 'Based on', profileVersion: 'Profile (version {0})',
+    specification: 'Specification', openIn: 'Open in the {0}', examplesFrom: 'Example values from', publisher: 'Publisher', languages: 'Languages', builtFrom: 'Built from', dataTypes: 'Data types',
+    refersTo: 'Refers to', example: 'Example', allowedValues: 'Allowed values', showPaths: 'Show FHIR paths', dataHint: 'Grey bars are groups, purple dashed items link to another record.',
+    dataElement: 'Data element',
+    zoomIn: 'Zoom in', zoomOut: 'Zoom out', expandAll: 'Expand all', collapseAll: 'Collapse all', element1: '{0} element', elementN: '{0} elements', fhirDefinition: 'FHIR definition',
+    open: 'Open', close: 'Close', mindmapOf: 'Mind map of {0}',
+    fill: 'Fill with example data', clear: 'Clear example data', formHint: 'mandatory · [min..max] how many times an element may occur', choose: 'Choose...', chooseFrom: 'Choose - {0}',
+    codes: '{0} codes', per: 'per', to: 'to', from: 'from', unit: 'unit', number: 'Number', select: 'Select {0}', amount: 'amount', numerator: 'numerator', denominator: 'denominator',
+    numeratorUnit: 'numerator unit', denominatorUnit: 'denominator unit',
+    steps: 'Steps', refOnly: 'reference only', sentAsLink: 'Sent as a link to the existing {0} record, not copied.', readsFirst: 'Reads first: {0}.', statusAfter: 'Status after this step',
+    whatSent: 'What is sent',
+    pageTitle: '{0} clinical views', 'status.draft': 'draft', 'status.active': 'active', 'status.retired': 'retired', 'status.unknown': 'unknown',
+    intro: 'The data these profiles exchange: an overview, a data table, a mind map and a form preview of each.', built: 'built',
+    tab: 'Clinical View', heading: 'Clinical view', profileIntro: 'The elements of this profile as clinicians see them: a data table, a mind map and a form preview.',
+    'value.Range': 'Range', 'value.Minimum': 'Minimum', 'value.Maximum': 'Maximum', 'value.Rule': 'Rule', 'value.Fixed': 'Fixed', 'value.Unit': 'Unit'
+  },
+  sv: {
+    'type.text': 'Text', 'type.coded': 'Kodad text (väljs från en lista)', 'type.quantity': 'Mängd med enhet', 'type.count': 'Antal', 'type.decimal': 'Tal', 'type.ratio': 'Kvot',
+    'type.date': 'Datum', 'type.datetime': 'Datum och tid', 'type.time': 'Tid', 'type.period': 'Period (från - till)', 'type.id': 'Identifierare', 'type.bool': 'Ja / nej',
+    'type.link': 'Länk till en annan post', 'type.group': 'Grupp av element',
+    'bind.required': 'Måste vara från', 'bind.extensible': 'Från denna lista när den har en passande kod', 'bind.preferred': 'Helst från', 'bind.example': 'Till exempel från',
+    'bind.maximum': 'Aldrig utanför', 'bind.minimum': 'Måste minst stödja', 'bind.current': 'Nya poster från', 'bind.ui': 'Erbjuds användare från', 'bind.starter': 'Vanligen från',
+    'bind.component': 'Delvis från', 'bind.also': 'Även från', 'bind.when': 'När {0}, {1}',
+    grouping: 'Gruppering för läsbarhet', mandatory: 'Obligatorisk', optional: 'Valfri', repeats: 'Upprepas', mustSupport: 'Måste stödjas', mustSupportTitle: 'System måste kunna skicka och ta emot detta',
+    'view.overview': 'Översikt', 'view.data': 'Data', 'view.mindmap': 'Tankekarta', 'view.form': 'Formulär', 'view.exchange': 'Utbyte', views: 'Vy', models: 'Klinisk modell',
+    keyElements: 'Nyckelelement', keyTitle: 'De element som profilen kräver, stödjer eller ändrar', allElements: 'Alla element', allTitle: 'Alla element som profilen tillåter',
+    elementsShown: 'Visade element', allViews: 'Alla kliniska vyer', otherProfiles: 'Andra profiler', profile: 'Profil', chooseProfile: 'Välj en profil',
+    useCase: 'Användningsfall - kombinerar flera profiler', experimental: 'experimentell',
+    concept: 'Begrepp', description: 'Beskrivning', purpose: 'Syfte', use: 'Användning', misuse: 'Felaktig användning', rules: 'Regler', keywords: 'Nyckelord',
+    dataElements: 'dataelement', mandatoryCount: 'obligatoriska', mustSupportCount: 'måste stödjas', resource: 'FHIR-resurs', basedOn: 'Baserad på', profileVersion: 'Profil (version {0})',
+    specification: 'Specifikation', openIn: 'Öppna i {0}', examplesFrom: 'Exempelvärden från', publisher: 'Utgivare', languages: 'Språk', builtFrom: 'Byggd av', dataTypes: 'Datatyper',
+    refersTo: 'Refererar till', example: 'Exempel', allowedValues: 'Tillåtna värden', showPaths: 'Visa FHIR-sökvägar', dataHint: 'Grå rader är grupper, lila streckade element länkar till en annan post.',
+    dataElement: 'Dataelement',
+    zoomIn: 'Zooma in', zoomOut: 'Zooma ut', expandAll: 'Expandera alla', collapseAll: 'Fäll ihop alla', element1: '{0} element', elementN: '{0} element', fhirDefinition: 'FHIR-definition',
+    open: 'Öppna', close: 'Stäng', mindmapOf: 'Tankekarta över {0}',
+    fill: 'Fyll i med exempeldata', clear: 'Rensa exempeldata', formHint: 'obligatorisk · [min..max] hur många gånger ett element får förekomma', choose: 'Välj...', chooseFrom: 'Välj - {0}',
+    codes: '{0} koder', per: 'per', to: 'till', from: 'från', unit: 'enhet', number: 'Nummer', select: 'Välj {0}', amount: 'mängd', numerator: 'täljare', denominator: 'nämnare',
+    numeratorUnit: 'täljarens enhet', denominatorUnit: 'nämnarens enhet',
+    steps: 'Steg', refOnly: 'endast referens', sentAsLink: 'Skickas som en länk till den befintliga posten ({0}), kopieras inte.', readsFirst: 'Läser först: {0}.', statusAfter: 'Status efter detta steg',
+    whatSent: 'Vad som skickas',
+    pageTitle: 'Kliniska vyer för {0}', 'status.draft': 'utkast', 'status.active': 'aktiv', 'status.retired': 'utgången', 'status.unknown': 'okänd',
+    intro: 'Data som dessa profiler utbyter: en översikt, en datatabell, en tankekarta och ett formulär för var och en.', built: 'byggd',
+    tab: 'Klinisk vy', heading: 'Klinisk vy', profileIntro: 'Profilens element så som kliniker ser dem: en datatabell, en tankekarta och ett formulär.',
+    'value.Range': 'Intervall', 'value.Minimum': 'Minst', 'value.Maximum': 'Högst', 'value.Rule': 'Regel', 'value.Fixed': 'Fast', 'value.Unit': 'Enhet'
+  },
+  ru: {
+    'type.text': 'Текст', 'type.coded': 'Кодированный текст (выбор из списка)', 'type.quantity': 'Количество с единицей', 'type.count': 'Счётчик', 'type.decimal': 'Число', 'type.ratio': 'Отношение',
+    'type.date': 'Дата', 'type.datetime': 'Дата и время', 'type.time': 'Время', 'type.period': 'Период (с - по)', 'type.id': 'Идентификатор', 'type.bool': 'Да / нет',
+    'type.link': 'Ссылка на другую запись', 'type.group': 'Группа элементов',
+    'bind.required': 'Должно быть из', 'bind.extensible': 'Из этого списка, если в нём есть подходящий код', 'bind.preferred': 'Предпочтительно из', 'bind.example': 'Например, из',
+    'bind.maximum': 'Никогда вне', 'bind.minimum': 'Должно поддерживать как минимум', 'bind.current': 'Новые записи из', 'bind.ui': 'Предлагается пользователям из', 'bind.starter': 'Обычно из',
+    'bind.component': 'Частично из', 'bind.also': 'Также из', 'bind.when': 'Когда {0}, {1}',
+    grouping: 'Группировка для удобства чтения', mandatory: 'Обязательный', optional: 'Необязательный', repeats: 'Повторяется', mustSupport: 'Обязательная поддержка',
+    mustSupportTitle: 'Системы должны уметь отправлять и получать этот элемент',
+    'view.overview': 'Обзор', 'view.data': 'Данные', 'view.mindmap': 'Интеллект-карта', 'view.form': 'Форма', 'view.exchange': 'Обмен', views: 'Представление', models: 'Клиническая модель',
+    keyElements: 'Ключевые элементы', keyTitle: 'Элементы, которые профиль требует, поддерживает или изменяет', allElements: 'Все элементы', allTitle: 'Все элементы, которые допускает профиль',
+    elementsShown: 'Показанные элементы', allViews: 'Все клинические представления', otherProfiles: 'Другие профили', profile: 'Профиль', chooseProfile: 'Выберите профиль',
+    useCase: 'Сценарий использования - объединяет несколько профилей', experimental: 'экспериментальный',
+    concept: 'Понятие', description: 'Описание', purpose: 'Назначение', use: 'Применение', misuse: 'Неправильное применение', rules: 'Правила', keywords: 'Ключевые слова',
+    dataElements: 'элементов данных', mandatoryCount: 'обязательных', mustSupportCount: 'обязательная поддержка', resource: 'Ресурс FHIR', basedOn: 'Основан на', profileVersion: 'Профиль (версия {0})',
+    specification: 'Спецификация', openIn: 'Открыть в: {0}', examplesFrom: 'Примеры значений из', publisher: 'Издатель', languages: 'Языки', builtFrom: 'Состоит из', dataTypes: 'Типы данных',
+    refersTo: 'Ссылается на', example: 'Пример', allowedValues: 'Допустимые значения', showPaths: 'Показать пути FHIR', dataHint: 'Серые полосы - группы, фиолетовые пунктирные элементы ссылаются на другую запись.',
+    dataElement: 'Элемент данных',
+    zoomIn: 'Увеличить', zoomOut: 'Уменьшить', expandAll: 'Развернуть все', collapseAll: 'Свернуть все', element1: 'Вложенные элементы ({0})', elementN: 'Вложенные элементы ({0})',
+    fhirDefinition: 'Определение FHIR', open: 'Открыть', close: 'Закрыть', mindmapOf: 'Интеллект-карта: {0}',
+    fill: 'Заполнить примером', clear: 'Очистить пример', formHint: 'обязательный · [min..max] сколько раз может встречаться элемент', choose: 'Выберите...', chooseFrom: 'Выберите - {0}',
+    codes: 'кодов: {0}', per: 'на', to: 'по', from: 'с', unit: 'единица', number: 'Номер', select: 'Выберите: {0}', amount: 'количество', numerator: 'числитель', denominator: 'знаменатель',
+    numeratorUnit: 'единица числителя', denominatorUnit: 'единица знаменателя',
+    steps: 'Шаги', refOnly: 'только ссылка', sentAsLink: 'Передаётся как ссылка на существующую запись ({0}), без копирования.', readsFirst: 'Сначала читает: {0}.', statusAfter: 'Статус после этого шага',
+    whatSent: 'Что передаётся',
+    pageTitle: 'Клинические представления: {0}', 'status.draft': 'черновик', 'status.active': 'активный', 'status.retired': 'выведен из употребления', 'status.unknown': 'неизвестно',
+    intro: 'Данные, которыми обмениваются эти профили: обзор, таблица данных, интеллект-карта и форма для каждого.', built: 'сборка',
+    tab: 'Клиническое представление', heading: 'Клиническое представление', profileIntro: 'Элементы этого профиля так, как их видят клиницисты: таблица данных, интеллект-карта и форма.',
+    'value.Range': 'Диапазон', 'value.Minimum': 'Минимум', 'value.Maximum': 'Максимум', 'value.Rule': 'Правило', 'value.Fixed': 'Фиксировано', 'value.Unit': 'Единица'
+  },
+  uz: {
+    'type.text': 'Matn', 'type.coded': 'Kodlangan matn (ro‘yxatdan tanlanadi)', 'type.quantity': 'Birlikli miqdor', 'type.count': 'Soni', 'type.decimal': 'Raqam', 'type.ratio': 'Nisbat',
+    'type.date': 'Sana', 'type.datetime': 'Sana va vaqt', 'type.time': 'Vaqt', 'type.period': 'Davr (dan - gacha)', 'type.id': 'Identifikator', 'type.bool': 'Ha / yo‘q',
+    'type.link': 'Boshqa yozuvga havola', 'type.group': 'Elementlar guruhi',
+    'bind.required': 'Quyidagidan bo‘lishi shart', 'bind.extensible': 'Mos kod bo‘lsa, ushbu ro‘yxatdan', 'bind.preferred': 'Afzalroq quyidagidan', 'bind.example': 'Masalan, quyidagidan',
+    'bind.maximum': 'Hech qachon tashqarisida emas', 'bind.minimum': 'Kamida qo‘llab-quvvatlashi shart', 'bind.current': 'Yangi yozuvlar quyidagidan', 'bind.ui': 'Foydalanuvchilarga taklif qilinadi',
+    'bind.starter': 'Odatda quyidagidan', 'bind.component': 'Qisman quyidagidan', 'bind.also': 'Shuningdek quyidagidan', 'bind.when': '{0} bo‘lsa, {1}',
+    grouping: 'O‘qish qulayligi uchun guruhlash', mandatory: 'Majburiy', optional: 'Ixtiyoriy', repeats: 'Takrorlanadi', mustSupport: 'Qo‘llab-quvvatlash shart',
+    mustSupportTitle: 'Tizimlar buni yubora va qabul qila olishi kerak',
+    'view.overview': 'Umumiy ko‘rinish', 'view.data': 'Ma’lumotlar', 'view.mindmap': 'Aqliy xarita', 'view.form': 'Shakl', 'view.exchange': 'Almashinuv', views: 'Ko‘rinish', models: 'Klinik model',
+    keyElements: 'Asosiy elementlar', keyTitle: 'Ushbu profil talab qiladigan, qo‘llab-quvvatlaydigan yoki o‘zgartiradigan elementlar', allElements: 'Barcha elementlar',
+    allTitle: 'Ushbu profil ruxsat beradigan barcha elementlar', elementsShown: 'Ko‘rsatilgan elementlar', allViews: 'Barcha klinik ko‘rinishlar', otherProfiles: 'Boshqa profillar',
+    profile: 'Profil', chooseProfile: 'Profilni tanlang', useCase: 'Foydalanish holati - bir nechta profilni birlashtiradi', experimental: 'tajribaviy',
+    concept: 'Tushuncha', description: 'Tavsif', purpose: 'Maqsad', use: 'Qo‘llanilishi', misuse: 'Noto‘g‘ri qo‘llanilishi', rules: 'Qoidalar', keywords: 'Kalit so‘zlar',
+    dataElements: 'ma’lumot elementi', mandatoryCount: 'majburiy', mustSupportCount: 'qo‘llab-quvvatlash shart', resource: 'FHIR resursi', basedOn: 'Asosi', profileVersion: 'Profil (versiya {0})',
+    specification: 'Spetsifikatsiya', openIn: '{0} da ochish', examplesFrom: 'Namuna qiymatlar manbai', publisher: 'Nashr etuvchi', languages: 'Tillar', builtFrom: 'Tarkibi', dataTypes: 'Ma’lumot turlari',
+    refersTo: 'Havola', example: 'Namuna', allowedValues: 'Ruxsat etilgan qiymatlar', showPaths: 'FHIR yo‘llarini ko‘rsatish',
+    dataHint: 'Kulrang qatorlar - guruhlar, binafsha uzuq chiziqli elementlar boshqa yozuvga havola qiladi.', dataElement: 'Ma’lumot elementi',
+    zoomIn: 'Kattalashtirish', zoomOut: 'Kichiklashtirish', expandAll: 'Hammasini yoyish', collapseAll: 'Hammasini yig‘ish', element1: '{0} ta element', elementN: '{0} ta element',
+    fhirDefinition: 'FHIR ta’rifi', open: 'Ochish', close: 'Yopish', mindmapOf: '{0} aqliy xaritasi',
+    fill: 'Namuna ma’lumotlar bilan to‘ldirish', clear: 'Namuna ma’lumotlarni tozalash', formHint: 'majburiy · [min..max] element necha marta uchrashi mumkin', choose: 'Tanlang...',
+    chooseFrom: 'Tanlang - {0}', codes: '{0} ta kod', per: 'ga', to: 'gacha', from: 'dan', unit: 'birlik', number: 'Raqam', select: '{0} ni tanlang', amount: 'miqdor', numerator: 'surat',
+    denominator: 'maxraj', numeratorUnit: 'surat birligi', denominatorUnit: 'maxraj birligi',
+    steps: 'Bosqichlar', refOnly: 'faqat havola', sentAsLink: 'Mavjud yozuvga ({0}) havola sifatida yuboriladi, nusxalanmaydi.', readsFirst: 'Avval o‘qiydi: {0}.',
+    statusAfter: 'Ushbu bosqichdan keyingi holat', whatSent: 'Nima yuboriladi',
+    pageTitle: '{0}: klinik ko‘rinishlar', 'status.draft': 'qoralama', 'status.active': 'faol', 'status.retired': 'bekor qilingan', 'status.unknown': 'noma’lum',
+    intro: 'Ushbu profillar almashadigan ma’lumotlar: har biri uchun umumiy ko‘rinish, ma’lumotlar jadvali, aqliy xarita va shakl.', built: 'yig‘ilgan',
+    tab: 'Klinik ko‘rinish', heading: 'Klinik ko‘rinish', profileIntro: 'Ushbu profil elementlari klinitsistlar ko‘rganidek: ma’lumotlar jadvali, aqliy xarita va shakl.',
+    'value.Range': 'Oraliq', 'value.Minimum': 'Kamida', 'value.Maximum': 'Ko‘pi bilan', 'value.Rule': 'Qoida', 'value.Fixed': 'Belgilangan', 'value.Unit': 'Birlik'
+  }
 };
+const LANG = String(DATA.meta.lang || document.documentElement.lang || 'en');
+const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Object.assign({}, I18N[l], (DATA.meta.strings || {})[l])));
+const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
+// generated values start with an English word the app also reads, so they are translated only for display
+const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit): /, (_, w) => t('value.' + w) + ': ');
+const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'coded': '≡', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
 // ---------- helpers ----------
 const dateInput = (id, v, label, time) => {
@@ -291,13 +414,13 @@ const dateInput = (id, v, label, time) => {
   return `<input id="${id}" type="text" class="unit" placeholder="yyyy-mm-dd" value="${esc(v)}"${lab}>`;
 };
 const bindingLead = v => {
-  const lead = STRENGTH[v.strength] || ADDITIONAL[v.strength] || 'Also from';
+  const lead = t(STRENGTH.includes(v.strength) || ADDITIONAL.includes(v.strength) ? 'bind.' + v.strength : 'bind.also');
   const low = lead.charAt(0).toLowerCase() + lead.slice(1);
-  return v.when ? `When ${v.when}, ${low}` : v.on ? `${v.on} ${low}` : lead;
+  return v.when ? t('bind.when', v.when, low) : v.on ? `${v.on} ${low}` : lead;
 };
-const ADDITIONAL = { maximum: 'Never outside', minimum: 'Must at least support', current: 'New records from', ui: 'Offered to users from', starter: 'Commonly from', component: 'Partly from' };
+const ADDITIONAL = ['maximum', 'minimum', 'current', 'ui', 'starter', 'component'];
 const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
-const STRENGTH = { required: 'Must be from', extensible: 'From this list where it has a fitting code', preferred: 'Preferably from', example: 'For example from' };
+const STRENGTH = ['required', 'extensible', 'preferred', 'example'];
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // links come from the guide and its dependency packages: only web, mail and relative ones are followed
@@ -309,11 +432,11 @@ function occ(card) {
   return { mand: min !== '0', rep: max === '*' || +max > 1 };
 }
 function tags(n, withRef = true) {
-  if (!n.card) return '<span class="chip opt">Grouping for readability</span>';
+  if (!n.card) return `<span class="chip opt">${t('grouping')}</span>`;
   const o = occ(n.card);
-  let h = o.mand ? `<span class="chip mand">Mandatory</span>` : `<span class="chip opt">Optional</span>`;
-  if (o.rep) h += `<span class="chip rep">Repeats</span>`;
-  if (n.ms) h += `<span class="chip ms" title="Systems must be able to send and receive this">Must support</span>`;
+  let h = o.mand ? `<span class="chip mand">${t('mandatory')}</span>` : `<span class="chip opt">${t('optional')}</span>`;
+  if (o.rep) h += `<span class="chip rep">${t('repeats')}</span>`;
+  if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
   if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(n.target)}</span>`;
   return h;
 }
@@ -327,7 +450,6 @@ const tree = m => state.all && m.all ? m.all : m.root;
 const SCOPED = ['data', 'mindmap', 'form'];
 
 const VIEWS = Object.fromEntries(MODELS.map(m => [m.id, [...(MODE === 'profile' ? [] : ['overview']), 'data', 'mindmap', 'form', ...(m.steps ? ['exchange'] : [])]]));
-const VIEW_NAMES = { overview: 'Overview', data: 'Data', mindmap: 'Mind map', form: 'Form preview', exchange: 'Exchange' };
 
 function readHash() {
   if (MODE === 'profile') return;
@@ -348,22 +470,22 @@ function render() {
   const byType = {}; rest.forEach(x => (byType[x.sub] = byType[x.sub] || []).push(x));
   document.getElementById('models').innerHTML = tabs.map(x =>
     `<button role="tab" id="tab-${esc(x.id)}" aria-selected="${x.id === m.id}" data-model="${esc(x.id)}">${esc(x.title)} <small>${esc(x.sub)}</small></button>`).join('') +
-    (rest.length ? `<label class="pick${m.featured ? '' : ' on'}"><span>${tabs.length ? 'Other profiles' : 'Profile'}</span><select id="pick" aria-label="Profile">
-      ${m.featured ? '<option value="">Choose a profile</option>' : ''}
+    (rest.length ? `<label class="pick${m.featured ? '' : ' on'}"><span>${t(tabs.length ? 'otherProfiles' : 'profile')}</span><select id="pick" aria-label="${esc(t('profile'))}">
+      ${m.featured ? `<option value="">${esc(t('chooseProfile'))}</option>` : ''}
       ${Object.keys(byType).sort().map(t => `<optgroup label="${esc(t)}">${byType[t].map(x =>
         `<option value="${esc(x.id)}"${x.id === m.id ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}
     </select></label>` : '');
-  const kind = m.kind === 'use-case' ? 'Use case - combines several profiles' : 'Profile';
+  const kind = esc(t(m.kind === 'use-case' ? 'useCase' : 'profile'));
   document.getElementById('titlebar').innerHTML =
     `<h2><span class="ti group" style="width:26px;height:22px;font-size:12px">${esc(m.icon)}</span>${esc(m.title)}</h2>
      <span class="meta">${kind} · ${esc(m.resource)}</span>
-     <span class="status">${esc(cap(m.status))}${m.experimental ? ' · experimental' : ''}</span>`;
+     <span class="status">${esc(cap(STR['status.' + m.status] ?? m.status))}${m.experimental ? ' · ' + esc(t('experimental')) : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
-    `<button role="tab" aria-selected="${v === state.view}" data-view="${v}">${VIEW_NAMES[v]}</button>`).join('') +
-    (m.all && SCOPED.includes(state.view) ? `<span class="scope" role="group" aria-label="Elements shown">
-      <button data-scope="key" aria-pressed="${!state.all}" title="The elements this profile requires, supports or changes">Key elements</button>
-      <button data-scope="all" aria-pressed="${state.all}" title="Every element this profile allows">All elements</button></span>` : '') +
-    (MODE === 'profile' && ROOT.dataset.cvAll ? `<a class="all" href="${href(ROOT.dataset.cvAll)}#${encodeURIComponent(m.id)}">All clinical views</a>` : '');
+    `<button role="tab" aria-selected="${v === state.view}" data-view="${v}">${esc(t('view.' + v))}</button>`).join('') +
+    (m.all && SCOPED.includes(state.view) ? `<span class="scope" role="group" aria-label="${esc(t('elementsShown'))}">
+      <button data-scope="key" aria-pressed="${!state.all}" title="${esc(t('keyTitle'))}">${esc(t('keyElements'))}</button>
+      <button data-scope="all" aria-pressed="${state.all}" title="${esc(t('allTitle'))}">${esc(t('allElements'))}</button></span>` : '') +
+    (MODE === 'profile' && ROOT.dataset.cvAll ? `<a class="all" href="${href(ROOT.dataset.cvAll)}#${encodeURIComponent(m.id)}">${esc(t('allViews'))}</a>` : '');
   const pane = document.getElementById('pane');
   ({ overview: renderOverview, data: renderData, mindmap: renderMindmap, form: renderForm, exchange: renderExchange })[state.view](pane, m);
   writeHash();
@@ -396,28 +518,28 @@ function renderOverview(pane, m) {
     return any || mand > before;
   }, false);
   count(m.root, true);
-  const usesBlock = m.uses ? `<div><h3>Built from</h3><div class="uses v">${m.uses.map(([t, p]) => `<a href="${href(IG + p)}"${TGT}>${icon('link')} ${esc(t)}</a>`).join('')}</div></div>` : '';
+  const usesBlock = m.uses ? `<div><h3>${t('builtFrom')}</h3><div class="uses v">${m.uses.map(([t, p]) => `<a href="${href(IG + p)}"${TGT}>${icon('link')} ${esc(t)}</a>`).join('')}</div></div>` : '';
   pane.innerHTML = `<div class="ov">
     <dl>
-      ${m.concept ? `<dt>Concept</dt><dd><p><b>${esc(m.concept)}</b></p></dd>` : ''}
-      ${m.description ? `<dt>Description</dt><dd><p>${esc(m.description)}</p></dd>` : ''}
-      ${m.purpose ? `<dt>Purpose</dt><dd><p>${esc(m.purpose)}</p></dd>` : ''}
-      ${m.use && m.use.length ? `<dt>Use</dt><dd>${m.use.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
-      ${m.misuse && m.misuse.length ? `<dt>Misuse</dt><dd>${m.misuse.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
-      ${m.rules && m.rules.length ? `<dt>Rules</dt><dd>${m.rules.map(r => `<p>${esc(r)}</p>`).join('')}</dd>` : ''}
-      ${m.keywords && m.keywords.length ? `<dt>Keywords</dt><dd><div class="kw">${m.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div></dd>` : ''}
+      ${m.concept ? `<dt>${t('concept')}</dt><dd><p><b>${esc(m.concept)}</b></p></dd>` : ''}
+      ${m.description ? `<dt>${t('description')}</dt><dd><p>${esc(m.description)}</p></dd>` : ''}
+      ${m.purpose ? `<dt>${t('purpose')}</dt><dd><p>${esc(m.purpose)}</p></dd>` : ''}
+      ${m.use && m.use.length ? `<dt>${t('use')}</dt><dd>${m.use.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
+      ${m.misuse && m.misuse.length ? `<dt>${t('misuse')}</dt><dd>${m.misuse.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
+      ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p>${esc(r)}</p>`).join('')}</dd>` : ''}
+      ${m.keywords && m.keywords.length ? `<dt>${t('keywords')}</dt><dd><div class="kw">${m.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div></dd>` : ''}
     </dl>
     <aside class="side">
-      <div class="counts"><div><b>${total}</b><span>data elements</span></div><div><b>${mand}</b><span>mandatory</span></div><div><b>${ms}</b><span>must support</span></div></div>
-      <div><h3>FHIR resource</h3><div class="v">${esc(m.resource)}</div></div>
-      ${m.base ? `<div><h3>Based on</h3><div class="v">${m.base.href ? `<a href="${href(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
-      <div><h3>Profile (version ${esc(m.version)})</h3><div class="v"><code>${esc(m.profile)}</code></div></div>
-      <div><h3>Specification</h3><div class="v"><a href="${href(IG + m.igPage)}"${TGT}>Open in the ${esc(DATA.meta.guideName)}</a></div></div>
-      ${m.example ? `<div><h3>Example values from</h3><div class="v">${(m.examples || [[m.example, m.examplePage]]).map(([r, pg]) => pg ? `<a href="${href(IG + pg + '.html')}"${TGT}>${esc(r)}</a>` : esc(r)).join('<br>')}</div></div>` : ''}
-      <div><h3>Publisher</h3><div class="v">${esc(m.publisher)}</div></div>
-      ${DATA.meta.languages.length ? `<div><h3>Languages</h3><div class="v">${esc(DATA.meta.languages.join(', '))}</div></div>` : ''}
+      <div class="counts"><div><b>${total}</b><span>${t('dataElements')}</span></div><div><b>${mand}</b><span>${t('mandatoryCount')}</span></div><div><b>${ms}</b><span>${t('mustSupportCount')}</span></div></div>
+      <div><h3>${t('resource')}</h3><div class="v">${esc(m.resource)}</div></div>
+      ${m.base ? `<div><h3>${t('basedOn')}</h3><div class="v">${m.base.href ? `<a href="${href(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
+      <div><h3>${esc(t('profileVersion', m.version))}</h3><div class="v"><code>${esc(m.profile)}</code></div></div>
+      <div><h3>${t('specification')}</h3><div class="v"><a href="${href(IG + m.igPage)}"${TGT}>${esc(t('openIn', DATA.meta.guideName))}</a></div></div>
+      ${m.example ? `<div><h3>${t('examplesFrom')}</h3><div class="v">${(m.examples || [[m.example, m.examplePage]]).map(([r, pg]) => pg ? `<a href="${href(IG + pg + '.html')}"${TGT}>${esc(r)}</a>` : esc(r)).join('<br>')}</div></div>` : ''}
+      <div><h3>${t('publisher')}</h3><div class="v">${esc(m.publisher)}</div></div>
+      ${DATA.meta.languages.length ? `<div><h3>${t('languages')}</h3><div class="v">${esc(DATA.meta.languages.join(', '))}</div></div>` : ''}
       ${usesBlock}
-      <div><h3>Data types</h3><div class="legend">${Object.keys(TYPES).map(t => `<div>${icon(t)} ${esc(TYPES[t][1])}</div>`).join('')}</div></div>
+      <div><h3>${t('dataTypes')}</h3><div class="legend">${Object.keys(TYPES).map(t => `<div>${icon(t)} ${esc(TYPES[t][1])}</div>`).join('')}</div></div>
     </aside>
   </div>`;
 }
@@ -425,10 +547,10 @@ function renderOverview(pane, m) {
 // ---------- data table ----------
 function consHtml(n) {
   let h = '';
-  if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`;
-  if (n.target) h += `<div>Refers to: ${esc(n.target)}</div>`;
+  if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
+  if (n.target) h += `<div>${t('refersTo')}: ${esc(n.target)}</div>`;
   if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
-  if (n.ex) h += `<div class="ex">Example: <b>${esc(n.ex)}</b></div>`;
+  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(n.ex)}</b></div>`;
   return h;
 }
 function renderData(pane, m) {
@@ -440,7 +562,7 @@ function renderData(pane, m) {
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
         <div class="el"><div class="nm">${icon(n.type)}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(esc).join(' · ')}</div>` : ''}${path}</div></td></tr>`;
+        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
@@ -451,9 +573,9 @@ function renderData(pane, m) {
       <td><div class="cons">${consHtml(n)}</div></td></tr>`;
   });
   pane.innerHTML = `<div class="toolbar">
-      <label><input type="checkbox" id="opt-paths" ${state.paths ? 'checked' : ''}> Show FHIR paths</label>
-      <span class="sp"></span><span>Grey bars are groups, purple dashed items link to another record.</span></div>
-    <div class="tbl-wrap"><table class="data"><thead><tr><th style="width:32%">Data element</th><th>Description</th><th style="width:28%">Allowed values</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      <label><input type="checkbox" id="opt-paths" ${state.paths ? 'checked' : ''}> ${t('showPaths')}</label>
+      <span class="sp"></span><span>${t('dataHint')}</span></div>
+    <div class="tbl-wrap"><table class="data"><thead><tr><th style="width:32%">${t('dataElement')}</th><th>${t('description')}</th><th style="width:28%">${t('allowedValues')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   pane.querySelector('#opt-paths').onchange = e => { state.paths = e.target.checked; save(); renderData(pane, m); };
 }
 
@@ -466,10 +588,10 @@ function textW(s, font) { measureCtx.font = font; return measureCtx.measureText(
 
 function renderMindmap(pane, m) {
   pane.innerHTML = `<div class="mm-tools">
-      <button class="tbtn" id="mm-out" aria-label="Zoom out">−</button>
-      <button class="tbtn" id="mm-in" aria-label="Zoom in">+</button>
-      <button class="tbtn" id="mm-exp">Expand all</button>
-      <button class="tbtn" id="mm-col">Collapse all</button></div>
+      <button class="tbtn" id="mm-out" aria-label="${esc(t('zoomOut'))}">−</button>
+      <button class="tbtn" id="mm-in" aria-label="${esc(t('zoomIn'))}">+</button>
+      <button class="tbtn" id="mm-exp">${t('expandAll')}</button>
+      <button class="tbtn" id="mm-col">${t('collapseAll')}</button></div>
     <div class="mm-box" id="mm-box"></div>
     <div class="mm-detail" id="mm-detail" hidden></div>`;
   const draw = () => drawMindmap(pane.querySelector('#mm-box'), m, pane.querySelector('#mm-detail'));
@@ -584,18 +706,18 @@ function drawMindmap(box, m, detail) {
       tx = p.x + 34;
     }
     g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}</text>`;
-    if (occ(n.card).mand) g += `<circle class="mand-dot" cx="${p.x + p.w - 6}" cy="${p.y + 6}" r="3"><title>Mandatory</title></circle>`;
+    if (occ(n.card).mand) g += `<circle class="mand-dot" cx="${p.x + p.w - 6}" cy="${p.y + 6}" r="3"><title>${esc(t('mandatory'))}</title></circle>`;
     g += `</g>`;
     if (n.children && n.children.length) {
       const tx2 = p.dir > 0 ? p.x + p.w + 8 : p.x - 8;
-      g += `<g class="mm-tog" data-tog="${esc(n.uid)}" style="cursor:pointer" role="button" tabindex="0" aria-label="${mmCollapsed[n.uid] ? 'Open' : 'Close'} ${esc(n.label)}"><circle cx="${tx2}" cy="${p.cy}" r="7"/><text x="${tx2}" y="${p.cy + 4}" text-anchor="middle">${mmCollapsed[n.uid] ? '+' : '−'}</text></g>`;
+      g += `<g class="mm-tog" data-tog="${esc(n.uid)}" style="cursor:pointer" role="button" tabindex="0" aria-label="${esc(t(mmCollapsed[n.uid] ? 'open' : 'close'))} ${esc(n.label)}"><circle cx="${tx2}" cy="${p.cy}" r="7"/><text x="${tx2}" y="${p.cy + 4}" text-anchor="middle">${mmCollapsed[n.uid] ? '+' : '−'}</text></g>`;
     }
     return g;
   };
   nodes += nodeSvg(top, pos.get(top));
   for (const it of all) nodes += nodeSvg(it.n, pos.get(it.n));
 
-  box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * mmZoom}" height="${Ht * mmZoom}" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Mind map of ${esc(m.title)}">${edges}${nodes}</svg>`;
+  box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * mmZoom}" height="${Ht * mmZoom}" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(t('mindmapOf', m.title))}">${edges}${nodes}</svg>`;
   const svg = box.querySelector('svg');
   const act = e => {
     const t = e.target.closest('[data-tog]');
@@ -611,14 +733,14 @@ function drawMindmap(box, m, detail) {
 function showDetail(el, n) {
   if (!n) return;
   el.hidden = false;
-  const kids = n.children ? `<p class="muted">${n.children.length} element${n.children.length > 1 ? 's' : ''}: ${n.children.map(c => esc(c.label)).join(', ')}</p>` : '';
+  const kids = n.children ? `<p class="muted">${esc(t(n.children.length > 1 ? 'elementN' : 'element1', n.children.length))}: ${n.children.map(c => esc(c.label)).join(', ')}</p>` : '';
   el.innerHTML = `<div class="hd">${icon(n.type)} ${esc(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
-    ${n.values ? `<p class="muted">Allowed values: ${n.values.map(esc).join(' · ')}</p>` : ''}
+    ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
-    ${n.target ? `<p class="muted">Refers to: ${esc(n.target)}</p>` : ''}
-    ${n.def ? `<p class="muted">FHIR definition: ${esc(n.def)}</p>` : ''}
-    ${n.ex ? `<p class="muted">Example: <b style="color:var(--ink);font-weight:500">${esc(n.ex)}</b></p>` : ''}
+    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(n.target)}</p>` : ''}
+    ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
+    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(n.ex)}</b></p>` : ''}
     ${kids}
     ${n.path ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${esc(n.path)}</p>` : ''}`;
 }
@@ -630,8 +752,8 @@ function control(n, v, id) {
     case 'coded': {
       const opts = n.options || [];
       const hasV = v && !opts.includes(v);
-      const listNote = n.vs && (!opts.length || n.more) ? `${n.vs.title}${n.vs.total ? ` (${n.vs.total} codes)` : ''}` : '';
-      return `<select id="${id}"><option value="">${esc(listNote ? 'Choose - ' + listNote : 'Choose...')}</option>${hasV ? `<option selected>${esc(v)}</option>` : ''}${opts.map(o => `<option ${o === v ? 'selected' : ''}${n.scores?.[o] != null ? ` value="${esc(o)}"` : ''}>${esc(n.scores?.[o] != null ? `${o} (${n.scores[o]})` : o)}</option>`).join('')}</select>`;
+      const listNote = n.vs && (!opts.length || n.more) ? `${n.vs.title}${n.vs.total ? ` (${t('codes', n.vs.total)})` : ''}` : '';
+      return `<select id="${id}"><option value="">${esc(listNote ? t('chooseFrom', listNote) : t('choose'))}</option>${hasV ? `<option selected>${esc(v)}</option>` : ''}${opts.map(o => `<option ${o === v ? 'selected' : ''}${n.scores?.[o] != null ? ` value="${esc(o)}"` : ''}>${esc(n.scores?.[o] != null ? `${o} (${n.scores[o]})` : o)}</option>`).join('')}</select>`;
     }
     case 'date': return dateInput(id, /^\d{4}-\d\d-\d\d/.test(v) ? v.slice(0, 10) : v);
     case 'datetime': return dateInput(id, v, '', true);
@@ -639,11 +761,11 @@ function control(n, v, id) {
     case 'bool': return `<input id="${id}" type="checkbox" ${v === 'true' ? 'checked' : ''}>`;
     case 'count': return `<input id="${id}" type="number" class="num" min="${n.range?.[0] ?? 0}"${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'decimal': return `<input id="${id}" type="number" class="num" step="any"${n.range?.[0] != null ? ` min="${n.range[0]}"` : ''}${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
-    case 'quantity': { const [a, ...b] = v.split(' '); return `<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} amount"><input id="${id}-u" type="text" class="unit" placeholder="unit" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} unit">`; }
-    case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} numerator"><input id="${id}-a" class="unit" placeholder="unit" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} numerator unit"><span class="sep">per</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} denominator"><input id="${id}-c" class="unit" placeholder="unit" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} denominator unit">`; }
-    case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' from', time)}<span class="sep">to</span>${dateInput(id + '-b', to, n.label + ' to', time)}`; }
-    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || 'Select ' + n.target)}</span>`;
-    default: return `<input id="${id}" type="text" value="${esc(v)}" placeholder="${n.type === 'id' ? 'Number' : ''}">`;
+    case 'quantity': { const [a, ...b] = v.split(' '); return `<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
+    case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} ${esc(t('numerator'))}"><input id="${id}-a" class="unit" placeholder="${esc(t('unit'))}" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} ${esc(t('numeratorUnit'))}"><span class="sep">${esc(t('per'))}</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} ${esc(t('denominator'))}"><input id="${id}-c" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} ${esc(t('denominatorUnit'))}">`; }
+    case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' ' + t('from'), time)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), time)}`; }
+    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target))}</span>`;
+    default: return `<input id="${id}" type="text" value="${esc(v)}" placeholder="${n.type === 'id' ? esc(t('number')) : ''}">`;
   }
 }
 function formNode(n, d) {
@@ -652,7 +774,7 @@ function formNode(n, d) {
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
       <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(n.type)} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(n.target)}</span>` : ''}</button>
-      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(esc).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
+      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
   }
   const o = occ(n.card);
   const ex = state.example ? n.fx || n.exs || (n.ex ? [n.ex] : []) : [];
@@ -666,12 +788,12 @@ function formNode(n, d) {
     const h = control(n, v, cid);
     return i ? h.replace(new RegExp(`id="${cid}"(?![^>]*aria-label)`), `id="${cid}" aria-label="${esc(n.label)} ${i + 1}"`) : h;
   };
-  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)} ${esc(n.label)}${o.mand ? ' <span class="req" title="Mandatory">*</span>' : ''} <span class="car">[${esc(n.card)}]</span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(x)}</div>`).join('')}</div></div>`;
+  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)} ${esc(n.label)}${o.mand ? ` <span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
 }
 function renderForm(pane, m) {
   pane.innerHTML = `<div class="toolbar">
-      <button class="tbtn" id="opt-ex">${state.example ? 'Clear example data' : 'Fill with example data'}</button>
-      <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> mandatory · [min..max] how many times an element may occur</span></div>
+      <button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>
+      <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> ${t('formHint')}</span></div>
     <div class="form">${tree(m).children.map(c => formNode(c, 1)).join('')}</div>`;
   pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
   pane.querySelector('.form').addEventListener('click', e => {
@@ -689,24 +811,24 @@ function renderExchange(pane, m) {
   const pkg = (labels, asRef) => labels.map(l => {
     const n = byLabel(l); if (!n) return '';
     const leaves = []; walk(n, x => { if (!x.children) leaves.push(x); });
-    return `<div class="item ${asRef || n.type === 'link' ? 'link' : ''}"><div class="hd">${icon(asRef ? 'link' : n.type)} ${esc(n.label)} ${asRef ? '<span class="chip ref">reference only</span>' : ''}</div>
-      ${asRef ? `<div class="note" style="font-size:12px;color:var(--muted)">Sent as a link to the existing ${esc(n.label.toLowerCase())} record, not copied.</div>` :
+    return `<div class="item ${asRef || n.type === 'link' ? 'link' : ''}"><div class="hd">${icon(asRef ? 'link' : n.type)} ${esc(n.label)} ${asRef ? `<span class="chip ref">${t('refOnly')}</span>` : ''}</div>
+      ${asRef ? `<div class="note" style="font-size:12px;color:var(--muted)">${esc(t('sentAsLink', n.label.toLowerCase()))}</div>` :
         `<div class="fields">${leaves.map(x => `<span title="${esc(TYPES[x.type][1])}">${icon(x.type)}${esc(x.label)}</span>`).join('')}</div>`}</div>`;
   }).join('');
   const arrow = `<svg viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H34" stroke="currentColor" stroke-width="1.5"/><path d="M33 1 L39 5 L33 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
-  pane.innerHTML = `<div class="flow" role="tablist" aria-label="Steps">${m.steps.map((x, i) =>
+  pane.innerHTML = `<div class="flow" role="tablist" aria-label="${esc(t('steps'))}">${m.steps.map((x, i) =>
       `<button class="step" role="tab" aria-selected="${i === state.step}" data-step="${i}"><span class="n">${esc(x.n)}</span><h3>${esc(x.title)}</h3><span class="who">${esc(x.who)}</span></button>`).join('')}</div>
     <div class="ex-body">
       <div>
         <h3>${esc(s.title)}</h3>
         <div class="lane"><span class="actor">${esc(s.from)}</span><span class="arrow">${arrow}</span><span class="actor">${esc(s.to)}</span></div>
         <p>${esc(s.text)}</p>
-        ${s.reads ? `<p style="color:var(--muted)">Reads first: ${s.reads.map(esc).join(', ')}.</p>` : ''}
-        ${(s.status || []).length ? `<h3 style="margin-top:14px">Status after this step</h3><div class="stflow">${s.status.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
+        ${s.reads ? `<p style="color:var(--muted)">${esc(t('readsFirst', s.reads.join(', ')))}</p>` : ''}
+        ${(s.status || []).length ? `<h3 style="margin-top:14px">${t('statusAfter')}</h3><div class="stflow">${s.status.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
         ${s.callout ? `<div class="callout">${esc(s.callout)}</div>` : ''}
       </div>
       <div>
-        <h3>What is sent</h3>
+        <h3>${t('whatSent')}</h3>
         <div class="pk">${pkg(s.sends || [], false)}${pkg(s.refs || [], true)}</div>
       </div>
     </div>`;
@@ -716,10 +838,13 @@ function renderExchange(pane, m) {
 }
 
 if (MODE === 'standalone') {
-  document.getElementById('title').textContent = DATA.meta.title;
-  document.getElementById('intro').textContent = DATA.meta.intro || 'The data these profiles exchange: an overview, a data table, a mind map and a form preview of each.';
-  document.getElementById('proto').textContent = DATA.meta.guideName + ' ' + DATA.meta.igVersion + (DATA.meta.built ? ' · built ' + DATA.meta.built : '');
+  document.title = document.getElementById('title').textContent = DATA.meta.title || t('pageTitle', DATA.meta.guideName);
+  document.getElementById('intro').textContent = DATA.meta.intro || t('intro');
+  document.getElementById('proto').textContent = DATA.meta.guideName + ' ' + DATA.meta.igVersion + (DATA.meta.built ? ' · ' + t('built') + ' ' + DATA.meta.built : '');
 }
+if (ROOT) ROOT.closest('.cv-host')?.querySelectorAll('[data-cv-t]').forEach(x => { x.textContent = t(x.dataset.cvT); });
+document.getElementById('views').setAttribute('aria-label', t('views'));
+document.getElementById('models').setAttribute('aria-label', t('models'));
 readHash();
 render();
 if (MODE === 'profile' && !ROOT.closest('#tabs-clinical')) {
@@ -729,7 +854,7 @@ if (MODE === 'profile' && !ROOT.closest('#tabs-clinical')) {
     if (!list || !$ || !$(tabs).tabs('instance')) return;
     const host = ROOT.closest('.cv-host');
     const li = document.createElement('li');
-    li.innerHTML = '<a href="#tabs-clinical">Clinical View</a>';
+    li.innerHTML = `<a href="#tabs-clinical">${esc(t('tab'))}</a>`;
     list.appendChild(li);
     const panel = document.createElement('div');
     panel.id = 'tabs-clinical';

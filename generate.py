@@ -55,10 +55,92 @@ MAX_OPTIONS = 60
 SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
 CYRILLIC = re.compile('[\u0400-\u04ff]')
+CYRILLIC_LANGS = {'ru', 'uk', 'be', 'bg', 'sr', 'mk', 'kk', 'ky', 'tg', 'mn'}
+TRANSLATION = 'http://hl7.org/fhir/StructureDefinition/translation'
+# the language the views are written in, and the guide's own language; resources are translated on load when they differ
+LANG, DEFAULT_LANG = 'en', 'en'
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    r = json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    if LANG != DEFAULT_LANG and isinstance(r, dict) and r.get('resourceType') and not same_lang(r.get('language') or DEFAULT_LANG, LANG):
+        localise(r)
+    return r
+
+
+def same_lang(a, b):
+    return (a or 'en').split('-')[0].lower() == (b or 'en').split('-')[0].lower()
+
+
+def translation(v):
+    """The text of a translation extension on a primitive's _field in the views' language: the exact tag first, then the bare language."""
+    found = {}
+    for ext in v.get('extension', []) if isinstance(v, dict) else []:
+        if isinstance(ext, dict) and ext.get('url') == TRANSLATION:
+            parts = {x.get('url'): x for x in ext.get('extension', []) if isinstance(x, dict)}
+            code, content = (parts.get('lang') or {}).get('valueCode'), parts.get('content') or {}
+            text = content.get('valueString') or content.get('valueMarkdown')
+            if isinstance(code, str) and isinstance(text, str) and text.strip():
+                found.setdefault(code.lower(), text)
+    return found.get(LANG.lower()) or next((x for c, x in found.items() if same_lang(c, LANG)), None)
+
+
+def designated(c):
+    """A concept's designation in the views' language."""
+    return next((x['value'] for x in as_list(c.get('designation')) if isinstance(x, dict) and x.get('language') and same_lang(x['language'], LANG)
+                 and isinstance(x.get('value'), str) and x['value']), None)
+
+
+def localise(v):
+    """Puts the translations of a resource's text into the views' language in place of the text."""
+    if isinstance(v, list):
+        for x in v:
+            localise(x)
+    elif isinstance(v, dict):
+        for k in [k for k in v if k.startswith('_') and k[1:] in v]:
+            base, ext = v[k[1:]], v[k]
+            if isinstance(base, str) and translation(ext):
+                v[k[1:]] = translation(ext)
+                # a translated short name of an element stands in for the English label made from its path
+                if k == '_short' and 'path' in v and 'label' not in v and v['short'] != base and len(v['short']) <= 60 and ' | ' not in v['short']:
+                    v['label'] = v['short']
+            elif isinstance(base, list) and isinstance(ext, list):
+                for i, (b, e) in enumerate(zip(base, ext)):
+                    if isinstance(b, str) and translation(e):
+                        base[i] = translation(e)
+        for k, x in v.items():
+            if not k.startswith('_'):
+                localise(x)
+
+
+def foreign_script(text):
+    """Whether text is in Cyrillic while the views' language is not written in it."""
+    return bool(CYRILLIC.search(text)) and LANG.split('-')[0].lower() not in CYRILLIC_LANGS
+
+
+def guide_languages(ig):
+    """The guide's own language followed by the languages it is translated into, from its ImplementationGuide."""
+    default, others = None, []
+    for prm in as_list((ig.get('definition') or {}).get('parameter')):
+        code = prm.get('code')
+        code = code.get('code') if isinstance(code, dict) else code
+        if code == 'i18n-default-lang' and isinstance(prm.get('value'), str):
+            default = prm['value']
+        elif code == 'i18n-lang' and isinstance(prm.get('value'), str):
+            others.append(prm['value'])
+    default = default or ig.get('language') or 'en'
+    return [default] + [x for x in dict.fromkeys(others) if x != default]
+
+
+def in_language(v, langs):
+    """Configuration with text given per language, {"en": "...", "sv": "..."}, reduced to the views' language."""
+    if isinstance(v, list):
+        return [in_language(x, langs) for x in v]
+    if isinstance(v, dict):
+        if v and all(isinstance(x, str) for x in v.values()) and set(v) <= set(langs) | {'en'}:
+            return v.get(LANG) or next((x for k, x in v.items() if same_lang(k, LANG)), None) or v.get(langs[0]) or next(iter(v.values()))
+        return {k: in_language(x, langs) for k, x in v.items()}
+    return v
 
 
 def plain(md):
@@ -289,14 +371,16 @@ class Build:
                 vs = entry['resource']
                 lang = next((p.get('valueCode') or p.get('valueString') for p in vs.get('expansion', {}).get('parameter', [])
                              if p['name'] == 'displayLanguage'), None)
-                rank = {'en': 0, None: 1}.get(lang, 2)
+                here = bool(lang) and same_lang(lang, LANG)
+                rank = 0 if here else 1 if lang is None else 2
                 for c in flatten_contains(vs.get('expansion', {}).get('contains', [])):
                     key = (c.get('system'), c.get('code'))
-                    if c.get('display') and c['display'] != c.get('code') and rank < known_rank.get(key, 3):
-                        self.known[key], known_rank[key] = c['display'], rank
-                if vs['url'] not in self.expansions or lang in (None, 'en'):
-                    if vs['url'] not in self.expansions or lang == 'en':
-                        self.expansions[vs['url']] = vs
+                    d = (not here and LANG != DEFAULT_LANG and designated(c)) or c.get('display')
+                    r = 0 if d != c.get('display') else rank
+                    if d and d != c.get('code') and r < known_rank.get(key, 3):
+                        self.known[key], known_rank[key] = d, r
+                if vs['url'] not in self.expansions or here:
+                    self.expansions[vs['url']] = vs
         else:
             print(f'warning: {exp} missing, coded values will list codes only for value sets that are plain lists from HL7 packages', file=sys.stderr)
 
@@ -486,7 +570,7 @@ class Build:
         container = within or r
         lang = r.get('language') or (container.get('language') if isinstance(container, dict) else None)
         codes = {c['code']: d for c in all_codings(r) if not own_display(c, lang) for d in [self.display(c.get('system'), c['code'])] if d}
-        name = en_text(r, 'name')
+        name = lang_text(r, 'name')
         if name is None and isinstance(r.get('deviceName'), list):
             name = next((d['name'] for d in r['deviceName'] if isinstance(d, dict) and isinstance(d.get('name'), str)), None)
         def part(v):
@@ -507,7 +591,7 @@ class Build:
         title = next((c['attachment']['title'] for c in as_list(r.get('content')) if isinstance(c, dict)
                       and isinstance(c.get('attachment'), dict) and c['attachment'].get('title')), None)
         if isinstance(r.get('title'), str):
-            return en_text(r, 'title')
+            return lang_text(r, 'title')
         if isinstance(name, str):
             return name
         if isinstance(name, list) and name:
@@ -605,43 +689,43 @@ class Build:
                 for f in sorted(self.out.glob('CodeSystem-*.json')):
                     cs = load(f)
                     if cs.get('content') == 'supplement' and isinstance(cs.get('supplements'), str):
-                        if cs.get('language', 'en').startswith('en'):
+                        if same_lang(cs.get('language', 'en'), LANG):
                             self._supplements.setdefault(cs['supplements'].split('|')[0], []).append(cs)
                     else:
                         self._local_cs[cs.get('url')] = f
             f = self._local_cs.get(system) or self.cs_file({'system': system}) or self.packages().get(system)
             if f:
                 cs = load(Path(f))
-                self.cache[key] = {c['code']: en_display(c, cs) for c in flatten_concepts(cs.get('concept', [])) if 'code' in c}
+                self.cache[key] = {c['code']: lang_display(c, cs) for c in flatten_concepts(cs.get('concept', [])) if 'code' in c}
                 if cs.get('content') == 'complete':
                     self.cache[('complete', system)] = sum(1 for c in flatten_concepts(cs.get('concept', []))
                                                            if 'code' in c and not unusable(c))
-                if (cs.get('language') or 'en')[:2] != 'en':
-                    self.cache[('en', system)] = {c['code'] for c in flatten_concepts(cs.get('concept', [])) if 'code' in c
-                                                  and en_display(c, cs) != c.get('display')}
+                if not same_lang(cs.get('language') or 'en', LANG):
+                    self.cache[('lang', system)] = {c['code'] for c in flatten_concepts(cs.get('concept', [])) if 'code' in c
+                                                  and lang_display(c, cs) != c.get('display')}
                 for other in self._copies.get(system, []) if system not in self._local_cs else []:
                     if other != f:
                         oc = load(other)
-                        if (oc.get('language') or 'en')[:2] == 'en':
+                        if same_lang(oc.get('language') or 'en', LANG):
                             for c in flatten_concepts(oc.get('concept', [])):
                                 if 'code' in c:
-                                    self.cache[key].setdefault(c['code'], en_display(c, oc))
+                                    self.cache[key].setdefault(c['code'], lang_display(c, oc))
             elif system == 'urn:ietf:bcp:47' and self.packages().get('http://hl7.org/fhir/ValueSet/languages'):
                 vs = load(Path(self.packages()['http://hl7.org/fhir/ValueSet/languages']))
-                self.cache[key] = {c['code']: en_display(c, vs) for i in vs.get('compose', {}).get('include', []) for c in i.get('concept', [])}
+                self.cache[key] = {c['code']: lang_display(c, vs) for i in vs.get('compose', {}).get('include', []) for c in i.get('concept', [])}
             for cs in self._supplements.get(system, []):
                 for c in flatten_concepts(cs.get('concept', [])):
                     if c.get('code') and c.get('display') and not self.cache[key].get(c['code']):
                         self.cache[key][c['code']] = c['display']
         if self._examples is None:
             self.example_for('')
-        if self.known_rank.get((system, code), 3) <= 1 and not self.has_en(system, code):
+        if self.known_rank.get((system, code), 3) <= 1 and not self.has_lang(system, code):
             return self.known[(system, code)]
         return self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code))
 
-    def has_en(self, system, code):
-        """Whether a non-English code system gives this code an explicit English designation."""
-        return code in self.cache.get(('en', system), ())
+    def has_lang(self, system, code):
+        """Whether a code system in another language gives this code an explicit designation in the views' language."""
+        return code in self.cache.get(('lang', system), ())
 
     def address_vs(self, part):
         if not hasattr(self, '_address_vs'):
@@ -768,8 +852,8 @@ class Build:
                 full, key = concepts.get(c['code'], c), (inc['system'], c['code'])
                 abstract = unusable(full)
                 contains.append({'code': c['code'], 'system': inc['system'], 'abstract': abstract, 'ordinal': ordinal(c) if ordinal(c) is not None else ordinal(full),
-                                 'display': (self.known_rank.get(key, 3) <= 1 and self.known[key]) or en_display(c, vs)
-                                 or en_display(full, cs) or self.known.get(key)})
+                                 'display': (self.known_rank.get(key, 3) <= 1 and self.known[key]) or lang_display(c, vs)
+                                 or lang_display(full, cs) or self.known.get(key)})
         seen = set(excluded)
         contains = [c for c in contains if (c['system'], c['code']) not in seen and not seen.add((c['system'], c['code']))]
         return {'title': vs.get('title'), 'name': vs.get('name'), 'expansion': {'total': len(contains), 'contains': contains}}
@@ -931,7 +1015,7 @@ class Profile:
             n['typeText'] = f"Same structure as {self.labels.get(target) or humanize(target.rpartition('.')[2])}"
             vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0]) if self.example else []
             # a part without its own text is summarised only when that stays short, not as a dump of its whole subtree
-            ex = [next((en_text(v, k) for k in ('text', 'name', 'title', 'display') if isinstance(v.get(k), str)), None) or (fmt(v) if len(fmt(v)) <= 60 else None)
+            ex = [next((lang_text(v, k) for k in ('text', 'name', 'title', 'display') if isinstance(v.get(k), str)), None) or (fmt(v) if len(fmt(v)) <= 60 else None)
                   if isinstance(v, dict) else fmt(v) for v in vals]
             if any(ex):
                 n['ex'] = ', '.join(list(dict.fromkeys(filter(None, ex)))[:4])
@@ -1115,7 +1199,7 @@ class Profile:
         label = self.labels.get(eid) or e.get('label') or acronyms(type_slice_label(last, e) or humanize(last.split(':')[1] if ':' in last else last), short)
         n = {'label': label, 'type': typ, 'card': f"{e.get('min', 0)}..{e.get('max', '*')}",
              'path': eid, 'desc': self.descs.get(eid) or plain(first_sentence(e['definition']) if e.get('definition') and (
-                 ' | ' in short or (CYRILLIC.search(short) and not CYRILLIC.search(e['definition']))) else short)}
+                 ' | ' in short or (foreign_script(short) and not foreign_script(e['definition']))) else short)}
         if e.get('mustSupport'):
             n['ms'] = True
         if e.get('definition') and e['definition'] != short:
@@ -1480,8 +1564,8 @@ class Profile:
             n['vs']['also'] = also
         if on:
             n['vs']['on'] = humanize(on)
-        contains = [dict(c, display=(self.b.display(c.get('system'), c['code']) if c.get('display') is None or self.b.display(c.get('system'), c['code'])
-                                     and self.b.has_en(c.get('system'), c['code']) else c['display'])) if 'code' in c else c
+        contains = [dict(c, display=(LANG != DEFAULT_LANG and designated(c)) or (self.b.display(c.get('system'), c['code']) if c.get('display') is None or self.b.display(c.get('system'), c['code'])
+                                     and self.b.has_lang(c.get('system'), c['code']) else c['display'])) if 'code' in c else c
                     for c in flatten_contains((vs or {}).get('expansion', {}).get('contains', []))]
         total = (vs or {}).get('expansion', {}).get('total') or len(contains)
         trunc = truncated(vs)
@@ -1558,7 +1642,7 @@ class Profile:
         if vals and all(isinstance(v, str) for v in vals) and head and ':' not in key and not key.endswith('[x]'):
             parents = self.resolve([self.example], head.split('.')[1:], head.split('.')[0], first) if '.' in head else [self.example]
             if len(parents) == len(vals) and all(isinstance(x, dict) and isinstance(x.get(key), str) for x in parents):
-                vals = [en_text(x, key) for x in parents]
+                vals = [lang_text(x, key) for x in parents]
         codes = dict(codes or {})
         for v in vals:
             for c in codings_in(v):
@@ -1823,22 +1907,18 @@ class Profile:
             return next((c for c in as_list((self.example or {}).get('contained')) if isinstance(c, dict) and c.get('id') == ref[1:]), None)
         return self.b.find_instance(ref, self.example)
 
-def en_display(c, res):
-    """English display of a concept: the base display when the resource is English, else an English designation."""
-    if (res.get('language') or 'en')[:2] != 'en':
-        d = next((x['value'] for x in c.get('designation', []) if (x.get('language') or '')[:2] == 'en' and x.get('value')), None)
+def lang_display(c, res):
+    """Display of a concept in the views' language: the base display when the resource is in it, else a designation in it."""
+    if not same_lang(res.get('language') or 'en', LANG):
+        d = designated(c)
         if d:
             return d
     return c.get('display')
 
 
-def en_text(r, key):
-    """r[key], or its English translation when the resource is written in another language."""
-    for ext in (r.get('_' + key) or {}).get('extension', []) if isinstance(r.get('_' + key), dict) else []:
-        parts = {x.get('url'): x for x in ext.get('extension', [])}
-        if ext.get('url', '').endswith('/translation') and (parts.get('lang') or {}).get('valueCode', '').startswith('en'):
-            return (parts.get('content') or {}).get('valueString') or r.get(key)
-    return r.get(key)
+def lang_text(r, key):
+    """r[key], or its translation when the resource is written in another language than the views'."""
+    return translation(r.get('_' + key)) or r.get(key)
 
 
 def walk_leaves(n, f):
@@ -1872,9 +1952,9 @@ def addresses(v):
 
 
 def own_display(c, lang):
-    """An English instance's own display of a coding, which outranks displays from elsewhere."""
+    """An instance's own display of a coding when the instance is in the views' language; it outranks displays from elsewhere."""
     d = c.get('display')
-    return d if isinstance(d, str) and (lang or 'en').startswith('en') and not CYRILLIC.search(d) else None
+    return d if isinstance(d, str) and same_lang(lang or 'en', LANG) and not foreign_script(d) else None
 
 
 def all_codings(v):
@@ -2059,7 +2139,7 @@ def fmt(v, codes=None):
         return fmt(v.get('concept'), codes) or fmt(v.get('reference'), codes)
     if 'coding' in v or (isinstance(v.get('text'), str) and len(v) <= 2 and not any(k.startswith('asNeeded') for k in v)):
         if v.get('text'):
-            return en_text(v, 'text')
+            return lang_text(v, 'text')
         c = next((c for c in v.get('coding', []) if c.get('code') in codes), (v.get('coding') or [{}])[0])
         return codes.get(c.get('code')) or c.get('display') or c.get('code', '')
     if 'code' in v and 'system' in v and 'value' not in v:
@@ -2339,28 +2419,8 @@ def auto_view(b, sd):
             'profile': sd['id'], 'concept': b.short(sd.get('title') or sd['name'])}
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--output-dir', default='output', help='IG publisher output folder (default: output)')
-    ap.add_argument('--config', help='curated views and wording, e.g. scripts/clinical-views/views.json; optional')
-    ap.add_argument('-o', '--out', default='temp/clinical-views/clinical-views.html')
-    ap.add_argument('--packages', action='append', metavar='DIR',
-                    help='FHIR package cache to read dependency value sets from; repeatable (default: ~/.fhir/packages)')
-    ap.add_argument('--only', help='comma-separated view or profile ids to include')
-    ap.add_argument('--no-auto', action='store_true', help='only the curated views, no view per profile')
-    ap.add_argument('--ig', metavar='ASSETS',
-                    help='write the views for use inside the guide: the script, styles and per-profile data into ASSETS '
-                         '(e.g. input/images/clinical-views) and Jekyll includes into --includes')
-    ap.add_argument('--includes', default='input/includes', help='where --ig writes its includes (default: input/includes)')
-    ap.add_argument('--pagecontent', default='input/pagecontent',
-                    help="where --ig adds each profile's clinical view to its intro (default: input/pagecontent)")
-    ap.add_argument('--fragment', action='store_true', help='omit the html/head/body skeleton (for hosts that add their own)')
-    ap.add_argument('--external-script', action='store_true',
-                    help='write the script to a .js file beside the page (the IG publisher rejects inline scripts)')
-    args = ap.parse_args()
-
-    cfg = load(Path(args.config)) if args.config else {}
-    b = Build(args.output_dir, cfg.get('titlePrefix', ''), args.packages)
+def views_for(b, cfg, args):
+    """The views of one language and the page facts they share."""
     views = [dict(v, featured=True, kind=v.get('kind', 'profile')) for v in cfg.get('views', [])]
     if not args.no_auto and cfg.get('autoProfiles', True):
         curated = {v['id'] for v in views} | {v['profile'] for v in views if v.get('kind') != 'use-case'}
@@ -2380,27 +2440,71 @@ def main():
     pkg = b.pkg
     guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or pkg.get('name', 'this guide')
     meta = {
-        'title': cfg.get('title') or f'{guide} clinical views',
+        'title': cfg.get('title') or (f'{guide} clinical views' if same_lang(LANG, 'en') else ''),
         'intro': cfg.get('intro', ''),
         'guideName': guide,
         'languages': cfg.get('languages', []),
         'igUrl': cfg['igUrl'].rstrip('/') + '/' if cfg.get('igUrl') else '',
         'igVersion': pkg.get('version') or b.ig.get('version', ''),
         'built': re.sub(r'^(\d{4})(\d\d)(\d\d).*', r'\1-\2-\3', pkg.get('date', '')),
+        'lang': LANG,
     }
+    if cfg.get('strings'):
+        meta['strings'] = cfg['strings']
+    return models, meta
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--output-dir', default='output', help='IG publisher output folder (default: output)')
+    ap.add_argument('--config', help='curated views and wording, e.g. scripts/clinical-views/views.json; optional')
+    ap.add_argument('-o', '--out', default='temp/clinical-views/clinical-views.html')
+    ap.add_argument('--packages', action='append', metavar='DIR',
+                    help='FHIR package cache to read dependency value sets from; repeatable (default: ~/.fhir/packages)')
+    ap.add_argument('--only', help='comma-separated view or profile ids to include')
+    ap.add_argument('--no-auto', action='store_true', help='only the curated views, no view per profile')
+    ap.add_argument('--ig', metavar='ASSETS',
+                    help='write the views for use inside the guide: the script, styles and per-profile data into ASSETS '
+                         '(e.g. input/images/clinical-views) and Jekyll includes into --includes')
+    ap.add_argument('--includes', default='input/includes', help='where --ig writes its includes (default: input/includes)')
+    ap.add_argument('--pagecontent', default='input/pagecontent',
+                    help="where --ig adds each profile's clinical view to its intro (default: input/pagecontent)")
+    ap.add_argument('--fragment', action='store_true', help='omit the html/head/body skeleton (for hosts that add their own)')
+    ap.add_argument('--external-script', action='store_true',
+                    help='write the script to a .js file beside the page (the IG publisher rejects inline scripts)')
+    ap.add_argument('--lang', help="comma-separated languages to write, the guide's own first, e.g. en,sv "
+                                   "(default: the guide's languages from its i18n parameters)")
+    args = ap.parse_args()
+
+    global LANG, DEFAULT_LANG
+    raw = load(Path(args.config)) if args.config else {}
+    b = Build(args.output_dir, raw.get('titlePrefix', ''), args.packages)
+    langs = [x.strip() for x in args.lang.split(',') if x.strip()] if args.lang else guide_languages(b.ig)
+    built = []
+    for lang in langs:
+        LANG, DEFAULT_LANG = lang, langs[0]
+        if lang != 'en' or DEFAULT_LANG != 'en':
+            b = Build(args.output_dir, raw.get('titlePrefix', ''), args.packages)
+        cfg = dict(in_language({k: v for k, v in raw.items() if k != 'strings'}, langs), strings=raw.get('strings'))
+        built.append((lang, *views_for(b, cfg, args)))
     if args.ig:
-        write_ig(models, meta, Path(args.ig), Path(args.includes), Path(args.pagecontent))
+        write_ig(built, Path(args.ig), Path(args.includes), Path(args.pagecontent))
         return
+    for lang, models, meta in built:
+        out = Path(args.out) if lang == langs[0] else Path(args.out).with_name(f"{Path(args.out).stem}.{lang}{Path(args.out).suffix}")
+        write_page(models, meta, out, args)
+
+
+def write_page(models, meta, out, args):
     html = (HERE / 'template.html').read_text(encoding='utf-8')
-    html = html.replace('<title>Clinical views</title>', f"<title>{escape(meta['title'])}</title>")
+    html = html.replace('<title>Clinical views</title>', f"<title>{escape(meta['title'] or meta['guideName'])}</title>")
     data = json.dumps({'models': models, 'meta': meta}, ensure_ascii=False).replace('<', '\\u003c')
     html = html.replace('/*__DATA__*/null', data)
     if not args.fragment:
         head, sep, body = html.partition('</style>')
-        html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n'
+        html = (f'<!doctype html>\n<html lang="{escape(meta["lang"])}">\n<head>\n<meta charset="utf-8" />\n'
                 '<meta name="viewport" content="width=device-width, initial-scale=1" />\n'
                 f'{head}{sep}\n</head>\n<body>{body}</body>\n</html>\n')
-    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     if args.external_script:
         before, _, rest = html.rpartition('<script>')
@@ -2412,7 +2516,6 @@ def main():
     featured = ', '.join(f"{m['id']}: {sum(1 for _ in iter_leaves(m['root']))} elements" for m in models if m.get('featured'))
     size = f"{len(html) // 1024} KB" + (f" + {out.with_suffix('.js').name} {len(script) // 1024} KB" if args.external_script else '')
     print(f"wrote {out}: {len(models)} views ({featured or 'none curated'}), {size}")
-
 
 IG_VARS = """
   --bg: transparent; --panel: #ffffff; --bar: #f2f2f2; --bar-ink: #333333; --line: #dddddd;
@@ -2463,44 +2566,74 @@ def scope_css(css):
     return '\n'.join(out)
 
 
-def write_ig(models, meta, assets, includes, pagecontent):
-    # the build date would change the committed files on every rebuild
-    meta = {k: v for k, v in meta.items() if k != 'built'}
+def app_files():
+    """The app's stylesheet and script for use inside a guide, the same for every guide and language."""
     tpl = (HERE / 'template.html').read_text(encoding='utf-8')
     css = tpl[tpl.index('<style>') + 7:tpl.index('</style>')]
     script = tpl[tpl.rindex('<script>') + 8:tpl.rindex('</script>')].lstrip('\n')
     script = script.replace('const DATA = /*__DATA__*/null;', 'const DATA = window.CV_DATA;')
-    loader = ("(() => { const s = document.currentScript; if (s && !document.getElementById('cv-css')) {\n"
+    # the stylesheet sits beside the script; a script tag with data-cv-data loads the data file for the page's language first
+    loader = ("(() => {\n"
+              "const s = document.currentScript;\n"
+              "if (s && !document.getElementById('cv-css')) {\n"
               "  const l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; l.href = s.src.replace(/[^/]*$/, 'app.css');\n"
-              "  document.head.appendChild(l); } })();\n")
+              "  document.head.appendChild(l); }\n"
+              "const run = () => {\n")
+    starter = ("};\n"
+               "const file = s && s.dataset.cvData;\n"
+               "if (!file) return run();\n"
+               "const page = (document.documentElement.lang || '').toLowerCase(), langs = (s.dataset.cvLangs || '').split(',').filter(Boolean);\n"
+               "const sub = langs.find(x => x.toLowerCase() === page) || langs.find(x => x.toLowerCase() === page.split('-')[0]);\n"
+               "const add = (dir, fallback) => { const d = document.createElement('script'); d.src = s.src.replace(/[^/]*$/, dir + file);\n"
+               "  d.onload = run; if (fallback) d.onerror = () => add('', false); document.head.appendChild(d); };\n"
+               "add(sub ? sub + '/' : '', !!sub);\n"
+               "})();\n")
+    return scope_css(css) + IG_BASE, loader + script + starter
+
+
+def write_ig(built, assets, includes, pagecontent):
+    """The views for use inside the guide; a language other than the guide's own gets its data files in ASSETS/<lang>/."""
     assets.mkdir(parents=True, exist_ok=True)
     includes.mkdir(parents=True, exist_ok=True)
-    (assets / 'app.css').write_text(scope_css(css) + IG_BASE, encoding='utf-8')
-    (assets / 'app.js').write_text(loader + '{\n' + script + '}\n', encoding='utf-8')
-    data = lambda ms: 'window.CV_DATA = ' + json.dumps({'models': ms, 'meta': meta}, ensure_ascii=False).replace('<', '\\u003c') + ';\n'
-    (assets / 'all.js').write_text(data(models), encoding='utf-8')
+    css, js = app_files()
+    (assets / 'app.css').write_text(css, encoding='utf-8')
+    (assets / 'app.js').write_text(js, encoding='utf-8')
+    langs = [lang for lang, _, _ in built]
+    models = built[0][1]
+    for lang, ms, meta in built:
+        folder = assets if lang == langs[0] else assets / lang
+        folder.mkdir(parents=True, exist_ok=True)
+        # the build date would change the committed files on every rebuild
+        meta = {k: v for k, v in meta.items() if k != 'built'}
+        data = lambda xs: 'window.CV_DATA = ' + json.dumps({'models': xs, 'meta': meta}, ensure_ascii=False).replace('<', '\\u003c') + ';\n'
+        (folder / 'all.js').write_text(data(ms), encoding='utf-8')
+        for m in ms:
+            (folder / f"{m['id']}.js").write_text(data([m]), encoding='utf-8')
+        keep = {'app.js', 'all.js'} | {f"{m['id']}.js" for m in ms}
+        for f in folder.glob('*.js'):
+            if f.name not in keep:
+                f.unlink()
+                print(f"removed {f}")
     rel = assets.name
+    others = ','.join(langs[1:])
+    scripts = (lambda f: f'<script src="{rel}/app.js" data-cv-data="{escape(f)}" data-cv-langs="{escape(others)}"></script>\n') if others else (
+        lambda f: f'<script src="{rel}/{escape(f)}"></script>\n<script src="{rel}/app.js"></script>\n')
     shell = ('<div class="sheet">\n  <div class="titlebar" id="titlebar"{hide}></div>\n'
              '  <nav class="views" role="tablist" aria-label="View" id="views"></nav>\n  <div class="pane" id="pane"></div>\n</div>')
     (includes / 'clinical-views.html').write_text(
         '<div class="cv-host">\n<div class="cv" data-cv="page">\n'
         '<nav class="models" role="tablist" aria-label="Clinical model" id="models"></nav>\n' + shell.format(hide='') + '\n</div>\n'
-        f'<script src="{rel}/all.js"></script>\n<script src="{rel}/app.js"></script>\n</div>\n', encoding='utf-8')
+        + scripts('all.js') + '</div>\n', encoding='utf-8')
     for m in models:
-        (assets / f"{m['id']}.js").write_text(data([m]), encoding='utf-8')
         (includes / f"clinical-view-{m['id']}.html").write_text(
-            '<div class="cv-host">\n<h3 id="clinical-view">Clinical view</h3>\n'
-            '<p>The elements of this profile as clinicians see them: a data table, a mind map and a form preview.</p>\n'
+            '<div class="cv-host">\n<h3 id="clinical-view" data-cv-t="heading">Clinical view</h3>\n'
+            '<p data-cv-t="profileIntro">The elements of this profile as clinicians see them: a data table, a mind map and a form preview.</p>\n'
             f'<div class="cv" data-cv="profile" data-cv-model="{escape(m["id"])}" data-cv-all="clinical-views.html">\n'
             '<nav id="models" hidden></nav>\n' + shell.format(hide=' hidden') + '\n</div>\n'
-            f'<script src="{rel}/{m["id"]}.js"></script>\n<script src="{rel}/app.js"></script>\n</div>\n', encoding='utf-8')
-    print(f"wrote {assets}/ (app.js, app.css, all.js, {len(models)} profile data files) and "
+            + scripts(f"{m['id']}.js") + '</div>\n', encoding='utf-8')
+    print(f"wrote {assets}/ (app.js, app.css, all.js, {len(models)} profile data files"
+          + (f", the same in {', '.join(f'{x}/' for x in langs[1:])}" if others else '') + ") and "
           f"{includes}/clinical-views.html + {len(models)} clinical-view-*.html includes")
-    keep = {'app.js', 'all.js'} | {f"{m['id']}.js" for m in models}
-    for f in assets.glob('*.js'):
-        if f.name not in keep:
-            f.unlink()
-            print(f"removed {f}")
     keep = {f"clinical-view-{m['id']}.html" for m in models}
     for f in includes.glob('clinical-view-*.html'):
         if f.name not in keep:
@@ -2514,7 +2647,6 @@ def write_ig(models, meta, assets, includes, pagecontent):
         if line not in text:
             intro.write_text(text + ('\n' if text and not text.endswith('\n') else '') + ('\n' if text else '') + line + '\n', encoding='utf-8')
             print(f"added the clinical view to {intro}")
-
 
 def iter_leaves(n):
     if n.get('children'):
