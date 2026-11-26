@@ -287,10 +287,12 @@ const bindingLead = v => {
   return v.when ? `When ${v.when}, ${low}` : v.on ? `${v.on} ${low}` : lead;
 };
 const ADDITIONAL = { maximum: 'Never outside', minimum: 'Must at least support', current: 'New records from', ui: 'Offered to users from', starter: 'Commonly from', component: 'Partly from' };
-const vsLink = v => v.page ? `<a href="${esc(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
+const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
 const STRENGTH = { required: 'Must be from', extensible: 'From this list where it has a fitting code', preferred: 'Preferably from', example: 'For example from' };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// links come from the guide and its dependency packages: only web, mail and relative ones are followed
+const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
 const icon = t => `<span class="ti ${t}" title="${esc(TYPES[t][1])}" aria-label="${esc(TYPES[t][1])}">${TYPES[t][0]}</span>`;
 function occ(card) {
   if (!card) return { mand: false, rep: false };
@@ -333,7 +335,7 @@ function render() {
   const tabs = MODELS.filter(x => x.featured), rest = MODELS.filter(x => !x.featured);
   const byType = {}; rest.forEach(x => (byType[x.sub] = byType[x.sub] || []).push(x));
   document.getElementById('models').innerHTML = tabs.map(x =>
-    `<button role="tab" id="tab-${x.id}" aria-selected="${x.id === m.id}" data-model="${x.id}">${esc(x.title)} <small>${esc(x.sub)}</small></button>`).join('') +
+    `<button role="tab" id="tab-${esc(x.id)}" aria-selected="${x.id === m.id}" data-model="${esc(x.id)}">${esc(x.title)} <small>${esc(x.sub)}</small></button>`).join('') +
     (rest.length ? `<label class="pick${m.featured ? '' : ' on'}"><span>${tabs.length ? 'Other profiles' : 'Profile'}</span><select id="pick" aria-label="Profile">
       ${m.featured ? '<option value="">Choose a profile</option>' : ''}
       ${Object.keys(byType).sort().map(t => `<optgroup label="${esc(t)}">${byType[t].map(x =>
@@ -377,7 +379,7 @@ function renderOverview(pane, m) {
     return any || mand > before;
   }, false);
   count(m.root, true);
-  const usesBlock = m.uses ? `<div><h3>Built from</h3><div class="uses v">${m.uses.map(([t, p]) => `<a href="${esc(IG + p)}"${TGT}>${icon('link')} ${esc(t)}</a>`).join('')}</div></div>` : '';
+  const usesBlock = m.uses ? `<div><h3>Built from</h3><div class="uses v">${m.uses.map(([t, p]) => `<a href="${href(IG + p)}"${TGT}>${icon('link')} ${esc(t)}</a>`).join('')}</div></div>` : '';
   pane.innerHTML = `<div class="ov">
     <dl>
       ${m.concept ? `<dt>Concept</dt><dd><p><b>${esc(m.concept)}</b></p></dd>` : ''}
@@ -391,10 +393,10 @@ function renderOverview(pane, m) {
     <aside class="side">
       <div class="counts"><div><b>${total}</b><span>data elements</span></div><div><b>${mand}</b><span>mandatory</span></div><div><b>${ms}</b><span>must support</span></div></div>
       <div><h3>FHIR resource</h3><div class="v">${esc(m.resource)}</div></div>
-      ${m.base ? `<div><h3>Based on</h3><div class="v">${m.base.href ? `<a href="${esc(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
+      ${m.base ? `<div><h3>Based on</h3><div class="v">${m.base.href ? `<a href="${href(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
       <div><h3>Profile (version ${esc(m.version)})</h3><div class="v"><code>${esc(m.profile)}</code></div></div>
-      <div><h3>Specification</h3><div class="v"><a href="${esc(IG + m.igPage)}"${TGT}>Open in the ${esc(DATA.meta.guideName)}</a></div></div>
-      ${m.example ? `<div><h3>Example values from</h3><div class="v">${(m.examples || [[m.example, m.examplePage]]).map(([r, pg]) => pg ? `<a href="${esc(IG + pg + '.html')}"${TGT}>${esc(r)}</a>` : esc(r)).join('<br>')}</div></div>` : ''}
+      <div><h3>Specification</h3><div class="v"><a href="${href(IG + m.igPage)}"${TGT}>Open in the ${esc(DATA.meta.guideName)}</a></div></div>
+      ${m.example ? `<div><h3>Example values from</h3><div class="v">${(m.examples || [[m.example, m.examplePage]]).map(([r, pg]) => pg ? `<a href="${href(IG + pg + '.html')}"${TGT}>${esc(r)}</a>` : esc(r)).join('<br>')}</div></div>` : ''}
       <div><h3>Publisher</h3><div class="v">${esc(m.publisher)}</div></div>
       ${DATA.meta.languages.length ? `<div><h3>Languages</h3><div class="v">${esc(DATA.meta.languages.join(', '))}</div></div>` : ''}
       ${usesBlock}
@@ -535,12 +537,12 @@ function drawMindmap(box, m, detail) {
   const nodeSvg = (n, p) => {
     const cls = n === m.root ? 'root' : n.type === 'group' ? 'group' : n.type === 'link' ? 'link' : 'leaf';
     const sel = mmSel === n.uid ? ' sel' : '';
-    if (n === m.root) return `<g class="mm-node root${sel}" data-uid="${n.uid}"><rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}"/><text x="${p.cx}" y="${p.cy + 6}" text-anchor="middle">${esc(n.label)}</text></g>`;
-    let g = `<g class="mm-node ${cls}${sel}" data-uid="${n.uid}" tabindex="0" role="button" aria-label="${esc(n.label)}"><title>${esc(n.label)} - ${esc(TYPES[n.type][1])}${n.card ? ', ' + esc(n.card) : ''}</title>`;
+    if (n === m.root) return `<g class="mm-node root${sel}" data-uid="${esc(n.uid)}"><rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}"/><text x="${p.cx}" y="${p.cy + 6}" text-anchor="middle">${esc(n.label)}</text></g>`;
+    let g = `<g class="mm-node ${cls}${sel}" data-uid="${esc(n.uid)}" tabindex="0" role="button" aria-label="${esc(n.label)}"><title>${esc(n.label)} - ${esc(TYPES[n.type][1])}${n.card ? ', ' + esc(n.card) : ''}</title>`;
     g += `<rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="4"/>`;
     let tx = p.x + 12;
     if (n.type !== 'group') {
-      const col = getComputedStyle(document.documentElement).getPropertyValue(`--${n.type === 'link' ? 'link' : 't-' + ({ count: 'qty', decimal: 'qty', ratio: 'qty', quantity: 'qty', datetime: 'date', time: 'date', period: 'date' }[n.type] || n.type)}`);
+      const col = getComputedStyle(ROOT || document.documentElement).getPropertyValue(`--${n.type === 'link' ? 'link' : 't-' + ({ count: 'qty', decimal: 'qty', ratio: 'qty', quantity: 'qty', datetime: 'date', time: 'date', period: 'date' }[n.type] || n.type)}`);
       g += `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3" ${n.type === 'link' ? 'stroke-dasharray="3 2"' : ''}/><text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[n.type][0])}</text></g>`;
       tx = p.x + 34;
     }
@@ -549,7 +551,7 @@ function drawMindmap(box, m, detail) {
     g += `</g>`;
     if (n.children && n.children.length) {
       const tx2 = p.dir > 0 ? p.x + p.w + 8 : p.x - 8;
-      g += `<g class="mm-tog" data-tog="${n.uid}" style="cursor:pointer" role="button" tabindex="0" aria-label="${mmCollapsed[n.uid] ? 'Open' : 'Close'} ${esc(n.label)}"><circle cx="${tx2}" cy="${p.cy}" r="7"/><text x="${tx2}" y="${p.cy + 4}" text-anchor="middle">${mmCollapsed[n.uid] ? '+' : '−'}</text></g>`;
+      g += `<g class="mm-tog" data-tog="${esc(n.uid)}" style="cursor:pointer" role="button" tabindex="0" aria-label="${mmCollapsed[n.uid] ? 'Open' : 'Close'} ${esc(n.label)}"><circle cx="${tx2}" cy="${p.cy}" r="7"/><text x="${tx2}" y="${p.cy + 4}" text-anchor="middle">${mmCollapsed[n.uid] ? '+' : '−'}</text></g>`;
     }
     return g;
   };
@@ -609,7 +611,7 @@ function formNode(n, d) {
   if (n.children) {
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
-    return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${n.uid}">
+    return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
       <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(n.type)} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(n.target)}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(esc).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
   }
@@ -621,11 +623,11 @@ function formNode(n, d) {
   // a quantity fixed to a unit alone fills the unit box, not the amount
   if (fixed && !vals[0] && n.type !== 'link') vals[0] = n.type === 'quantity' && (fixed.startsWith('Unit: ') || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1])) ? ' ' + fixed.split(': ')[1] : fixed.slice(fixed.indexOf(': ') + 2);
   const ctl = (v, i) => {
-    const cid = 'f-' + n.uid + (i ? '-' + i : '');
+    const cid = esc('f-' + n.uid + (i ? '-' + i : ''));
     const h = control(n, v, cid);
     return i ? h.replace(new RegExp(`id="${cid}"(?![^>]*aria-label)`), `id="${cid}" aria-label="${esc(n.label)} ${i + 1}"`) : h;
   };
-  return `<div class="fr"><label class="fl" for="f-${n.uid}">${icon(n.type)} ${esc(n.label)}${o.mand ? ' <span class="req" title="Mandatory">*</span>' : ''} <span class="car">[${esc(n.card)}]</span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(x)}</div>`).join('')}</div></div>`;
+  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)} ${esc(n.label)}${o.mand ? ' <span class="req" title="Mandatory">*</span>' : ''} <span class="car">[${esc(n.card)}]</span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(x)}</div>`).join('')}</div></div>`;
 }
 function renderForm(pane, m) {
   pane.innerHTML = `<div class="toolbar">
