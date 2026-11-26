@@ -348,7 +348,7 @@ function render() {
      <span class="status">${esc(cap(m.status))}${m.experimental ? ' · experimental' : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
     `<button role="tab" aria-selected="${v === state.view}" data-view="${v}">${VIEW_NAMES[v]}</button>`).join('') +
-    (MODE === 'profile' ? `<a class="all" href="clinical-views.html#${encodeURIComponent(m.id)}">All clinical views</a>` : '');
+    (MODE === 'profile' && ROOT.dataset.cvAll ? `<a class="all" href="${href(ROOT.dataset.cvAll)}#${encodeURIComponent(m.id)}">All clinical views</a>` : '');
   const pane = document.getElementById('pane');
   ({ overview: renderOverview, data: renderData, mindmap: renderMindmap, form: renderForm, exchange: renderExchange })[state.view](pane, m);
   writeHash();
