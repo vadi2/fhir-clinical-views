@@ -135,7 +135,7 @@ button { font: inherit; color: inherit; }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); }
 table.data { width: 100%; border-collapse: collapse; min-width: 760px; }
 table.data th { text-align: left; font: 600 12px var(--font-cond); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bar); padding: 8px 12px; border-bottom: 1px solid var(--line); }
-table.data td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.data td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 table.data tr.grp td { background: var(--bar); color: var(--bar-ink); padding: 8px 12px; }
 table.data tr.grp .gname { font-weight: 700; font-size: 14px; }
 table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--panel)); }
@@ -171,7 +171,7 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .mm-tog circle { fill: var(--panel); stroke: var(--edge); }
 .mm-tog text { fill: var(--muted); font: 600 12px var(--font); }
 .mm-edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
-.mm-detail { margin-top: 12px; border: 1px solid var(--line); padding: 12px 14px; min-height: 64px; display: grid; gap: 6px; }
+.mm-detail { margin-top: 12px; border: 1px solid var(--line); padding: 12px 14px; min-height: 64px; display: grid; gap: 6px; overflow-wrap: anywhere; }
 .mm-detail[hidden] { display: none; }
 .mm-detail .hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
 .mm-detail p { margin: 0; max-width: 80ch; }
@@ -422,6 +422,8 @@ const ADDITIONAL = ['maximum', 'minimum', 'current', 'ui', 'starter', 'component
 const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
 const STRENGTH = ['required', 'extensible', 'preferred', 'example'];
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+// unbroken runs such as base64 data or tokens mean nothing to a reader past their start
+const clip = s => String(s).replace(/\S{120,}/g, w => w.slice(0, 80) + '…');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // links come from the guide and its dependency packages: only web, mail and relative ones are followed
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
@@ -550,7 +552,7 @@ function consHtml(n) {
   if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
   if (n.target) h += `<div>${t('refersTo')}: ${esc(n.target)}</div>`;
   if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
-  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(n.ex)}</b></div>`;
+  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(clip(n.ex))}</b></div>`;
   return h;
 }
 function renderData(pane, m) {
@@ -740,7 +742,7 @@ function showDetail(el, n) {
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
     ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(n.target)}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
-    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(n.ex)}</b></p>` : ''}
+    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(n.ex))}</b></p>` : ''}
     ${kids}
     ${n.system ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${t('system')}: ${esc(n.system)}</p>` : ''}
     ${n.path ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${esc(n.path)}</p>` : ''}`;
