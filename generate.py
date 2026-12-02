@@ -1042,6 +1042,11 @@ class Profile:
         if sub:
             n = self.base(e, 'group')
             n['children'] = sub
+            if cslices and (e.get('binding') or {}).get('valueSet'):
+                # the codings are split out, but the concept as a whole keeps its own binding
+                t = {}
+                self.add_binding(t, e['binding'])
+                n['vs'] = t['vs']
         elif slices:
             n = self.base(e, 'group')
             datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower())
@@ -1202,6 +1207,11 @@ class Profile:
                  ' | ' in short or (foreign_script(short) and not foreign_script(e['definition']))) else short)}
         if e.get('mustSupport'):
             n['ms'] = True
+        system = fixed_value(self.by_id.get(eid + '.system'))
+        if not isinstance(system, str) and isinstance(fixed_value(e), dict):
+            system = fixed_value(e).get('system')
+        if isinstance(system, str):
+            n['system'] = system
         if e.get('definition') and e['definition'] != short:
             n['def'] = plain(e['definition'])
         if typ == 'group':
