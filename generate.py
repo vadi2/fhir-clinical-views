@@ -154,10 +154,17 @@ def plain(md):
     return re.sub(r'(?m)^#+\s+', '', md)
 
 
+ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|\s)\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie))$', re.I)
+
+
 def first_sentence(text):
-    line = (text or '').strip().split('\n')[0]
-    m = re.match(r'(.+?[.!?])(\s|$)', line)
-    return (m.group(1) if m else line).strip()
+    line = ' '.join((text or '').strip().split('\n')[0].split())
+    for m in re.finditer(r'[.!?](?=\s|$)', line):
+        head = line[:m.end()]
+        # not at e.g., z.B., a list number or inside brackets
+        if not (m.group() == '.' and ABBREVIATION.search(line[:m.start()]) or head.count('(') > head.count(')')):
+            return head
+    return line
 
 
 PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use')
