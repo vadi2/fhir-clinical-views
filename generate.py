@@ -1261,6 +1261,9 @@ class Profile:
                 targets += t.get('targetProfile', [])
         if types == ['Extension']:
             types, binding, targets = self.extension_info(e)
+        if types == ['Reference']:
+            # a choice's binding is inherited by its Reference type slice, which it cannot bind
+            binding = {}
         # a resource held inline (Bundle entry, contained, parameter) points at the resource or profile it must be
         held_resource = (len(types) == 1 and types[0] not in TYPE_MAP
                          and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{types[0]}') or {}).get('kind') == 'resource')
@@ -1277,11 +1280,11 @@ class Profile:
             code = binding['forType']
         if binding.get('forType') and code and code != binding['forType']:
             binding = {}
-        if ('Quantity' in types and binding.get('valueSet')
+        if (('Quantity' in types or e.get('path', '').endswith('[x]')) and binding.get('valueSet')
                 and set(self.b.vs_systems(binding['valueSet'].split('|')[0])) == {'http://unitsofmeasure.org'}):
-            # a units value set binds the Quantity choice only
-            code = code or 'Quantity'
-            if code != 'Quantity':
+            # a units value set binds the Quantity choice only, not the other types or their type slices
+            code = code or ('Quantity' if 'Quantity' in types else None)
+            if TYPE_MAP.get(code) != 'quantity' or code == 'Money':
                 binding = {}
         if (len(types) > 1 or types and eid.endswith('[x]')) and not binding.get('valueSet'):
             # a choice whose binding sits on its (possibly hidden) type slice
@@ -1292,6 +1295,13 @@ class Profile:
             pick = next((x for x in typed if x['type'][0]['code'] == code), None)
             if pick:
                 binding = pick['binding']
+        if not code:
+            # the one type the profile marks Must Support is the one to show
+            ms = [t['code'] for t in e.get('type', []) if t.get('code') in types and any(
+                x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support' and x.get('valueBoolean') for x in t.get('extension', []))]
+            code = ms[0] if len(ms) == 1 else None
+            if code and TYPE_MAP.get(code) != 'coded':
+                binding = {}
         if not code:
             coded = [t for t in types if TYPE_MAP.get(t) == 'coded'] if binding.get('valueSet') else []
             if len(types) > 10 and not coded:
