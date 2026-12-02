@@ -1093,8 +1093,12 @@ class Profile:
                     kids.append(cn)
                     if not datatype and not cn.get('children'):
                         kids.extend(self.leaf_extensions(c['id']))
+            parts = {k['label'] for k in kids}
             for s in slices:
                 sn = self.node(s['id'])
+                # a slice named like one of the element's parts takes the element's name too, e.g. Query entity beside Query
+                if sn['label'] in parts and s['id'] not in self.labels:
+                    sn['label'] = f"{sn['label']} {n['label'][0].lower()}{n['label'][1:]}"
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
