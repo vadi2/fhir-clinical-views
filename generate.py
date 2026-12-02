@@ -1744,8 +1744,9 @@ class Profile:
                 if slc and not name.endswith('[x]'):
                     vals = [v for v in vals if self.matches(v, prefix)]
                 elif i + 1 < len(segs) and name not in ('extension', 'modifierExtension') and vals:
-                    # the parts of a sliced element's own entry show the repetitions no shown slice holds
-                    shown = [k['id'] for k in self.kids.get(prefix, []) if is_slice(k['id']) and self.visible(k)]
+                    # the parts of a sliced element's own entry show the repetitions no shown slice holds and shows this part of
+                    shown = [k['id'] for k in self.kids.get(prefix, []) for part in [self.by_id.get(f"{k['id']}.{segs[i + 1]}")]
+                             if is_slice(k['id']) and self.visible(k) and part is not None and self.visible(part)]
                     vals = [v for v in vals if not any(self.matches(v, k) for k in shown)]
                 nxt.extend(vals)
             objs = nxt
