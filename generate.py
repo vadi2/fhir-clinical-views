@@ -11,6 +11,7 @@ from html import escape, unescape
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -166,14 +167,35 @@ CODE_SYSTEMS = {('Identifier', 'use'): 'http://hl7.org/fhir/identifier-use', ('C
                 ('ContactPoint', 'use'): 'http://hl7.org/fhir/contact-point-use'}
 
 
+ACRONYMS = {'id': 'ID', 'url': 'URL', 'uri': 'URI', 'uuid': 'UUID', 'oid': 'OID', 'fhir': 'FHIR', 'html': 'HTML', 'xhtml': 'XHTML'}
+LATIN = '0-9A-Za-z\u00c0-\u024f'
+GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
+
+
+def split_name(name):
+    """Words of an id such as VSCat, memberID, e-mail or ergaenzende_Angaben, in their original case."""
+    name = re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z]{2})(?=[A-Z][a-z]{2})|(?<=[A-Za-z][a-z]{3})(?=[0-9]+(?:$|[^0-9A-Z]))|(?<=[0-9])(?=[a-z]{3})', ' ', name.replace('[x]', ''))
+    name = re.sub(r'\b([A-Z]{2,})(?=[a-z]{4,}\b)', r'\1 ', name)
+    # a hyphen next to a single letter joins (E-mail, INS-C), any other one separates
+    return re.sub(r'(?<=[^\W_]{2})-(?=[^\W_]{2})|(?<=[^\W_])-(?=[0-9])|(?<=[0-9])-(?=[^\W_])|_', ' ', name).split()
+
+
 def humanize(name):
-    name = name.replace('[x]', '')
-    words = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', name).replace('-', ' ').split()
-    text = ' '.join(words).capitalize() if words else name
-    if words:
-        text = ' '.join(w if len(w) > 1 and w.isupper() and w.isalpha() else t for w, t in zip(words, text.split(' ')))
-    return ' '.join(w.upper() if (len(w) > 2 and w.isalpha() and not re.search('[aeiouyAEIOUY]', w)) or (w == 'id' and i) else w
-                    for i, w in enumerate(text.split(' ')))
+    words = split_name(name)
+    if not words:
+        return name
+    out = []
+    for i, w in enumerate(words):
+        if len(w) > 1 and w.isupper() or sum(ch.isupper() for ch in w) > 1:
+            pass
+        elif w.lower() in ACRONYMS:
+            w = ACRONYMS[w.lower()]
+        elif re.fullmatch('[A-Za-z]{1,3}[0-9]+', w) or len(w) > 2 and w.isalpha() and not re.search('[aeiouyAEIOUY]', w):
+            w = w.upper()
+        else:
+            w = w.capitalize() if i == 0 else w.lower()
+        out.append(w)
+    return ' '.join(out)
 
 
 TYPE_WORDS = {'dateTime': 'date and time', 'boolean': 'yes / no', 'CodeableConcept': 'coded', 'Coding': 'coded',
@@ -189,11 +211,43 @@ def type_slice_label(last, e):
     return None
 
 
-def acronyms(label, text):
-    """Take the casing of acronyms such as ABO or ICD-10 from the element's short text."""
-    key = lambda w: re.sub(r'[^0-9a-z]', '', w.lower())
-    found = {key(w): w for w in re.findall(r"[\w-]+", text or '') if sum(ch.isupper() for ch in w) >= 2}
-    return ' '.join(found.get(key(w), w) for w in label.split())
+def fold(w, umlauts=False):
+    """A word's letters and digits in lower case without accents, to match ids to text (ae for ä with umlauts)."""
+    w = w.lower().replace('ß', 'ss')
+    if umlauts:
+        w = w.replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue')
+    return re.sub('[^0-9a-z]', '', unicodedata.normalize('NFKD', w))
+
+
+def acronym_part(w):
+    return any(re.fullmatch('[A-Z][A-Z0-9]*', p) for p in w.split('-'))
+
+
+def acronyms(label, text, spelling=False):
+    """Take the casing of acronyms such as ABO or ICD-10 from the element's short text; with spelling, also its accents and German nouns."""
+    upper = lambda w: sum(ch.isupper() for ch in w)
+    found = {}
+    for t in re.findall(f'[{LATIN}]+(?:-[{LATIN}]+)*', text or ''):
+        for w in ([t] if acronym_part(t) else []) + t.split('-') if '-' in t else [t]:
+            for k in (fold(w), fold(w, True)):
+                if k not in found or upper(found[k]) < 2 and upper(w) > upper(found[k]):
+                    found[k] = w
+    words, out = label.split(), []
+    # German capitals only for a label all in the text's words, not an English one in a German guide
+    german = bool(GERMAN.search(text or '')) and all(fold(w) in found for w in words[1:] if w.isalpha())
+    while words:
+        n = next((n for n in (3, 2) if len(words) >= n and all(w.isalnum() for w in words[:n])
+                  and '-' in found.get(fold(''.join(words[:n])), '')), 1)
+        lead, seg, tail = re.fullmatch(r'(\W*)(.*?)(\W*)', ' '.join(words[:n])).groups()
+        t = found.get(fold(seg))
+        if not t or len(seg) > 1 and seg.isupper() and upper(t) < 2 or n == 1 and '-' in t and not acronym_part(t) or upper(t) < 2 and not spelling:
+            t = seg
+        elif upper(t) < 2:
+            t = t if german and t[:1].isupper() else t.lower()
+            t = t[:1].upper() + t[1:] if not out or seg[:1].isupper() else t
+        out.append(lead + t + tail)
+        words = words[n:]
+    return ' '.join(out)
 
 
 def parent_id(eid):
@@ -1202,11 +1256,20 @@ class Profile:
             cur = parent_id(cur)
         return chain
 
-    def base(self, e, typ):
+    def label(self, e):
         eid = e['id']
         last = eid.rpartition('.')[2]
+        if self.labels.get(eid) or e.get('label'):
+            return self.labels.get(eid) or e['label']
+        typed = type_slice_label(last, e)
+        if typed or ':' not in last:
+            return acronyms(typed or humanize(last), e.get('short', ''))
+        return acronyms(humanize(last.split(':')[1]), e.get('short', ''), spelling=True)
+
+    def base(self, e, typ):
+        eid = e['id']
         short = e.get('short', '')
-        label = self.labels.get(eid) or e.get('label') or acronyms(type_slice_label(last, e) or humanize(last.split(':')[1] if ':' in last else last), short)
+        label = self.label(e)
         n = {'label': label, 'type': typ, 'card': f"{e.get('min', 0)}..{e.get('max', '*')}",
              'path': eid, 'desc': self.descs.get(eid) or plain(first_sentence(e['definition']) if e.get('definition') and (
                  ' | ' in short or (foreign_script(short) and not foreign_script(e['definition']))) else short)}
