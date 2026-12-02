@@ -621,8 +621,18 @@ function renderMindmap(pane, m) {
   ['dragstart', 'selectstart'].forEach(t => box.addEventListener(t, e => { if (drag) e.preventDefault(); }));
   box.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); } }, true);
   mmZoom = mmZoomBy[zk] ?? 1;
-  const size = draw();
-  if (mmZoomBy[zk] === undefined) zoomTo(Math.min(1, (box.clientWidth - 4) / size.W, (box.clientHeight - 4) / size.Ht));
+  let size = draw();
+  if (mmZoomBy[zk] === undefined && box.clientWidth) {
+    const fit = s => Math.min(1, (box.clientWidth - 4) / s.W, (box.clientHeight - 4) / s.Ht), READABLE = .7;
+    // a map too big to read when fitted opens folded from its deepest level up, and scrolls if that is not enough
+    let deep = 0;
+    walk(tree(m), (n, d) => { if (n.children) deep = Math.max(deep, d); });
+    for (let d = deep; d > 0 && fit(size) < READABLE; d--) {
+      walk(tree(m), (n, k) => { if (k >= d && n.children) mmCollapsed[n.uid] = true; });
+      size = draw();
+    }
+    zoomTo(Math.max(fit(size), READABLE));
+  }
   requestAnimationFrame(() => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = (box.scrollHeight - box.clientHeight) / 2; });
   if (mmSel) showDetail(pane.querySelector('#mm-detail'), findNode(m, mmSel));
 }
