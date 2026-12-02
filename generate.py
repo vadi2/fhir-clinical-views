@@ -161,9 +161,14 @@ def first_sentence(text):
 
 
 PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use')
-FIXED_PARTS = {'Identifier': ('type', 'use'), 'ContactPoint': ('system', 'use'), 'Attachment': ('contentType',)}
+FIXED_PARTS = {'Identifier': ('type', 'use', 'assigner.display', 'assigner.reference', 'assigner.identifier.value'), 'ContactPoint': ('system', 'use'), 'Attachment': ('contentType',),
+               'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type',),
+               'HumanName': ('use',), 'Address': ('use', 'type')}
+# the part that is the field's value, shown as 'Fixed: ...' when the profile fixes it
+VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value')}
 CODE_SYSTEMS = {('Identifier', 'use'): 'http://hl7.org/fhir/identifier-use', ('ContactPoint', 'system'): 'http://hl7.org/fhir/contact-point-system',
-                ('ContactPoint', 'use'): 'http://hl7.org/fhir/contact-point-use'}
+                ('ContactPoint', 'use'): 'http://hl7.org/fhir/contact-point-use', ('HumanName', 'use'): 'http://hl7.org/fhir/name-use',
+                ('Address', 'use'): 'http://hl7.org/fhir/address-use', ('Address', 'type'): 'http://hl7.org/fhir/address-type'}
 
 
 def humanize(name):
@@ -246,6 +251,32 @@ def ordinal(c):
 
 def fixed_value(e):
     return next((v for k, v in (e or {}).items() if k.startswith(('fixed', 'pattern'))), None)
+
+
+def dig(v, segs):
+    """The values at a path inside a fixed or pattern value, through every repetition."""
+    vals = [v]
+    for s in segs:
+        vals = [x.get(s) for y in vals for x in (y if isinstance(y, list) else [y]) if isinstance(x, dict) and x.get(s) is not None]
+    return [x for y in vals for x in (y if isinstance(y, list) else [y]) if x is not None]
+
+
+def part_values(els, base, rel):
+    """Values fixed for a part of element base: on the part itself or in a pattern on an element between."""
+    segs = rel.split('.') if rel else []
+    for i in range(len(segs), -1, -1):
+        v = dig(fixed_value(els.get('.'.join([base] + segs[:i]))), segs[i:])
+        if v:
+            return v
+    return []
+
+
+def no_system(v):
+    """A fixed part without its code or identifier system, which shows on its own line; the UCUM unity unit '1' says nothing."""
+    if isinstance(v, dict):
+        v = {k: no_system(x) for k, x in v.items() if k != 'system' and not (k == 'code' and x == '1' and v.get('system') == 'http://unitsofmeasure.org')}
+        return {k: x for k, x in v.items() if x not in ({}, None)}
+    return v
 
 
 def normalize(sd):
@@ -891,6 +922,7 @@ class Profile:
         self.used = set()
         self.ext_stack = ()
         self._visible = {}
+        self._frames = {}
         self.no_ms = not any(e.get('mustSupport') for e in self.els)
         self.ms_under = set()
         for e in self.els:
@@ -1216,7 +1248,9 @@ class Profile:
         system = fixed_value(self.by_id.get(eid + '.system'))
         if not isinstance(system, str) and isinstance(fixed_value(e), dict):
             system = fixed_value(e).get('system')
-        if isinstance(system, str):
+        if typ != 'group':
+            system = ', '.join(self.fixed_systems(e)) or system
+        if isinstance(system, str) and system:
             n['system'] = system
         if e.get('definition') and e['definition'] != short:
             n['def'] = plain(e['definition'])
@@ -1244,8 +1278,12 @@ class Profile:
         for t in e.get('type', []):
             if t['code'] in types:
                 targets += t.get('targetProfile', [])
+        vid = eid
         if types == ['Extension']:
-            types, binding, targets = self.extension_info(e)
+            types, xb, targets = self.extension_info(e)
+            # a binding on the extension element itself narrows its value
+            binding = binding if binding.get('valueSet') else xb
+            vid = eid + '.value[x]' if eid + '.value[x]' in self.by_id else eid
         # a resource held inline (Bundle entry, contained, parameter) points at the resource or profile it must be
         held_resource = (len(types) == 1 and types[0] not in TYPE_MAP
                          and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{types[0]}') or {}).get('kind') == 'resource')
@@ -1288,13 +1326,19 @@ class Profile:
         conditional = not binding.get('valueSet') and any(a.get('valueSet') for a in additional_bindings(binding))
         slice_systems = []
         if not binding.get('valueSet') and types[:1] == ['CodeableConcept']:
-            for c in self.kids.get(eid + '.coding', []):
+            for c in self.kids.get(vid + '.coding', []):
                 cf = fixed_value(c)
                 sy = cf.get('system') if isinstance(cf, dict) else fixed_value(self.by_id.get(c['id'] + '.system'))
                 if is_slice(c['id']) and c.get('max') != '0' and isinstance(sy, str) and sy not in slice_systems:
                     slice_systems.append(sy)
+        parts = (('system',) if types == ['Coding'] else ()) + ('coding.system', 'concept.coding.system')
+        # a system fixed on the part itself narrows the value set; one in a pattern comes with its code
+        pinned = next((v for k in parts for els, b in self.frames(eid) for v in [fixed_value(els.get(f'{b}.{k}'))] if isinstance(v, str)), None)
+        loose = pinned or next((v for k in parts for v in [self.fixed_part(eid, k)] if isinstance(v, str)), None)
         if typ in ('text', 'coded'):
-            coded_fixed = bool(slice_systems) or conditional or types == ['Coding'] and isinstance(fixed_value(self.by_id.get(eid + '.system')), str) or isinstance(fixed_value(e), dict) and any('code' in c for c in fixed_value(e).get('coding', [fixed_value(e)]))
+            fw = self.fixed_part(eid)
+            coded_fixed = (bool(slice_systems) or conditional or bool(loose) or types == ['Coding'] and isinstance(self.fixed_part(eid, 'code'), str)
+                           or isinstance(fw, dict) and any('code' in c for c in fw.get('coding', [fw]) if isinstance(c, dict)) or bool(self.child_fixed(vid)))
             typ = 'coded' if (binding.get('valueSet') or coded_fixed) and (len(types) == 1 or code in ('CodeableConcept', 'Coding', 'code')) else 'text'
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
@@ -1302,6 +1346,8 @@ class Profile:
             n['typeText'] = ' or '.join(types)
         elif typ == 'text' and code in ('Range', 'Timing', 'Attachment'):
             n['typeText'] = code
+        elif self.named_profiles(e):
+            n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
         if targets:
             names = []
             for t in targets:
@@ -1315,14 +1361,13 @@ class Profile:
         extra_parts = []
         if not binding.get('valueSet') and not conditional and on_part:
             (binding, on), extra_parts = on_part[0], on_part[1:]
-        pinned = next((v for k in (('.system',) if types == ['Coding'] else ()) + ('.coding.system', '.concept.coding.system') for v in [fixed_value(self.by_id.get(eid + k))] if isinstance(v, str)), None)
         held = (self.by_id.get(eid.rpartition('.coding:')[0]) or {}).get('binding') or {} if '.coding:' in eid else {}
         if not binding.get('valueSet') and pinned and held.get('valueSet') and pinned in self.b.vs_systems(held['valueSet'].split('|')[0]):
             # a coding slice of the system the whole concept is bound to: that binding applies to it
             binding = held
         codes = self.add_binding(n, binding, on, pinned) if binding.get('valueSet') else {}
-        if typ == 'coded' and not binding.get('valueSet') and not conditional and pinned:
-            n['values'] = [f"Any code from {self.b.system_title(pinned)}"]
+        if typ == 'coded' and not binding.get('valueSet') and not conditional and loose:
+            n['values'] = [f"Any code from {self.b.system_title(loose)}"]
         elif typ == 'coded' and not binding.get('valueSet') and not conditional and slice_systems:
             n['values'] = [f"Any code from {self.b.system_title(sy)}" for sy in slice_systems]
         if conditional:
@@ -1354,9 +1399,11 @@ class Profile:
             n['values'] = names + [x for x in n.get('values', []) if x not in names]
             n['options'] = names + [x for x in n.get('options', []) if x not in names]
         fixed = next(((k, v) for k, v in e.items() if k.startswith(('fixed', 'pattern'))), None)
-        if not fixed and [t.get('code') for t in e.get('type', [])] == ['Extension']:
-            for x in [self.by_id.get(eid + '.value[x]')] + [x for x in self.kids.get(eid + '.value[x]', []) if is_slice(x['id'])]:
-                fixed = fixed or next(((k, v) for k, v in (x or {}).items() if k.startswith(('fixed', 'pattern'))), None)
+        if not fixed:
+            # an extension's value, the choice element of a type slice, the datatype profile
+            fixed = next(((k, v) for els, b in self.frames(eid) for k, v in (els.get(b) or {}).items() if k.startswith(('fixed', 'pattern'))), None)
+        if not fixed and self.inherited(eid) is not None:
+            fixed = ('pattern', self.inherited(eid))
         whole = fixed[1] if fixed else None
         if (fixed and isinstance(fixed[1], dict) and not any('code' in c for c in fixed[1].get('coding', [fixed[1]]))
                 and not (isinstance(fixed[1].get('text'), str) and not fixed[1].get('coding'))
@@ -1364,14 +1411,20 @@ class Profile:
             fixed = None
         if not fixed and code == 'CodeableReference' and isinstance(fixed_value(self.by_id.get(eid + '.concept')), dict):
             fixed = ('pattern', fixed_value(self.by_id[eid + '.concept']))
-        if not fixed and typ == 'coded' and self.child_fixed(eid + ('.concept' if code == 'CodeableReference' else '')):
-            fixed = ('pattern', {'coding': self.child_fixed(eid + ('.concept' if code == 'CodeableReference' else ''))})
-        if not fixed and types == ['Coding'] and isinstance(fixed_value(self.by_id.get(eid + '.code')), str):
-            fixed = ('pattern', {k: v for k in ('system', 'code', 'display') for v in [fixed_value(self.by_id.get(f'{eid}.{k}'))] if isinstance(v, str)})
+        if not fixed and typ == 'coded' and self.child_fixed(vid + ('.concept' if code == 'CodeableReference' else '')):
+            fixed = ('pattern', {'coding': self.child_fixed(vid + ('.concept' if code == 'CodeableReference' else ''))})
+        if not fixed and types == ['Coding'] and isinstance(self.fixed_part(eid, 'code'), str):
+            fixed = ('pattern', {k: v for k in ('system', 'code', 'display') for v in [self.fixed_part(eid, k)] if isinstance(v, str)})
         if (types == ['Coding'] and fixed and isinstance(fixed[1], dict) and 'code' in fixed[1] and not fixed[1].get('display')
-                and isinstance(fixed_value(self.by_id.get(eid + '.display')), str)):
-            fixed = (fixed[0], dict(fixed[1], display=fixed_value(self.by_id[eid + '.display'])))
-        unit = fixed_value(self.by_id.get(eid + '.unit')) or fixed_value(self.by_id.get(eid + '.code'))
+                and isinstance(self.fixed_part(eid, 'display'), str)):
+            fixed = (fixed[0], dict(fixed[1], display=self.fixed_part(eid, 'display')))
+        if not fixed and typ == 'quantity' and isinstance(self.fixed_part(eid, 'value'), (int, float)):
+            fixed = ('pattern', {k: v for k in ('comparator', 'value', 'unit', 'code', 'system', 'currency') for v in [self.fixed_part(eid, k)] if v is not None})
+        main = VALUE_PARTS.get(code, ()) + (('text',) if code == 'CodeableConcept' and typ == 'text' else ())
+        if not fixed:
+            v = next((v for rel in main for v in [self.fixed_part(eid, rel)] if isinstance(v, str)), None)
+            fixed = ('fixed', v) if v else None
+        unit = self.fixed_part(eid, 'unit') or self.fixed_part(eid, 'code')
         if fixed and typ == 'quantity' and isinstance(fixed[1], dict) and 'value' not in fixed[1]:
             # a pattern that pins the unit only
             unit = unit if isinstance(unit, str) else fixed[1].get('unit') or fixed[1].get('code')
@@ -1423,16 +1476,28 @@ class Profile:
             if typ in ('count', 'decimal'):
                 n['range'] = [x[0] if x and isinstance(x[0], (int, float)) else None for x in (lo, hi)]
         if code in FIXED_PARTS:
+            done = set()
             for part in FIXED_PARTS[code]:
-                fv = fixed_value(self.by_id.get(f'{eid}.{part}'))
+                key = part.split('.')[0]
+                if key in done or key in main or fixed and isinstance(fixed[1], dict) and key in fixed[1]:
+                    continue
+                fv = self.fixed_part(eid, part)
                 if fv is None and isinstance(whole, dict):
-                    fv = whole.get(part)
-                if fv is None and self.child_fixed(f'{eid}.{part}'):
-                    fv = {'coding': self.child_fixed(f'{eid}.{part}')}
+                    fv = next(iter(dig(whole, part.split('.'))), None)
+                if fv is None and self.child_fixed(f'{vid}.{part}'):
+                    fv = {'coding': self.child_fixed(f'{vid}.{part}')}
+                if fv is None:
+                    fv = self.fixed_tree(eid, part)
                 c = next(iter(fv.get('coding', [])), None) if isinstance(fv, dict) else None
-                shown = (c.get('display') or self.b.display(c.get('system'), c.get('code')) or c.get('code')) if c else ((self.b.display(CODE_SYSTEMS[(code, part)], fv) or humanize(fv)) if (code, part) in CODE_SYSTEMS else fv) if isinstance(fv, str) else None
+                shown = (c.get('display') or self.b.display(c.get('system'), c.get('code')) or c.get('code')) if c else ((self.b.display(CODE_SYSTEMS[(code, part)], fv) or humanize(fv)) if (code, part) in CODE_SYSTEMS else fv) if isinstance(fv, str) else fmt(no_system(fv)) if isinstance(fv, (dict, int, float)) else None
+                if shown and part == PART_BINDING.get(code) and 'vs' in n:
+                    # the fixed part is the one the field's value set binds, e.g. Money.currency
+                    n['values'] = [x for x in n.get('values', []) if not x.startswith(n['vs']['title']) and x.split(' (')[0] not in n.get('options', [])]
+                    n['options'] = [shown]
+                    n.pop('more', None)
                 if shown:
-                    n['values'] = [x for x in n.get('values', []) if not x.startswith(humanize(part) + ':')] + [f'{humanize(part)}: {shown}']
+                    done.add(key)
+                    n['values'] = [x for x in n.get('values', []) if not x.startswith(humanize(key) + ':')] + [f'{humanize(key)}: {shown}']
         if eid in self.cfg.get('values', {}):
             n['values'] = self.cfg['values'][eid] + n.get('values', [])
         return n
@@ -1480,6 +1545,119 @@ class Profile:
                 display = (fv.get('display') if isinstance(fv, dict) else None) or fixed_value(self.by_id.get(cid + '.display'))
                 out.append({'system': system, 'code': code, **({'display': display} if isinstance(display, str) and display else {})})
         return out
+
+    def type_profiles(self, e):
+        """Datatype profiles the element's type names, e.g. an Identifier profile; core ones such as SimpleQuantity add nothing."""
+        types = self.types(e)
+        if len(types) != 1 or types[0] == 'Extension' or types[0] not in TYPE_MAP:
+            return []
+        return list(dict.fromkeys(p.split('|')[0] for t in e.get('type', []) for p in t.get('profile', [])
+                                  if not p.startswith('http://hl7.org/fhir/StructureDefinition/')))
+
+    def named_profiles(self, e):
+        """Datatype profiles worth naming on the field: a choice of several, or one that fixes a part, such as an identifier system."""
+        profs = self.type_profiles(e) if self.types(e) != ['Reference'] else []
+        if len(profs) == 1 and not any(fixed_value(x) is not None and not x['id'].endswith('.url')
+                                       for x in (self.b.sd_by_url(profs[0]) or {}).get('snapshot', {}).get('element', [])[1:]):
+            return []
+        return profs
+
+    def frames(self, eid):
+        """Where a field drawn as one has its parts constrained, as (elements by id, element id) pairs: the element, the choice
+        element of a type slice, an extension's value, and the datatype profile of the element's type."""
+        if eid in self._frames:
+            return self._frames[eid]
+        e = self.by_id.get(eid) or {}
+        out = []
+        if [t.get('code') for t in e.get('type', [])] == ['Extension']:
+            vid = eid + '.value[x]'
+            if vid in self.by_id:
+                out = [(self.by_id, x) for x in [vid] + [k['id'] for k in self.kids.get(vid, []) if is_slice(k['id']) and k.get('max') != '0']]
+            els = (self.ext_sd(e) or {}).get('snapshot', {}).get('element') or []
+            if els:
+                xb = {x['id']: x for x in els}
+                vid = els[0]['id'] + '.value[x]'
+                out += [(xb, x) for x in xb if (x == vid or x.startswith(vid + ':') and '.' not in x[len(vid):]) and xb[x].get('max') != '0']
+        else:
+            out = [(self.by_id, eid)]
+            head, _, last = eid.rpartition('.')
+            if ':' in last and last.split(':')[0].endswith('[x]'):
+                out.append((self.by_id, f"{head}.{last.split(':')[0]}"))
+            profs = self.type_profiles(e)
+            els = (self.b.sd_by_url(profs[0]) or {}).get('snapshot', {}).get('element') if len(profs) == 1 else None
+            if els:
+                out.append(({x['id']: x for x in els}, els[0]['id']))
+        self._frames[eid] = out
+        return out
+
+    def fixed_parts(self, eid, rel=''):
+        """Values the profile fixes for a part of a field drawn as one (rel such as 'system' or 'identifier.system')."""
+        return next((v for els, b in self.frames(eid) for v in [part_values(els, b, rel)] if v), [])
+
+    def fixed_part(self, eid, rel=''):
+        return next(iter(self.fixed_parts(eid, rel)), None)
+
+    def fixed_tree(self, eid, rel):
+        """A part's fixed value, put together from the values fixed on its own parts when it has none as a whole."""
+        v = self.fixed_part(eid, rel)
+        if v is not None:
+            return v
+        out = {}
+        for els, b in self.frames(eid):
+            pre = f'{b}.{rel}.'
+            for k in els:
+                sub = k[len(pre):]
+                if k.startswith(pre) and sub not in out and '.' not in sub and ':' not in sub and sub not in ('id', 'extension') and els[k].get('max') != '0':
+                    x = self.fixed_tree(eid, f'{rel}.{sub}')
+                    if x is not None:
+                        out[sub] = x if (els[k].get('base') or els[k]).get('max') == '1' or isinstance(x, list) else [x]
+        return out or None
+
+    def inherited(self, eid):
+        """A value that a pattern on an enclosing element fixes for this one, e.g. the use in a HumanName slice's pattern."""
+        segs, cur = [], eid
+        while True:
+            par = parent_id(cur)
+            if not par or par == self.els[0]['id']:
+                return None
+            if not is_slice(cur):
+                name = cur.rpartition('.')[2]
+                if name.endswith('[x]'):
+                    return None
+                segs.insert(0, name)
+            fv = fixed_value(self.by_id.get(par))
+            if isinstance(fv, dict):
+                v = fv
+                for s in segs:
+                    v = v.get(s) if isinstance(v, dict) else None
+                if v is not None:
+                    return v
+            cur = par
+
+    def fixed_systems(self, e):
+        """The code or identifier systems the profile fixes for a field drawn as one, e.g. on Reference.identifier.system."""
+        eid = e['id']
+        types = self.types(e)
+        if types == ['Extension']:
+            types = self.extension_info(e)[0]
+        code = types[0] if len(types) == 1 else None
+        if code in ('CodeableConcept', 'CodeableReference'):
+            rel = 'concept.coding' if code == 'CodeableReference' else 'coding'
+            out = list(self.fixed_parts(eid, rel + '.system'))
+            for els, b in self.frames(eid):
+                pre = f'{b}.{rel}:'
+                for k, x in els.items():
+                    if k.startswith(pre) and '.' not in k[len(pre):] and x.get('max') != '0':
+                        out += part_values(els, k, 'system')
+        else:
+            rel = 'identifier.system' if code == 'Reference' else 'system'
+            out = list(self.fixed_parts(eid, rel))
+            profs = self.type_profiles(e)
+            if not out and len(profs) > 1:
+                for p in profs:
+                    els = (self.b.sd_by_url(p) or {}).get('snapshot', {}).get('element') or []
+                    out += part_values({x['id']: x for x in els}, els[0]['id'], rel) if els else []
+        return [x for x in dict.fromkeys(out) if isinstance(x, str)]
 
     def part_binding(self, eid, typ):
         """A binding the profile puts on a part of a datatype shown as one field, e.g. Identifier.type."""
