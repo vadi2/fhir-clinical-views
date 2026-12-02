@@ -39,9 +39,11 @@ CONFORMANCE = {
     'CapabilityStatement', 'SearchParameter', 'OperationDefinition', 'StructureMap', 'package', 'expansions', 'qa',
 }
 PRIMITIVES = {'instant', 'markdown', 'canonical', 'uri', 'url', 'string', 'code', 'id', 'oid', 'uuid', 'base64Binary'}
-DESCRIBE_KEYS = ('code', 'vaccineCode', 'recommendation.vaccineCode', 'medication', 'suppliedItem.item', 'item.concept', 'itemCodeableConcept', 'relationship', 'type', 'class', 'category', 'productCode', 'ingredient.item',
-                 'practitioner', 'organization', 'agent.who', 'subject')
-WHAT_KEYS = 13
+DESCRIBE_KEYS = ('code', 'vaccineCode', 'recommendation.vaccineCode', 'medication', 'suppliedItem.item', 'item.concept', 'itemCodeableConcept', 'substance.code',
+                 'administrableDoseForm', 'event', 'description', 'relationship', 'type', 'class', 'category', 'diagnosis.condition', 'instantiatesCanonical',
+                 'protocol', 'productCode', 'ingredient.item', 'payor',
+                 'practitioner', 'organization', 'agent.who', 'patient', 'subject', 'telecom')
+WHAT_KEYS = 21
 NO_BUNDLE = {}
 CONTACT_SYSTEMS = {'phone', 'fax', 'email', 'pager', 'url', 'sms', 'other'}
 ADDRESS_KEYS = {'id', 'extension', 'use', 'type', 'text', 'line', 'city', 'district', 'state', 'postalCode', 'country', 'period'}
@@ -579,12 +581,19 @@ class Build:
         if name is None and isinstance(r.get('deviceName'), list):
             name = next((d['name'] for d in r['deviceName'] if isinstance(d, dict) and isinstance(d.get('name'), str)), None)
         def part(v):
+            v = v[0] if isinstance(v, list) and v and isinstance(v[0], dict) and 'reference' in v[0] else v
+            if as_list(v) and all(isinstance(x, str) for x in as_list(v)):
+                # a canonical names what it points to; a text or code is said as is
+                local = self.canonical(as_list(v)[0])
+                text = self.describe(local) if local else '' if '://' in as_list(v)[0] else clip(fmt(v, codes))
+                return (text.partition(': ')[2] or text) if local else text
             ref = v.get('reference') if isinstance(v, dict) else None
             ref = ref.get('reference') if isinstance(ref, dict) else ref
             if isinstance(ref, str):
                 inner = v['reference'] if isinstance(v.get('reference'), dict) else v
                 text = inner.get('display') if isinstance(inner.get('display'), str) else self.describe(ref, container)
-                return text.partition(': ')[2] or text
+                # a reference to nothing in the guide says nothing about this resource
+                return '' if text == ref else text.partition(': ')[2] or text
             return fmt(v, codes)
         def first(k):
             v = r
@@ -592,7 +601,7 @@ class Build:
                 v = choice(v, seg) if isinstance(v, dict) else None
                 v = v[0] if isinstance(v, list) and v and '.' in k else v
             return v
-        what = lambda keys: next(filter(None, (part(first(k)) for k in keys if isinstance(first(k), (dict, list)))), '')
+        what = lambda keys: next(filter(None, (part(first(k)) for k in keys if isinstance(first(k), (dict, list)) or k == 'description' and isinstance(first(k), str))), '')
         title = next((c['attachment']['title'] for c in as_list(r.get('content')) if isinstance(c, dict)
                       and isinstance(c.get('attachment'), dict) and c['attachment'].get('title')), None)
         if isinstance(r.get('title'), str):
@@ -601,7 +610,8 @@ class Build:
             return name
         if isinstance(name, list) and name:
             label = next((name[0][k] for k in ('productName', 'name') if isinstance(name[0], dict) and isinstance(name[0].get(k), str)), None)
-            return label or fmt(name[0])
+            if label or fmt(name[0]):
+                return label or fmt(name[0])
         if title:
             return title
         keys = (('device',) if r.get('resourceType') in ('DeviceUseStatement', 'DeviceUsage', 'DeviceDispense', 'DeviceAssociation') else ()) + DESCRIBE_KEYS[:WHAT_KEYS]
