@@ -169,6 +169,25 @@ GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional
            'value of extension - must be one of a constrained set of the data types (see extensibility for a list)'}
 
 
+ANY_RESOURCE = {'http://hl7.org/fhir/StructureDefinition/Resource', 'http://hl7.org/fhir/StructureDefinition/DomainResource'}
+TYPE_TEXT = {'boolean': 'yes / no', 'string': 'text', 'markdown': 'text', 'code': 'code', 'Coding': 'code', 'CodeableConcept': 'code',
+             'integer': 'number', 'integer64': 'number', 'positiveInt': 'number', 'unsignedInt': 'number', 'decimal': 'number',
+             'date': 'date', 'dateTime': 'date and time', 'instant': 'date and time', 'time': 'time', 'Period': 'period',
+             'Quantity': 'amount', 'SimpleQuantity': 'amount', 'Count': 'amount', 'Distance': 'amount', 'Age': 'age', 'Duration': 'duration',
+             'Range': 'range', 'Ratio': 'ratio', 'RatioRange': 'range', 'Reference': 'reference', 'CodeableReference': 'code or reference',
+             'canonical': 'web address', 'uri': 'web address', 'url': 'web address', 'Identifier': 'identifier', 'id': 'identifier',
+             'oid': 'identifier', 'uuid': 'identifier', 'Attachment': 'attachment', 'base64Binary': 'attachment', 'Annotation': 'note',
+             'Timing': 'schedule', 'Signature': 'signature', 'HumanName': 'name', 'Address': 'address', 'ContactPoint': 'contact details',
+             'Money': 'money', 'SampledData': 'measurement series', 'Dosage': 'dosage'}
+
+
+def type_text(types):
+    """'date and time or period' for the datatypes an element allows; an open choice of every datatype is 'any type'."""
+    if len(types) > 20:
+        return 'any type'
+    return ' or '.join(dict.fromkeys(w for t in types for w in TYPE_TEXT.get(t, humanize(t).lower()).split(' or ')))
+
+
 def text_key(text):
     return ' '.join(re.sub(r'[\W_]', ' ', plain(first_sentence(text or '')).lower()).split())
 
@@ -1354,17 +1373,17 @@ class Profile:
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
         if len(types) > 1:
-            n['typeText'] = ' or '.join(types)
-        elif typ == 'text' and code in ('Range', 'Timing', 'Attachment'):
-            n['typeText'] = code
-        if targets:
-            names = []
-            for t in targets:
-                name = self.b.title_for(t)
-                if name not in names:
-                    names.append(name)
+            n['typeText'] = type_text(types)
+        elif typ == 'text' and code in ('Range', 'Timing', 'Attachment', 'Signature'):
+            n['typeText'] = type_text([code])
+        names = []
+        for t in targets:
+            name = None if t.split('|')[0] in ANY_RESOURCE else self.b.title_for(t)
+            if name and name not in names:
+                names.append(name)
+        if names:
             n['target'] = ' / '.join(names)
-        elif typ == 'link':
+        elif typ == 'link' or targets:
             n['target'] = 'Any resource'
         on = None
         extra_parts = []
