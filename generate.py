@@ -4,15 +4,7 @@
 Reads any FHIR IG publisher output folder. Every resource profile gets a view with no configuration;
 views.json adds curated views and per-profile wording (see README.md).
 
-To add a Clinical View tab to each profile page of a guide:
-
-  1. Build the guide, so its output/ folder is up to date.
-  2. From the guide's folder, run:
-       python3 path/to/generate.py --output-dir output --ig input/images/clinical-views
-  3. Commit what it wrote (input/images/clinical-views, input/includes/clinical-view-*.html and the
-     include line it adds to each profile's intro in input/pagecontent), then rebuild the guide.
-
-Rerun it when the profiles change. Without --ig, -o FILE writes one standalone page instead.
+Usage: generate.py [--output-dir output] [--config views.json] [-o clinical-views.html] [--only id,id] [--no-auto]
 """
 import argparse
 from html import escape, unescape
@@ -3352,7 +3344,7 @@ def views_for(b, cfg, args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--output-dir', default='output', help='IG publisher output folder (default: output)')
     ap.add_argument('--config', help='curated views and wording, e.g. views.json; optional')
     ap.add_argument('-o', '--out', default='temp/clinical-views/clinical-views.html')
