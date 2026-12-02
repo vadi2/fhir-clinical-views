@@ -354,6 +354,7 @@ class Build:
         self.sds, self.by_url, self.cache, self._pkg, self._examples, self._canon = {}, {}, {}, None, None, None
         self._internals = {}
         self._dep_pkgs, self._dep_examples = [], None
+        self._ref_of, self._claimed = {}, {}
         self.copies = {}  # id of a working copy of an example -> the example, for Bundle lookups
         self._describing = set()
         igs = [load(f) for f in sorted(self.out.glob('ImplementationGuide-*.json'))]
@@ -441,9 +442,13 @@ class Build:
         self.example_for('')
         while id(r) in self.copies:
             r = self.copies[id(r)]
-        homes = self._bundle_of.get(f"{r.get('resourceType')}/{r.get('id')}", []) if isinstance(r, dict) else []
+        homes = self._bundle_of.get(self.ref_of(r), []) if isinstance(r, dict) else []
         return (next((full for x, full in homes if x is r), None) or next((full for x, full in homes if x == r), None)
                 or next((full for _, full in homes), NO_BUNDLE))
+
+    def ref_of(self, x):
+        """Type/id of an example instance; a Bundle entry without an id goes by the last part of its fullUrl."""
+        return self._ref_of.get(id(x)) or f"{x.get('resourceType')}/{x.get('id')}"
 
     def instance(self, ref):
         r = self.find_instance(ref)
@@ -511,23 +516,33 @@ class Build:
         own = (self.out / f'{name}.json').exists()
         if within is not None and not (own and f"{within.get('resourceType')}/{within.get('id')}" == ref):
             home = self.bundle_for(within)
-            if any(isinstance(x, dict) and f"{x.get('resourceType')}/{x.get('id')}" == ref for x in home.values()):
+            if any(isinstance(x, dict) and self.ref_of(x) == ref for x in home.values()):
                 return self._full_page.get(id(home))
         return name if own else self._bundle_page.get(ref)
 
     def example_for(self, url):
-        """The largest example instance that claims the profile in meta.profile, as the one most likely to fill every field."""
+        """The largest example instance that claims the profile in meta.profile, or that the IG lists as its example,
+        as the one most likely to fill every field."""
         if self._examples is None:
             self._examples, self._claims, self._bundled, self._bundle_of, self._bundle_page, self._full_page = {}, {}, {}, {}, {}, {}
-            best = {}
+            best, declared, bundled = {}, {}, []
+            for res in self.ig.get('definition', {}).get('resource', []) + [x for pk in self.ig.get('package', []) for x in pk.get('resource', [])]:
+                ref = (res.get('reference') or {}).get('reference') if isinstance(res, dict) else None
+                for prof in as_list(res.get('exampleCanonical') or (res.get('profile') if res.get('isExample') else None)) if ref else []:
+                    declared.setdefault(ref, []).append(prof)
+                example_for = ((res.get('exampleFor') or {}).get('reference') or '').partition('/')[2] if ref else ''
+                if example_for in self.sds:
+                    declared.setdefault(ref, []).append(self.sds[example_for]['url'])
 
-            def claim(found):
-                for x, size in found:
-                    for prof in x.get('meta', {}).get('profile', []):
-                        prof = prof.split('|')[0]
-                        self._claims.setdefault(prof, []).append((size, f"{x['resourceType']}/{x['id']}"))
+            def claim(found, entry):
+                for x, size, ref in found:
+                    # the IG may list a Bundle as an example of a profile on one of its entries
+                    listed = [p for p in declared.get(ref, []) if (self.by_url.get(p) or {}).get('type', x.get('resourceType')) == x.get('resourceType')]
+                    for prof in dict.fromkeys(p.split('|')[0] for p in x.get('meta', {}).get('profile', []) + listed if isinstance(p, str)):
+                        self._claims.setdefault(prof, []).append((size, ref))
                         if size > self._examples.get(prof, (0, None))[0]:
-                            self._examples[prof] = (size, f"{x['resourceType']}/{x['id']}")
+                            self._examples[prof] = (size, ref)
+                            self._claimed[prof] = x if entry else None
             for f in sorted(self.out.glob('*-*.json')):
                 if f.name.split('-')[0] in CONFORMANCE:
                     continue
@@ -540,29 +555,40 @@ class Build:
                 for c in all_codings(r):
                     if c.get('display'):
                         self.seen.setdefault((c['system'], c['code']), c['display'])
-                found = [(r, f.stat().st_size)]
+                found = [(r, f.stat().st_size, f"{r.get('resourceType')}/{r['id']}")]
                 entries = [e for e in r.get('entry', []) if r.get('resourceType') == 'Bundle' and isinstance(e, dict)
-                           and isinstance(e.get('resource'), dict) and 'id' in e['resource']]
+                           and isinstance(e.get('resource'), dict) and ('id' in e['resource'] or isinstance(e.get('fullUrl'), str))]
                 full = {e['fullUrl']: e['resource'] for e in entries if isinstance(e.get('fullUrl'), str)}
                 for e in entries:
                     x = e['resource']
-                    ref = f"{x.get('resourceType')}/{x['id']}"
+                    if 'id' not in x:
+                        self._ref_of[id(x)] = f"{x.get('resourceType')}/{re.split('[/:]', e['fullUrl'])[-1]}"
+                    ref = self.ref_of(x)
                     self._bundle_of.setdefault(ref, []).append((x, full))
                     # one copy per Type/id across Bundles: one that claims a profile, then the largest
                     key = (bool(x.get('meta', {}).get('profile')), len(json.dumps(x, indent=2)))
-                    if not (self.out / f"{ref.replace('/', '-')}.json").exists() and key > best.get(ref, (False, 0)):
-                        self._bundled[ref] = x
-                        self._bundle_page[ref] = f.stem
-                        best[ref] = key
+                    if not (self.out / f"{ref.replace('/', '-')}.json").exists():
+                        if key > best.get(ref, (False, 0)):
+                            self._bundled[ref] = x
+                            self._bundle_page[ref] = f.stem
+                            best[ref] = key
+                        # each copy claims its own profiles, so Bundles reusing an id each keep their example
+                        found.append((x, key[1], ref))
                     self._full_page[id(full)] = f.stem
-                claim(found)
-            claim([(self._bundled[ref], size) for ref, (_, size) in best.items()])
+                claim(found[:1], False)
+                bundled.extend(found[1:])
+            claim(bundled, True)
         return self._examples.get(url, (0, None))[1]
+
+    def claimed(self, url):
+        """The very Bundle entry picked as the profile's example, when Bundles hold other copies of its Type/id."""
+        self.example_for(url)
+        return self._claimed.get(url)
 
     def instances_of(self, url):
         """Refs of every instance claiming the profile, largest first."""
         self.example_for(url)
-        return [ref for _, ref in sorted(self._claims.get(url, []), key=lambda x: -x[0])]
+        return list(dict.fromkeys(ref for _, ref in sorted(self._claims.get(url, []), key=lambda x: -x[0])))
 
     def describe(self, ref, within=None):
         """A short human summary of a referenced resource; "#id" refers to a resource contained in `within`."""
@@ -580,7 +606,7 @@ class Build:
             return self.cache[key]
         self.cache[key] = ref
         r = self.find_instance(ref, within) if '/' in ref or ref.startswith('urn:') else None
-        text = (self.summarize(r) if r else None) or (f"{r.get('resourceType')}/{r.get('id')}" if r and ref.startswith('urn:') else ref)
+        text = (self.summarize(r) if r else None) or (self.ref_of(r) if r and ref.startswith('urn:') else ref)
         self.cache[key] = text
         return text
 
@@ -959,7 +985,7 @@ class Profile:
             if all(self.by_id.get(a, {}).get('max') != '0' for a in chain):
                 self.ms_under.update(chain[1:])
         ex = cfg.get('example') or build.example_for(sd['url'])
-        self.example = build.instance(ex) if ex else None
+        self.example = (not cfg.get('example') and build.claimed(sd['url'])) or (build.instance(ex) if ex else None)
         self.example_ref = ex if self.example else None
 
     # ---------- selection ----------
@@ -2340,7 +2366,7 @@ def build_view(b, view, shared=None):
                 p.example_ref = main.example_ref if p.example else None
             else:
                 p.example = b.find_instance(ref, main.example) if ref else None
-                p.example_ref = p.example and f"{p.example['resourceType']}/{p.example['id']}"
+                p.example_ref = p.example and b.ref_of(p.example)
         nodes = []
         for i in s.get('include', []):
             n = p.node(i)
@@ -2417,7 +2443,7 @@ def build_view(b, view, shared=None):
         'igPage': view.get('igPage') or f"StructureDefinition-{sd['id']}.html",
         'base': b.base_of(sd),
         'example': main.example_ref,
-        'examplePage': b.example_page(main.example_ref),
+        'examplePage': b.example_page(main.example_ref, main.example),
         'root': {'label': view.get('rootLabel', view['title']), 'type': 'group', 'card': '1..1', 'children': sections},
     })
     if view['kind'] != 'use-case':
