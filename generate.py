@@ -1470,6 +1470,9 @@ class Profile:
                 n.pop('exs', None)
             else:
                 n.setdefault('values', []).insert(0, 'Fixed: ' + shown)
+            if n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
+                # a suggested value set says nothing once the code is fixed
+                n.pop('vs')
         src = [e] + ([self.by_id[eid + '.value']] if typ == 'quantity' and eid + '.value' in self.by_id else [])
         if [t.get('code') for t in e.get('type', [])] == ['Extension']:
             if eid + '.value[x]' in self.by_id:
