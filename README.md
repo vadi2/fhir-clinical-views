@@ -2,7 +2,21 @@
 
 Shows the profiles of a FHIR Implementation Guide in a way clinicians can read: an overview, a data table, a mind map and a form preview filled in from the examples. Use cases can also show their exchange steps.
 
-Examples: [WEST-A triage](https://build.fhir.org/ig/vadi2/west-a-triage-ig/clinical-views.html) and the [Swedish base profiles](https://build.fhir.org/ig/HL7Sweden/basprofiler-r4/branches/clinical-views/StructureDefinition-SEBasePatient.html) (Clinical View tab).
+## Examples
+
+[WEST-A triage](https://build.fhir.org/ig/vadi2/west-a-triage-ig/clinical-views.html), a page listing every profile:
+
+![WEST-A triage data table](docs/west-a-data.png)
+
+![WEST-A triage mind map](docs/west-a-mindmap.png)
+
+![WEST-A triage form preview, filled in from an example](docs/west-a-form.png)
+
+[Swedish base profiles](https://build.fhir.org/ig/HL7Sweden/basprofiler-r4/branches/clinical-views/StructureDefinition-SEBasePatient.html), as a Clinical View tab on the profile's page:
+
+![SE Base Patient data table in the Clinical View tab](docs/se-base-data.png)
+
+![SE Base Patient mind map with all elements](docs/se-base-mindmap.png)
 
 ## Usage
 
