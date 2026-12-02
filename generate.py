@@ -1011,7 +1011,13 @@ class Profile:
             anc = parent_id(anc)
         # a drawn element shows its mandatory slices too
         slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and (self.visible(c) or c.get('min', 0) >= 1 and not self.prohibited(c) and c['id'] not in self.hide)]
-        if eid.endswith('[x]') and len(slices) == 1 and len(self.types(e)) <= 1:
+        rest = []
+        if eid.endswith('[x]'):
+            slices = [c for c in slices if not self.plain_type_slice(c, e)]
+            # the types no slice takes; a profile that supports some type slices lists the others in All elements only
+            if self.everything or not any(c.get('mustSupport') for c in slices):
+                rest = [t for t in self.types(e) if slices and t not in {k['code'] for c in slices for k in c.get('type', [])}]
+        if eid.endswith('[x]') and len(slices) == 1 and not rest:
             n = self.node(slices[0]['id'])
             n['card'] = f"{e['min']}..{e['max']}"
             if eid in self.labels:
@@ -1032,6 +1038,13 @@ class Profile:
                 n['ex'] = ', '.join(list(dict.fromkeys(filter(None, ex)))[:4])
             return n
         types = self.types(e)
+        if eid.endswith('[x]') or is_slice(eid) and parent_id(eid).endswith('[x]'):
+            # a choice or type slice whose types hold no code has no binding, and a type slice carries the choice's binding when it has none
+            whole = self.by_id.get(parent_id(eid), {}).get('binding') if is_slice(eid) else None
+            if not bindable(types):
+                e = dict(e, binding=None)
+            elif whole and not (e.get('binding') or {}).get('valueSet'):
+                e = dict(e, binding=whole)
         sub = self.complex_extension(e) if types == ['Extension'] and not slices else None
         inline = [x for x in self.kids.get(eid + '.extension', []) if is_slice(x['id']) and x.get('max') != '0']
         vx = self.by_id.get(eid + '.value[x]')
@@ -1067,7 +1080,8 @@ class Profile:
                 n['vs'] = t['vs']
         elif slices:
             n = self.base(e, 'group')
-            self.sliced_info(n, e)
+            if not eid.endswith('[x]'):
+                self.sliced_info(n, e)
             datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower() or types[0] in ('HumanName', 'Address'))
             # a sliced datatype keeps only the parts the profile supports (or, in All elements, constrains),
             # not one shown only for a supported extension listed on its own
@@ -1085,6 +1099,9 @@ class Profile:
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
             n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype else [])
+            if rest:
+                # the choice's types that no slice takes
+                n['children'].append(self.other_types(e, rest))
         elif (types and types[0] in LEAF_TYPES or (types and types[0][0].islower())) and eid not in self.expand:
             n = self.leaf(e)
         else:
@@ -1175,6 +1192,35 @@ class Profile:
             n['collapsed'] = True
         return n
 
+    def plain_type_slice(self, c, e):
+        """A type slice of a choice that only restates one of its types, as snapshot generators add one per type."""
+        implied = any(str(x.get('url', '')).endswith('implied-type-slice') for x in c.get('extension', []) if isinstance(x, dict))
+        if not implied and (c.get('mustSupport') or c.get('min', 0) >= 1 or c['id'] in self.diff):
+            return False
+        if len(c.get('type', [])) != 1 or c['id'] in self.show or c['id'] in self.labels or c['id'] in self.descs:
+            return False
+        own = next((t for t in e.get('type', []) if t.get('code') == c['type'][0].get('code')), {})
+        if any(c['type'][0].get(k) != own.get(k) for k in ('profile', 'targetProfile')):
+            return False
+        mine, whole = c.get('binding') or {}, e.get('binding') or {}
+        if mine.get('valueSet') and (mine['valueSet'], mine.get('strength')) != (whole.get('valueSet'), whole.get('strength')):
+            return False
+        under = [x for x in self.els if x['id'].startswith(c['id'] + '.')]
+        return not any(k.startswith(('fixed', 'pattern', 'minValue', 'maxValue')) for x in [c] + under for k in x) and not any(
+            x.get('mustSupport') or x['id'] in self.diff or x['id'] in self.show or is_slice(x['id']) and x.get('max') != '0' for x in under)
+
+    def other_types(self, e, rest):
+        """One field for the types of a choice that no type slice takes, e.g. Deceased (yes / no) beside a dateTime slice."""
+        held = self.example
+        if self.example_type(e['id']) not in rest:
+            self.example = None
+        n = self.leaf(dict(e, type=[t for t in e.get('type', []) if t.get('code') in rest], binding=e.get('binding') if bindable(rest) else None))
+        self.example = held
+        words = [TYPE_WORDS.get(t) or humanize(t).lower() for t in rest]
+        n['label'] = f"{n['label']} ({words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'})"
+        n['card'] = f"0..{e.get('max', '*')}"
+        return n
+
     def parts_supported(self, eid):
         """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
         return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.diff)
@@ -1209,7 +1255,8 @@ class Profile:
         """Shown extensions inside an element drawn as one field, e.g. gender.extension:gender-other."""
         out = []
         for x in self.els:
-            if (x['id'].startswith(eid + '.') and is_slice(x['id']) and x['path'].endswith(('.extension', '.modifierExtension'))
+            # a choice drawn as its one type slice carries that slice's extensions
+            if (x['id'].startswith((eid + '.', eid + ':') if eid.endswith('[x]') else eid + '.') and is_slice(x['id']) and x['path'].endswith(('.extension', '.modifierExtension'))
                     and x['id'] not in self.used and self.visible(x)
                     and all(self.by_id.get(a, {}).get('max') != '0' for a in self.ancestors(x['id'], eid))
                     and not any(is_slice(a) and a.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension')
@@ -1309,7 +1356,7 @@ class Profile:
             # a choice whose binding sits on its (possibly hidden) type slice
             typed = [x for x in self.els if x['id'].startswith(eid + ':') and '.' not in x['id'][len(eid):]
                      and x.get('max') != '0' and (x.get('binding') or {}).get('valueSet') and len(x.get('type', [])) == 1
-                     and x['type'][0]['code'] in types]
+                     and x['type'][0]['code'] in types and bindable([x['type'][0]['code']])]
             code = code or (typed[0]['type'][0]['code'] if typed else None)
             pick = next((x for x in typed if x['type'][0]['code'] == code), None)
             if pick:
