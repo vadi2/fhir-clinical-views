@@ -1007,7 +1007,8 @@ class Profile:
         slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and self.visible(c)]
         if eid.endswith('[x]') and len(slices) == 1 and len(self.types(e)) <= 1:
             n = self.node(slices[0]['id'])
-            n['card'] = f"{e['min']}..{e['max']}"
+            # a required type slice makes the choice required
+            n['card'] = f"{max(e['min'], slices[0].get('min', 0))}..{e['max']}"
             if eid in self.labels:
                 n['label'] = self.labels[eid]
             return n
