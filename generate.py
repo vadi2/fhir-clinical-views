@@ -1689,6 +1689,8 @@ class Profile:
                 if d:
                     codes[v] = d
         out = []
+        types = self.types(self.by_id.get(eid) or {})
+        literal = eid.rpartition('.')[2] == 'url' or bool(types) and set(types) <= {'uri', 'url'}
         for v in vals:
             if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict)):
                 v = choice(v, 'value')
@@ -1698,6 +1700,11 @@ class Profile:
                 # a contained resource reads its #refs and language from the container; a Bundle entry stands alone
                 inside = res is v and any(c is res or c == res for c in as_list((self.example or {}).get('contained')))
                 s = self.b.summarize(res, self.example if inside else None) or fmt(res)
+            elif isinstance(v, str) and types == ['base64Binary']:
+                size = len(v) * 3 // 4
+                s = f'{size} bytes of data' if size < 1024 else f'{round(size / 1024)} kB of data'
+            elif isinstance(v, str) and literal:
+                s = v
             elif eid.rpartition('.')[2] != 'url' and self.b.canonical(v):
                 s = self.b.describe(self.b.canonical(v))
             elif isinstance(v, dict) and isinstance(v.get('reference'), str) and not v.get('display'):
@@ -1707,7 +1714,9 @@ class Profile:
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})"
             else:
-                s = re.sub(r'(?<![\w/.:#-])(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?(?![\w/.-])', lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
+                s = re.sub(r'(?<![\w/.:#-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
+                           lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
+            s = clip(s)
             if s and s not in out:
                 out.append(s)
         return out
@@ -2172,7 +2181,7 @@ def fmt(v, codes=None):
         if re.match(r'^\d\d:\d\d:\d\d$', v):
             return v[:5]
         if v.startswith('<div'):
-            return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip()
+            return clip(re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip())
         return codes.get(v) or v
     if isinstance(v, list):
         return ', '.join(filter(None, (fmt(x, codes) for x in v)))
@@ -2241,6 +2250,9 @@ def fmt(v, codes=None):
         return ', '.join(filter(None, [fmt(v.get('name'), codes) or fmt(v.get('purpose'), codes), fmt(v.get('telecom'), codes)]))
     if 'concept' in v or 'reference' in v and isinstance(v.get('reference'), dict):
         return fmt(v.get('concept'), codes) or fmt(v.get('reference'), codes)
+    if isinstance(v.get('text'), str) and {k for k in v if k[:1] != '_'} - {'id', 'extension'} <= {'text', 'time', 'authorReference', 'authorString'} and len(v) > 1:
+        # an Annotation: the note first, then who wrote it and when
+        return ', '.join(filter(None, [lang_text(v, 'text'), fmt(choice(v, 'author'), codes), fmt(v.get('time'))]))
     if 'coding' in v or (isinstance(v.get('text'), str) and len(v) <= 2 and not any(k.startswith('asNeeded') for k in v)):
         if v.get('text'):
             return lang_text(v, 'text')
@@ -2297,8 +2309,11 @@ def fmt(v, codes=None):
                 for k in d if k.startswith(('dose', 'rate'))))) for d in v['doseAndRate']]
     parts = [f"{humanize(re.sub('Boolean$', '', k))}: {fmt(x)}" if isinstance(x, bool) else fmt(x, codes)
              for k, x in v.items() if k not in ('id', 'extension', 'modifierExtension', 'url', 'resourceType')]
-    out = ', '.join(filter(None, parts))
-    return out if len(out) <= 200 else out[:200].rsplit(' ', 1)[0] + ' ...'
+    return clip(', '.join(filter(None, parts)))
+
+
+def clip(text, most=200):
+    return text if len(text) <= most else text[:most].rsplit(' ', 1)[0] + ' ...'
 
 
 def walk(n, fn):
