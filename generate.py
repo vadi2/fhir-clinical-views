@@ -163,13 +163,72 @@ def plain(md):
     md = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', md)
     md = re.sub(r'(\*\*|__)(.+?)\1', r'\2', md)
     md = re.sub(r'`([^`]+)`', r'\1', md)
-    return re.sub(r'(?m)^#+\s+', '', md)
+    md = re.sub(r'</?(?:br|p|li|div|tr|td|th|h\d|ul|ol|table|blockquote)\b[^<>]*>', ' ', md, flags=re.I)
+    md = re.sub(r'</?(?:a|abbr|b|code|em|i|span|strong|sub|sup|u|small)\b[^<>]*>', '', md, flags=re.I)
+    return unescape(re.sub(r'(?m)^#+\s+', '', md))
+
+
+ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|\s)\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie))$', re.I)
+
+
+CODE_LIST = re.compile(r'^[\w.-]+(?:\s*\|\s*[\w.-]+)+\s*\+?\s*\.?$')
+IDENTIFIER = re.compile(r'^(?:[A-Za-z][a-z]+(?:[A-Z][a-z]+)+|\S*\[x\])\.?$')
+# base texts of every extension, also those SUSHI and Forge give a slice
+GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional extension element - found in all resources', 'value of extension',
+           'additional content defined by implementations', 'extensions that cannot be ignored',
+           'may be used to represent additional information that is not part of the basic definition of the element',
+           'may be used to represent additional information that is not part of the basic definition of the resource',
+           'value of extension - must be one of a constrained set of the data types (see extensibility for a list)'}
+
+
+ANY_RESOURCE = {'http://hl7.org/fhir/StructureDefinition/Resource', 'http://hl7.org/fhir/StructureDefinition/DomainResource'}
+TYPE_TEXT = {'boolean': 'yes / no', 'string': 'text', 'markdown': 'text', 'code': 'code', 'Coding': 'code', 'CodeableConcept': 'code',
+             'integer': 'number', 'integer64': 'number', 'positiveInt': 'number', 'unsignedInt': 'number', 'decimal': 'number',
+             'date': 'date', 'dateTime': 'date and time', 'instant': 'date and time', 'time': 'time', 'Period': 'period',
+             'Quantity': 'amount', 'SimpleQuantity': 'amount', 'Count': 'amount', 'Distance': 'amount', 'Age': 'age', 'Duration': 'duration',
+             'Range': 'range', 'Ratio': 'ratio', 'RatioRange': 'range', 'Reference': 'reference', 'CodeableReference': 'code or reference',
+             'canonical': 'web address', 'uri': 'web address', 'url': 'web address', 'Identifier': 'identifier', 'id': 'identifier',
+             'oid': 'identifier', 'uuid': 'identifier', 'Attachment': 'attachment', 'base64Binary': 'attachment', 'Annotation': 'note',
+             'Timing': 'schedule', 'Signature': 'signature', 'HumanName': 'name', 'Address': 'address', 'ContactPoint': 'contact details',
+             'Money': 'money', 'SampledData': 'measurement series', 'Dosage': 'dosage'}
+
+
+def type_text(types):
+    """'date and time or period' for the datatypes an element allows; an open choice of every datatype is 'any type'."""
+    if len(types) > 20:
+        return 'any type'
+    return ' or '.join(dict.fromkeys(w for t in types for w in TYPE_TEXT.get(t, humanize(t).lower()).split(' or ')))
+
+
+def unit_text(unit):
+    """A UCUM unit as read: annotations without braces, nothing for the unit 1."""
+    unit = re.sub(r'\{([^{}]*)\}', r'\1', unit).strip()
+    return '' if unit == '1' else unit
+
+
+def vs_name(url, binding):
+    """A name for a value set that is not in the guide or its packages: the binding's own when its canonical ends in an OID."""
+    tail = url.rstrip('/').split('/')[-1]
+    if re.fullmatch(r'(?:urn:oid:)?[0-9.]+', tail):
+        named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
+                      and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
+        about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
+        return about if 0 < len(about) <= 120 else humanize(named) if named else tail
+    return tail
+
+
+def text_key(text):
+    return ' '.join(re.sub(r'[\W_]', ' ', plain(first_sentence(text or '')).lower()).split())
 
 
 def first_sentence(text):
-    line = (text or '').strip().split('\n')[0]
-    m = re.match(r'(.+?[.!?])(\s|$)', line)
-    return (m.group(1) if m else line).strip()
+    line = ' '.join((text or '').strip().split('\n')[0].split())
+    for m in re.finditer(r'[.!?](?=\s|$)', line):
+        head = line[:m.end()]
+        # not at e.g., z.B., a list number or inside brackets
+        if not (m.group() == '.' and ABBREVIATION.search(line[:m.start()]) or head.count('(') > head.count(')')):
+            return head
+    return line
 
 
 PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use')
@@ -543,6 +602,18 @@ class Build:
 
     def short(self, title):
         return title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
+
+    def generic(self, types):
+        """Texts that say nothing about an element: base extension texts and a datatype's own description."""
+        key = ('generic', tuple(types))
+        if key not in self.cache:
+            out = {text_key(x) for x in GENERIC}
+            for t in types:
+                sd = self.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}
+                root = (sd.get('snapshot', {}).get('element') or [{}])[0] if sd.get('kind') != 'resource' else {}
+                out |= {text_key(root.get('short')), text_key(root.get('definition'))} - {''}
+            self.cache[key] = out
+        return self.cache[key]
 
     def example_page(self, ref, within=None):
         """The guide page showing an example: its own, or that of the Bundle holding it (the one holding `within` first)."""
@@ -1430,8 +1501,7 @@ class Profile:
         short = e.get('short', '')
         label = self.labels.get(eid) or e.get('label') or acronyms(type_slice_label(last, e) or humanize(last.split(':')[1] if ':' in last else last), short)
         n = {'label': label, 'type': typ, 'card': f"{e.get('min', 0)}..{e.get('max', '*')}",
-             'path': eid, 'desc': self.descs.get(eid) or plain(first_sentence(e['definition']) if e.get('definition') and (
-                 ' | ' in short or (foreign_script(short) and not foreign_script(e['definition']))) else short)}
+             'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
             n['ms'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
@@ -1441,13 +1511,35 @@ class Profile:
             system = ', '.join(self.fixed_systems(e)) or system
         if isinstance(system, str) and system:
             n['system'] = system
-        if e.get('definition') and e['definition'] != short:
-            n['def'] = plain(e['definition'])
+        definition = next((d for d in [e.get('definition')] + self.ext_texts(e)[1:3] if d and text_key(d) not in self.b.generic(self.types(e))), None)
+        if definition and definition != short:
+            n['def'] = plain(definition)
         if typ == 'group':
             ex = self.example_value(eid)
             if ex:
                 n['ex'] = ex
         return n
+
+    def ext_texts(self, e):
+        """An extension's short, description and definition from its own definition, then its value's short."""
+        if [t.get('code') for t in e.get('type', [])] != ['Extension']:
+            return []
+        ext = self.ext_sd(e) or {}
+        root = (ext.get('snapshot', {}).get('element') or [{}])[0]
+        return [x if isinstance(x, str) else '' for x in (root.get('short'), ext.get('description'), root.get('definition'),
+                                                          (self.by_id.get(e['id'] + '.value[x]') or {}).get('short'))]
+
+    def description(self, e, label):
+        """The first text that says more than the label: not base boilerplate, a bare code list, an identifier or the extension's name."""
+        short, definition = e.get('short') or '', first_sentence(e.get('definition'))
+        ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
+        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name')) if isinstance(x, str)}
+        # a short that is a code list or in another script than the definition gives way to the definition
+        order = [definition, short] if ' | ' in short or foreign_script(short) and not foreign_script(definition) else [short, definition]
+        cands = [plain(x).strip() for x in order + [first_sentence(x) for x in self.ext_texts(e)]]
+        cands = [x for x in cands if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & skip
+                 and not CODE_LIST.match(x) and not IDENTIFIER.match(x)]
+        return next((x for x in cands if not foreign_script(x)), cands[0] if cands else '')
 
     def leaf(self, e):
         eid = e['id']
@@ -1531,19 +1623,19 @@ class Profile:
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
         if len(types) > 1:
-            n['typeText'] = ' or '.join(types)
-        elif typ == 'text' and code in ('Range', 'Timing', 'Attachment'):
-            n['typeText'] = code
+            n['typeText'] = type_text(types)
+        elif typ == 'text' and code in ('Range', 'Timing', 'Attachment', 'Signature'):
+            n['typeText'] = type_text([code])
         elif self.named_profiles(e):
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
-        if targets:
-            names = []
-            for t in targets:
-                name = self.b.title_for(t)
-                if name not in names:
-                    names.append(name)
+        names = []
+        for t in targets:
+            name = None if t.split('|')[0] in ANY_RESOURCE else self.b.title_for(t)
+            if name and name not in names:
+                names.append(name)
+        if names:
             n['target'] = ' / '.join(names)
-        elif typ == 'link':
+        elif typ == 'link' or targets:
             n['target'] = 'Any resource'
         on = None
         extra_parts = []
@@ -1566,7 +1658,7 @@ class Profile:
         for b2, on2 in extra_parts:
             t = {}
             codes = {**self.add_binding(t, b2, on2), **codes}
-            n['values'] = n.get('values', []) + t['values']
+            n['values'] = n.get('values', []) + t.get('values', [])
             n['vs'].setdefault('also', []).append({k: t['vs'][k] for k in ('title', 'strength', 'page', 'href', 'on') if k in t['vs']})
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
         exs = self.example_values(eid, codes, systems)
@@ -1617,9 +1709,9 @@ class Profile:
             # a pattern that pins the unit only
             unit = unit if isinstance(unit, str) else fixed[1].get('unit') or fixed[1].get('code')
             fixed = None
-        if not fixed and typ == 'quantity' and isinstance(unit, str):
-            n['values'] = ['Unit: ' + unit]
-            n['options'] = [unit]
+        if not fixed and typ == 'quantity' and isinstance(unit, str) and unit_text(unit):
+            n['values'] = ['Unit: ' + unit_text(unit)]
+            n['options'] = [unit_text(unit)]
             n.pop('more', None)
         if fixed:
             fv = fixed[1]
@@ -1716,7 +1808,7 @@ class Profile:
                         and (not base or c.get('key') in {k.get('key') for y in base.get('snapshot', {}).get('element', []) for k in y.get('constraint', [])})):
                     continue
                 seen.add((x['id'], c.get('key')))
-                out.append((x['id'], ' '.join(c['human'].split()) + (' (recommended)' if c.get('severity') == 'warning' else '')))
+                out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else '')))
         return out
 
     def child_fixed(self, eid, optional=False):
@@ -1939,7 +2031,7 @@ class Profile:
         url = binding['valueSet'].split('|')[0]
         vs = self.b.expansions.get(url) or self.b.package_expansion(binding['valueSet'] if binding['valueSet'] in self.b.packages() else url)
         strength = binding.get('strength', '')
-        title = ((vs or {}).get('title') or (vs or {}).get('name') or url.rstrip('/').split('/')[-1]).strip()
+        title = ((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding)).strip()
         n['vs'] = {'title': title, 'strength': strength, 'url': url}
         if url in self.b.local_vs:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
@@ -1974,15 +2066,16 @@ class Profile:
         n['vs']['total'] = count
         shown = [c.get('display') or c['code'] for c in contains if not unusable(c)]
         vals = n.setdefault('values', [])
-        if on:
-            vals.append(f"{humanize(on)}: {', '.join(shown) if shown and listable else title + (f' ({count} codes)' if total else '')}")
+        if on and shown and listable:
+            vals.append(f"{humanize(on)}: {', '.join(shown)}")
         elif shown and listable:
             scores = [c.get('ordinal') if 'ordinal' in c else ordinal(c) for c in contains if not unusable(c)]
             vals.extend(f"{x} ({o:g})" if o is not None else x for x, o in zip(shown, scores))
             if any(o is not None for o in scores):
                 n['scores'] = {x: o for x, o in zip(shown, scores) if o is not None}
-        else:
-            vals.append(f'{title}{f" ({count} codes)" if total else ""}')
+        if not vals:
+            # the binding line names the value set and its size
+            n.pop('values')
         if shown:
             n['options'] = shown[:MAX_OPTIONS]
             if total > len(n['options']):
@@ -1995,7 +2088,7 @@ class Profile:
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
         implicit = url[:-3] if url.endswith('/vs') else None
         title = vs.get('title') or vs.get('name') or (f"Any code from {self.b.system_title(implicit)}"
-                                                      if implicit else url.rstrip('/').split('/')[-1])
+                                                      if implicit else vs_name(url, a))
         out = {'title': title, 'strength': a.get('purpose', '')}
         note = a.get('shortDoco') or (a.get('documentation') if len(a.get('documentation') or '') <= 120 else '')
         if note:
@@ -2653,7 +2746,7 @@ def fmt(v, codes=None):
         word = not v.get('unit') and v.get('system') == 'http://unitsofmeasure.org' and UNIT_WORDS.get(v.get('code'))
         if word:
             return f"{v.get('comparator', '')}{v['value']} {word}{'' if v['value'] == 1 else 's'}"
-        return f"{v.get('comparator', '')}{v['value']} {v.get('unit') or v.get('code', '')}".strip()
+        return f"{v.get('comparator', '')}{v['value']} {unit_text(v.get('unit') or v.get('code') or '')}".strip()
     if 'lowNumerator' in v or 'highNumerator' in v:
         lo, hi = fmt(v.get('lowNumerator')), fmt(v.get('highNumerator'))
         num = f"{lo.partition(' ')[0]}-{hi}" if lo and hi and lo.partition(' ')[2] == hi.partition(' ')[2] else f"{lo}-{hi}" if lo and hi else f"{lo} or more" if lo else f"up to {hi}"

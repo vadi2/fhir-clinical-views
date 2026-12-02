@@ -396,11 +396,44 @@ const I18N = {
     'value.Range': 'Oraliq', 'value.Minimum': 'Kamida', 'value.Maximum': 'Ko‘pi bilan', 'value.Rule': 'Qoida', 'value.Fixed': 'Belgilangan', 'value.Unit': 'Birlik'
   }
 };
+// wording the generator writes in English into the data: datatypes ('tt.'), value prefixes and phrases
+const PHRASES = {
+  en: { anyCodeFrom: 'Any code from {0}', sameAs: 'Same structure as {0}', or: 'or', 'value.When': 'When {0}: {1}' },
+  sv: {
+    anyCodeFrom: 'Valfri kod från {0}', sameAs: 'Samma struktur som {0}', or: 'eller', 'value.When': 'När {0}: {1}',
+    'value.Type': 'Typ', 'value.System': 'System', 'value.Code': 'Kod', 'value.Value': 'Värde', 'value.Content type': 'Innehållstyp', 'value.Currency': 'Valuta', 'value.Use': 'Användning',
+    'tt.yes / no': 'ja / nej', 'tt.text': 'text', 'tt.code': 'kod', 'tt.number': 'tal', 'tt.date': 'datum', 'tt.date and time': 'datum och tid', 'tt.time': 'tid', 'tt.period': 'period',
+    'tt.amount': 'mängd', 'tt.age': 'ålder', 'tt.duration': 'varaktighet', 'tt.range': 'intervall', 'tt.ratio': 'kvot', 'tt.reference': 'referens', 'tt.web address': 'webbadress',
+    'tt.identifier': 'identifierare', 'tt.attachment': 'bilaga', 'tt.note': 'anteckning', 'tt.schedule': 'schema', 'tt.signature': 'signatur', 'tt.name': 'namn', 'tt.address': 'adress',
+    'tt.contact details': 'kontaktuppgifter', 'tt.money': 'belopp', 'tt.measurement series': 'mätserie', 'tt.dosage': 'dosering', 'tt.any type': 'valfri typ'
+  },
+  ru: {
+    anyCodeFrom: 'Любой код из {0}', sameAs: 'Та же структура, что и {0}', or: 'или', 'value.When': 'Когда {0}: {1}',
+    'value.Type': 'Тип', 'value.System': 'Система', 'value.Code': 'Код', 'value.Value': 'Значение', 'value.Content type': 'Тип содержимого', 'value.Currency': 'Валюта', 'value.Use': 'Использование',
+    'tt.yes / no': 'да / нет', 'tt.text': 'текст', 'tt.code': 'код', 'tt.number': 'число', 'tt.date': 'дата', 'tt.date and time': 'дата и время', 'tt.time': 'время', 'tt.period': 'период',
+    'tt.amount': 'количество', 'tt.age': 'возраст', 'tt.duration': 'длительность', 'tt.range': 'диапазон', 'tt.ratio': 'отношение', 'tt.reference': 'ссылка', 'tt.web address': 'веб-адрес',
+    'tt.identifier': 'идентификатор', 'tt.attachment': 'вложение', 'tt.note': 'примечание', 'tt.schedule': 'расписание', 'tt.signature': 'подпись', 'tt.name': 'имя', 'tt.address': 'адрес',
+    'tt.contact details': 'контактные данные', 'tt.money': 'денежная сумма', 'tt.measurement series': 'серия измерений', 'tt.dosage': 'дозировка', 'tt.any type': 'любой тип'
+  },
+  uz: {
+    anyCodeFrom: '{0} dan istalgan kod', sameAs: '{0} bilan bir xil tuzilma', or: 'yoki', 'value.When': '{0} bo‘lsa: {1}',
+    'value.Type': 'Turi', 'value.System': 'Tizim', 'value.Code': 'Kod', 'value.Value': 'Qiymat', 'value.Content type': 'Kontent turi', 'value.Currency': 'Valyuta', 'value.Use': 'Foydalanish',
+    'tt.yes / no': 'ha / yo‘q', 'tt.text': 'matn', 'tt.code': 'kod', 'tt.number': 'raqam', 'tt.date': 'sana', 'tt.date and time': 'sana va vaqt', 'tt.time': 'vaqt', 'tt.period': 'davr',
+    'tt.amount': 'miqdor', 'tt.age': 'yosh', 'tt.duration': 'davomiylik', 'tt.range': 'oraliq', 'tt.ratio': 'nisbat', 'tt.reference': 'havola', 'tt.web address': 'veb-manzil',
+    'tt.identifier': 'identifikator', 'tt.attachment': 'ilova', 'tt.note': 'izoh', 'tt.schedule': 'jadval', 'tt.signature': 'imzo', 'tt.name': 'ism', 'tt.address': 'manzil',
+    'tt.contact details': 'aloqa ma’lumotlari', 'tt.money': 'pul miqdori', 'tt.measurement series': 'o‘lchovlar seriyasi', 'tt.dosage': 'dozalash', 'tt.any type': 'istalgan tur'
+  }
+};
+Object.entries(PHRASES).forEach(([l, x]) => { I18N[l] = Object.assign({}, x, I18N[l]); });
 const LANG = String(DATA.meta.lang || document.documentElement.lang || 'en');
 const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Object.assign({}, I18N[l], (DATA.meta.strings || {})[l])));
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
 // generated values start with an English word the app also reads, so they are translated only for display
-const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit): /, (_, w) => t('value.' + w) + ': ');
+const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use): /, (_, w) => (STR['value.' + w] ?? w) + ': ')
+  .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b));
+const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
+const refTarget = n => n.target === 'Any resource' ? t('anyResource').replace(/^./, c => c.toUpperCase()) : n.target;
+const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
 const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'coded': '≡', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
 // ---------- helpers ----------
@@ -415,7 +448,7 @@ const dateInput = (id, v, label, time) => {
 const bindingLead = v => {
   const lead = t(STRENGTH.includes(v.strength) || ADDITIONAL.includes(v.strength) ? 'bind.' + v.strength : 'bind.also');
   const low = lead.charAt(0).toLowerCase() + lead.slice(1);
-  return v.when ? t('bind.when', v.when, low) : v.on ? `${v.on} ${low}` : lead;
+  return v.when ? t('bind.when', v.when, low) : v.on ? `${STR['value.' + v.on] ?? v.on} ${low}` : lead;
 };
 const ADDITIONAL = ['maximum', 'minimum', 'current', 'ui', 'starter', 'component'];
 const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
@@ -438,7 +471,7 @@ function tags(n, withRef = true) {
   let h = o.mand ? `<span class="chip mand">${t('mandatory')}</span>` : `<span class="chip opt">${t('optional')}</span>`;
   if (o.rep) h += `<span class="chip rep">${t('repeats')}</span>`;
   if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
-  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(n.target)}</span>`;
+  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
   return h;
 }
 function walk(n, fn, depth = 0, parent = null) { fn(n, depth, parent); (n.children || []).forEach(c => walk(c, fn, depth + 1, n)); }
@@ -549,8 +582,8 @@ function renderOverview(pane, m) {
 function consHtml(n) {
   let h = '';
   if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
-  if (n.target) h += `<div>${t('refersTo')}: ${esc(n.target)}</div>`;
-  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
+  if (n.target) h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
+  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
   if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(clip(n.ex))}</b></div>`;
   return h;
 }
@@ -563,12 +596,12 @@ function renderData(pane, m) {
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
         <div class="el"><div class="nm">${icon(n.type)}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(n.target)}</div>` : ''}${path}</div></td></tr>`;
+        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
         <div class="nm">${icon(n.type)}${esc(n.label)}</div>
-        <div class="typ">${esc(TYPES[n.type][1])}${n.typeText ? ` (${esc(n.typeText)})` : ''}</div>
+        <div class="typ">${esc(TYPES[n.type][1])}${n.typeText ? ` (${esc(typeText(n.typeText))})` : ''}</div>
         <div class="tags">${tags(n)}</div>${path}</div></td>
       <td><div class="desc">${esc(n.desc || '')}</div></td>
       <td><div class="cons">${consHtml(n)}</div></td></tr>`;
@@ -748,8 +781,8 @@ function showDetail(el, n) {
   el.innerHTML = `<div class="hd">${icon(n.type)} ${esc(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
     ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
-    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
-    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(n.target)}</p>` : ''}
+    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
+    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
     ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(n.ex))}</b></p>` : ''}
     ${kids}
@@ -785,7 +818,7 @@ function formNode(n, d) {
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(n.type)} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(n.target)}</span>` : ''}</button>
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(n.type)} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
   }
   const o = occ(n.card);
