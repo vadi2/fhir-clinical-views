@@ -39,9 +39,11 @@ CONFORMANCE = {
     'CapabilityStatement', 'SearchParameter', 'OperationDefinition', 'StructureMap', 'package', 'expansions', 'qa',
 }
 PRIMITIVES = {'instant', 'markdown', 'canonical', 'uri', 'url', 'string', 'code', 'id', 'oid', 'uuid', 'base64Binary'}
-DESCRIBE_KEYS = ('code', 'vaccineCode', 'recommendation.vaccineCode', 'medication', 'suppliedItem.item', 'item.concept', 'itemCodeableConcept', 'relationship', 'type', 'class', 'category', 'productCode', 'ingredient.item',
-                 'practitioner', 'organization', 'agent.who', 'subject')
-WHAT_KEYS = 13
+DESCRIBE_KEYS = ('code', 'vaccineCode', 'recommendation.vaccineCode', 'medication', 'suppliedItem.item', 'item.concept', 'itemCodeableConcept', 'substance.code',
+                 'administrableDoseForm', 'event', 'description', 'relationship', 'type', 'class', 'category', 'diagnosis.condition', 'instantiatesCanonical',
+                 'protocol', 'productCode', 'ingredient.item', 'payor',
+                 'practitioner', 'organization', 'agent.who', 'patient', 'subject', 'telecom')
+WHAT_KEYS = 21
 NO_BUNDLE = {}
 CONTACT_SYSTEMS = {'phone', 'fax', 'email', 'pager', 'url', 'sms', 'other'}
 ADDRESS_KEYS = {'id', 'extension', 'use', 'type', 'text', 'line', 'city', 'district', 'state', 'postalCode', 'country', 'period'}
@@ -522,7 +524,7 @@ class Build:
 
     def example_for(self, url):
         """The largest example instance that claims the profile in meta.profile, or that the IG lists as its example,
-        as the one most likely to fill every field."""
+        passing over one that fills far fewer fields than another, as when long text makes it large."""
         if self._examples is None:
             self._examples, self._claims, self._bundled, self._bundle_of, self._bundle_page, self._full_page = {}, {}, {}, {}, {}, {}
             best, declared, bundled = {}, {}, []
@@ -539,10 +541,7 @@ class Build:
                     # the IG may list a Bundle as an example of a profile on one of its entries
                     listed = [p for p in declared.get(ref, []) if (self.by_url.get(p) or {}).get('type', x.get('resourceType')) == x.get('resourceType')]
                     for prof in dict.fromkeys(p.split('|')[0] for p in x.get('meta', {}).get('profile', []) + listed if isinstance(p, str)):
-                        self._claims.setdefault(prof, []).append((size, ref))
-                        if size > self._examples.get(prof, (0, None))[0]:
-                            self._examples[prof] = (size, ref)
-                            self._claimed[prof] = x if entry else None
+                        self._claims.setdefault(prof, []).append((size, ref, fields(x), x if entry else None))
             for f in sorted(self.out.glob('*-*.json')):
                 if f.name.split('-')[0] in CONFORMANCE:
                     continue
@@ -578,6 +577,10 @@ class Build:
                 claim(found[:1], False)
                 bundled.extend(found[1:])
             claim(bundled, True)
+            for prof, cs in self._claims.items():
+                most = max(c[2] for c in cs)
+                size, ref, _, x = max((c for c in cs if c[2] * 3 >= most * 2), key=lambda c: c[0])
+                self._examples[prof], self._claimed[prof] = (size, ref), x
         return self._examples.get(url, (0, None))[1]
 
     def claimed(self, url):
@@ -588,7 +591,7 @@ class Build:
     def instances_of(self, url):
         """Refs of every instance claiming the profile, largest first."""
         self.example_for(url)
-        return list(dict.fromkeys(ref for _, ref in sorted(self._claims.get(url, []), key=lambda x: -x[0])))
+        return list(dict.fromkeys(c[1] for c in sorted(self._claims.get(url, []), key=lambda c: -c[0])))
 
     def describe(self, ref, within=None):
         """A short human summary of a referenced resource; "#id" refers to a resource contained in `within`."""
@@ -618,12 +621,19 @@ class Build:
         if name is None and isinstance(r.get('deviceName'), list):
             name = next((d['name'] for d in r['deviceName'] if isinstance(d, dict) and isinstance(d.get('name'), str)), None)
         def part(v):
+            v = v[0] if isinstance(v, list) and v and isinstance(v[0], dict) and 'reference' in v[0] else v
+            if as_list(v) and all(isinstance(x, str) for x in as_list(v)):
+                # a canonical names what it points to; a text or code is said as is
+                local = self.canonical(as_list(v)[0])
+                text = self.describe(local) if local else '' if '://' in as_list(v)[0] else clip(fmt(v, codes))
+                return (text.partition(': ')[2] or text) if local else text
             ref = v.get('reference') if isinstance(v, dict) else None
             ref = ref.get('reference') if isinstance(ref, dict) else ref
             if isinstance(ref, str):
                 inner = v['reference'] if isinstance(v.get('reference'), dict) else v
                 text = inner.get('display') if isinstance(inner.get('display'), str) else self.describe(ref, container)
-                return text.partition(': ')[2] or text
+                # a reference to nothing in the guide says nothing about this resource
+                return '' if text == ref else text.partition(': ')[2] or text
             return fmt(v, codes)
         def first(k):
             v = r
@@ -631,7 +641,7 @@ class Build:
                 v = choice(v, seg) if isinstance(v, dict) else None
                 v = v[0] if isinstance(v, list) and v and '.' in k else v
             return v
-        what = lambda keys: next(filter(None, (part(first(k)) for k in keys if isinstance(first(k), (dict, list)))), '')
+        what = lambda keys: next(filter(None, (part(first(k)) for k in keys if isinstance(first(k), (dict, list)) or k == 'description' and isinstance(first(k), str))), '')
         title = next((c['attachment']['title'] for c in as_list(r.get('content')) if isinstance(c, dict)
                       and isinstance(c.get('attachment'), dict) and c['attachment'].get('title')), None)
         if isinstance(r.get('title'), str):
@@ -640,7 +650,8 @@ class Build:
             return name
         if isinstance(name, list) and name:
             label = next((name[0][k] for k in ('productName', 'name') if isinstance(name[0], dict) and isinstance(name[0].get(k), str)), None)
-            return label or fmt(name[0])
+            if label or fmt(name[0]):
+                return label or fmt(name[0])
         if title:
             return title
         keys = (('device',) if r.get('resourceType') in ('DeviceUseStatement', 'DeviceUsage', 'DeviceDispense', 'DeviceAssociation') else ()) + DESCRIBE_KEYS[:WHAT_KEYS]
@@ -1105,7 +1116,7 @@ class Profile:
             ex = [next((lang_text(v, k) for k in ('text', 'name', 'title', 'display') if isinstance(v.get(k), str)), None) or (fmt(v) if len(fmt(v)) <= 60 else None)
                   if isinstance(v, dict) else fmt(v) for v in vals]
             if any(ex):
-                n['ex'] = ', '.join(list(dict.fromkeys(filter(None, ex)))[:4])
+                n['ex'] = listing(list(dict.fromkeys(filter(None, ex))))
             return n
         types = self.types(e)
         sub = self.complex_extension(e) if types == ['Extension'] and not slices else None
@@ -1231,10 +1242,11 @@ class Profile:
                         parts.append(first)
                         seen.update(first.split(', '))
                 listed = {t['code'] for s in slices for t in s.get('type', [])}
-                if not parts and slices and not (eid.endswith('[x]') and self.example_type(eid) not in listed):
+                if not parts and (slices or any(is_slice(c.get('path', '')) for c in n['children'])) and not (
+                        eid.endswith('[x]') and self.example_type(eid) not in listed):
                     parts = self.example_values(eid)
             if parts:
-                n['ex'] = ', '.join(parts[:4])
+                n['ex'] = listing(parts)
             else:
                 n.pop('ex', None)
         if eid in self.collapsed:
@@ -1419,12 +1431,12 @@ class Profile:
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
         exs = self.example_values(eid, codes, systems)
         if exs:
-            n['ex'] = ', '.join(exs)
+            n['ex'] = listing(exs)
         if len(exs) > 1:
-            n['exs'] = exs
+            n['exs'] = exs[:MAX_VALUES]
         if exs and '.' in eid.partition('.')[2]:
-            fx = self.example_values(eid, codes, systems, first=True)
-            if fx != exs:
+            fx = self.example_values(eid, codes, systems, first=True)[:MAX_VALUES]
+            if fx != exs[:MAX_VALUES]:
                 n['fx'] = fx
         suggested = self.child_fixed(eid, optional=True) if typ == 'coded' and code == 'CodeableConcept' and binding.get('valueSet') else []
         if suggested and not self.child_fixed(eid):
@@ -1729,7 +1741,7 @@ class Profile:
 
     # ---------- example values ----------
     def example_value(self, eid, codes=None, systems=()):
-        return ', '.join(self.example_values(eid, codes, systems)) or None
+        return listing(self.example_values(eid, codes, systems)) or None
 
     def example_values(self, eid, codes=None, systems=(), first=False):
         if not self.example:
@@ -1740,9 +1752,13 @@ class Profile:
             parents = self.resolve([self.example], head.split('.')[1:], head.split('.')[0], first) if '.' in head else [self.example]
             if len(parents) == len(vals) and all(isinstance(x, dict) and isinstance(x.get(key), str) for x in parents):
                 vals = [lang_text(x, key) for x in parents]
-        codes = dict(codes or {})
+        given = codes or {}
+        codes = dict(given)
         for v in vals:
             for c in codings_in(v):
+                # the value set's display, as the form lists it, outranks the example's own
+                if given.get(c['code']):
+                    continue
                 if own_display(c, self.example.get('language')):
                     codes[c['code']] = own_display(c, self.example.get('language'))
                 elif not codes.get(c['code']):
@@ -1766,6 +1782,8 @@ class Profile:
                 if d:
                     codes[v] = d
         out = []
+        types = self.types(self.by_id.get(eid) or {})
+        literal = eid.rpartition('.')[2] == 'url' or bool(types) and set(types) <= {'uri', 'url'}
         for v in vals:
             if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict)):
                 v = choice(v, 'value')
@@ -1775,6 +1793,11 @@ class Profile:
                 # a contained resource reads its #refs and language from the container; a Bundle entry stands alone
                 inside = res is v and any(c is res or c == res for c in as_list((self.example or {}).get('contained')))
                 s = self.b.summarize(res, self.example if inside else None) or fmt(res)
+            elif isinstance(v, str) and types == ['base64Binary']:
+                size = len(v) * 3 // 4
+                s = f'{size} bytes of data' if size < 1024 else f'{round(size / 1024)} kB of data'
+            elif isinstance(v, str) and literal:
+                s = v
             elif eid.rpartition('.')[2] != 'url' and self.b.canonical(v):
                 s = self.b.describe(self.b.canonical(v))
             elif isinstance(v, dict) and isinstance(v.get('reference'), str) and not v.get('display'):
@@ -1784,10 +1807,12 @@ class Profile:
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})"
             else:
-                s = re.sub(r'(?<![\w/.:#-])(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?(?![\w/.-])', lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
+                s = re.sub(r'(?<![\w/.:#-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
+                           lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
+            s = clip(s)
             if s and s not in out:
                 out.append(s)
-        return out[:4]
+        return out
 
     def prune_fx(self, n, shown=frozenset()):
         """Keep a leaf's first-repetition form values only when each repeating parent shows as a group above it."""
@@ -1824,6 +1849,11 @@ class Profile:
                     vals = v if isinstance(v, list) else ([v] if v is not None else [])
                 if slc and not name.endswith('[x]'):
                     vals = [v for v in vals if self.matches(v, prefix)]
+                elif i + 1 < len(segs) and name not in ('extension', 'modifierExtension') and vals:
+                    # the parts of a sliced element's own entry show the repetitions no shown slice holds and shows this part of
+                    shown = [k['id'] for k in self.kids.get(prefix, []) for part in [self.by_id.get(f"{k['id']}.{segs[i + 1]}")]
+                             if is_slice(k['id']) and self.visible(k) and part is not None and self.visible(part)]
+                    vals = [v for v in vals if not any(self.matches(v, k) for k in shown)]
                 nxt.extend(vals)
             objs = nxt
         return objs
@@ -1854,8 +1884,8 @@ class Profile:
             return False
         for d in disc:
             if d['type'] == 'exists':
-                path = [x for x in d['path'].split('.') if x != '$this']
-                el = self.by_id.get(f"{slice_id}.{'.'.join(path)}")
+                path = disc_path(d['path'])
+                el = self.by_id.get(f"{slice_id}.{self.disc_rel(slice_id, path)}")
                 present = bool(self.at(v, [x.replace('[x]', '') for x in path]) if path else [v])
                 if el and (el.get('max') == '0' and present or el.get('min', 0) >= 1 and not present):
                     return False
@@ -1866,34 +1896,92 @@ class Profile:
                 continue
             if d['type'] not in ('value', 'pattern'):
                 return False
-            segs = [x for x in d['path'].split('.') if x != '$this']
+            segs = disc_path(d['path'])
             cut = segs.index('resolve()') if 'resolve()' in segs else len(segs)
-            rel = '.'.join(segs[:cut])
+            rel = self.disc_rel(slice_id, segs[:cut])
             el = e if not rel else (self.by_id.get(f"{slice_id}.{rel}") or self.by_id.get(f"{slice_id}.{rel}[x]") or self.type_profile_element(slice_id, rel))
             got = [v]
             for key in segs:
                 if key == 'resolve()':
                     got = [r for r in map(self.resolve_ref, got) if r]
                 else:
-                    got = [x for g in got if isinstance(g, dict) for x in as_list(choice(g, key))]
+                    got = [x for g in got if isinstance(g, dict) for x in disc_step(g, key)]
             if cut < len(segs):
                 el = self.target_element(el, '.'.join(segs[cut + 1:]))
             want = fixed_value(el)
-            if want is None:
+            # fixed on an ancestor, or on the slices of a sliced element on the way (code.coding:loinc.code)
+            wants = [want] if want is not None else self.disc_wants(slice_id, rel.split('.') if rel else []) if cut == len(segs) else []
+            if not wants:
                 vs = ((el or {}).get('binding') or {}).get('valueSet', '').split('|')[0]
+                if el is not None and (not got and el.get('min', 0) == 0 or not vs):
+                    # the slice leaves this path open
+                    continue
                 exp = (self.b.expansions.get(vs) or self.b.package_expansion(vs) or {}) if vs else {}
                 contained = flatten_contains(exp.get('expansion', {}).get('contains', []))
                 allowed = {(c.get('system'), c.get('code')) for c in contained}
                 partial = not contained or truncated(exp)
                 systems = set(self.b.vs_systems(vs)) if vs and partial else set()
                 prims = [g for g in got if isinstance(g, str)]
-                if not any((c.get('system'), c['code']) in allowed or c.get('system') in systems for c in codings_in(got)) and not any(
-                        g in {c for _, c in allowed} for g in prims):
+                if not any((c.get('system'), c['code']) in allowed for c in codings_in(got)) and not any(
+                        g in {c for _, c in allowed} for g in prims) and not any(
+                        c.get('system') in systems and not self.claimed_elsewhere(slice_id, rel, vs, c) for c in codings_in(got)):
                     return False
                 continue
-            if not any(contains(g, want) for g in got):
+            if not any(contains(g, w) for g in got for w in wants):
                 return False
         return True
+
+    def disc_rel(self, slice_id, segs):
+        """The element id path below a slice for discriminator segments: extension('url') becomes the extension:slice with that url."""
+        out, cur = [], slice_id
+        for seg in segs:
+            m = re.fullmatch(r"(\w+)\('([^']*)'\)", seg)
+            if m:
+                hit = next((c for c in self.kids.get(f'{cur}.{m[1]}', []) if is_slice(c['id']) and m[2] in (
+                    (c.get('type', [{}])[0].get('profile') or [''])[0].split('|')[0], fixed_value(self.by_id.get(c['id'] + '.url')))), None)
+                seg = hit['id'].rpartition('.')[2] if hit else m[1]
+            elif seg.startswith('ofType(') and out:
+                t = seg[7:-1]
+                typed = f"{cur}[x]:{out[-1]}{t[:1].upper()}{t[1:]}"
+                if typed in self.by_id or cur + '[x]' in self.by_id:
+                    out[-1] = typed.rpartition('.')[2] if typed in self.by_id else out[-1] + '[x]'
+                    cur = typed if typed in self.by_id else cur + '[x]'
+                continue
+            out.append(seg)
+            cur = f'{cur}.{seg}'
+        return '.'.join(out)
+
+    def disc_wants(self, eid, segs):
+        """Values fixed at segs below eid: on the element, from a fixed or pattern ancestor, or any of the slices of a sliced element on the way."""
+        el = self.by_id.get(eid)
+        if el is None:
+            return []
+        vals = [fixed_value(el)] if fixed_value(el) is not None else []
+        for seg in segs if vals else ():
+            vals = [x for y in vals if isinstance(y, dict) for x in as_list(choice(y, seg))]
+        if vals or not segs:
+            return vals
+        nxt = self.by_id.get(f'{eid}.{segs[0]}') or self.by_id.get(f'{eid}.{segs[0]}[x]')
+        if nxt is None:
+            return []
+        return self.disc_wants(nxt['id'], segs[1:]) or [w for c in self.kids.get(nxt['id'], []) if is_slice(c['id']) and c.get('max') != '0'
+                                                        for w in self.disc_wants(c['id'], segs[1:])]
+
+    def claimed_elsewhere(self, slice_id, rel, vs, c):
+        """A coding that another slice's value set could also hold, when slices are told apart by value sets that cannot be listed."""
+        for s in self.kids.get(parent_id(slice_id), []):
+            if not is_slice(s['id']) or s['id'] == slice_id or s.get('max') == '0':
+                continue
+            el = s if not rel else self.by_id.get(f"{s['id']}.{rel}") or self.by_id.get(f"{s['id']}.{rel}[x]")
+            other = (((el or {}).get('binding') or {}).get('valueSet') or '').split('|')[0]
+            if not other or other == vs:
+                continue
+            exp = self.b.expansions.get(other) or self.b.package_expansion(other) or {}
+            contained = flatten_contains(exp.get('expansion', {}).get('contains', []))
+            if any((x.get('system'), x.get('code')) == (c.get('system'), c['code']) for x in contained) or (
+                    (not contained or truncated(exp)) and c.get('system') in self.b.vs_systems(other)):
+                return True
+        return False
 
     def target_element(self, ref_el, rel):
         """The element at rel in the first target profile of a reference element that fixes or binds it."""
@@ -1907,9 +1995,10 @@ class Profile:
         return None
 
     def slice_kinds(self, slice_id, d):
-        """Resource or data types and profiles a type/profile discriminator asks of a slice: (types, profiles, segments)."""
-        segs = [x for x in d['path'].replace('[x]', '').split('.') if x != '$this']
-        rel = '.'.join(x for x in segs if x != 'resolve()')
+        """Resource or data types and profiles a type/profile discriminator asks of a slice: (types, profiles, segments, unloaded),
+        unloaded being its profiles when none of them can be read."""
+        segs = disc_path(d['path'].replace('[x]', ''))
+        rel = self.disc_rel(slice_id, [x for x in segs if x != 'resolve()'])
         el = self.by_id.get(slice_id) if not rel else (self.by_id.get(f"{slice_id}.{rel}") or self.by_id.get(f"{slice_id}.{rel}[x]"))
         kinds = (el or {}).get('type', [])
         if 'resolve()' in segs:
@@ -1919,7 +2008,7 @@ class Profile:
             urls = [u.split('|')[0] for t in kinds for u in t.get('profile', [])]
             types = {t.get('code') for t in kinds}
         profiles = {u for u in urls if (self.b.sd_by_url(u) or {}).get('derivation') == 'constraint'}
-        return types, profiles, segs
+        return types, profiles, segs, set(urls) if urls and not any(map(self.b.sd_by_url, urls)) else set()
 
     def required_fixed(self, url):
         """(path, value) of every fixed or pattern element a profile requires, at any depth."""
@@ -1960,7 +2049,7 @@ class Profile:
 
     def type_matches(self, v, slice_id, d):
         """A type or profile discriminator: the resource or choice type, or the profile the value claims or whose required fixed parts it carries."""
-        types, profiles, segs = self.slice_kinds(slice_id, d)
+        types, profiles, segs, unloaded = self.slice_kinds(slice_id, d)
         parents, got = [v], [v]
         for key in segs:
             parents = got
@@ -1968,7 +2057,7 @@ class Profile:
                 got = [self.resolve_ref(g) for g in got]
                 got = [g for g in got if g]
             else:
-                got = [x for g in got if isinstance(g, dict) for x in as_list(choice(g, key))]
+                got = [x for g in got if isinstance(g, dict) for x in disc_step(g, key)]
         res = [g for g in got if isinstance(g, dict) and 'resourceType' in g]
         if not res and d['type'] == 'profile':
             return any(isinstance(g, dict) and any(self.conforms(g, u) for u in profiles) for g in got)
@@ -1976,6 +2065,8 @@ class Profile:
             return bool(segs) and any(
                 isinstance(p, dict) and segs[-1] + c[:1].upper() + c[1:] in p for p in parents for c in types if c)
         res = [g for g in res if g['resourceType'] in types]
+        if d['type'] == 'profile' and unloaded:
+            return any(unloaded & {u.split('|')[0] for u in as_list((g.get('meta') or {}).get('profile'))} for g in res)
         if d['type'] == 'type' or not profiles:
             return bool(res)
         for g in res:
@@ -2016,6 +2107,26 @@ def lang_display(c, res):
 def lang_text(r, key):
     """r[key], or its translation when the resource is written in another language than the views'."""
     return translation(r.get('_' + key)) or r.get(key)
+
+
+def listing(vals, most=4):
+    """Example values for the data table, saying when there are more than it lists."""
+    return ', '.join(vals) if len(vals) <= most + 1 else ', '.join(vals[:most]) + ', ...'
+
+
+def fields(r):
+    """How many different fields an example fills, leaving out narrative."""
+    def paths(v, at):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if not (isinstance(x, dict) and 'div' in x):
+                    yield from paths(x, f'{at}.{k}')
+        elif isinstance(v, list):
+            for x in v:
+                yield from paths(x, at)
+        else:
+            yield at
+    return len(set(paths(r, '')))
 
 
 def walk_leaves(n, f):
@@ -2107,6 +2218,19 @@ def additional_bindings(binding):
     return out
 
 
+def disc_path(path):
+    """A discriminator path's segments, keeping extension('url') and ofType(X) whole and dropping $this."""
+    return [x for x in re.findall(r"(?:[^.(]|\([^)]*\))+", path) if x != '$this']
+
+
+def disc_step(o, key):
+    """The values at one discriminator segment: a child, the extensions with a url, or the value itself for ofType()."""
+    m = re.fullmatch(r"(\w+)\('([^']*)'\)", key)
+    if m:
+        return [x for x in as_list(o.get(m[1])) if isinstance(x, dict) and x.get('url') == m[2]]
+    return [o] if key.startswith('ofType(') else as_list(choice(o, key))
+
+
 def choice(o, key):
     """o[key], or for a choice element (value -> valueQuantity) the typed key."""
     if key in o:
@@ -2165,7 +2289,7 @@ def fmt(v, codes=None):
         if re.match(r'^\d\d:\d\d:\d\d$', v):
             return v[:5]
         if v.startswith('<div'):
-            return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip()
+            return clip(re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip())
         return codes.get(v) or v
     if isinstance(v, list):
         return ', '.join(filter(None, (fmt(x, codes) for x in v)))
@@ -2234,6 +2358,9 @@ def fmt(v, codes=None):
         return ', '.join(filter(None, [fmt(v.get('name'), codes) or fmt(v.get('purpose'), codes), fmt(v.get('telecom'), codes)]))
     if 'concept' in v or 'reference' in v and isinstance(v.get('reference'), dict):
         return fmt(v.get('concept'), codes) or fmt(v.get('reference'), codes)
+    if isinstance(v.get('text'), str) and {k for k in v if k[:1] != '_'} - {'id', 'extension'} <= {'text', 'time', 'authorReference', 'authorString'} and len(v) > 1:
+        # an Annotation: the note first, then who wrote it and when
+        return ', '.join(filter(None, [lang_text(v, 'text'), fmt(choice(v, 'author'), codes), fmt(v.get('time'))]))
     if 'coding' in v or (isinstance(v.get('text'), str) and len(v) <= 2 and not any(k.startswith('asNeeded') for k in v)):
         if v.get('text'):
             return lang_text(v, 'text')
@@ -2290,8 +2417,11 @@ def fmt(v, codes=None):
                 for k in d if k.startswith(('dose', 'rate'))))) for d in v['doseAndRate']]
     parts = [f"{humanize(re.sub('Boolean$', '', k))}: {fmt(x)}" if isinstance(x, bool) else fmt(x, codes)
              for k, x in v.items() if k not in ('id', 'extension', 'modifierExtension', 'url', 'resourceType')]
-    out = ', '.join(filter(None, parts))
-    return out if len(out) <= 200 else out[:200].rsplit(' ', 1)[0] + ' ...'
+    return clip(', '.join(filter(None, parts)))
+
+
+def clip(text, most=200):
+    return text if len(text) <= most else text[:most].rsplit(' ', 1)[0] + ' ...'
 
 
 def walk(n, fn):
