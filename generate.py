@@ -11,6 +11,7 @@ from html import escape, unescape
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -242,14 +243,37 @@ CODE_SYSTEMS = {('Identifier', 'use'): 'http://hl7.org/fhir/identifier-use', ('C
                 ('Address', 'use'): 'http://hl7.org/fhir/address-use', ('Address', 'type'): 'http://hl7.org/fhir/address-type'}
 
 
+ACRONYMS = {'id': 'ID', 'url': 'URL', 'uri': 'URI', 'uuid': 'UUID', 'oid': 'OID', 'fhir': 'FHIR', 'html': 'HTML', 'xhtml': 'XHTML'}
+LATIN = '0-9A-Za-z\u00c0-\u024f'
+GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
+# words a slice name leaves out of the phrase it stands for, as in lieuDepart for 'Lieu de départ'
+LINKS = {'d', 'l', 'de', 'du', 'des', 'la', 'le', 'da', 'do', 'dos', 'das', 'di', 'del', 'van', 'der', 'den', 'von', 'zu', 'zur', 'zum'}
+
+
+def split_name(name):
+    """Words of an id such as VSCat, memberID, e-mail or ergaenzende_Angaben, in their original case."""
+    name = re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z]{2})(?=[A-Z][a-z]{2})|(?<=[A-Za-z][a-z]{3})(?=[0-9]+(?:$|[^0-9A-Z]))|(?<=[0-9])(?=[a-z]{3})', ' ', name.replace('[x]', ''))
+    name = re.sub(r'\b([A-Z]{2,})(?=[a-z]{4,}\b)', r'\1 ', name)
+    # a hyphen next to a single letter joins (E-mail, INS-C), any other one separates
+    return re.sub(r'(?<=[^\W_]{2})-(?=[^\W_]{2})|(?<=[^\W_])-(?=[0-9])|(?<=[0-9])-(?=[^\W_])|_', ' ', name).split()
+
+
 def humanize(name):
-    name = name.replace('[x]', '')
-    words = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', name).replace('-', ' ').split()
-    text = ' '.join(words).capitalize() if words else name
-    if words:
-        text = ' '.join(w if len(w) > 1 and w.isupper() and w.isalpha() else t for w, t in zip(words, text.split(' ')))
-    return ' '.join(w.upper() if (len(w) > 2 and w.isalpha() and not re.search('[aeiouyAEIOUY]', w)) or (w == 'id' and i) else w
-                    for i, w in enumerate(text.split(' ')))
+    words = split_name(name)
+    if not words:
+        return name
+    out = []
+    for i, w in enumerate(words):
+        if len(w) > 1 and w.isupper() or sum(ch.isupper() for ch in w) > 1:
+            pass
+        elif w.lower() in ACRONYMS:
+            w = ACRONYMS[w.lower()]
+        elif re.fullmatch('[A-Za-z]{1,3}[0-9]+', w) or len(w) > 2 and w.isalpha() and not re.search('[aeiouyAEIOUY]', w):
+            w = w.upper()
+        else:
+            w = w.capitalize() if i == 0 else w.lower()
+        out.append(w)
+    return ' '.join(out)
 
 
 TYPE_WORDS = {'dateTime': 'date and time', 'boolean': 'yes / no', 'CodeableConcept': 'coded', 'Coding': 'coded',
@@ -265,11 +289,106 @@ def type_slice_label(last, e):
     return None
 
 
-def acronyms(label, text):
-    """Take the casing of acronyms such as ABO or ICD-10 from the element's short text."""
-    key = lambda w: re.sub(r'[^0-9a-z]', '', w.lower())
-    found = {key(w): w for w in re.findall(r"[\w-]+", text or '') if sum(ch.isupper() for ch in w) >= 2}
-    return ' '.join(found.get(key(w), w) for w in label.split())
+def fold(w, umlauts=False):
+    """A word's letters and digits in lower case without accents, to match ids to text (ae for ä with umlauts)."""
+    w = w.lower().replace('ß', 'ss')
+    if umlauts:
+        w = w.replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue')
+    return re.sub('[^0-9a-z]', '', unicodedata.normalize('NFKD', w))
+
+
+def acronym_part(w):
+    return any(re.fullmatch('[A-Z][A-Z0-9]*', p) for p in w.split('-'))
+
+
+def acronyms(label, text, spelling=False):
+    """Take the casing of acronyms such as ABO or ICD-10 from the element's short text; with spelling, also its accents and German nouns."""
+    upper = lambda w: sum(ch.isupper() for ch in w)
+    found = {}
+    for t in re.findall(f'[{LATIN}]+(?:-[{LATIN}]+)*', text or ''):
+        for w in ([t] if acronym_part(t) else []) + t.split('-') if '-' in t else [t]:
+            for k in (fold(w), fold(w, True)):
+                if k not in found or upper(found[k]) < 2 and upper(w) > upper(found[k]):
+                    found[k] = w
+    words, out = label.split(), []
+    # German capitals only for a label all in the text's words, not an English one in a German guide
+    german = bool(GERMAN.search(text or '')) and all(fold(w) in found for w in words[1:] if w.isalpha())
+    while words:
+        n = next((n for n in (3, 2) if len(words) >= n and all(w.isalnum() for w in words[:n])
+                  and '-' in found.get(fold(''.join(words[:n])), '')), 1)
+        lead, seg, tail = re.fullmatch(r'(\W*)(.*?)(\W*)', ' '.join(words[:n])).groups()
+        t = found.get(fold(seg))
+        if not t or len(seg) > 1 and seg.isupper() and upper(t) < 2 or n == 1 and '-' in t and not acronym_part(t) or upper(t) < 2 and not spelling:
+            t = seg
+        elif upper(t) < 2:
+            t = t if german and t[:1].isupper() else t.lower()
+            t = t[:1].upper() + t[1:] if not out or seg[:1].isupper() else t
+        out.append(lead + t + tail)
+        words = words[n:]
+    return ' '.join(out)
+
+
+def spelled(words, text, abbrev=False, initials=False):
+    """The part of a text that spells out an id's words, e.g. 'Member ID' for memberid or 'Lieu de départ' for lieuDepart.
+    It can also take abbreviations (prac lic for practitioner license) or initials (VS for Vital Signs)."""
+    spans = [(m.start() + a, m.start() + b) for m in re.finditer(f'[{LATIN}]+', text or '')
+             for cuts in [[0] + [x.start() for x in re.finditer(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', m.group())] + [len(m.group())]]
+             for a, b in zip(cuts, cuts[1:])]
+    for umlauts in (False, True):
+        found = spelled_in([(a, b, fold(text[a:b], umlauts)) for a, b in spans], [fold(w) for w in words], text, abbrev, initials)
+        if found:
+            return found
+    return None
+
+
+def spelled_in(pieces, keys, text, abbrev, initials):
+    full, ends = ''.join(keys), sorted({sum(map(len, keys[:i])) for i in range(len(keys) + 1)})
+
+    def go(j, i, skips):
+        if i == len(full):
+            return j
+        if j == len(pieces):
+            return None
+        k = pieces[j][2]
+        # a word of the text may split a word of the id (memberid, Member ID) but not join two (carePlan, Careplan)
+        if k and full.startswith(k, i) and not any(i < b < i + len(k) for b in ends):
+            found = go(j + 1, i + len(k), skips)
+            if found:
+                return found
+        e = next((x for x in ends if x > i), i) if i in ends else i
+        if abbrev and 2 <= e - i <= 4 and full[i:e] not in ACRONYMS and len(k) >= e - i + 3 and k.startswith(full[i:e]):
+            found = go(j + 1, e, skips)
+            if found:
+                return found
+        if initials and len(keys) == 1 and 2 <= e - i <= 5 and j + e - i <= len(pieces) and all(
+                pieces[j + t][2][:1] == full[i + t] and pieces[j + t][2].isalpha() for t in range(e - i)):
+            found = go(j + e - i, e, skips)
+            if found:
+                return found
+        if i and skips < 2 and text[pieces[j][0]:pieces[j][1]] in LINKS:
+            return go(j + 1, i, skips + 1)
+        return None
+
+    for j in range(len(pieces)):
+        end = go(j, 0, 0) if full else None
+        if end and re.fullmatch(f"(?:[{LATIN} -]|'(?=s\\b)|(?<=\\b[dl])')+", text[pieces[j][0]:pieces[end - 1][1]]):
+            return text[pieces[j][0]:pieces[end - 1][1]]
+    return None
+
+
+def sentence(text, german=False):
+    """A phrase from a short text or title as a label: in sentence case unless German, with ids in it (valueBoolean, face-to-face) split."""
+    words = []
+    for t in text.split(' '):
+        for w in t.split('-') if '-' in t and not acronym_part(t) and not re.search('[0-9]', t) else [t]:
+            if re.fullmatch('[a-z]{3,}(?:[A-Z][a-z]+)+|[A-Z][a-z]{5,}(?:[A-Z][a-z]+)+', w) or fold(w) in ('datetime', 'codeableconcept'):
+                words += split_name(w)
+            else:
+                words.append(w)
+    if not german:
+        words = [w if i == 0 or not re.fullmatch('[A-Z][a-z]+', w) else w.lower() for i, w in enumerate(words)]
+    out = ' '.join(ACRONYMS.get(w.lower(), w) for w in words if w)
+    return out[:1].upper() + out[1:]
 
 
 def parent_id(eid):
@@ -597,7 +716,7 @@ class Build:
     def title_for(self, url):
         sd = self.sd_by_url(url)
         if sd:
-            return self.short(sd.get('title') or sd['name'])
+            return self.sd_title(sd)
         return url.split('|')[0].rstrip('/').split('/')[-1]
 
     def short(self, title):
@@ -614,6 +733,25 @@ class Build:
                 out |= {text_key(root.get('short')), text_key(root.get('definition'))} - {''}
             self.cache[key] = out
         return self.cache[key]
+
+    def id_prefixes(self):
+        """Leading words most of the guide's profile ids share, such as krcore or usdf, folded."""
+        if ('prefixes',) not in self.cache:
+            ids = [split_name(i) for i in self.sds]
+            count = {}
+            for words in ids:
+                for k in (1, 2):
+                    if len(words) > k:
+                        count[fold(''.join(words[:k]))] = count.get(fold(''.join(words[:k])), 0) + 1
+            self.cache[('prefixes',)] = {p for p, c in count.items() if p and c >= max(2, 0.4 * len(ids))}
+        return self.cache[('prefixes',)]
+
+    def sd_title(self, sd):
+        title = self.short(sd.get('title') or sd['name'])
+        # a profile with only a name, such as PhdDeviceAlert
+        if sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title):
+            return ' '.join(split_name(title))
+        return title
 
     def example_page(self, ref, within=None):
         """The guide page showing an example: its own, or that of the Bundle holding it (the one holding `within` first)."""
@@ -1495,14 +1633,32 @@ class Profile:
                 last = last.split(':')[0]
                 if last == 'value' or last == 'value[x]' and head.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension'):
                     owner_id = head
-                owner = self.labels.get(owner_id) or humanize(owner_id.rpartition('.')[2].split(':')[-1])
-                if x['id'] not in self.labels and owner.lower() == n['label'].lower():
-                    kind = KIND_WORDS.get(n['type'], 'detail')
-                    n['label'] = f"{owner} {'extension' if owner.lower().split()[-1] == kind else kind}"
-                elif x['id'] not in self.labels and owner.lower() not in n['label'].lower():
-                    n['label'] = f"{owner} {n['label'][0].lower()}{n['label'][1:]}"
+                owner = self.label(self.by_id[owner_id]) if owner_id in self.by_id else self.labels.get(owner_id) or humanize(owner_id.rpartition('.')[2].split(':')[-1])
+                if x['id'] not in self.labels:
+                    n['label'] = self.owned_label(owner, n, x)
                 out.append(n)
         return out
+
+    def owned_label(self, owner, n, x):
+        """An extension's label with its owner's in front, e.g. 'Birth date accuracy indicator', unless it already names it."""
+        label, owner = n['label'], re.sub(r' \([^()]*\)$', '', owner)
+        if owner.lower() == label.lower():
+            kind = KIND_WORDS.get(n['type'], 'detail')
+            return f"{owner} {'extension' if owner.lower().split()[-1] == kind else kind}"
+        ow, lw = owner.lower().split(), label.lower().split()
+        own = f"{x.get('short', '')} {x.get('definition', '')}"
+        # a German extension names what it holds in full, its owner being implied
+        said = {fold(w, True) for w in re.findall(r'\w+', own)}
+        german = GERMAN.search(own) and all(fold(w) in said or fold(w, True) in said for w in lw if len(w) > 3)
+        if owner.lower() in label.lower() or german:
+            return label
+        overlap = next((k for k in range(min(len(ow), len(lw)), 0, -1) if ow[-k:] == lw[:k]), 0)
+        if not overlap and any(len(w) > 3 and w in ow for w in lw):
+            return label
+        rest = ' '.join(label.split()[overlap:])
+        if not rest:
+            return label
+        return f"{owner} {rest[0].lower() + rest[1:] if rest[1:2].islower() else rest}"
 
     def ancestors(self, eid, stop):
         chain, cur = [], eid
@@ -1511,11 +1667,76 @@ class Profile:
             cur = parent_id(cur)
         return chain
 
-    def base(self, e, typ):
+    def label(self, e):
         eid = e['id']
         last = eid.rpartition('.')[2]
+        if self.labels.get(eid) or e.get('label'):
+            return self.labels.get(eid) or e['label']
+        typed = type_slice_label(last, e)
+        if typed or ':' not in last:
+            return acronyms(typed or humanize(last), e.get('short', ''))
+        return self.slice_label(e, last.split(':')[1])
+
+    def slice_label(self, e, name):
+        """A slice's label from its name, spelled the way its short text, extension or datatype profile title, or fixed code's display spells it."""
+        words = split_name(name)
+        if len(words) > 1 and fold(words[-1]) in ('extension', 'ext') and e['path'].endswith(('.extension', '.modifierExtension')):
+            words = words[:-1]
+        if len(words) > 1 and fold(words[0]) == 'ext':
+            words = words[1:]
+        # a prefix most of the guide's ids share is kept in capitals when short (US, NHS), else dropped (krcore, usdf)
+        for k in range(len(words) - 1, 0, -1):
+            head = fold(''.join(words[:k]))
+            if head in self.b.id_prefixes() and head != fold(self.sd.get('type', '')):
+                if len(head) <= 3:
+                    words = [w.upper() for w in words[:k]] + words[k:]
+                elif len(words) - k > 1:
+                    words = words[k:]
+                break
         short = e.get('short', '')
-        label = self.labels.get(eid) or e.get('label') or acronyms(type_slice_label(last, e) or humanize(last.split(':')[1] if ':' in last else last), short)
+        fallback = acronyms(humanize(' '.join(words)), short, spelling=True)
+        shown = [(c, c.get('display') or self.b.display(c.get('system'), c['code'])) for c in self.fixed_codings(e)]
+        for c, d in shown:
+            if d and fold(c['code']) == fold(name):
+                return sentence(re.sub(r' \([^()]*\)$', '', d) if c.get('system') == 'http://snomed.info/sct' else d, bool(GERMAN.search(d)))
+        own_name = fold(e['path'].rpartition('.')[2])
+        # a word that only abbreviates the element's own name, as Cat in category:VSCat, need not be in a code's display
+        trimmed = [ws for ws, w in ((words[:-1], words[-1]), (words[1:], words[0]))
+                   if len(words) > 1 and 3 <= len(fold(w)) < len(own_name) and own_name.startswith(fold(w))]
+        texts = [(short, words, False), ((self.ext_sd(e) or {}).get('title', ''), words, False)] + [(d, ws, True) for c, d in shown if d for ws in [words] + trimmed]
+        for abbrev, initials in ((False, False), (True, False), (False, True)):
+            for text, ws, display in texts:
+                # abbreviations are spelled out only by the element's own texts, an acronym only by a code's display (VS by Vital Signs)
+                caps = {fold(w): w for w in ws if len(w) > 1 and w.isupper()}
+                if abbrev and (display or caps) or initials and not display and fold(ws[0]) in caps:
+                    continue
+                found = spelled(ws, text, abbrev, initials)
+                if found:
+                    if ' ' not in found and '-' not in found and re.search('[a-z][A-Z]|[A-Z]{2}[a-z]', found):
+                        label = acronyms(humanize(found), text, spelling=True)
+                    else:
+                        label = sentence(found, bool(GERMAN.search(text)))
+                    label = re.sub(r'[^\W_]+', lambda m: caps.get(fold(m.group()), m.group()), label)
+                    if label.lower() == fallback.lower():
+                        upper = lambda w: sum(ch.isupper() for ch in w)
+                        label = ' '.join(a if upper(a) > 1 else max(a, b, key=upper) for a, b in zip(label.split(), fallback.split()))
+                    return label
+        return fallback
+
+    def fixed_codings(self, e):
+        """Codes a slice fixes, on itself, its codings or its code (a component or section slice)."""
+        out = []
+        for eid in (e['id'], e['id'] + '.code'):
+            fv = fixed_value(self.by_id.get(eid))
+            if isinstance(fv, dict):
+                out += [c for c in ([fv] if 'code' in fv else fv.get('coding', [])) if isinstance(c, dict) and isinstance(c.get('code'), str)]
+            out += self.child_fixed(eid)
+        return [c for i, c in enumerate(out) if (c.get('system'), c['code']) not in [(x.get('system'), x['code']) for x in out[:i]]]
+
+    def base(self, e, typ):
+        eid = e['id']
+        short = e.get('short', '')
+        label = self.label(e)
         n = {'label': label, 'type': typ, 'card': f"{e.get('min', 0)}..{e.get('max', '*')}",
              'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
@@ -3018,7 +3239,7 @@ def build_view(b, view, shared=None):
     if view.get('steps'):
         model['steps'] = view['steps']
     if view['kind'] == 'use-case':
-        model['uses'] = [[b.short(profiles[pid].sd.get('title', pid)), f'StructureDefinition-{pid}.html'] for pid in profiles]
+        model['uses'] = [[b.sd_title(profiles[pid].sd), f'StructureDefinition-{pid}.html'] for pid in profiles]
         refs = list(dict.fromkeys(r for r in [main.example_ref] + [p.example_ref for p in profiles.values()] if r))
         if len(refs) > 1:
             model['examples'] = [[r, b.example_page(r, main.example)] for r in refs]
@@ -3032,7 +3253,7 @@ def build_view(b, view, shared=None):
             shown[1].setdefault((id(main), k[1]), []).extend(shown[1].pop(k))
     rules = []
     for p in [main] + [p for p in profiles.values() if p is not main]:
-        head = '' if p is main else b.short(p.sd.get('title') or p.pid) + ': '
+        head = '' if p is main else b.sd_title(p.sd) + ': '
         for eid, text in p.rules():
             for sh in shown[1:]:
                 for n in hits(sh, p, eid):
@@ -3073,9 +3294,9 @@ def hits(shown, p, eid):
 
 def auto_view(b, sd):
     typ = sd.get('type') or sd['snapshot']['element'][0]['path'].split('.')[0]
-    return {'id': sd['id'], 'title': b.short(sd.get('title') or sd['name']), 'sub': typ, 'kind': 'profile',
+    return {'id': sd['id'], 'title': b.sd_title(sd), 'sub': typ, 'kind': 'profile',
             'icon': ''.join(c for c in typ if c.isupper())[:2] if sum(c.isupper() for c in typ) > 1 else typ[:2],
-            'profile': sd['id'], 'concept': b.short(sd.get('title') or sd['name'])}
+            'profile': sd['id'], 'concept': b.sd_title(sd)}
 
 
 def views_for(b, cfg, args):
