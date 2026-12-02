@@ -453,7 +453,7 @@ class Build:
     def instance(self, ref):
         r = self.find_instance(ref)
         if r is None:
-            print(f'warning: example {ref} not found', file=sys.stderr)
+            warn(f'example {ref} not found')
         return r
 
     def sd_by_url(self, url):
