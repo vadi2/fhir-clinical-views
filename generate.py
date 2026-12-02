@@ -1023,7 +1023,7 @@ class Profile:
             ex = [next((lang_text(v, k) for k in ('text', 'name', 'title', 'display') if isinstance(v.get(k), str)), None) or (fmt(v) if len(fmt(v)) <= 60 else None)
                   if isinstance(v, dict) else fmt(v) for v in vals]
             if any(ex):
-                n['ex'] = ', '.join(list(dict.fromkeys(filter(None, ex)))[:4])
+                n['ex'] = listing(list(dict.fromkeys(filter(None, ex))))
             return n
         types = self.types(e)
         sub = self.complex_extension(e) if types == ['Extension'] and not slices else None
@@ -1153,7 +1153,7 @@ class Profile:
                         eid.endswith('[x]') and self.example_type(eid) not in listed):
                     parts = self.example_values(eid)
             if parts:
-                n['ex'] = ', '.join(parts[:4])
+                n['ex'] = listing(parts)
             else:
                 n.pop('ex', None)
         if eid in self.collapsed:
@@ -1338,12 +1338,12 @@ class Profile:
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
         exs = self.example_values(eid, codes, systems)
         if exs:
-            n['ex'] = ', '.join(exs)
+            n['ex'] = listing(exs)
         if len(exs) > 1:
-            n['exs'] = exs
+            n['exs'] = exs[:MAX_VALUES]
         if exs and '.' in eid.partition('.')[2]:
-            fx = self.example_values(eid, codes, systems, first=True)
-            if fx != exs:
+            fx = self.example_values(eid, codes, systems, first=True)[:MAX_VALUES]
+            if fx != exs[:MAX_VALUES]:
                 n['fx'] = fx
         suggested = self.child_fixed(eid, optional=True) if typ == 'coded' and code == 'CodeableConcept' and binding.get('valueSet') else []
         if suggested and not self.child_fixed(eid):
@@ -1648,7 +1648,7 @@ class Profile:
 
     # ---------- example values ----------
     def example_value(self, eid, codes=None, systems=()):
-        return ', '.join(self.example_values(eid, codes, systems)) or None
+        return listing(self.example_values(eid, codes, systems)) or None
 
     def example_values(self, eid, codes=None, systems=(), first=False):
         if not self.example:
@@ -1706,7 +1706,7 @@ class Profile:
                 s = re.sub(r'(?<![\w/.:#-])(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?(?![\w/.-])', lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
             if s and s not in out:
                 out.append(s)
-        return out[:4]
+        return out
 
     def prune_fx(self, n, shown=frozenset()):
         """Keep a leaf's first-repetition form values only when each repeating parent shows as a group above it."""
@@ -2000,6 +2000,11 @@ def lang_display(c, res):
 def lang_text(r, key):
     """r[key], or its translation when the resource is written in another language than the views'."""
     return translation(r.get('_' + key)) or r.get(key)
+
+
+def listing(vals, most=4):
+    """Example values for the data table, saying when there are more than it lists."""
+    return ', '.join(vals) if len(vals) <= most + 1 else ', '.join(vals[:most]) + ', ...'
 
 
 def walk_leaves(n, f):
