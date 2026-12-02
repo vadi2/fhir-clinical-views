@@ -68,6 +68,16 @@ def load(path):
     return r
 
 
+WARNED = set()
+
+
+def warn(msg):
+    """Print a warning once, though Build runs again for each language."""
+    if msg not in WARNED:
+        WARNED.add(msg)
+        print(f'warning: {msg}', file=sys.stderr)
+
+
 def same_lang(a, b):
     return (a or 'en').split('-')[0].lower() == (b or 'en').split('-')[0].lower()
 
@@ -344,6 +354,7 @@ class Build:
         self.sds, self.by_url, self.cache, self._pkg, self._examples, self._canon = {}, {}, {}, None, None, None
         self._internals = {}
         self._dep_pkgs, self._dep_examples = [], None
+        self._ref_of, self._claimed = {}, {}
         self.copies = {}  # id of a working copy of an example -> the example, for Bundle lookups
         self._describing = set()
         igs = [load(f) for f in sorted(self.out.glob('ImplementationGuide-*.json'))]
@@ -351,15 +362,18 @@ class Build:
         # a package folder can hold other guides' IGs as examples: take the one the package is
         name = self.pkg.get('name') or ''
         base = re.sub(r'\.r\d+b?$', '', name)
-        own = [g for g in igs if g.get('packageId') == name] or [g for g in igs if base and str(g.get('packageId', '')).startswith(base)]
-        self.ig = (own or [g for g in igs if not self.pkg or len(igs) == 1 and 'packageId' not in g] or [{}])[0]
+        canon = str(self.pkg.get('canonical') or '').rstrip('/')
+        own = ([g for g in igs if g.get('packageId') == name] or [g for g in igs if base and str(g.get('packageId', '')).startswith(base)]
+               or [g for g in igs if canon and str(g.get('url', '')).startswith(canon + '/')])
+        # one IG published under another package name is still the guide's own, unless its canonical says otherwise
+        self.ig = (own or [g for g in igs if not self.pkg or len(igs) == 1 and ('packageId' not in g or not canon)] or [{}])[0]
         for f in self.out.glob('StructureDefinition-*.json'):
             sd = load(f)
             if sd.get('resourceType') != 'StructureDefinition':
                 continue
             normalize(sd)
             if any('id' not in e for e in sd.get('snapshot', {}).get('element', [])):
-                print(f"warning: skipped {f.name}: its elements have no ids (FHIR DSTU2 or older)", file=sys.stderr)
+                warn(f"skipped {f.name}: its elements have no ids (FHIR DSTU2 or older)")
                 continue
             self.sds[sd['id']] = sd
             self.by_url[sd['url']] = sd
@@ -387,7 +401,7 @@ class Build:
                 if vs['url'] not in self.expansions or here:
                     self.expansions[vs['url']] = vs
         else:
-            print(f'warning: {exp} missing, coded values will list codes only for value sets that are plain lists from HL7 packages', file=sys.stderr)
+            warn(f'{exp} missing, coded values will list codes only for value sets that are plain lists from HL7 packages')
 
     def sd(self, pid):
         if pid not in self.sds:
@@ -428,14 +442,18 @@ class Build:
         self.example_for('')
         while id(r) in self.copies:
             r = self.copies[id(r)]
-        homes = self._bundle_of.get(f"{r.get('resourceType')}/{r.get('id')}", []) if isinstance(r, dict) else []
+        homes = self._bundle_of.get(self.ref_of(r), []) if isinstance(r, dict) else []
         return (next((full for x, full in homes if x is r), None) or next((full for x, full in homes if x == r), None)
                 or next((full for _, full in homes), NO_BUNDLE))
+
+    def ref_of(self, x):
+        """Type/id of an example instance; a Bundle entry without an id goes by the last part of its fullUrl."""
+        return self._ref_of.get(id(x)) or f"{x.get('resourceType')}/{x.get('id')}"
 
     def instance(self, ref):
         r = self.find_instance(ref)
         if r is None:
-            print(f'warning: example {ref} not found', file=sys.stderr)
+            warn(f'example {ref} not found')
         return r
 
     def sd_by_url(self, url):
@@ -498,23 +516,33 @@ class Build:
         own = (self.out / f'{name}.json').exists()
         if within is not None and not (own and f"{within.get('resourceType')}/{within.get('id')}" == ref):
             home = self.bundle_for(within)
-            if any(isinstance(x, dict) and f"{x.get('resourceType')}/{x.get('id')}" == ref for x in home.values()):
+            if any(isinstance(x, dict) and self.ref_of(x) == ref for x in home.values()):
                 return self._full_page.get(id(home))
         return name if own else self._bundle_page.get(ref)
 
     def example_for(self, url):
-        """The largest example instance that claims the profile in meta.profile, as the one most likely to fill every field."""
+        """The largest example instance that claims the profile in meta.profile, or that the IG lists as its example,
+        as the one most likely to fill every field."""
         if self._examples is None:
             self._examples, self._claims, self._bundled, self._bundle_of, self._bundle_page, self._full_page = {}, {}, {}, {}, {}, {}
-            best = {}
+            best, declared, bundled = {}, {}, []
+            for res in self.ig.get('definition', {}).get('resource', []) + [x for pk in self.ig.get('package', []) for x in pk.get('resource', [])]:
+                ref = (res.get('reference') or {}).get('reference') if isinstance(res, dict) else None
+                for prof in as_list(res.get('exampleCanonical') or (res.get('profile') if res.get('isExample') else None)) if ref else []:
+                    declared.setdefault(ref, []).append(prof)
+                example_for = ((res.get('exampleFor') or {}).get('reference') or '').partition('/')[2] if ref else ''
+                if example_for in self.sds:
+                    declared.setdefault(ref, []).append(self.sds[example_for]['url'])
 
-            def claim(found):
-                for x, size in found:
-                    for prof in x.get('meta', {}).get('profile', []):
-                        prof = prof.split('|')[0]
-                        self._claims.setdefault(prof, []).append((size, f"{x['resourceType']}/{x['id']}"))
+            def claim(found, entry):
+                for x, size, ref in found:
+                    # the IG may list a Bundle as an example of a profile on one of its entries
+                    listed = [p for p in declared.get(ref, []) if (self.by_url.get(p) or {}).get('type', x.get('resourceType')) == x.get('resourceType')]
+                    for prof in dict.fromkeys(p.split('|')[0] for p in x.get('meta', {}).get('profile', []) + listed if isinstance(p, str)):
+                        self._claims.setdefault(prof, []).append((size, ref))
                         if size > self._examples.get(prof, (0, None))[0]:
-                            self._examples[prof] = (size, f"{x['resourceType']}/{x['id']}")
+                            self._examples[prof] = (size, ref)
+                            self._claimed[prof] = x if entry else None
             for f in sorted(self.out.glob('*-*.json')):
                 if f.name.split('-')[0] in CONFORMANCE:
                     continue
@@ -527,29 +555,40 @@ class Build:
                 for c in all_codings(r):
                     if c.get('display'):
                         self.seen.setdefault((c['system'], c['code']), c['display'])
-                found = [(r, f.stat().st_size)]
+                found = [(r, f.stat().st_size, f"{r.get('resourceType')}/{r['id']}")]
                 entries = [e for e in r.get('entry', []) if r.get('resourceType') == 'Bundle' and isinstance(e, dict)
-                           and isinstance(e.get('resource'), dict) and 'id' in e['resource']]
+                           and isinstance(e.get('resource'), dict) and ('id' in e['resource'] or isinstance(e.get('fullUrl'), str))]
                 full = {e['fullUrl']: e['resource'] for e in entries if isinstance(e.get('fullUrl'), str)}
                 for e in entries:
                     x = e['resource']
-                    ref = f"{x.get('resourceType')}/{x['id']}"
+                    if 'id' not in x:
+                        self._ref_of[id(x)] = f"{x.get('resourceType')}/{re.split('[/:]', e['fullUrl'])[-1]}"
+                    ref = self.ref_of(x)
                     self._bundle_of.setdefault(ref, []).append((x, full))
                     # one copy per Type/id across Bundles: one that claims a profile, then the largest
                     key = (bool(x.get('meta', {}).get('profile')), len(json.dumps(x, indent=2)))
-                    if not (self.out / f"{ref.replace('/', '-')}.json").exists() and key > best.get(ref, (False, 0)):
-                        self._bundled[ref] = x
-                        self._bundle_page[ref] = f.stem
-                        best[ref] = key
+                    if not (self.out / f"{ref.replace('/', '-')}.json").exists():
+                        if key > best.get(ref, (False, 0)):
+                            self._bundled[ref] = x
+                            self._bundle_page[ref] = f.stem
+                            best[ref] = key
+                        # each copy claims its own profiles, so Bundles reusing an id each keep their example
+                        found.append((x, key[1], ref))
                     self._full_page[id(full)] = f.stem
-                claim(found)
-            claim([(self._bundled[ref], size) for ref, (_, size) in best.items()])
+                claim(found[:1], False)
+                bundled.extend(found[1:])
+            claim(bundled, True)
         return self._examples.get(url, (0, None))[1]
+
+    def claimed(self, url):
+        """The very Bundle entry picked as the profile's example, when Bundles hold other copies of its Type/id."""
+        self.example_for(url)
+        return self._claimed.get(url)
 
     def instances_of(self, url):
         """Refs of every instance claiming the profile, largest first."""
         self.example_for(url)
-        return [ref for _, ref in sorted(self._claims.get(url, []), key=lambda x: -x[0])]
+        return list(dict.fromkeys(ref for _, ref in sorted(self._claims.get(url, []), key=lambda x: -x[0])))
 
     def describe(self, ref, within=None):
         """A short human summary of a referenced resource; "#id" refers to a resource contained in `within`."""
@@ -567,7 +606,7 @@ class Build:
             return self.cache[key]
         self.cache[key] = ref
         r = self.find_instance(ref, within) if '/' in ref or ref.startswith('urn:') else None
-        text = (self.summarize(r) if r else None) or (f"{r.get('resourceType')}/{r.get('id')}" if r and ref.startswith('urn:') else ref)
+        text = (self.summarize(r) if r else None) or (self.ref_of(r) if r and ref.startswith('urn:') else ref)
         self.cache[key] = text
         return text
 
@@ -640,30 +679,52 @@ class Build:
                 if r.get('url'):
                     self._pkg.setdefault(r['url'], f)
             self._own = dict(self._pkg)
-            deps = [f'hl7.fhir.{core}.core#{fv}']
+            # the IG's dependsOn, then package.json's (a package may have no IG resource, or a stale one), then theirs in turn
+            direct = {}
             for d in self.ig.get('dependsOn', []):
-                pid, ver = d.get('packageId'), d.get('version') or ''
-                if pid and ver and not ver.endswith('.x'):
-                    deps.append(f'{pid}#{ver}')
-                elif pid:
-                    cached = sorted((x.name for pd in self.package_dirs for x in pd.glob(f'{pid}#{ver[:-1]}*') if (x / 'package').is_dir()),
-                                    key=lambda n: semver_key(n.split('#', 1)[1]))
-                    deps.append(cached[-1] if cached else f'{pid}#{ver}' if ver else f'{pid} (any version)')
-            for dep in deps:
-                pkg = next((d / dep / 'package' for d in self.package_dirs if (d / dep / 'package').is_dir()), None)
-                if not pkg and dep == deps[0]:
-                    # the exact core release may not be published (STU3 profiles say 3.0.1, the package is 3.0.2)
-                    near = sorted((x for d in self.package_dirs for x in d.glob(f'hl7.fhir.{core}.core#{fv[:3]}.*') if (x / 'package').is_dir()),
-                                  key=lambda x: semver_key(x.name.split('#')[1]))
-                    pkg = near[-1] / 'package' if near else None
-                if not pkg:
-                    print(f"warning: package {dep} not found in {', '.join(map(str, self.package_dirs))}; "
-                          'its value sets show by name only (add --packages)', file=sys.stderr)
+                if d.get('packageId'):
+                    direct.setdefault(d['packageId'], []).append(d.get('version') or '')
+            for pid, ver in (self.pkg.get('dependencies') or {}).items():
+                direct.setdefault(pid, []).append(ver or '')
+            dep_ids, own = set(), self.pkg.get('name')
+            core_pkg = self.find_package(f'hl7.fhir.{core}.core', [fv], near=False)
+            if not core_pkg:
+                # the exact core release may not be published (STU3 profiles say 3.0.1, the package is 3.0.2)
+                near = sorted((x for d in self.package_dirs for x in d.glob(f'hl7.fhir.{core}.core#{fv[:3]}.*') if (x / 'package').is_dir()),
+                              key=lambda x: semver_key(x.name.split('#')[1]))
+                core_pkg = near[-1] / 'package' if near else None
+            if core_pkg:
+                self._core_pkg = core_pkg
+            else:
+                warn(f"package hl7.fhir.{core}.core#{fv} not found in {', '.join(map(str, self.package_dirs))}; "
+                     'its value sets show by name only (add --packages)')
+            queue = [(pid, vers, True) for pid, vers in direct.items() if pid != own]
+            seen, found, missing = {(pid, vers[0]) for pid, vers, _ in queue}, [core_pkg] if core_pkg else [], []
+            while queue:
+                pid, vers, top = queue.pop(0)
+                if re.fullmatch(r'hl7\.fhir\.r\d+b?\.(core|examples)', pid):
                     continue
-                if dep != deps[0]:
-                    self._dep_pkgs.append(pkg)
-                else:
-                    self._core_pkg = pkg
+                pkg = self.find_package(pid, vers, near=pid not in dep_ids)
+                if not pkg and top:
+                    warn(f"package {pid}#{vers[0] or 'any version'} not found in {', '.join(map(str, self.package_dirs))}; "
+                         'its value sets show by name only (add --packages)')
+                elif not pkg and pid not in dep_ids:
+                    missing.append(f'{pid}#{vers[0]}')
+                if not pkg or pkg in found:
+                    continue
+                meta = load(pkg / 'package.json') if (pkg / 'package.json').exists() else {}
+                if not top and not any(str(v)[:3] == fv[:3] for v in as_list(meta.get('fhirVersions') or fv)):
+                    continue
+                found.append(pkg)
+                self._dep_pkgs.append(pkg)
+                dep_ids.add(pid)
+                for sub, ver in (meta.get('dependencies') or {}).items():
+                    if sub != own and (sub, ver) not in seen:
+                        seen.add((sub, ver))
+                        queue.append((sub, [ver], False))
+            if missing:
+                warn(f"{len(missing)} indirect dependencies not found, their value sets show by name only: {', '.join(missing)}")
+            for pkg in found:
                 idx = pkg / '.index.json'
                 if idx.exists():
                     files = [(e.get('resourceType'), e.get('url'), e.get('filename'), e.get('version')) for e in load(idx).get('files', [])]
@@ -683,6 +744,27 @@ class Build:
                         if ver:
                             self._pkg.setdefault(f'{url}|{ver}', pkg / name)
         return self._pkg
+
+    def find_package(self, pid, versions, near=True):
+        """The folder of package pid at the first of `versions` that is cached; else at the newest version matching a .x
+        wildcard, or with `near` at the cached version nearest the first one asked for."""
+        for ver in versions:
+            pkg = next((d / f'{pid}#{ver}' / 'package' for d in self.package_dirs if ver and (d / f'{pid}#{ver}' / 'package').is_dir()), None)
+            if pkg:
+                return pkg
+        cached = sorted({x.name.split('#', 1)[1]: x / 'package' for d in self.package_dirs for x in d.glob(f'{pid}#*')
+                         if (x / 'package').is_dir()}.items(), key=lambda v: semver_key(v[0]))
+        ver = versions[0] if versions else ''
+        wild = [pkg for v, pkg in cached if ver.endswith('.x') and v.startswith(ver[:-1])]
+        if wild or not cached:
+            return wild[-1] if wild else None
+        if not re.match(r'\d', ver):
+            return cached[-1][1]
+        if not near:
+            return None
+        v, pkg = next(((v, pkg) for v, pkg in cached if semver_key(v) >= semver_key(ver)), cached[-1])
+        warn(f'package {pid}#{ver} not found, using {pid}#{v} instead')
+        return pkg
 
     def display(self, system, code):
         """Display of a code from a local or package code system, if one is available."""
@@ -903,7 +985,7 @@ class Profile:
             if all(self.by_id.get(a, {}).get('max') != '0' for a in chain):
                 self.ms_under.update(chain[1:])
         ex = cfg.get('example') or build.example_for(sd['url'])
-        self.example = build.instance(ex) if ex else None
+        self.example = (not cfg.get('example') and build.claimed(sd['url'])) or (build.instance(ex) if ex else None)
         self.example_ref = ex if self.example else None
 
     # ---------- selection ----------
@@ -2284,7 +2366,7 @@ def build_view(b, view, shared=None):
                 p.example_ref = main.example_ref if p.example else None
             else:
                 p.example = b.find_instance(ref, main.example) if ref else None
-                p.example_ref = p.example and f"{p.example['resourceType']}/{p.example['id']}"
+                p.example_ref = p.example and b.ref_of(p.example)
         nodes = []
         for i in s.get('include', []):
             n = p.node(i)
@@ -2361,7 +2443,7 @@ def build_view(b, view, shared=None):
         'igPage': view.get('igPage') or f"StructureDefinition-{sd['id']}.html",
         'base': b.base_of(sd),
         'example': main.example_ref,
-        'examplePage': b.example_page(main.example_ref),
+        'examplePage': b.example_page(main.example_ref, main.example),
         'root': {'label': view.get('rootLabel', view['title']), 'type': 'group', 'card': '1..1', 'children': sections},
     })
     if view['kind'] != 'use-case':
@@ -2439,10 +2521,17 @@ def views_for(b, cfg, args):
     views = [dict(v, featured=True, kind=v.get('kind', 'profile')) for v in cfg.get('views', [])]
     if not args.no_auto and cfg.get('autoProfiles', True):
         curated = {v['id'] for v in views} | {v['profile'] for v in views if v.get('kind') != 'use-case'}
+        bare = []
         for sd in sorted(b.sds.values(), key=lambda x: (x.get('type', ''), x.get('title') or x.get('name', ''))):
             if (sd.get('derivation') == 'constraint' and sd.get('kind') == 'resource' and not sd.get('abstract')
-                    and sd['id'] not in curated and 'snapshot' in sd):
-                views.append(auto_view(b, sd))
+                    and sd['id'] not in curated):
+                if 'snapshot' in sd:
+                    views.append(auto_view(b, sd))
+                else:
+                    bare.append(sd['id'])
+        bare = [x for x in bare if not args.only or x in args.only.split(',')]
+        if bare:
+            warn(f"{len(bare)} resource profiles have no snapshot and get no view (build the guide to make one): {', '.join(sorted(bare))}")
     if args.only:
         keep = set(args.only.split(','))
         views = [v for v in views if v['id'] in keep or v['profile'] in keep]
@@ -2453,7 +2542,9 @@ def views_for(b, cfg, args):
     models = [build_view(b, v, cfg.get('profiles')) for v in views]
 
     pkg = b.pkg
-    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or pkg.get('name', 'this guide')
+    # a package without a title: the last part of its id that is not a FHIR version, as words
+    name = next((x for x in reversed(str(pkg.get('name') or '').split('.')) if not re.fullmatch(r'r\d+b?|stu\d|fhir', x)), '')
+    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or (humanize(name) if name else 'this guide')
     meta = {
         'title': cfg.get('title') or (f'{guide} clinical views' if same_lang(LANG, 'en') else ''),
         'intro': cfg.get('intro', ''),
