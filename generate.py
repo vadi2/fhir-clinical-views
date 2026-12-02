@@ -251,6 +251,11 @@ def fixed_value(e):
 def normalize(sd):
     """Bring STU3 shapes (string profile/targetProfile, valueSetReference) to the R4+ form."""
     for e in sd.get('snapshot', {}).get('element', []) + sd.get('differential', {}).get('element', []):
+        if any('code' not in t for t in e.get('type', [])):
+            # a primitive's value element can have a type with only an extended _code (STU3)
+            e['type'] = [t for t in e['type'] if 'code' in t]
+            if not e['type']:
+                del e['type']
         for t in e.get('type', []):
             for k in ('profile', 'targetProfile'):
                 if isinstance(t.get(k), str):
@@ -967,7 +972,7 @@ class Profile:
         """The element's datatypes, less those a choice bars with a max-0 type slice."""
         barred = {(k.get('type') or [{}])[0].get('code') for k in self.kids.get(e.get('id'), [])
                   if is_slice(k['id']) and k.get('max') == '0'} if str(e.get('id', '')).endswith('[x]') else set()
-        return [t for t in dict.fromkeys(t['code'] for t in e.get('type', [])) if t not in barred]
+        return [t for t in dict.fromkeys(t['code'] for t in e.get('type', []) if 'code' in t) if t not in barred]
 
     def prohibited(self, e):
         return e.get('max') == '0' or bool(e.get('type')) and not self.types(e)
