@@ -1268,9 +1268,9 @@ class Profile:
                     and not any(is_slice(a) and a.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension')
                                 for a in self.ancestors(x['id'], eid)[1:])):
                 n = self.node(x['id'])
-                # optional when anything from it up to where it is drawn is: inside eid's group, or beside eid
-                if n.get('card') and self.effective_card(x['id'], stop=eid if inside else parent_id(eid)).startswith('0..'):
-                    n['card'] = '0..' + n['card'].split('..')[1]
+                # optional when anything from it up to where it is drawn is, and repeating when any of that repeats: inside eid's group, or beside eid
+                if n.get('card'):
+                    n['card'] = self.effective_card(x['id'], stop=eid if inside else parent_id(eid))
                 owner_id = parent_id(parent_id(x['id']))
                 # an extension on a datatype's value part, or on another extension's value, belongs to that datatype or extension
                 head, _, last = owner_id.rpartition('.')
