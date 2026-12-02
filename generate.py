@@ -1282,7 +1282,7 @@ class Profile:
             if len(types) > 10 and not coded:
                 coded = ['string']
             code = next(iter(coded), None) or next((t for t in types if TYPE_MAP.get(t, 'text') not in ('text', 'coded')), types[0])
-        typ = 'link' if held_resource else TYPE_MAP.get(code, 'text')
+        typ = 'link' if held_resource or code == 'canonical' and targets else TYPE_MAP.get(code, 'text')
         if code == 'CodeableReference':
             typ = 'coded' if binding.get('valueSet') else 'link'
         conditional = not binding.get('valueSet') and any(a.get('valueSet') for a in additional_bindings(binding))
