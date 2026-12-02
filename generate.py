@@ -505,7 +505,7 @@ class Build:
         return name if own else self._bundle_page.get(ref)
 
     def example_for(self, url):
-        """The largest example instance that claims the profile in meta.profile, as the one most likely to fill every field."""
+        """The example instance with the most data that claims the profile in meta.profile, as the one most likely to fill every field."""
         if self._examples is None:
             self._examples, self._claims, self._bundled, self._bundle_of, self._bundle_page, self._full_page = {}, {}, {}, {}, {}, {}
             best = {}
@@ -529,7 +529,7 @@ class Build:
                 for c in all_codings(r):
                     if c.get('display'):
                         self.seen.setdefault((c['system'], c['code']), c['display'])
-                found = [(r, f.stat().st_size)]
+                found = [(r, richness(r))]
                 entries = [e for e in r.get('entry', []) if r.get('resourceType') == 'Bundle' and isinstance(e, dict)
                            and isinstance(e.get('resource'), dict) and 'id' in e['resource']]
                 full = {e['fullUrl']: e['resource'] for e in entries if isinstance(e.get('fullUrl'), str)}
@@ -538,7 +538,7 @@ class Build:
                     ref = f"{x.get('resourceType')}/{x['id']}"
                     self._bundle_of.setdefault(ref, []).append((x, full))
                     # one copy per Type/id across Bundles: one that claims a profile, then the largest
-                    key = (bool(x.get('meta', {}).get('profile')), len(json.dumps(x, indent=2)))
+                    key = (bool(x.get('meta', {}).get('profile')), richness(x))
                     if not (self.out / f"{ref.replace('/', '-')}.json").exists() and key > best.get(ref, (False, 0)):
                         self._bundled[ref] = x
                         self._bundle_page[ref] = f.stem
@@ -549,7 +549,7 @@ class Build:
         return self._examples.get(url, (0, None))[1]
 
     def instances_of(self, url):
-        """Refs of every instance claiming the profile, largest first."""
+        """Refs of every instance claiming the profile, the one with the most data first."""
         self.example_for(url)
         return [ref for _, ref in sorted(self._claims.get(url, []), key=lambda x: -x[0])]
 
@@ -2029,6 +2029,21 @@ def lang_text(r, key):
 def listing(vals, most=4):
     """Example values for the data table, saying when there are more than it lists."""
     return ', '.join(vals) if len(vals) <= most + 1 else ', '.join(vals[:most]) + ', ...'
+
+
+def richness(r):
+    """How many different fields an example fills, leaving out narrative; of two that fill as many, the larger."""
+    def paths(v, at):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if not (isinstance(x, dict) and 'div' in x):
+                    yield from paths(x, f'{at}.{k}')
+        elif isinstance(v, list):
+            for x in v:
+                yield from paths(x, at)
+        else:
+            yield at
+    return len(set(paths(r, ''))) + len(json.dumps(r)) / 1e9
 
 
 def walk_leaves(n, f):
