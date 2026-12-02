@@ -367,7 +367,7 @@ class Build:
         for f in self.out.glob('ValueSet-*.json'):
             vs = load(f)
             self.local_vs[vs.get('url')] = vs['id']
-        self._local_cs = None
+        self._local_cs, self._vs_concepts = None, None
         self.expansions, self.known, self.known_rank, self.seen = {}, {}, {}, {}
         known_rank = self.known_rank
         exp = self.out / 'expansions.json'
@@ -726,7 +726,23 @@ class Build:
             self.example_for('')
         if self.known_rank.get((system, code), 3) <= 1 and not self.has_lang(system, code):
             return self.known[(system, code)]
-        return self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code))
+        return self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
+
+    def vs_display(self, system, code):
+        """Display a value set of the guide or its dependencies gives a code it lists, for code systems no package holds."""
+        if self._vs_concepts is None:
+            self._vs_concepts = {}
+            self.packages()
+            for f in sorted(self.out.glob('ValueSet-*.json')) + [f for pkg in self._dep_pkgs for f in sorted(pkg.glob('ValueSet-*.json'))]:
+                try:
+                    vs = load(f)
+                except (ValueError, UnicodeDecodeError):
+                    continue
+                for inc in vs.get('compose', {}).get('include', []):
+                    for c in inc.get('concept', []):
+                        if 'code' in c and lang_display(c, vs):
+                            self._vs_concepts.setdefault((inc.get('system'), c['code']), lang_display(c, vs))
+        return self._vs_concepts.get((system, code)) if system != 'http://unitsofmeasure.org' else None
 
     def has_lang(self, system, code):
         """Whether a code system in another language gives this code an explicit designation in the views' language."""
