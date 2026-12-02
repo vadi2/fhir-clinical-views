@@ -20,13 +20,16 @@ Shows the profiles of a FHIR Implementation Guide in a way clinicians can read: 
 
 ## Usage
 
-Build the guide, then run this from its folder:
+To add a Clinical View tab to each profile's page:
 
-```bash
-generate.py --output-dir output --ig input/images/clinical-views
-```
+1. Build the guide, so its `output/` folder is up to date.
+2. From the guide's folder, run:
 
-This adds a Clinical View tab to each profile's page. It writes the views to `input/images/clinical-views`, an include per profile to `input/includes`, and adds that include to each profile's intro. Commit these files and rebuild the guide.
+   ```bash
+   python3 path/to/generate.py --output-dir output --ig input/images/clinical-views
+   ```
+
+3. Commit what it wrote and rebuild the guide. It writes the views to `input/images/clinical-views`, an include per profile to `input/includes`, and adds that include to each profile's intro.
 
 Rerun it when the profiles change, for example in CI after each build. [WEST-A's `clinical-views` job](https://github.com/vadi2/west-a-triage-ig/blob/main/.github/workflows/build.yml) does this and commits the views when they changed.
 
