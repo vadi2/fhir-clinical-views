@@ -2495,10 +2495,17 @@ def views_for(b, cfg, args):
     views = [dict(v, featured=True, kind=v.get('kind', 'profile')) for v in cfg.get('views', [])]
     if not args.no_auto and cfg.get('autoProfiles', True):
         curated = {v['id'] for v in views} | {v['profile'] for v in views if v.get('kind') != 'use-case'}
+        bare = []
         for sd in sorted(b.sds.values(), key=lambda x: (x.get('type', ''), x.get('title') or x.get('name', ''))):
             if (sd.get('derivation') == 'constraint' and sd.get('kind') == 'resource' and not sd.get('abstract')
-                    and sd['id'] not in curated and 'snapshot' in sd):
-                views.append(auto_view(b, sd))
+                    and sd['id'] not in curated):
+                if 'snapshot' in sd:
+                    views.append(auto_view(b, sd))
+                else:
+                    bare.append(sd['id'])
+        bare = [x for x in bare if not args.only or x in args.only.split(',')]
+        if bare:
+            warn(f"{len(bare)} resource profiles have no snapshot and get no view (build the guide to make one): {', '.join(sorted(bare))}")
     if args.only:
         keep = set(args.only.split(','))
         views = [v for v in views if v['id'] in keep or v['profile'] in keep]
