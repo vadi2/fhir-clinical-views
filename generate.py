@@ -1149,7 +1149,8 @@ class Profile:
                         parts.append(first)
                         seen.update(first.split(', '))
                 listed = {t['code'] for s in slices for t in s.get('type', [])}
-                if not parts and slices and not (eid.endswith('[x]') and self.example_type(eid) not in listed):
+                if not parts and (slices or any(is_slice(c.get('path', '')) for c in n['children'])) and not (
+                        eid.endswith('[x]') and self.example_type(eid) not in listed):
                     parts = self.example_values(eid)
             if parts:
                 n['ex'] = ', '.join(parts[:4])
@@ -1742,6 +1743,10 @@ class Profile:
                     vals = v if isinstance(v, list) else ([v] if v is not None else [])
                 if slc and not name.endswith('[x]'):
                     vals = [v for v in vals if self.matches(v, prefix)]
+                elif i + 1 < len(segs) and name not in ('extension', 'modifierExtension') and vals:
+                    # the parts of a sliced element's own entry show the repetitions no shown slice holds
+                    shown = [k['id'] for k in self.kids.get(prefix, []) if is_slice(k['id']) and self.visible(k)]
+                    vals = [v for v in vals if not any(self.matches(v, k) for k in shown)]
                 nxt.extend(vals)
             objs = nxt
         return objs
