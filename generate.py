@@ -68,6 +68,16 @@ def load(path):
     return r
 
 
+WARNED = set()
+
+
+def warn(msg):
+    """Print a warning once, though Build runs again for each language."""
+    if msg not in WARNED:
+        WARNED.add(msg)
+        print(f'warning: {msg}', file=sys.stderr)
+
+
 def same_lang(a, b):
     return (a or 'en').split('-')[0].lower() == (b or 'en').split('-')[0].lower()
 
@@ -351,15 +361,18 @@ class Build:
         # a package folder can hold other guides' IGs as examples: take the one the package is
         name = self.pkg.get('name') or ''
         base = re.sub(r'\.r\d+b?$', '', name)
-        own = [g for g in igs if g.get('packageId') == name] or [g for g in igs if base and str(g.get('packageId', '')).startswith(base)]
-        self.ig = (own or [g for g in igs if not self.pkg or len(igs) == 1 and 'packageId' not in g] or [{}])[0]
+        canon = str(self.pkg.get('canonical') or '').rstrip('/')
+        own = ([g for g in igs if g.get('packageId') == name] or [g for g in igs if base and str(g.get('packageId', '')).startswith(base)]
+               or [g for g in igs if canon and str(g.get('url', '')).startswith(canon + '/')])
+        # one IG published under another package name is still the guide's own, unless its canonical says otherwise
+        self.ig = (own or [g for g in igs if not self.pkg or len(igs) == 1 and ('packageId' not in g or not canon)] or [{}])[0]
         for f in self.out.glob('StructureDefinition-*.json'):
             sd = load(f)
             if sd.get('resourceType') != 'StructureDefinition':
                 continue
             normalize(sd)
             if any('id' not in e for e in sd.get('snapshot', {}).get('element', [])):
-                print(f"warning: skipped {f.name}: its elements have no ids (FHIR DSTU2 or older)", file=sys.stderr)
+                warn(f"skipped {f.name}: its elements have no ids (FHIR DSTU2 or older)")
                 continue
             self.sds[sd['id']] = sd
             self.by_url[sd['url']] = sd
@@ -387,7 +400,7 @@ class Build:
                 if vs['url'] not in self.expansions or here:
                     self.expansions[vs['url']] = vs
         else:
-            print(f'warning: {exp} missing, coded values will list codes only for value sets that are plain lists from HL7 packages', file=sys.stderr)
+            warn(f'{exp} missing, coded values will list codes only for value sets that are plain lists from HL7 packages')
 
     def sd(self, pid):
         if pid not in self.sds:
@@ -640,30 +653,52 @@ class Build:
                 if r.get('url'):
                     self._pkg.setdefault(r['url'], f)
             self._own = dict(self._pkg)
-            deps = [f'hl7.fhir.{core}.core#{fv}']
+            # the IG's dependsOn, then package.json's (a package may have no IG resource, or a stale one), then theirs in turn
+            direct = {}
             for d in self.ig.get('dependsOn', []):
-                pid, ver = d.get('packageId'), d.get('version') or ''
-                if pid and ver and not ver.endswith('.x'):
-                    deps.append(f'{pid}#{ver}')
-                elif pid:
-                    cached = sorted((x.name for pd in self.package_dirs for x in pd.glob(f'{pid}#{ver[:-1]}*') if (x / 'package').is_dir()),
-                                    key=lambda n: semver_key(n.split('#', 1)[1]))
-                    deps.append(cached[-1] if cached else f'{pid}#{ver}' if ver else f'{pid} (any version)')
-            for dep in deps:
-                pkg = next((d / dep / 'package' for d in self.package_dirs if (d / dep / 'package').is_dir()), None)
-                if not pkg and dep == deps[0]:
-                    # the exact core release may not be published (STU3 profiles say 3.0.1, the package is 3.0.2)
-                    near = sorted((x for d in self.package_dirs for x in d.glob(f'hl7.fhir.{core}.core#{fv[:3]}.*') if (x / 'package').is_dir()),
-                                  key=lambda x: semver_key(x.name.split('#')[1]))
-                    pkg = near[-1] / 'package' if near else None
-                if not pkg:
-                    print(f"warning: package {dep} not found in {', '.join(map(str, self.package_dirs))}; "
-                          'its value sets show by name only (add --packages)', file=sys.stderr)
+                if d.get('packageId'):
+                    direct.setdefault(d['packageId'], []).append(d.get('version') or '')
+            for pid, ver in (self.pkg.get('dependencies') or {}).items():
+                direct.setdefault(pid, []).append(ver or '')
+            dep_ids, own = set(), self.pkg.get('name')
+            core_pkg = self.find_package(f'hl7.fhir.{core}.core', [fv], near=False)
+            if not core_pkg:
+                # the exact core release may not be published (STU3 profiles say 3.0.1, the package is 3.0.2)
+                near = sorted((x for d in self.package_dirs for x in d.glob(f'hl7.fhir.{core}.core#{fv[:3]}.*') if (x / 'package').is_dir()),
+                              key=lambda x: semver_key(x.name.split('#')[1]))
+                core_pkg = near[-1] / 'package' if near else None
+            if core_pkg:
+                self._core_pkg = core_pkg
+            else:
+                warn(f"package hl7.fhir.{core}.core#{fv} not found in {', '.join(map(str, self.package_dirs))}; "
+                     'its value sets show by name only (add --packages)')
+            queue = [(pid, vers, True) for pid, vers in direct.items() if pid != own]
+            seen, found, missing = {(pid, vers[0]) for pid, vers, _ in queue}, [core_pkg] if core_pkg else [], []
+            while queue:
+                pid, vers, top = queue.pop(0)
+                if re.fullmatch(r'hl7\.fhir\.r\d+b?\.(core|examples)', pid):
                     continue
-                if dep != deps[0]:
-                    self._dep_pkgs.append(pkg)
-                else:
-                    self._core_pkg = pkg
+                pkg = self.find_package(pid, vers, near=pid not in dep_ids)
+                if not pkg and top:
+                    warn(f"package {pid}#{vers[0] or 'any version'} not found in {', '.join(map(str, self.package_dirs))}; "
+                         'its value sets show by name only (add --packages)')
+                elif not pkg and pid not in dep_ids:
+                    missing.append(f'{pid}#{vers[0]}')
+                if not pkg or pkg in found:
+                    continue
+                meta = load(pkg / 'package.json') if (pkg / 'package.json').exists() else {}
+                if not top and not any(str(v)[:3] == fv[:3] for v in as_list(meta.get('fhirVersions') or fv)):
+                    continue
+                found.append(pkg)
+                self._dep_pkgs.append(pkg)
+                dep_ids.add(pid)
+                for sub, ver in (meta.get('dependencies') or {}).items():
+                    if sub != own and (sub, ver) not in seen:
+                        seen.add((sub, ver))
+                        queue.append((sub, [ver], False))
+            if missing:
+                warn(f"{len(missing)} indirect dependencies not found, their value sets show by name only: {', '.join(missing)}")
+            for pkg in found:
                 idx = pkg / '.index.json'
                 if idx.exists():
                     files = [(e.get('resourceType'), e.get('url'), e.get('filename'), e.get('version')) for e in load(idx).get('files', [])]
@@ -683,6 +718,27 @@ class Build:
                         if ver:
                             self._pkg.setdefault(f'{url}|{ver}', pkg / name)
         return self._pkg
+
+    def find_package(self, pid, versions, near=True):
+        """The folder of package pid at the first of `versions` that is cached; else at the newest version matching a .x
+        wildcard, or with `near` at the cached version nearest the first one asked for."""
+        for ver in versions:
+            pkg = next((d / f'{pid}#{ver}' / 'package' for d in self.package_dirs if ver and (d / f'{pid}#{ver}' / 'package').is_dir()), None)
+            if pkg:
+                return pkg
+        cached = sorted({x.name.split('#', 1)[1]: x / 'package' for d in self.package_dirs for x in d.glob(f'{pid}#*')
+                         if (x / 'package').is_dir()}.items(), key=lambda v: semver_key(v[0]))
+        ver = versions[0] if versions else ''
+        wild = [pkg for v, pkg in cached if ver.endswith('.x') and v.startswith(ver[:-1])]
+        if wild or not cached:
+            return wild[-1] if wild else None
+        if not re.match(r'\d', ver):
+            return cached[-1][1]
+        if not near:
+            return None
+        v, pkg = next(((v, pkg) for v, pkg in cached if semver_key(v) >= semver_key(ver)), cached[-1])
+        warn(f'package {pid}#{ver} not found, using {pid}#{v} instead')
+        return pkg
 
     def display(self, system, code):
         """Display of a code from a local or package code system, if one is available."""
