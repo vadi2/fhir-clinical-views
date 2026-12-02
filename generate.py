@@ -938,7 +938,8 @@ class Profile:
             return True
         if is_tech(e) and not (e.get('min', 0) >= 1 and e['path'].count('.') == 1 and e['path'].split('.')[-1] in ROOT_TECH):
             return False
-        if self.everything:
+        # the parts of a technical element (meta, text) shown for being mandatory are shown as in the key view
+        if self.everything and not (eid.count('.') > 1 and eid.split('.')[1].split(':')[0] in ROOT_TECH):
             return True
         if self.no_ms and any(d == eid or d.startswith(eid + '.') or d.startswith(eid + ':') for d in self.diff):
             return True
@@ -1008,7 +1009,8 @@ class Profile:
         while anc:
             self.used.add(anc)
             anc = parent_id(anc)
-        slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and self.visible(c)]
+        # a drawn element shows its mandatory slices too
+        slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and (self.visible(c) or c.get('min', 0) >= 1 and not self.prohibited(c) and c['id'] not in self.hide)]
         if eid.endswith('[x]') and len(slices) == 1 and len(self.types(e)) <= 1:
             n = self.node(slices[0]['id'])
             n['card'] = f"{e['min']}..{e['max']}"
