@@ -1547,6 +1547,10 @@ class Profile:
             return None
         merged = [dict(self.by_id[e['id'] + x['id'][len(root):]], id=x['id'], path=x['path'])
                   if e['id'] + x['id'][len(root):] in self.by_id else x for x in els]
+        # parts the profile constrains below what the extension definition lists, e.g. a sub-extension's value[x].coding.code
+        known = {x['id'] for x in els}
+        merged += [dict(x, id=root + x['id'][len(e['id']):], path=els[0]['path'] + x['path'][len(e['path']):]) for x in self.els
+                   if x['id'].startswith(e['id'] + '.') and root + x['id'][len(e['id']):] not in known]
         sub = Profile(self.b, ext['id'], {}, sd=dict(ext, snapshot={'element': merged}))
         sub.ext_stack = self.ext_stack + (ext.get('url'),)
         sub.everything = self.everything
