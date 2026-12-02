@@ -2466,6 +2466,9 @@ def main():
     ap.add_argument('--ig', metavar='ASSETS',
                     help='write the views for use inside the guide: the script, styles and per-profile data into ASSETS '
                          '(e.g. input/images/clinical-views) and Jekyll includes into --includes')
+    ap.add_argument('--page', action='store_true',
+                    help="with --ig, also write the clinical-views.html include for a page listing every view, "
+                         "linked from each profile's tab")
     ap.add_argument('--includes', default='input/includes', help='where --ig writes its includes (default: input/includes)')
     ap.add_argument('--pagecontent', default='input/pagecontent',
                     help="where --ig adds each profile's clinical view to its intro (default: input/pagecontent)")
@@ -2488,7 +2491,7 @@ def main():
         cfg = dict(in_language({k: v for k, v in raw.items() if k != 'strings'}, langs), strings=raw.get('strings'))
         built.append((lang, *views_for(b, cfg, args)))
     if args.ig:
-        write_ig(built, Path(args.ig), Path(args.includes), Path(args.pagecontent))
+        write_ig(built, Path(args.ig), Path(args.includes), Path(args.pagecontent), args.page)
         return
     for lang, models, meta in built:
         out = Path(args.out) if lang == langs[0] else Path(args.out).with_name(f"{Path(args.out).stem}.{lang}{Path(args.out).suffix}")
@@ -2591,8 +2594,9 @@ def app_files():
     return scope_css(css) + IG_BASE, loader + script + starter
 
 
-def write_ig(built, assets, includes, pagecontent):
-    """The views for use inside the guide; a language other than the guide's own gets its data files in ASSETS/<lang>/."""
+def write_ig(built, assets, includes, pagecontent, page=False):
+    """The views for use inside the guide: a Clinical View tab on each profile's page and, with page, the include of a page
+    listing every view. A language other than the guide's own gets its data files in ASSETS/<lang>/."""
     assets.mkdir(parents=True, exist_ok=True)
     includes.mkdir(parents=True, exist_ok=True)
     css, js = app_files()
@@ -2606,10 +2610,11 @@ def write_ig(built, assets, includes, pagecontent):
         # the build date would change the committed files on every rebuild
         meta = {k: v for k, v in meta.items() if k != 'built'}
         data = lambda xs: 'window.CV_DATA = ' + json.dumps({'models': xs, 'meta': meta}, ensure_ascii=False).replace('<', '\\u003c') + ';\n'
-        (folder / 'all.js').write_text(data(ms), encoding='utf-8')
+        if page:
+            (folder / 'all.js').write_text(data(ms), encoding='utf-8')
         for m in ms:
             (folder / f"{m['id']}.js").write_text(data([m]), encoding='utf-8')
-        keep = {'app.js', 'all.js'} | {f"{m['id']}.js" for m in ms}
+        keep = {'app.js', *(['all.js'] if page else [])} | {f"{m['id']}.js" for m in ms}
         for f in folder.glob('*.js'):
             if f.name not in keep:
                 f.unlink()
@@ -2620,20 +2625,26 @@ def write_ig(built, assets, includes, pagecontent):
         lambda f: f'<script src="{rel}/{escape(f)}"></script>\n<script src="{rel}/app.js"></script>\n')
     shell = ('<div class="sheet">\n  <div class="titlebar" id="titlebar"{hide}></div>\n'
              '  <nav class="views" role="tablist" aria-label="View" id="views"></nav>\n  <div class="pane" id="pane"></div>\n</div>')
-    (includes / 'clinical-views.html').write_text(
-        '<div class="cv-host">\n<div class="cv" data-cv="page">\n'
-        '<nav class="models" role="tablist" aria-label="Clinical model" id="models"></nav>\n' + shell.format(hide='') + '\n</div>\n'
-        + scripts('all.js') + '</div>\n', encoding='utf-8')
+    listing = includes / 'clinical-views.html'
+    if page:
+        listing.write_text(
+            '<div class="cv-host">\n<div class="cv" data-cv="page">\n'
+            '<nav class="models" role="tablist" aria-label="Clinical model" id="models"></nav>\n' + shell.format(hide='') + '\n</div>\n'
+            + scripts('all.js') + '</div>\n', encoding='utf-8')
+    elif listing.exists():
+        listing.unlink()
+        print(f"removed {listing}; pass --page to keep the page listing every view")
+    link = ' data-cv-all="clinical-views.html"' if page else ''
     for m in models:
         (includes / f"clinical-view-{m['id']}.html").write_text(
             '<div class="cv-host">\n<h3 id="clinical-view" data-cv-t="heading">Clinical view</h3>\n'
             '<p data-cv-t="profileIntro">The elements of this profile as clinicians see them: a data table, a mind map and a form preview.</p>\n'
-            f'<div class="cv" data-cv="profile" data-cv-model="{escape(m["id"])}" data-cv-all="clinical-views.html">\n'
+            f'<div class="cv" data-cv="profile" data-cv-model="{escape(m["id"])}"{link}>\n'
             '<nav id="models" hidden></nav>\n' + shell.format(hide=' hidden') + '\n</div>\n'
             + scripts(f"{m['id']}.js") + '</div>\n', encoding='utf-8')
-    print(f"wrote {assets}/ (app.js, app.css, all.js, {len(models)} profile data files"
+    print(f"wrote {assets}/ (app.js, app.css, {'all.js, ' if page else ''}{len(models)} profile data files"
           + (f", the same in {', '.join(f'{x}/' for x in langs[1:])}" if others else '') + ") and "
-          f"{includes}/clinical-views.html + {len(models)} clinical-view-*.html includes")
+          f"{includes}/{'clinical-views.html + ' if page else ''}{len(models)} clinical-view-*.html includes")
     keep = {f"clinical-view-{m['id']}.html" for m in models}
     for f in includes.glob('clinical-view-*.html'):
         if f.name not in keep:
