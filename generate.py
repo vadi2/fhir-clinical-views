@@ -1249,18 +1249,30 @@ class Profile:
         part_b = self.by_id.get(f'{eid}.{part}', {}).get('binding') if part else None
         if part_b and part_b.get('valueSet') and STRICT.index(part_b.get('strength', 'example')) <= STRICT.index(binding.get('strength', 'example')):
             binding = part_b
-        coding_slices = [c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding')
-                         for c in self.kids.get(eid + '.coding', []) if is_slice(c['id']) and c.get('max') != '0']
-        coding_slices = [x for x in coding_slices if x] or [self.by_id.get(eid + '.coding.code', {}).get('binding')]
-        if coding_slices[0] and (not binding.get('valueSet') or STRICT.index(coding_slices[0].get('strength', 'example'))
+        # a binding on CodeableConcept.coding binds every coding, so the concept as a whole
+        coding_b = self.by_id.get(eid + '.coding', {}).get('binding') or self.by_id.get(eid + '.coding.code', {}).get('binding') or {}
+        if coding_b.get('valueSet') and (not binding.get('valueSet') or STRICT.index(coding_b.get('strength', 'example'))
+                                         <= STRICT.index(binding.get('strength', 'example'))):
+            binding = coding_b
+        cslices = [c for c in self.kids.get(eid + '.coding', []) if is_slice(c['id']) and c.get('max') != '0']
+        slice_bs = [(c, b) for c in sorted(cslices, key=lambda c: c.get('min', 0) < 1)
+                    for b in [c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding')] if b and b.get('valueSet')]
+        # an optional coding slice's binding binds that coding only; a mandatory one's, or any next to an example binding, the concept
+        slice_on, slice_parts, replaced = None, [], False
+        for c, b in slice_bs:
+            mandatory = c.get('min', 0) >= 1
+            if not replaced and (binding.get('strength', 'example') == 'example' or mandatory and STRICT.index(b.get('strength', 'example'))
                                  <= STRICT.index(binding.get('strength', 'example'))):
-            binding = coding_slices[0]
+                binding, slice_on, replaced = b, None if mandatory else c['id'].rpartition(':')[2], True
+            elif b['valueSet'].split('|')[0] != binding.get('valueSet', '').split('|')[0]:
+                slice_parts.append((b, c['id'].rpartition(':')[2]))
         targets = []
         for t in e.get('type', []):
             if t['code'] in types:
                 targets += t.get('targetProfile', [])
         if types == ['Extension']:
             types, binding, targets = self.extension_info(e)
+            slice_parts, slice_on = [], None
         if types == ['Reference']:
             # a choice's binding is inherited by its Reference type slice, which it cannot bind
             binding = {}
@@ -1311,15 +1323,32 @@ class Profile:
         if code == 'CodeableReference':
             typ = 'coded' if binding.get('valueSet') else 'link'
         conditional = not binding.get('valueSet') and any(a.get('valueSet') for a in additional_bindings(binding))
-        slice_systems = []
-        if not binding.get('valueSet') and types[:1] == ['CodeableConcept']:
-            for c in self.kids.get(eid + '.coding', []):
+        slice_systems, open_systems = [], []
+        if types[:1] == ['CodeableConcept']:
+            for c in cslices:
                 cf = fixed_value(c)
                 sy = cf.get('system') if isinstance(cf, dict) else fixed_value(self.by_id.get(c['id'] + '.system'))
-                if is_slice(c['id']) and c.get('max') != '0' and isinstance(sy, str) and sy not in slice_systems:
+                bound = (c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding') or {}).get('valueSet')
+                if isinstance(sy, str) and sy not in slice_systems and not bound:
                     slice_systems.append(sy)
+                    if not isinstance(cf.get('code') if isinstance(cf, dict) else fixed_value(self.by_id.get(c['id'] + '.code')), str):
+                        open_systems.append(sy)
+        # a code system pinned without a code: on coding.system, or as a pattern with only a system
+        own = fixed_value(e)
+        bases = [eid]
+        if [t.get('code') for t in e.get('type', [])] == ['Extension']:
+            bases = [eid + '.value[x]'] + [x['id'] for x in self.kids.get(eid + '.value[x]', []) if is_slice(x['id'])]
+        pinned = next((v for b in bases for k in (('.system',) if types == ['Coding'] else ()) + ('.coding.system', '.concept.coding.system')
+                       for v in [fixed_value(self.by_id.get(b + k))] if isinstance(v, str)), None) or next(
+            (c['system'] for c in (own.get('coding', [own]) if isinstance(own, dict) and types[:1] in (['CodeableConcept'], ['Coding']) else [])
+             if isinstance(c, dict) and isinstance(c.get('system'), str) and 'code' not in c), None)
+        if pinned and binding.get('valueSet') and binding.get('strength') in ('preferred', 'example'):
+            vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
+            if vs_systems and pinned not in vs_systems:
+                # a suggested value set of another code system than the one the profile pins says nothing
+                binding = {}
         if typ in ('text', 'coded'):
-            coded_fixed = bool(slice_systems) or conditional or types == ['Coding'] and isinstance(fixed_value(self.by_id.get(eid + '.system')), str) or isinstance(fixed_value(e), dict) and any('code' in c for c in fixed_value(e).get('coding', [fixed_value(e)]))
+            coded_fixed = bool(slice_systems or pinned) or conditional or isinstance(fixed_value(e), dict) and any('code' in c for c in fixed_value(e).get('coding', [fixed_value(e)]))
             typ = 'coded' if (binding.get('valueSet') or coded_fixed) and (len(types) == 1 or code in ('CodeableConcept', 'Coding', 'code')) else 'text'
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
@@ -1336,11 +1365,14 @@ class Profile:
             n['target'] = ' / '.join(names)
         elif typ == 'link':
             n['target'] = 'Any resource'
-        on = None
+        on = slice_on if binding.get('valueSet') else None
         extra_parts = []
         if not binding.get('valueSet') and not conditional and on_part:
             (binding, on), extra_parts = on_part[0], on_part[1:]
-        pinned = next((v for k in (('.system',) if types == ['Coding'] else ()) + ('.coding.system', '.concept.coding.system') for v in [fixed_value(self.by_id.get(eid + k))] if isinstance(v, str)), None)
+        if binding.get('valueSet'):
+            extra_parts += slice_parts
+        if pinned and 'system' not in n:
+            n['system'] = pinned
         held = (self.by_id.get(eid.rpartition('.coding:')[0]) or {}).get('binding') or {} if '.coding:' in eid else {}
         if not binding.get('valueSet') and pinned and held.get('valueSet') and pinned in self.b.vs_systems(held['valueSet'].split('|')[0]):
             # a coding slice of the system the whole concept is bound to: that binding applies to it
@@ -1350,6 +1382,11 @@ class Profile:
             n['values'] = [f"Any code from {self.b.system_title(pinned)}"]
         elif typ == 'coded' and not binding.get('valueSet') and not conditional and slice_systems:
             n['values'] = [f"Any code from {self.b.system_title(sy)}" for sy in slice_systems]
+        elif typ == 'coded' and binding.get('valueSet'):
+            # codings of other systems the profile pins beside the value set
+            vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
+            n['values'] = n.get('values', []) + [f"Any code from {self.b.system_title(sy)}" for sy in dict.fromkeys(
+                ([pinned] if pinned and vs_systems else []) + open_systems) if sy not in vs_systems]
         if conditional:
             # no value set of its own: one per condition, from R5 additional bindings
             also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
@@ -1515,7 +1552,7 @@ class Profile:
         out = []
         for c in self.kids.get(eid, []):
             name = c['path'].rpartition('.')[2]
-            for x in [c] + [k for k in self.kids.get(c['id'], []) if is_slice(k['id']) and k.get('min', 0) >= 1]:
+            for x in [c, self.by_id.get(c['id'] + '.coding', {})] + [k for k in self.kids.get(c['id'], []) if is_slice(k['id']) and k.get('min', 0) >= 1]:
                 vs = (x.get('binding') or {}).get('valueSet')
                 if (vs and name in PART_ORDER and x.get('max') != '0'
                         and (vs.split('|')[0] != base_vs.get(f'{typ}.{name}') if base_vs is not None else vs.split('|')[0] in self.b.local_vs)
