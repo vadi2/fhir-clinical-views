@@ -2467,7 +2467,7 @@ def views_for(b, cfg, args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--output-dir', default='output', help='IG publisher output folder (default: output)')
-    ap.add_argument('--config', help='curated views and wording, e.g. scripts/clinical-views/views.json; optional')
+    ap.add_argument('--config', help='curated views and wording, e.g. views.json; optional')
     ap.add_argument('-o', '--out', default='temp/clinical-views/clinical-views.html')
     ap.add_argument('--packages', action='append', metavar='DIR',
                     help='FHIR package cache to read dependency value sets from; repeatable (default: ~/.fhir/packages)')

@@ -1,26 +1,28 @@
-# Clinical views
+# FHIR clinical views
 
-Clinician-facing views of an IG's profiles: overview, data table, mind map, form preview and, for use cases, the exchange steps.
+Clinician-facing views of a FHIR Implementation Guide's profiles: overview, data table, mind map, form preview and, for use cases, the exchange steps. They can be a standalone page or a Clinical View tab on each profile's page in the guide.
+
+Examples: the [WEST-A triage guide](https://build.fhir.org/ig/vadi2/west-a-triage-ig/clinical-views.html) and the [Swedish base profiles](https://build.fhir.org/ig/HL7Sweden/basprofiler-r4/branches/clinical-views/StructureDefinition-SEBasePatient.html) (Clinical View tab).
+
+Run it from the guide's folder after a build:
 
 ```bash
-scripts/clinical-views/generate.py --output-dir output --config scripts/clinical-views/views.json --ig input/images/clinical-views --page
+generate.py --output-dir output --config views.json --ig input/images/clinical-views --page
 ```
 
-`--ig ASSETS` builds the views into the guide's own pages: it writes the script, the styles and one data file per profile to `ASSETS`, and Jekyll includes to `input/includes` (`--includes` to change it). `{% include clinical-view-<profile-id>.html %}` in a profile's intro adds that profile's data table, mind map and form preview as a Clinical View tab next to the template's Formal Views tabs (the template fixes those tabs in its layout, so the script adds the tab when the page loads; without it the view stays in the intro). The styles are scoped to the views and take the guide's colours from the template. `--page` also writes the `clinical-views.html` include, so that `{% include clinical-views.html %}` in a page such as `input/pagecontent/clinical-views.md` gives a page listing every view, and each profile's tab links to it; this guide uses it. Without `--page` there is no such page, and a run removes the include and its data if an earlier run made them. Without `--ig`, `-o FILE` writes a standalone page instead.
+`--ig ASSETS` builds the views into the guide's own pages: it writes the script, the styles and one data file per profile to `ASSETS`, and Jekyll includes to `input/includes` (`--includes` to change it). `{% include clinical-view-<profile-id>.html %}` in a profile's intro adds that profile's data table, mind map and form preview as a Clinical View tab next to the template's Formal Views tabs (the template fixes those tabs in its layout, so the script adds the tab when the page loads; without it the view stays in the intro). The styles are scoped to the views and take the guide's colours from the template. `--page` also writes the `clinical-views.html` include, so that `{% include clinical-views.html %}` in a page such as `input/pagecontent/clinical-views.md` gives a page listing every view, and each profile's tab links to it. Without `--page` there is no such page, and a run removes the include and its data if an earlier run made them. Without `--ig`, `-o FILE` writes a standalone page instead.
 
-On `main`, the `clinical-views` job of `.github/workflows/build.yml` reruns this with `--ig` on every build and commits the views when they changed, so they follow the profiles without a manual step. `--ig` also removes the files of profiles that are gone and adds the include to the intro of a new profile (creating the intro if there is none).
+`--ig` also removes the files of profiles that are gone and adds the include to the intro of a new profile (creating the intro if there is none). The generated files are meant to be committed, since build.fhir.org builds from the repository, and a CI job can rerun the script after each build and commit the views when they changed, so they follow the profiles without a manual step. [WEST-A's `clinical-views` job](https://github.com/vadi2/west-a-triage-ig/blob/main/.github/workflows/build.yml) does this, checking out this repository at a pinned commit.
 
-To run it by hand, download the `ig-output` artifact of a CI run (`gh run download <run-id> -n ig-output`), since this guide is not built locally, and pass its `output/` folder as `--output-dir`.
-
-`--config` is optional; leave it out for another IG to get the default view of every profile. Pass `--packages DIR` (repeatable) when the dependency packages are not in `~/.fhir/packages`, e.g. a private package cache.
+`--config` is optional; leave it out to get the default view of every profile. Pass `--packages DIR` (repeatable) when the dependency packages are not in `~/.fhir/packages`, e.g. a private package cache.
 
 It reads only the IG publisher's `output/` folder (snapshots, `expansions.json`, examples, `ImplementationGuide-*.json`) plus the dependency packages in `~/.fhir/packages`, so it works on any FHIR STU3 or later IG. Python 3 standard library only.
 
 Every resource profile gets a view with no configuration. Elements shown are the Must Support ones (extensions included), the elements that contain them, mandatory top-level elements and extensions, and the mandatory parts of shown elements, never prohibited (`0..0`) ones; for a profile with no Must Support at all, the constrained (differential) elements. A shown element with no shown parts lists all of its parts. Datatypes such as Identifier, ContactPoint or CodeableConcept show as one field, with the codes the profile fixes or binds on their parts. Additional (R5 conditional) bindings show with the condition under which they apply. Complex extensions show their sub-extensions. Example values come from the largest instance, standalone or a Bundle entry, whose `meta.profile` names the profile; in a use case, a section from another profile shows the instance the main example references (or, for a section with no `element`, an instance that references the main example), or no example when there is none.
 
-## views.json
+## Configuration
 
-All keys are optional.
+The `--config` file, `views.json` by convention, is JSON and all its keys are optional.
 
 | Key | Meaning |
 |---|---|
@@ -55,8 +57,12 @@ To move a guide from the script to the publisher:
 
 1. Use a publisher and a template with the feature: the base2 template or one based on it, released or pinned to a version that has the Clinical View tab.
 2. Move `views.json` into `input/` (the publisher only reads configuration from there, so that a watch build rebuilds when it changes) and add `path-clinical-views` with its path to the IG's parameters, e.g. `input/clinical-views.json`, or just `clinical-views` with `true` when there is no configuration. In an R5 guide these codes are not yet in the HL7 tools code system, so the publisher warns that they are unknown.
-3. Remove what the script made: the `--ig` assets folder (`input/images/clinical-views/` here), the `clinical-view-*.html` and `clinical-views.html` includes and their `{% include %}` lines in the profiles' intros, and the CI job that reran the script.
+3. Remove what the script made: the `--ig` assets folder (e.g. `input/images/clinical-views/`), the `clinical-view-*.html` and `clinical-views.html` includes and their `{% include %}` lines in the profiles' intros, and the CI job that reran the script.
 4. Decide about the page listing every view and the use-case views, which the script makes only with `--page`: the publisher gives each profile's page its view only, so keep `clinical-views.md` with the script run for it alone, or drop it and the links to it.
 5. Build both ways once and compare the tabs: the views should match, except that the publisher's tab is part of the template rather than added when the page loads.
 
 Going back is the same steps in reverse: remove the parameter, run the script with `--ig` and the configuration where it was, and put the includes back. The configuration file is the same for both.
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE).
