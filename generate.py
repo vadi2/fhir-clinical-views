@@ -20,7 +20,7 @@ ANY_TECH = {'id', 'extension', 'modifierExtension'}
 LEAF_TYPES = {
     'Identifier', 'CodeableConcept', 'Coding', 'Quantity', 'SimpleQuantity', 'Duration', 'Age', 'Distance', 'Count',
     'Period', 'Reference', 'CodeableReference', 'Ratio', 'RatioRange', 'Range', 'Annotation', 'ContactPoint', 'Money',
-    'Attachment', 'Signature', 'Extension',
+    'Attachment', 'Signature', 'Extension', 'Narrative',
 }
 TYPE_MAP = {
     'string': 'text', 'markdown': 'text', 'Annotation': 'text', 'uri': 'text', 'url': 'text', 'canonical': 'text',
@@ -1102,7 +1102,8 @@ class Profile:
             if rest:
                 # the choice's types that no slice takes
                 n['children'].append(self.other_types(e, rest))
-        elif (types and types[0] in LEAF_TYPES or (types and types[0][0].islower())) and eid not in self.expand:
+        elif types and (types[0] in LEAF_TYPES or types[0][0].islower() or self.resource_types(types)
+                        or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid)) and eid not in self.expand:
             n = self.leaf(e)
         else:
             kids = [c for c in self.children(eid) if self.visible(c)]
@@ -1221,6 +1222,11 @@ class Profile:
         n['card'] = f"0..{e.get('max', '*')}"
         return n
 
+    def resource_types(self, types):
+        """True when an element holds a resource inline (Bundle entry, contained, parameter) rather than a datatype."""
+        return bool(types) and all(t not in TYPE_MAP and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}).get('kind') == 'resource'
+                                   for t in types)
+
     def parts_supported(self, eid):
         """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
         return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.diff)
@@ -1331,11 +1337,10 @@ class Profile:
         if types == ['Extension']:
             types, binding, targets = self.extension_info(e)
         # a resource held inline (Bundle entry, contained, parameter) points at the resource or profile it must be
-        held_resource = (len(types) == 1 and types[0] not in TYPE_MAP
-                         and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{types[0]}') or {}).get('kind') == 'resource')
+        held_resource = self.resource_types(types)
         if held_resource:
-            targets = [p for t in e.get('type', []) for p in t.get('profile', [])] or (
-                [] if types[0] in ('Resource', 'DomainResource') else [f'http://hl7.org/fhir/StructureDefinition/{types[0]}'])
+            targets = [p for t in e.get('type', []) if t.get('code') in types for p in t.get('profile') or (
+                [] if t['code'] in ('Resource', 'DomainResource') else [f"http://hl7.org/fhir/StructureDefinition/{t['code']}"])]
         on_part = None
         if types != ['Extension'] and not binding.get('valueSet') and len(types) == 1 and types[0][0].isupper() and types[0] not in ('Reference', 'CodeableConcept'):
             on_part = self.part_binding(eid, types[0])
