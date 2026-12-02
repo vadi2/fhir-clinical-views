@@ -1650,6 +1650,8 @@ class Profile:
                 bound = (c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding') or {}).get('valueSet')
                 if isinstance(sy, str) and sy not in slice_systems and not bound:
                     slice_systems.append(sy)
+                    if not isinstance(cf.get('code') if isinstance(cf, dict) else fixed_value(self.by_id.get(c['id'] + '.code')), str):
+                        open_systems.append(sy)
         parts = (('system',) if types == ['Coding'] else ()) + ('coding.system', 'concept.coding.system')
         # a system fixed on the part itself narrows the value set; one in a pattern comes with its code
         pinned = next((v for k in parts for els, b in self.frames(eid) for v in [fixed_value(els.get(f'{b}.{k}'))] if isinstance(v, str)), None)
