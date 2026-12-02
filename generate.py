@@ -2509,7 +2509,9 @@ def views_for(b, cfg, args):
     models = [build_view(b, v, cfg.get('profiles')) for v in views]
 
     pkg = b.pkg
-    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or pkg.get('name', 'this guide')
+    # a package without a title: the last part of its id that is not a FHIR version, as words
+    name = next((x for x in reversed(str(pkg.get('name') or '').split('.')) if not re.fullmatch(r'r\d+b?|stu\d|fhir', x)), '')
+    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or (humanize(name) if name else 'this guide')
     meta = {
         'title': cfg.get('title') or (f'{guide} clinical views' if same_lang(LANG, 'en') else ''),
         'intro': cfg.get('intro', ''),
