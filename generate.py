@@ -1659,9 +1659,13 @@ class Profile:
             parents = self.resolve([self.example], head.split('.')[1:], head.split('.')[0], first) if '.' in head else [self.example]
             if len(parents) == len(vals) and all(isinstance(x, dict) and isinstance(x.get(key), str) for x in parents):
                 vals = [lang_text(x, key) for x in parents]
-        codes = dict(codes or {})
+        given = codes or {}
+        codes = dict(given)
         for v in vals:
             for c in codings_in(v):
+                # the value set's display, as the form lists it, outranks the example's own
+                if given.get(c['code']):
+                    continue
                 if own_display(c, self.example.get('language')):
                     codes[c['code']] = own_display(c, self.example.get('language'))
                 elif not codes.get(c['code']):
