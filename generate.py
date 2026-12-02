@@ -1772,8 +1772,8 @@ class Profile:
             return False
         for d in disc:
             if d['type'] == 'exists':
-                path = [x for x in d['path'].split('.') if x != '$this']
-                el = self.by_id.get(f"{slice_id}.{'.'.join(path)}")
+                path = disc_path(d['path'])
+                el = self.by_id.get(f"{slice_id}.{self.disc_rel(slice_id, path)}")
                 present = bool(self.at(v, [x.replace('[x]', '') for x in path]) if path else [v])
                 if el and (el.get('max') == '0' and present or el.get('min', 0) >= 1 and not present):
                     return False
@@ -1784,34 +1784,92 @@ class Profile:
                 continue
             if d['type'] not in ('value', 'pattern'):
                 return False
-            segs = [x for x in d['path'].split('.') if x != '$this']
+            segs = disc_path(d['path'])
             cut = segs.index('resolve()') if 'resolve()' in segs else len(segs)
-            rel = '.'.join(segs[:cut])
+            rel = self.disc_rel(slice_id, segs[:cut])
             el = e if not rel else (self.by_id.get(f"{slice_id}.{rel}") or self.by_id.get(f"{slice_id}.{rel}[x]") or self.type_profile_element(slice_id, rel))
             got = [v]
             for key in segs:
                 if key == 'resolve()':
                     got = [r for r in map(self.resolve_ref, got) if r]
                 else:
-                    got = [x for g in got if isinstance(g, dict) for x in as_list(choice(g, key))]
+                    got = [x for g in got if isinstance(g, dict) for x in disc_step(g, key)]
             if cut < len(segs):
                 el = self.target_element(el, '.'.join(segs[cut + 1:]))
             want = fixed_value(el)
-            if want is None:
+            # fixed on an ancestor, or on the slices of a sliced element on the way (code.coding:loinc.code)
+            wants = [want] if want is not None else self.disc_wants(slice_id, rel.split('.') if rel else []) if cut == len(segs) else []
+            if not wants:
                 vs = ((el or {}).get('binding') or {}).get('valueSet', '').split('|')[0]
+                if el is not None and (not got and el.get('min', 0) == 0 or not vs):
+                    # the slice leaves this path open
+                    continue
                 exp = (self.b.expansions.get(vs) or self.b.package_expansion(vs) or {}) if vs else {}
                 contained = flatten_contains(exp.get('expansion', {}).get('contains', []))
                 allowed = {(c.get('system'), c.get('code')) for c in contained}
                 partial = not contained or truncated(exp)
                 systems = set(self.b.vs_systems(vs)) if vs and partial else set()
                 prims = [g for g in got if isinstance(g, str)]
-                if not any((c.get('system'), c['code']) in allowed or c.get('system') in systems for c in codings_in(got)) and not any(
-                        g in {c for _, c in allowed} for g in prims):
+                if not any((c.get('system'), c['code']) in allowed for c in codings_in(got)) and not any(
+                        g in {c for _, c in allowed} for g in prims) and not any(
+                        c.get('system') in systems and not self.claimed_elsewhere(slice_id, rel, vs, c) for c in codings_in(got)):
                     return False
                 continue
-            if not any(contains(g, want) for g in got):
+            if not any(contains(g, w) for g in got for w in wants):
                 return False
         return True
+
+    def disc_rel(self, slice_id, segs):
+        """The element id path below a slice for discriminator segments: extension('url') becomes the extension:slice with that url."""
+        out, cur = [], slice_id
+        for seg in segs:
+            m = re.fullmatch(r"(\w+)\('([^']*)'\)", seg)
+            if m:
+                hit = next((c for c in self.kids.get(f'{cur}.{m[1]}', []) if is_slice(c['id']) and m[2] in (
+                    (c.get('type', [{}])[0].get('profile') or [''])[0].split('|')[0], fixed_value(self.by_id.get(c['id'] + '.url')))), None)
+                seg = hit['id'].rpartition('.')[2] if hit else m[1]
+            elif seg.startswith('ofType(') and out:
+                t = seg[7:-1]
+                typed = f"{cur}[x]:{out[-1]}{t[:1].upper()}{t[1:]}"
+                if typed in self.by_id or cur + '[x]' in self.by_id:
+                    out[-1] = typed.rpartition('.')[2] if typed in self.by_id else out[-1] + '[x]'
+                    cur = typed if typed in self.by_id else cur + '[x]'
+                continue
+            out.append(seg)
+            cur = f'{cur}.{seg}'
+        return '.'.join(out)
+
+    def disc_wants(self, eid, segs):
+        """Values fixed at segs below eid: on the element, from a fixed or pattern ancestor, or any of the slices of a sliced element on the way."""
+        el = self.by_id.get(eid)
+        if el is None:
+            return []
+        vals = [fixed_value(el)] if fixed_value(el) is not None else []
+        for seg in segs if vals else ():
+            vals = [x for y in vals if isinstance(y, dict) for x in as_list(choice(y, seg))]
+        if vals or not segs:
+            return vals
+        nxt = self.by_id.get(f'{eid}.{segs[0]}') or self.by_id.get(f'{eid}.{segs[0]}[x]')
+        if nxt is None:
+            return []
+        return self.disc_wants(nxt['id'], segs[1:]) or [w for c in self.kids.get(nxt['id'], []) if is_slice(c['id']) and c.get('max') != '0'
+                                                        for w in self.disc_wants(c['id'], segs[1:])]
+
+    def claimed_elsewhere(self, slice_id, rel, vs, c):
+        """A coding that another slice's value set could also hold, when slices are told apart by value sets that cannot be listed."""
+        for s in self.kids.get(parent_id(slice_id), []):
+            if not is_slice(s['id']) or s['id'] == slice_id or s.get('max') == '0':
+                continue
+            el = s if not rel else self.by_id.get(f"{s['id']}.{rel}") or self.by_id.get(f"{s['id']}.{rel}[x]")
+            other = (((el or {}).get('binding') or {}).get('valueSet') or '').split('|')[0]
+            if not other or other == vs:
+                continue
+            exp = self.b.expansions.get(other) or self.b.package_expansion(other) or {}
+            contained = flatten_contains(exp.get('expansion', {}).get('contains', []))
+            if any((x.get('system'), x.get('code')) == (c.get('system'), c['code']) for x in contained) or (
+                    (not contained or truncated(exp)) and c.get('system') in self.b.vs_systems(other)):
+                return True
+        return False
 
     def target_element(self, ref_el, rel):
         """The element at rel in the first target profile of a reference element that fixes or binds it."""
@@ -1825,9 +1883,10 @@ class Profile:
         return None
 
     def slice_kinds(self, slice_id, d):
-        """Resource or data types and profiles a type/profile discriminator asks of a slice: (types, profiles, segments)."""
-        segs = [x for x in d['path'].replace('[x]', '').split('.') if x != '$this']
-        rel = '.'.join(x for x in segs if x != 'resolve()')
+        """Resource or data types and profiles a type/profile discriminator asks of a slice: (types, profiles, segments, unloaded),
+        unloaded being its profiles when none of them can be read."""
+        segs = disc_path(d['path'].replace('[x]', ''))
+        rel = self.disc_rel(slice_id, [x for x in segs if x != 'resolve()'])
         el = self.by_id.get(slice_id) if not rel else (self.by_id.get(f"{slice_id}.{rel}") or self.by_id.get(f"{slice_id}.{rel}[x]"))
         kinds = (el or {}).get('type', [])
         if 'resolve()' in segs:
@@ -1837,7 +1896,7 @@ class Profile:
             urls = [u.split('|')[0] for t in kinds for u in t.get('profile', [])]
             types = {t.get('code') for t in kinds}
         profiles = {u for u in urls if (self.b.sd_by_url(u) or {}).get('derivation') == 'constraint'}
-        return types, profiles, segs
+        return types, profiles, segs, set(urls) if urls and not any(map(self.b.sd_by_url, urls)) else set()
 
     def required_fixed(self, url):
         """(path, value) of every fixed or pattern element a profile requires, at any depth."""
@@ -1878,7 +1937,7 @@ class Profile:
 
     def type_matches(self, v, slice_id, d):
         """A type or profile discriminator: the resource or choice type, or the profile the value claims or whose required fixed parts it carries."""
-        types, profiles, segs = self.slice_kinds(slice_id, d)
+        types, profiles, segs, unloaded = self.slice_kinds(slice_id, d)
         parents, got = [v], [v]
         for key in segs:
             parents = got
@@ -1886,7 +1945,7 @@ class Profile:
                 got = [self.resolve_ref(g) for g in got]
                 got = [g for g in got if g]
             else:
-                got = [x for g in got if isinstance(g, dict) for x in as_list(choice(g, key))]
+                got = [x for g in got if isinstance(g, dict) for x in disc_step(g, key)]
         res = [g for g in got if isinstance(g, dict) and 'resourceType' in g]
         if not res and d['type'] == 'profile':
             return any(isinstance(g, dict) and any(self.conforms(g, u) for u in profiles) for g in got)
@@ -1894,6 +1953,8 @@ class Profile:
             return bool(segs) and any(
                 isinstance(p, dict) and segs[-1] + c[:1].upper() + c[1:] in p for p in parents for c in types if c)
         res = [g for g in res if g['resourceType'] in types]
+        if d['type'] == 'profile' and unloaded:
+            return any(unloaded & {u.split('|')[0] for u in as_list((g.get('meta') or {}).get('profile'))} for g in res)
         if d['type'] == 'type' or not profiles:
             return bool(res)
         for g in res:
@@ -2023,6 +2084,19 @@ def additional_bindings(binding):
                     a[k] = v
             out.append(a)
     return out
+
+
+def disc_path(path):
+    """A discriminator path's segments, keeping extension('url') and ofType(X) whole and dropping $this."""
+    return [x for x in re.findall(r"(?:[^.(]|\([^)]*\))+", path) if x != '$this']
+
+
+def disc_step(o, key):
+    """The values at one discriminator segment: a child, the extensions with a url, or the value itself for ofType()."""
+    m = re.fullmatch(r"(\w+)\('([^']*)'\)", key)
+    if m:
+        return [x for x in as_list(o.get(m[1])) if isinstance(x, dict) and x.get('url') == m[2]]
+    return [o] if key.startswith('ofType(') else as_list(choice(o, key))
 
 
 def choice(o, key):
