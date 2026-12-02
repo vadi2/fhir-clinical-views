@@ -188,6 +188,12 @@ def type_text(types):
     return ' or '.join(dict.fromkeys(w for t in types for w in TYPE_TEXT.get(t, humanize(t).lower()).split(' or ')))
 
 
+def unit_text(unit):
+    """A UCUM unit as read: annotations without braces, nothing for the unit 1."""
+    unit = re.sub(r'\{([^{}]*)\}', r'\1', unit).strip()
+    return '' if unit == '1' else unit
+
+
 def vs_name(url, binding):
     """A name for a value set that is not in the guide or its packages: the binding's own when its canonical ends in an OID."""
     tail = url.rstrip('/').split('/')[-1]
@@ -1461,9 +1467,9 @@ class Profile:
             # a pattern that pins the unit only
             unit = unit if isinstance(unit, str) else fixed[1].get('unit') or fixed[1].get('code')
             fixed = None
-        if not fixed and typ == 'quantity' and isinstance(unit, str):
-            n['values'] = ['Unit: ' + unit]
-            n['options'] = [unit]
+        if not fixed and typ == 'quantity' and isinstance(unit, str) and unit_text(unit):
+            n['values'] = ['Unit: ' + unit_text(unit)]
+            n['options'] = [unit_text(unit)]
             n.pop('more', None)
         if fixed:
             fv = fixed[1]
@@ -2254,7 +2260,7 @@ def fmt(v, codes=None):
         word = not v.get('unit') and v.get('system') == 'http://unitsofmeasure.org' and UNIT_WORDS.get(v.get('code'))
         if word:
             return f"{v.get('comparator', '')}{v['value']} {word}{'' if v['value'] == 1 else 's'}"
-        return f"{v.get('comparator', '')}{v['value']} {v.get('unit') or v.get('code', '')}".strip()
+        return f"{v.get('comparator', '')}{v['value']} {unit_text(v.get('unit') or v.get('code') or '')}".strip()
     if 'lowNumerator' in v or 'highNumerator' in v:
         lo, hi = fmt(v.get('lowNumerator')), fmt(v.get('highNumerator'))
         num = f"{lo.partition(' ')[0]}-{hi}" if lo and hi and lo.partition(' ')[2] == hi.partition(' ')[2] else f"{lo}-{hi}" if lo and hi else f"{lo} or more" if lo else f"up to {hi}"
