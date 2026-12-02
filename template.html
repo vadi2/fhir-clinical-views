@@ -402,6 +402,7 @@ const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Ob
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
 // generated values start with an English word the app also reads, so they are translated only for display
 const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit): /, (_, w) => t('value.' + w) + ': ');
+const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
 const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'coded': '≡', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
 // ---------- helpers ----------
@@ -549,7 +550,7 @@ function consHtml(n) {
   let h = '';
   if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
   if (n.target) h += `<div>${t('refersTo')}: ${esc(n.target)}</div>`;
-  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
+  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
   if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(n.ex)}</b></div>`;
   return h;
 }
@@ -562,7 +563,7 @@ function renderData(pane, m) {
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
         <div class="el"><div class="nm">${icon(n.type)}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}</div>`).join('') : ''}${path}</div></td></tr>`;
+        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
@@ -737,7 +738,7 @@ function showDetail(el, n) {
   el.innerHTML = `<div class="hd">${icon(n.type)} ${esc(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
     ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
-    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
+    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
     ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(n.target)}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
     ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(n.ex)}</b></p>` : ''}

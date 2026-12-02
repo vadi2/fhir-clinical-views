@@ -188,6 +188,17 @@ def type_text(types):
     return ' or '.join(dict.fromkeys(w for t in types for w in TYPE_TEXT.get(t, humanize(t).lower()).split(' or ')))
 
 
+def vs_name(url, binding):
+    """A name for a value set that is not in the guide or its packages: the binding's own when its canonical ends in an OID."""
+    tail = url.rstrip('/').split('/')[-1]
+    if re.fullmatch(r'(?:urn:oid:)?[0-9.]+', tail):
+        named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
+                      and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
+        about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
+        return about if 0 < len(about) <= 120 else humanize(named) if named else tail
+    return tail
+
+
 def text_key(text):
     return ' '.join(re.sub(r'[\W_]', ' ', plain(first_sentence(text or '')).lower()).split())
 
@@ -1407,7 +1418,7 @@ class Profile:
         for b2, on2 in extra_parts:
             t = {}
             codes = {**self.add_binding(t, b2, on2), **codes}
-            n['values'] = n.get('values', []) + t['values']
+            n['values'] = n.get('values', []) + t.get('values', [])
             n['vs'].setdefault('also', []).append({k: t['vs'][k] for k in ('title', 'strength', 'page', 'href', 'on') if k in t['vs']})
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
         exs = self.example_values(eid, codes, systems)
@@ -1643,7 +1654,7 @@ class Profile:
         url = binding['valueSet'].split('|')[0]
         vs = self.b.expansions.get(url) or self.b.package_expansion(binding['valueSet'] if binding['valueSet'] in self.b.packages() else url)
         strength = binding.get('strength', '')
-        title = ((vs or {}).get('title') or (vs or {}).get('name') or url.rstrip('/').split('/')[-1]).strip()
+        title = ((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding)).strip()
         n['vs'] = {'title': title, 'strength': strength, 'url': url}
         if url in self.b.local_vs:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
@@ -1678,15 +1689,16 @@ class Profile:
         n['vs']['total'] = count
         shown = [c.get('display') or c['code'] for c in contains if not unusable(c)]
         vals = n.setdefault('values', [])
-        if on:
-            vals.append(f"{humanize(on)}: {', '.join(shown) if shown and listable else title + (f' ({count} codes)' if total else '')}")
+        if on and shown and listable:
+            vals.append(f"{humanize(on)}: {', '.join(shown)}")
         elif shown and listable:
             scores = [c.get('ordinal') if 'ordinal' in c else ordinal(c) for c in contains if not unusable(c)]
             vals.extend(f"{x} ({o:g})" if o is not None else x for x, o in zip(shown, scores))
             if any(o is not None for o in scores):
                 n['scores'] = {x: o for x, o in zip(shown, scores) if o is not None}
-        else:
-            vals.append(f'{title}{f" ({count} codes)" if total else ""}')
+        if not vals:
+            # the binding line names the value set and its size
+            n.pop('values')
         if shown:
             n['options'] = shown[:MAX_OPTIONS]
             if total > len(n['options']):
@@ -1699,7 +1711,7 @@ class Profile:
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
         implicit = url[:-3] if url.endswith('/vs') else None
         title = vs.get('title') or vs.get('name') or (f"Any code from {self.b.system_title(implicit)}"
-                                                      if implicit else url.rstrip('/').split('/')[-1])
+                                                      if implicit else vs_name(url, a))
         out = {'title': title, 'strength': a.get('purpose', '')}
         note = a.get('shortDoco') or (a.get('documentation') if len(a.get('documentation') or '') <= 120 else '')
         if note:
