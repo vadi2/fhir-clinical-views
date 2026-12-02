@@ -151,7 +151,9 @@ def plain(md):
     md = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', md)
     md = re.sub(r'(\*\*|__)(.+?)\1', r'\2', md)
     md = re.sub(r'`([^`]+)`', r'\1', md)
-    return re.sub(r'(?m)^#+\s+', '', md)
+    md = re.sub(r'</?(?:br|p|li|div|tr|td|th|h\d|ul|ol|table|blockquote)\b[^<>]*>', ' ', md, flags=re.I)
+    md = re.sub(r'</?(?:a|abbr|b|code|em|i|span|strong|sub|sup|u|small)\b[^<>]*>', '', md, flags=re.I)
+    return unescape(re.sub(r'(?m)^#+\s+', '', md))
 
 
 ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|\s)\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie))$', re.I)
@@ -1469,7 +1471,7 @@ class Profile:
                         and (not base or c.get('key') in {k.get('key') for y in base.get('snapshot', {}).get('element', []) for k in y.get('constraint', [])})):
                     continue
                 seen.add((x['id'], c.get('key')))
-                out.append((x['id'], ' '.join(c['human'].split()) + (' (recommended)' if c.get('severity') == 'warning' else '')))
+                out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else '')))
         return out
 
     def child_fixed(self, eid, optional=False):
