@@ -159,6 +159,20 @@ def plain(md):
 ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|\s)\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie))$', re.I)
 
 
+CODE_LIST = re.compile(r'^[\w.-]+(?:\s*\|\s*[\w.-]+)+\s*\+?\s*\.?$')
+IDENTIFIER = re.compile(r'^(?:[A-Za-z][a-z]+(?:[A-Z][a-z]+)+|\S*\[x\])\.?$')
+# base texts of every extension, also those SUSHI and Forge give a slice
+GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional extension element - found in all resources', 'value of extension',
+           'additional content defined by implementations', 'extensions that cannot be ignored',
+           'may be used to represent additional information that is not part of the basic definition of the element',
+           'may be used to represent additional information that is not part of the basic definition of the resource',
+           'value of extension - must be one of a constrained set of the data types (see extensibility for a list)'}
+
+
+def text_key(text):
+    return ' '.join(re.sub(r'[\W_]', ' ', plain(first_sentence(text or '')).lower()).split())
+
+
 def first_sentence(text):
     line = ' '.join((text or '').strip().split('\n')[0].split())
     for m in re.finditer(r'[.!?](?=\s|$)', line):
@@ -497,6 +511,18 @@ class Build:
 
     def short(self, title):
         return title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
+
+    def generic(self, types):
+        """Texts that say nothing about an element: base extension texts and a datatype's own description."""
+        key = ('generic', tuple(types))
+        if key not in self.cache:
+            out = {text_key(x) for x in GENERIC}
+            for t in types:
+                sd = self.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}
+                root = (sd.get('snapshot', {}).get('element') or [{}])[0] if sd.get('kind') != 'resource' else {}
+                out |= {text_key(root.get('short')), text_key(root.get('definition'))} - {''}
+            self.cache[key] = out
+        return self.cache[key]
 
     def example_page(self, ref, within=None):
         """The guide page showing an example: its own, or that of the Bundle holding it (the one holding `within` first)."""
@@ -1217,8 +1243,7 @@ class Profile:
         short = e.get('short', '')
         label = self.labels.get(eid) or e.get('label') or acronyms(type_slice_label(last, e) or humanize(last.split(':')[1] if ':' in last else last), short)
         n = {'label': label, 'type': typ, 'card': f"{e.get('min', 0)}..{e.get('max', '*')}",
-             'path': eid, 'desc': self.descs.get(eid) or plain(first_sentence(e['definition']) if e.get('definition') and (
-                 ' | ' in short or (foreign_script(short) and not foreign_script(e['definition']))) else short)}
+             'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
             n['ms'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
@@ -1226,13 +1251,35 @@ class Profile:
             system = fixed_value(e).get('system')
         if isinstance(system, str):
             n['system'] = system
-        if e.get('definition') and e['definition'] != short:
-            n['def'] = plain(e['definition'])
+        definition = next((d for d in [e.get('definition')] + self.ext_texts(e)[1:3] if d and text_key(d) not in self.b.generic(self.types(e))), None)
+        if definition and definition != short:
+            n['def'] = plain(definition)
         if typ == 'group':
             ex = self.example_value(eid)
             if ex:
                 n['ex'] = ex
         return n
+
+    def ext_texts(self, e):
+        """An extension's short, description and definition from its own definition, then its value's short."""
+        if [t.get('code') for t in e.get('type', [])] != ['Extension']:
+            return []
+        ext = self.ext_sd(e) or {}
+        root = (ext.get('snapshot', {}).get('element') or [{}])[0]
+        return [x if isinstance(x, str) else '' for x in (root.get('short'), ext.get('description'), root.get('definition'),
+                                                          (self.by_id.get(e['id'] + '.value[x]') or {}).get('short'))]
+
+    def description(self, e, label):
+        """The first text that says more than the label: not base boilerplate, a bare code list, an identifier or the extension's name."""
+        short, definition = e.get('short') or '', first_sentence(e.get('definition'))
+        ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
+        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name')) if isinstance(x, str)}
+        # a short that is a code list or in another script than the definition gives way to the definition
+        order = [definition, short] if ' | ' in short or foreign_script(short) and not foreign_script(definition) else [short, definition]
+        cands = [plain(x).strip() for x in order + [first_sentence(x) for x in self.ext_texts(e)]]
+        cands = [x for x in cands if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & skip
+                 and not CODE_LIST.match(x) and not IDENTIFIER.match(x)]
+        return next((x for x in cands if not foreign_script(x)), cands[0] if cands else '')
 
     def leaf(self, e):
         eid = e['id']
