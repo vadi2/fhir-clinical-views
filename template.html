@@ -562,7 +562,7 @@ function renderData(pane, m) {
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
         <div class="el"><div class="nm">${icon(n.type)}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}</div>`).join('') : ''}${path}</div></td></tr>`;
+        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(n.target)}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">

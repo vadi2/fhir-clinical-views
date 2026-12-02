@@ -207,6 +207,10 @@ def is_slice(eid):
     return ':' in eid.rpartition('.')[2]
 
 
+def bindable(types):
+    return any(TYPE_MAP.get(t) in ('coded', 'quantity') or t in ('CodeableReference', 'string', 'uri') for t in types)
+
+
 def is_tech(e):
     last = e['path'].split('.')[-1]
     return not is_slice(e['id']) and (last in ANY_TECH or (last in ROOT_TECH and e['path'].count('.') == 1))
@@ -1044,6 +1048,13 @@ class Profile:
         if not sub and types[:1] in (['CodeableConcept'], ['CodeableReference']) and len(cslices) > 1 and eid not in self.expand and (
                 len(bound) > 1 or len(required) > 1 and open_codes or optional_codes):
             sub = [self.node(c['id']) for c in cslices if self.visible(c) or c.get('min', 0) >= 1 and c['id'] not in self.hide]
+            # the concept's own supported parts, such as its text, stay beside the codings
+            for c in self.children(eid):
+                if c['id'] != eid + '.coding' and self.visible(c) and self.supported(c) and not self.ext_only_ms(c):
+                    cn = self.node(c['id'])
+                    sub.append(cn)
+                    if not cn.get('children'):
+                        sub.extend(self.leaf_extensions(c['id']))
         if sub:
             n = self.base(e, 'group')
             n['children'] = sub
@@ -1054,11 +1065,14 @@ class Profile:
                 n['vs'] = t['vs']
         elif slices:
             n = self.base(e, 'group')
-            datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower())
-            # a sliced datatype keeps its own parts, but not one shown only for a supported extension listed on its own
+            self.sliced_info(n, e)
+            datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower() or types[0] in ('HumanName', 'Address'))
+            # a sliced datatype keeps only the parts the profile supports (or, in All elements, constrains),
+            # not one shown only for a supported extension listed on its own
             kids = []
             for c in self.children(eid):
-                if self.visible(c) and not (datatype and (is_slice(c['id']) or self.ext_only_ms(c))):
+                kept = self.supported(c) or self.everything and any(d == c['id'] or d.startswith((c['id'] + '.', c['id'] + ':')) for d in self.diff)
+                if self.visible(c) and not (datatype and (is_slice(c['id']) or self.ext_only_ms(c) or not kept)):
                     cn = self.node(c['id'])
                     kids.append(cn)
                     if not datatype and not cn.get('children'):
@@ -1158,6 +1172,28 @@ class Profile:
         if eid in self.collapsed:
             n['collapsed'] = True
         return n
+
+    def parts_supported(self, eid):
+        """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
+        return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.diff)
+
+    def supported(self, c):
+        """A part the profile marks itself: Must Support (or holding such parts), configured to show, or constrained by a profile without Must Support."""
+        return bool(c.get('mustSupport') or c['id'] in self.show or self.parts_supported(c['id']) or self.no_ms and c['id'] in self.diff)
+
+    def sliced_info(self, n, e):
+        """What a sliced element drawn as a group says of the values no slice takes: its binding and reference targets."""
+        types = self.types(e)
+        if (e.get('binding') or {}).get('valueSet') and bindable(types):
+            t = {}
+            self.add_binding(t, e['binding'])
+            n['vs'] = t['vs']
+        targets = [p for t in e.get('type', []) if t.get('code') in types for p in t.get('targetProfile', [])]
+        if targets:
+            n['target'] = ' / '.join(dict.fromkeys(self.b.title_for(t) for t in targets))
+        if types and all(t == 'Reference' for t in types):
+            n['type'] = 'link'
+            n.setdefault('target', 'Any resource')
 
     def ext_only_ms(self, c):
         """True when a part is shown only for the supported extensions under it, which are listed on their own."""
