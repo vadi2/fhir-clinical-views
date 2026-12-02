@@ -1317,14 +1317,32 @@ class Profile:
                 last = last.split(':')[0]
                 if last == 'value' or last == 'value[x]' and head.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension'):
                     owner_id = head
-                owner = self.labels.get(owner_id) or humanize(owner_id.rpartition('.')[2].split(':')[-1])
-                if x['id'] not in self.labels and owner.lower() == n['label'].lower():
-                    kind = KIND_WORDS.get(n['type'], 'detail')
-                    n['label'] = f"{owner} {'extension' if owner.lower().split()[-1] == kind else kind}"
-                elif x['id'] not in self.labels and owner.lower() not in n['label'].lower():
-                    n['label'] = f"{owner} {n['label'][0].lower()}{n['label'][1:]}"
+                owner = self.label(self.by_id[owner_id]) if owner_id in self.by_id else self.labels.get(owner_id) or humanize(owner_id.rpartition('.')[2].split(':')[-1])
+                if x['id'] not in self.labels:
+                    n['label'] = self.owned_label(owner, n, x)
                 out.append(n)
         return out
+
+    def owned_label(self, owner, n, x):
+        """An extension's label with its owner's in front, e.g. 'Birth date accuracy indicator', unless it already names it."""
+        label, owner = n['label'], re.sub(r' \([^()]*\)$', '', owner)
+        if owner.lower() == label.lower():
+            kind = KIND_WORDS.get(n['type'], 'detail')
+            return f"{owner} {'extension' if owner.lower().split()[-1] == kind else kind}"
+        ow, lw = owner.lower().split(), label.lower().split()
+        own = f"{x.get('short', '')} {x.get('definition', '')}"
+        # a German extension names what it holds in full, its owner being implied
+        said = {fold(w, True) for w in re.findall(r'\w+', own)}
+        german = GERMAN.search(own) and all(fold(w) in said or fold(w, True) in said for w in lw if len(w) > 3)
+        if owner.lower() in label.lower() or german:
+            return label
+        overlap = next((k for k in range(min(len(ow), len(lw)), 0, -1) if ow[-k:] == lw[:k]), 0)
+        if not overlap and any(len(w) > 3 and w in ow for w in lw):
+            return label
+        rest = ' '.join(label.split()[overlap:])
+        if not rest:
+            return label
+        return f"{owner} {rest[0].lower() + rest[1:] if rest[1:2].islower() else rest}"
 
     def ancestors(self, eid, stop):
         chain, cur = [], eid
