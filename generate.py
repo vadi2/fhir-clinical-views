@@ -602,7 +602,7 @@ class Build:
     def title_for(self, url):
         sd = self.sd_by_url(url)
         if sd:
-            return self.short(sd.get('title') or sd['name'])
+            return self.sd_title(sd)
         return url.split('|')[0].rstrip('/').split('/')[-1]
 
     def short(self, title):
@@ -619,6 +619,13 @@ class Build:
                         count[fold(''.join(words[:k]))] = count.get(fold(''.join(words[:k])), 0) + 1
             self.cache[('prefixes',)] = {p for p, c in count.items() if p and c >= max(2, 0.4 * len(ids))}
         return self.cache[('prefixes',)]
+
+    def sd_title(self, sd):
+        title = self.short(sd.get('title') or sd['name'])
+        # a profile with only a name, such as PhdDeviceAlert
+        if sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title):
+            return ' '.join(split_name(title))
+        return title
 
     def example_page(self, ref, within=None):
         """The guide page showing an example: its own, or that of the Bundle holding it (the one holding `within` first)."""
@@ -2588,7 +2595,7 @@ def build_view(b, view, shared=None):
     if view.get('steps'):
         model['steps'] = view['steps']
     if view['kind'] == 'use-case':
-        model['uses'] = [[b.short(profiles[pid].sd.get('title', pid)), f'StructureDefinition-{pid}.html'] for pid in profiles]
+        model['uses'] = [[b.sd_title(profiles[pid].sd), f'StructureDefinition-{pid}.html'] for pid in profiles]
         refs = list(dict.fromkeys(r for r in [main.example_ref] + [p.example_ref for p in profiles.values()] if r))
         if len(refs) > 1:
             model['examples'] = [[r, b.example_page(r, main.example)] for r in refs]
@@ -2602,7 +2609,7 @@ def build_view(b, view, shared=None):
             shown[1].setdefault((id(main), k[1]), []).extend(shown[1].pop(k))
     rules = []
     for p in [main] + [p for p in profiles.values() if p is not main]:
-        head = '' if p is main else b.short(p.sd.get('title') or p.pid) + ': '
+        head = '' if p is main else b.sd_title(p.sd) + ': '
         for eid, text in p.rules():
             for sh in shown[1:]:
                 for n in hits(sh, p, eid):
@@ -2643,9 +2650,9 @@ def hits(shown, p, eid):
 
 def auto_view(b, sd):
     typ = sd.get('type') or sd['snapshot']['element'][0]['path'].split('.')[0]
-    return {'id': sd['id'], 'title': b.short(sd.get('title') or sd['name']), 'sub': typ, 'kind': 'profile',
+    return {'id': sd['id'], 'title': b.sd_title(sd), 'sub': typ, 'kind': 'profile',
             'icon': ''.join(c for c in typ if c.isupper())[:2] if sum(c.isupper() for c in typ) > 1 else typ[:2],
-            'profile': sd['id'], 'concept': b.short(sd.get('title') or sd['name'])}
+            'profile': sd['id'], 'concept': b.sd_title(sd)}
 
 
 def views_for(b, cfg, args):
