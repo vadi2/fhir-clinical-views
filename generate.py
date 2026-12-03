@@ -2099,9 +2099,15 @@ class Profile:
                 n.pop('exs', None)
             else:
                 n.setdefault('values', []).insert(0, 'Fixed: ' + shown)
-            if n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
+            if n['type'] == 'coded' and (codings or isinstance(fv, str) or fixed[0].startswith('fixed')):
+                # a value set offers a choice that a fixed code leaves no room for
+                n.pop('vs', None)
+            elif n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
                 # a suggested value set says nothing once the code is fixed
                 n.pop('vs')
+            if n.get('ex') == shown:
+                for k in ('ex', 'exs', 'fx'):
+                    n.pop(k, None)
         src = [e] + ([self.by_id[eid + '.value']] if typ == 'quantity' and eid + '.value' in self.by_id else [])
         if [t.get('code') for t in e.get('type', [])] == ['Extension']:
             if eid + '.value[x]' in self.by_id:
@@ -2136,6 +2142,15 @@ class Profile:
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(n['vs']['title']) and x.split(' (')[0] not in n.get('options', [])]
                     n['options'] = [shown]
                     n.pop('more', None)
+                elif shown and 'vs' in n and humanize(key) in [v.get('on') for v in [n['vs']] + n['vs'].get('also', [])]:
+                    # the value set of a part the profile fixes, e.g. an identifier's type, offers no choice
+                    rest = [v for v in [n['vs']] + n['vs'].get('also', []) if v.get('on') != humanize(key)]
+                    if n['vs'].get('on') == humanize(key):
+                        n.pop('options', None)
+                        n.pop('more', None)
+                    n.pop('vs')
+                    if rest:
+                        n['vs'] = dict({k: v for k, v in rest[0].items() if k != 'also'}, **({'also': rest[1:]} if rest[1:] else {}))
                 if shown:
                     done.add(key)
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(humanize(key) + ':')] + [f'{humanize(key)}: {shown}']
