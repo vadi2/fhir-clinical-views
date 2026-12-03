@@ -1530,6 +1530,7 @@ class Profile:
         elif types and (types[0] in LEAF_TYPES or types[0][0].islower() or self.resource_types(types)
                         or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid)) and eid not in self.expand:
             n = self.leaf(e)
+            self.part_notes(n, e)
         else:
             kids = [c for c in self.children(eid) if self.visible(c)]
             plain_kids = [c for c in self.children(eid) if not self.prohibited(c) and not is_tech(c) and not is_slice(c['id'])
@@ -1669,6 +1670,20 @@ class Profile:
         n['label'] = f"{n['label']} ({words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'})"
         n['card'] = f"0..{e.get('max', '*')}"
         return n
+
+    def part_notes(self, n, e):
+        """The parts of an element drawn as one field that the profile makes mandatory or supports, e.g. 'Requires: Start, End' on a period.
+        A field holding supported parts is itself supported."""
+        if self.types(e) in (['Extension'], ['Narrative']):
+            return
+        parts = [c for c in self.kids.get(e['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
+        if any(c.get('mustSupport') for c in parts):
+            n['ms'] = True
+        parts = [c for c in parts if fixed_value(c) is None]
+        need = [c for c in parts if c.get('min', 0) >= 1 and (c.get('base') or {}).get('min', 0) < 1]
+        for word, cs in (('Requires', need), ('Must support', [c for c in parts if c.get('mustSupport') and c not in need])):
+            if cs:
+                n.setdefault('values', []).append(f"{word}: {', '.join(self.label(c) for c in cs)}")
 
     def resource_types(self, types):
         """True when an element holds a resource inline (Bundle entry, contained, parameter) rather than a datatype."""
