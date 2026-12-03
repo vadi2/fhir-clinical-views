@@ -2473,7 +2473,7 @@ class Profile:
                 d = next(filter(None, (self.b.display(sys_, v) for sys_ in systems)), None)
                 if d:
                     codes[v] = d
-        out = []
+        out, keys = [], set()
         types = self.types(self.by_id.get(eid) or {})
         literal = eid.rpartition('.')[2] == 'url' or bool(types) and set(types) <= {'uri', 'url'}
         for v in vals:
@@ -2503,7 +2503,11 @@ class Profile:
                 # a reference that resolved to nothing leaves no empty item behind
                 s = re.sub(r'^(?:, )+|(?:, )+$', '', re.sub(r', (?:, )+', ', ', s))
             s = clip(s)
-            if s and s not in out:
+            # different records that read the same stay apart, as a form holds one link for each
+            ref = (v.get('reference') if isinstance(v.get('reference'), str) else (v.get('reference') or {}).get('reference')) if isinstance(v, dict) else None
+            key = ('record', id(res)) if res is not None else ('ref', ref) if isinstance(ref, str) else s
+            if s and key not in keys:
+                keys.add(key)
                 out.append(s)
         return out
 
