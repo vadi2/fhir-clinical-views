@@ -2221,7 +2221,7 @@ class Profile:
         out, seen = [], set()
         for x in self.els:
             parts = x['id'].split('.')
-            if is_technical(x) or any(
+            if len(parts) > 1 and parts[1].split(':')[0] in ROOT_TECH or any(
                     self.prohibited(self.by_id.get(pre) or {}) for i in range(2, len(parts) + 1)
                     for pre in {'.'.join(parts[:i]), re.sub(r':[^.]*$', '', '.'.join(parts[:i]))}):
                 continue
@@ -3418,7 +3418,8 @@ def build_view(b, view, shared=None):
                 for n in hits(sh, p, eid):
                     if 'Rule: ' + text not in n.get('values', []):
                         n.setdefault('values', []).append('Rule: ' + text)
-            hit = hits(shown[0], p, eid)
+            # Key elements leave out technical elements, and their rules with them
+            hit = [] if is_technical(p.by_id[eid]) else hits(shown[0], p, eid)
             named = eid
             while not hit and named.count('.') > 1 and [t.get('code') for t in (p.by_id.get(named.rpartition('.')[0]) or {}).get('type', [])] not in ([], ['BackboneElement'], ['Element']):
                 named = named.rpartition('.')[0]
