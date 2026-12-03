@@ -938,7 +938,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
 // the IG Publisher's own reference icon, so links look the same as in the guide's structure tables
 const REF_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAadEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjEwMPRyoQAAAFxJREFUOE/NjEEOACEIA/0o/38GGw+agoXYeNnDJDCUDnd/gkoFKhWozJiZI3gLwY6rAgxhsPKTPUzycTl8lAryMyMsVQG6TFi6cHULyz8KOjC7OIQKlQpU3uPjAwhX2CCcGsgOAAAAAElFTkSuQmCC';
-const kind = n => n.type === 'group' && n.path && (n.children || []).some(c => (c.path || '').startsWith(n.path + ':')) ? 'sliced' : n.type === 'coded' && n.option ? 'option' : n.type;
+const kind = n => (n.type === 'group' || n.type === 'link') && n.path && (n.children || []).some(c => (c.path || '').startsWith(n.path + ':')) ? 'sliced' : n.type === 'coded' && n.option ? 'option' : n.type;
 // line icons on a 24 unit grid, after Tabler Icons (MIT)
 const GLYPHS = {
   option: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>',
@@ -1236,7 +1236,7 @@ function drawMindmap(box, m, detail) {
     const k = kind(n);
     if (k !== 'group') {
       const col = getComputedStyle(ROOT || document.documentElement).getPropertyValue(`--${k === 'sliced' ? 'bar-ink' : n.type === 'link' ? 'link' : 't-' + ({ count: 'qty', decimal: 'qty', ratio: 'qty', quantity: 'qty', datetime: 'date', time: 'date', period: 'date' }[n.type] || n.type)}`);
-      g += n.type === 'link' ? `<image href="${REF_ICON}" x="${p.x + 10}" y="${p.y + 5}" width="16" height="16"/>`
+      g += k === 'link' ? `<image href="${REF_ICON}" x="${p.x + 10}" y="${p.y + 5}" width="16" height="16"/>`
         : `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3"/>${GLYPHS[k] ? glyph(k, 12, ` x="${p.x + 12}" y="${p.y + 7}"`) : `<text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[k][0])}</text>`}</g>`;
       tx = p.x + 34;
     }
