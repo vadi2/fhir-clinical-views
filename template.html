@@ -1018,7 +1018,7 @@ function renderOverview(pane, m) {
 function consHtml(n) {
   let h = '';
   if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
-  if (n.target) h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
+  if (n.target && n.type !== 'link') h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
   if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
   if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(clip(n.ex))}</b></div>`;
   return h;
@@ -1220,7 +1220,7 @@ function showDetail(el, n) {
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
     ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
-    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
+    ${n.target && n.type !== 'link' ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
     ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(n.ex))}</b></p>` : ''}
     ${kids}
