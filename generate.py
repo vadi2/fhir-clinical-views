@@ -840,10 +840,10 @@ class Build:
 
     def system_title(self, url):
         """A code system's name for readers, never its URI or OID: its title, a known name, the title of a NamingSystem for it,
-        the name of the coding slice a profile of the guide gives it, or the words of its address; '' when there are none."""
+        the words of its address, or for an OID the name of the coding slice a profile of the guide gives it; '' when there are none."""
         cs = load(self.packages()[url]) if url in self.packages() else {}
         return (cs.get('title') or cs.get('name') or SYSTEM_NAMES.get(url) or SYSTEM_NAMES.get(url.rstrip('/').replace('https:', 'http:'))
-                or self.naming_title(url) or self.slice_title(url) or address_words(url))
+                or self.naming_title(url) or address_words(url) or self.slice_title(url))
 
     def naming_title(self, url):
         """The title of a NamingSystem of the guide or its packages that has the URI or OID as an identifier."""
