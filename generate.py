@@ -412,7 +412,14 @@ CODE_SYSTEMS = {('Identifier', 'use'): 'http://hl7.org/fhir/identifier-use', ('C
                 ('Address', 'use'): 'http://hl7.org/fhir/address-use', ('Address', 'type'): 'http://hl7.org/fhir/address-type'}
 
 
-ACRONYMS = {'id': 'ID', 'url': 'URL', 'uri': 'URI', 'uuid': 'UUID', 'oid': 'OID', 'fhir': 'FHIR', 'html': 'HTML', 'xhtml': 'XHTML'}
+ACRONYMS = {'id': 'ID', 'url': 'URL', 'uri': 'URI', 'uuid': 'UUID', 'oid': 'OID', 'fhir': 'FHIR', 'html': 'HTML', 'xhtml': 'XHTML',
+            'udi': 'UDI', 'etag': 'ETag', 'snomed': 'SNOMED', 'loinc': 'LOINC', 'icd': 'ICD', 'ucum': 'UCUM'}
+# abbreviations ids use for a word, as in preAuthRef or sectionProceduresHx
+ABBREVIATIONS = {'auth': 'authorization', 'ref': 'reference', 'refs': 'references', 'desc': 'description', 'param': 'parameter',
+                 'params': 'parameters', 'hx': 'history', 'lic': 'license', 'num': 'number', 'prac': 'practitioner', 'org': 'organization',
+                 'hosp': 'hospital', 'loc': 'location', 'cat': 'category', 'mgmt': 'management', 'qty': 'quantity', 'dx': 'diagnosis',
+                 'addr': 'address', 'msg': 'message', 'req': 'request', 'emp': 'employee', 'ctrl': 'control', 'cert': 'certification',
+                 'img': 'imaging', 'enctr': 'encounter', 'doc': 'document', 'obs': 'observation', 'proc': 'procedure'}
 LATIN = '0-9A-Za-z\u00c0-\u024f'
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
 # words a slice name leaves out of the phrase it stands for, as in lieuDepart for 'Lieu de départ'
@@ -439,27 +446,44 @@ def cased(words):
             pass
         elif w.lower() in ACRONYMS:
             w = ACRONYMS[w.lower()]
+        elif w.lower() in ABBREVIATIONS:
+            w = ABBREVIATIONS[w.lower()]
+            if out and out[-1].lower() == w:
+                continue
+            w = w.capitalize() if i == 0 else w
         elif re.fullmatch('[A-Za-z]{1,3}[0-9]+', w) or len(w) > 2 and w.isalpha() and not re.search('[aeiouyAEIOUY]', w):
             w = w.upper()
         else:
             w = w.capitalize() if i == 0 else w.lower()
         out.append(w)
-    return ' '.join(out)
+    # a prefix written as a word of its own, as in preAuthRef
+    return re.sub(r'\b(Pre|pre) (?=[a-z]{3})', r'\1-', ' '.join(out))
 
 
+# the template translates these words where they end a label, as it does TYPE_TEXT
 TYPE_WORDS = {'dateTime': 'date and time', 'boolean': 'yes / no', 'CodeableConcept': 'coded', 'Coding': 'coded',
               'string': 'text', 'markdown': 'text', 'Timing': 'schedule', 'integer': 'number', 'positiveInt': 'number', 'unsignedInt': 'number',
               'integer64': 'number', 'decimal': 'number', 'Reference': 'reference', 'instant': 'date and time', 'canonical': 'web address',
-              'uri': 'web address', 'url': 'web address'}
+              'uri': 'web address', 'url': 'web address', 'Quantity': 'quantity', 'SimpleQuantity': 'quantity'}
+
+
+def type_word(code):
+    return TYPE_WORDS.get(code) or TYPE_TEXT.get(code) or humanize(code).lower()
+
+
+def type_slice_words(last, e):
+    """'date and time' for a value[x] type slice such as deceased[x]:deceasedDateTime."""
+    head, _, name = last.partition(':')
+    codes = [t.get('code') for t in e.get('type', [])]
+    if head.endswith('[x]') and len(codes) == 1 and name == head[:-3] + codes[0][:1].upper() + codes[0][1:]:
+        return type_word(codes[0])
+    return None
 
 
 def type_slice_label(last, e):
     """'Deceased (date and time)' for a value[x] type slice such as deceased[x]:deceasedDateTime."""
-    head, _, name = last.partition(':')
-    codes = [t.get('code') for t in e.get('type', [])]
-    if head.endswith('[x]') and len(codes) == 1 and name == head[:-3] + codes[0][:1].upper() + codes[0][1:]:
-        return f"{humanize(head)} ({TYPE_WORDS.get(codes[0]) or humanize(codes[0]).lower()})"
-    return None
+    words = type_slice_words(last, e)
+    return f"{humanize(last.partition(':')[0])} ({words})" if words else None
 
 
 def fold(w, umlauts=False):
@@ -547,6 +571,24 @@ def spelled_in(pieces, keys, text, abbrev, initials):
         if end and re.fullmatch(f"(?:[{LATIN} -]|'(?=s\\b)|(?<=\\b[dl])')+", text[pieces[j][0]:pieces[end - 1][1]]):
             return text[pieces[j][0]:pieces[end - 1][1]]
     return None
+
+
+def abbreviates(w, text):
+    """Whether a folded word of an id shortens a word of the text (img for imaging, il for Israeli) or gives the initials of some (mrn)."""
+    keys = [fold(x) for x in re.findall(f'[{LATIN}]+', text)]
+    sub = lambda a, b: a[:1] == b[:1] and re.fullmatch('.*?'.join(map(re.escape, a)) + '.*', b) is not None
+    return any(sub(w, k) for k in keys if len(k) > len(w)) or any(''.join(k[:1] for k in keys[i:i + len(w)]) == w for i in range(len(keys)))
+
+
+def label_key(text):
+    """A label's letters in lower case, in any script, so that Care team and Careteam compare equal."""
+    return re.sub(r'[\W_]', '', text.lower())
+
+
+def name_text(text):
+    """A short text or title as a label: no leading article or Extension word (The priority of a message, FR conclusion extension)."""
+    text = re.sub(r'^(?:the|an?|extension)\s+|\s+extension$', '', plain(text).strip(), flags=re.I)
+    return sentence(text, bool(GERMAN.search(text)))
 
 
 def sentence(text, german=False):
@@ -878,8 +920,7 @@ class Build:
         if not url or url == f"http://hl7.org/fhir/StructureDefinition/{sd.get('type')}":
             return None
         base = self.sd_by_url(url) or {}
-        title = base.get('title') or base.get('name') or url.rstrip('/').split('/')[-1]
-        return {'title': title, 'href': self.web_page(url, base.get('version'))}
+        return {'title': self.title_for(url), 'href': self.web_page(url, base.get('version'))}
 
     def web_page(self, url, version=None):
         """The published page of a resource from a dependency package, from its spec.internals; None when unknown.
@@ -962,10 +1003,51 @@ class Build:
         sd = self.sd_by_url(url)
         if sd:
             return self.sd_title(sd)
-        return url.split('|')[0].rstrip('/').split('/')[-1]
+        # a profile outside the packages: its id in words
+        return self.name_words(url.split('|')[0].rstrip('/').split('/')[-1])
 
     def short(self, title):
-        return title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
+        """A title without the guide's titlePrefix, unless that leaves a single word, as WEST-A Patient would read as Patient."""
+        rest = title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
+        return rest if len(rest.split()) > 1 else title
+
+    def brands(self):
+        """Folded name -> the run-together, mixed-case way the guide writes it, as MedCom, eHealth or DigiDOT."""
+        if ('brands',) not in self.cache:
+            texts = [self.ig.get('title'), self.ig.get('name'), self.ig.get('publisher'), self.ig.get('description')]
+            texts += [sd.get(k) for sd in self.sds.values() for k in ('title', 'description', 'publisher')]
+            found = {}
+            for w in re.findall(r'\b[A-Za-z]*[a-z][A-Z][A-Za-z]*\b', ' '.join(t for t in texts if isinstance(t, str))):
+                # a name of two parts, one of them short, rather than an id such as MedComCorePatient or QuestionnaireLinkage
+                if len(w) > 8 or len(split_name(w)) != 2 or min(len(x) for x in split_name(w)) > 3:
+                    continue
+                found.setdefault(fold(w), {}).setdefault(w, 0)
+                found[fold(w)][w] += 1
+            # but not FHIR's own names, as MedicationRequest
+            found = {k: v for k, v in found.items() if k not in self.type_names()}
+            self.cache[('brands',)] = {k: max(v, key=v.get) for k, v in found.items()}
+        return self.cache[('brands',)]
+
+    def name_words(self, name):
+        """An id or code name in words (KT2_Patient as KT2 Patient), keeping names the guide writes run together (MedCom)
+        and acronyms it writes in capitals (PHD)."""
+        words, brands, case = split_name(name), self.brands(), self.acronym_case()
+        out, i = [], 0
+        while i < len(words):
+            j = next((j for j in range(len(words), i, -1) if fold(''.join(words[i:j])) in brands), None)
+            if j:
+                out.append(brands[fold(''.join(words[i:j]))])
+                i = j
+                continue
+            w = words[i]
+            if w.isalpha() and sum(ch.isupper() for ch in w) <= 1:
+                # a run-together type name in words (activitydefinition, Careteam)
+                full = self.type_names().get(fold(w))
+                w = case.get(fold(w)) or (' '.join(split_name(full)) if full and w.istitle() else humanize(full).lower() if full else w)
+            out.append(w)
+            i += 1
+        text = ' '.join(out)
+        return text[:1].upper() + text[1:] if text[:1].islower() and not re.match('[a-z]+[A-Z]', text) else text
 
     def generic(self, types):
         """Texts that say nothing about an element: base extension texts and a datatype's own description."""
@@ -991,12 +1073,40 @@ class Build:
             self.cache[('prefixes',)] = {p for p, c in count.items() if p and c >= max(2, 0.4 * len(ids))}
         return self.cache[('prefixes',)]
 
+    def type_names(self):
+        """The base resource and datatype names of two or more words, folded, e.g. careteam -> CareTeam."""
+        if ('types',) not in self.cache:
+            self.packages()
+            core = getattr(self, '_core_pkg', None)
+            idx = load(core / '.index.json').get('files', []) if core and (core / '.index.json').exists() else []
+            self.cache[('types',)] = {fold(f['id']): f['id'] for f in idx if f.get('resourceType') == 'StructureDefinition'
+                                      and f.get('kind') in ('resource', 'complex-type') and f.get('id') == f.get('type')
+                                      and len(split_name(f['id'])) > 1}
+        return self.cache[('types',)]
+
+    def acronym_case(self):
+        """Folded word -> its casing where the guide's profiles write it only as an acronym, e.g. gfe -> GFE or moh -> MoH."""
+        if ('acronyms',) not in self.cache:
+            acr, words = {}, {}
+            for sd in self.sds.values():
+                texts = [sd.get('title'), sd.get('description')] + [e.get(k) for e in sd.get('snapshot', {}).get('element', [])
+                                                                     for k in ('short', 'definition', 'comment')]
+                for w in re.findall(r'[A-Za-z][A-Za-z0-9]*', ' '.join(t for t in texts if isinstance(t, str))):
+                    if len(w) <= 6 and sum(ch.isupper() for ch in w) > 1 and not w[1:].isdigit():
+                        acr.setdefault(fold(w), {}).setdefault(w, 0)
+                        acr[fold(w)][w] += 1
+                    elif w.islower() or w[1:].islower():
+                        words[fold(w)] = words.get(fold(w), 0) + 1
+            self.cache[('acronyms',)] = {k: max(v, key=v.get) for k, v in acr.items() if sum(v.values()) > 3 * words.get(k, 0)}
+        return self.cache[('acronyms',)]
+
     def sd_title(self, sd):
-        title = self.short(sd.get('title') or sd['name'])
-        # a profile with only a name, such as PhdDeviceAlert
-        if sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title):
-            return ' '.join(split_name(title))
-        return title
+        title = sd.get('title') or sd.get('name') or sd['id']
+        # a title that is an id or code name, such as KT2_Patient, ehealth-patient, or a profile with only a name, such as MedComCorePatient
+        if re.fullmatch('[A-Za-z0-9]+(?:[_.-][A-Za-z0-9]+)+', title) or (
+                sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title)):
+            title = self.name_words(title)
+        return self.short(title)
 
     def example_page(self, ref, within=None):
         """The guide page showing an example: its own, or that of the Bundle holding it (the one holding `within` first)."""
@@ -1895,6 +2005,7 @@ class Profile:
                         k.pop('more', None)
         for extra in self.cfg.get('attach', {}).get(eid, []):
             n.setdefault('children', []).append(self.node(extra))
+        self.tidy(n, e)
         whole = None
         if n.get('children') and self.example and (types[:1] in (['Timing'], ['Dosage']) or eid.endswith('.repeat')):
             vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0])
@@ -1969,6 +2080,44 @@ class Profile:
             self.kids.setdefault(parent_id(c['id']), []).append(c)
         return True
 
+    def tidy(self, n, e):
+        """Marks the type words a type slice's label ends in, and tidies the labels of its parts."""
+        words = type_slice_words(e['id'].rpartition('.')[2], e)
+        if words and n['label'].endswith(f' ({words})'):
+            n['labelType'] = words
+        self.tidy_kids(n.get('children') or [])
+
+    def tidy_kids(self, kids):
+        """Labels a reader can tell apart: a group whose one part has its name gives way to that part (Location > Location),
+        and siblings of one name are told apart by their own titles or names (an extension usage beside the element usage)."""
+        for i, c in enumerate(kids):
+            one = (c.get('children') or [None, None]) if c.get('type') == 'group' else [None, None]
+            if len(one) == 1 and label_key(one[0]['label']) == label_key(c['label']) and not is_slice(one[0].get('path', '')) and c.get('path') not in self.labels:
+                one = one[0]
+                one['card'] = combine(one['card'], c['card'])
+                for k, v in c.items():
+                    if k not in ('children', 'path', 'card', 'label', 'type', 'collapsed') and k not in one:
+                        one[k] = v
+                kids[i] = one
+        same = {}
+        for c in kids:
+            same.setdefault(label_key(c['label']), []).append(c)
+        for group in (g for g in same.values() if len(g) > 1):
+            # the base element keeps the name, the extensions and slices beside it take their own
+            group = sorted(group, key=lambda c: is_slice(c.get('path', '')))
+            taken = {label_key(c['label']) for c in kids}
+            for c in group[1:]:
+                x = self.by_id.get(c.get('path'))
+                if x is None or c['path'] in self.labels or x.get('label'):
+                    continue
+                title = (self.ext_sd(x) or {}).get('title') if self.types(x) == ['Extension'] else None
+                last = x['id'].rpartition('.')[2]
+                for cand in (title, x.get('short'), humanize(last.partition(':')[2] or last)):
+                    if self.name_like(cand, x) and label_key(name_text(cand)) not in taken:
+                        c['label'] = self.words(name_text(cand), x)
+                        taken.add(label_key(c['label']))
+                        break
+
     def plain_type_slice(self, c, e):
         """A type slice of a choice that only restates one of its types, as snapshot generators add one per type."""
         implied = any(str(x.get('url', '')).endswith('implied-type-slice') for x in c.get('extension', []) if isinstance(x, dict))
@@ -1993,8 +2142,9 @@ class Profile:
             self.example = None
         n = self.leaf(dict(e, type=[t for t in e.get('type', []) if t.get('code') in rest], binding=e.get('binding') if bindable(rest) else None))
         self.example = held
-        words = list(dict.fromkeys(TYPE_WORDS.get(t) or humanize(t).lower() for t in rest))
-        n['label'] = f"{n['label']} ({words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'})"
+        words = list(dict.fromkeys(type_word(t) for t in rest))
+        n['labelType'] = words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'
+        n['label'] = f"{n['label']} ({n['labelType']})"
         n['card'] = f"0..{e.get('max', '*')}"
         return n
 
@@ -2094,15 +2244,40 @@ class Profile:
             return self.labels.get(eid) or e['label']
         typed = type_slice_label(last, e)
         if typed or ':' not in last:
-            return acronyms(typed or humanize(last), e.get('short', ''))
-        return self.slice_label(e, last.split(':')[1])
+            return self.words(acronyms(typed or humanize(last), e.get('short', '')), e)
+        return self.words(self.slice_label(e, last.split(':')[1]), e)
+
+    def words(self, label, e):
+        """A label with run-together type names split (Careteam) and acronyms cased as the guide writes them (Gfe as GFE),
+        unless the element's own texts write the word plainly (post office box, though POST is an acronym elsewhere)."""
+        types, case = self.b.type_names(), self.b.acronym_case()
+        texts = ' '.join(x for x in (e.get('short'), e.get('definition'), e.get('comment')) if isinstance(x, str))
+        case = {k: v for k, v in case.items() if k not in {fold(w) for w in re.findall(r'[A-Za-z]+', texts) if w.islower() or w[1:].islower()}}
+        out = []
+        for i, w in enumerate(label.split(' ')):
+            k = fold(w)
+            if w.isalpha() and sum(ch.isupper() for ch in w) <= 1:
+                if k in types:
+                    w = ' '.join(x if i == 0 and j == 0 and w[:1].isupper() else x.lower() for j, x in enumerate(split_name(types[k])))
+                elif k in case:
+                    w = case[k]
+            out.append(w)
+        return ' '.join(out)
+
+    def name_like(self, text, e):
+        """A short text or title that reads as the name of a slice: a few words, not a sentence, a code list or the element's base text."""
+        text = plain(text or '').strip()
+        sliced = self.by_id.get(parent_id(e['id']), {})
+        return (bool(text) and len(text.split()) <= 6 and len(text) <= 50 and re.fullmatch(f"[{LATIN} '()/-]+", text) is not None
+                and not re.search(r'\b(?:SHALL|SHOULD|MAY|MUST)\b|^\(', text) and not IDENTIFIER.match(text)
+                and text_key(text) not in self.b.generic(self.types(e)) | {text_key(sliced.get('short')), text_key(sliced.get('definition'))})
 
     def slice_label(self, e, name):
         """A slice's label from its name, spelled the way its short text, extension or datatype profile title, or fixed code's display spells it."""
         words = split_name(name)
         if len(words) > 1 and fold(words[-1]) in ('extension', 'ext') and e['path'].endswith(('.extension', '.modifierExtension')):
             words = words[:-1]
-        if len(words) > 1 and fold(words[0]) == 'ext':
+        if len(words) > 1 and fold(words[0]) in ('ext', fold(e['path'].rpartition('.')[2])):
             words = words[1:]
         # a prefix most of the guide's ids share is kept in capitals when short (US, NHS), else dropped (krcore, usdf)
         for k in range(len(words) - 1, 0, -1):
@@ -2141,12 +2316,31 @@ class Profile:
                         upper = lambda w: sum(ch.isupper() for ch in w)
                         label = ' '.join(a if upper(a) > 1 else max(a, b, key=upper) for a, b in zip(label.split(), fallback.split()))
                     return label
+        # words of the name that none of its texts say, such as Il and Enc in enc-il-id, give way to its own title or short
+        title = (self.ext_sd(e) or {}).get('title') if self.types(e) == ['Extension'] else None
+        sliced = self.by_id.get(parent_id(e['id']))
+        said = ' '.join(x for x in [short, e.get('definition'), e.get('comment'), title, self.label(sliced) if sliced else '']
+                        + self.ext_texts(e) + [d for c, d in shown] if isinstance(x, str))
+        said = {fold(w) for w in re.findall(f'[{LATIN}]+', said)} | {fold(w) for t in self.b.type_names().values() for w in split_name(t)}
+        said |= {w[:-k] for w in said for k in (1, 2) if w.endswith('es'[2 - k:])}
+        known = {fold(w) for w in list(ACRONYMS.values()) + list(ABBREVIATIONS.values())}
+        # a long word is a word of its own, though a text spells a longer one (Antagonist, Antagonistensituation)
+        odd = [fold(w) for w in re.findall(f'[{LATIN}]+', humanize(' '.join(words))) if fold(w) not in said | known and not w.isdigit() and len(fold(w)) <= 5]
+        if odd:
+            others = [c for c in self.kids.get(parent_id(e['id']), []) if is_slice(c['id']) and c['id'] != e['id']]
+            taken = {c.get('short') for c in others} | {(self.ext_sd(c) or {}).get('title') for c in others}
+            for text in (title, short):
+                if self.name_like(text, e) and text not in taken and all(abbreviates(w, text) for w in odd):
+                    return name_text(text)
         return fallback
 
     def fixed_codings(self, e):
         """Codes a slice fixes, on itself, its codings or its code (a component or section slice)."""
         out = []
-        for eid in (e['id'], e['id'] + '.code'):
+        # and on the part its slicing tells slices apart by, as category in adjudication:medicalmanagement
+        disc = [d.get('path') for d in (self.by_id.get(parent_id(e['id']), {}).get('slicing') or {}).get('discriminator', [])]
+        parts = [e['id'] + '.' + p for p in disc if isinstance(p, str) and re.fullmatch(r'[A-Za-z]+', p) and p not in ('code', 'coding')]
+        for eid in [e['id'], e['id'] + '.code'] + parts:
             fv = fixed_value(self.by_id.get(eid))
             if isinstance(fv, dict):
                 out += [c for c in ([fv] if 'code' in fv else fv.get('coding', [])) if isinstance(c, dict) and isinstance(c.get('code'), str)]
@@ -3688,6 +3882,7 @@ def build_view(b, view, shared=None):
                         p.prune_fx(x)
                         out.append(x)
                         own(x, p)
+        p.tidy_kids(out)
         return out
     sections = [] if view.get('sections') else top(main)
     for s in view.get('sections', []):

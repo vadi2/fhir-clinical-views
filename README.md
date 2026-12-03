@@ -55,7 +55,7 @@ The `--config` file is JSON, and every key is optional:
 |---|---|
 | `title`, `intro` | Page heading and intro |
 | `guideName` | Name used in links back to the guide |
-| `titlePrefix` | Removed from profile titles, e.g. `UZ Core ` |
+| `titlePrefix` | Removed from profile titles, e.g. `UZ Core `, unless that leaves a single word |
 | `languages` | Listed on each overview |
 | `igUrl` | Base for links into the guide, empty for relative links |
 | `autoProfiles` | `false` to show only curated views |
