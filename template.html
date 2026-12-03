@@ -851,7 +851,8 @@ const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Ob
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
 // generated values start with an English word the app also reads, so they are translated only for display
 const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use): /, (_, w) => (STR['value.' + w] ?? w) + ': ')
-  .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^Any code$/, () => t('anyCode')).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b));
+  .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^Any code$/, () => t('anyCode')).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b))
+  .replace(/^(.+?: )(true|false)$/, (_, a, b) => a + t('bool.' + b));
 const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
 // the datatype words of a type note, with the kinds of field each is entered in
 const TT_KIND = { 'text': 'text', 'code': 'coded option', 'amount': 'quantity', 'age': 'quantity', 'duration': 'quantity', 'money': 'quantity', 'number': 'count decimal',
@@ -879,7 +880,7 @@ MODELS.forEach(m => [m.root, m.all].forEach(r => r && walk(r, n => {
   if (n.labelType && n.label.endsWith(` (${n.labelType})`)) n.label = `${n.label.slice(0, -n.labelType.length - 3)} (${typeText(n.labelType)})`;
 })));
 const exText = n => n.type === 'bool' ? String(n.ex).replace(/\b(true|false)\b/g, b => t('bool.' + b))
-  : n.type === 'group' ? String(n.ex).replace(/(: )(true|false)(?=, |$)/g, (_, a, b) => a + t('bool.' + b)) : n.ex;
+  : n.type === 'group' ? String(n.ex).replace(/(: )(true|false)(?=, | · |$)/g, (_, a, b) => a + t('bool.' + b)) : n.ex;
 const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
 const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'option': '◉', 'coded': '↕', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'range': '|-|', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤', 'sliced': '⋔'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
@@ -1262,7 +1263,7 @@ function showDetail(el, n) {
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
     ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${defBeyond(n.def, n.desc) ? `<p class="muted">${t('fhirDefinition')}: ${esc(defBeyond(n.def, n.desc))}</p>` : ''}
-    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(n.ex))}</b></p>` : ''}
+    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(exText(n)))}</b></p>` : ''}
     ${kids}
     ${n.system ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${t('system')}: ${esc(n.system)}</p>` : ''}
     ${n.path ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${esc(n.path)}</p>` : ''}`;
