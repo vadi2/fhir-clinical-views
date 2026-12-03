@@ -2621,6 +2621,16 @@ class Profile:
             want = fixed_value(el)
             # fixed on an ancestor, or on the slices of a sliced element on the way (code.coding:loinc.code)
             wants = [want] if want is not None else self.disc_wants(slice_id, rel.split('.') if rel else []) if cut == len(segs) else []
+            if segs[-2:] == ['meta', 'profile'] and cut == len(segs):
+                # the profile the resource claims, any version, against the fixed one or else the slice's type profile
+                base = rel[:-len('meta.profile')].rstrip('.')
+                owner = (self.by_id.get(f'{slice_id}.{base}') if base else e) or {}
+                urls = {w.split('|')[0] for w in wants if isinstance(w, str)} or {
+                    u.split('|')[0] for t in owner.get('type', []) for u in as_list(t.get('profile'))}
+                if urls:
+                    if not urls & {g.split('|')[0] for g in got if isinstance(g, str)}:
+                        return False
+                    continue
             if not wants:
                 vs = ((el or {}).get('binding') or {}).get('valueSet', '').split('|')[0]
                 if el is not None and (not got and el.get('min', 0) == 0 or not vs):
@@ -2711,6 +2721,9 @@ class Profile:
         rel = self.disc_rel(slice_id, [x for x in segs if x != 'resolve()'])
         el = self.by_id.get(slice_id) if not rel else (self.by_id.get(f"{slice_id}.{rel}") or self.by_id.get(f"{slice_id}.{rel}[x]"))
         kinds = (el or {}).get('type', [])
+        if kinds and 'resolve()' not in segs and all(t.get('code') == 'Reference' for t in kinds):
+            # a type or profile asked of a Reference is asked of what it points to
+            segs = segs + ['resolve()']
         if 'resolve()' in segs:
             urls = [u.split('|')[0] for t in kinds for u in t.get('targetProfile', [])]
             types = {(self.b.sd_by_url(u) or {}).get('type') or u.rstrip('/').split('/')[-1] for u in urls}
@@ -2768,6 +2781,12 @@ class Profile:
                 got = [g for g in got if g]
             else:
                 got = [x for g in got if isinstance(g, dict) for x in disc_step(g, key)]
+        if segs and segs[-1] == 'resolve()' and not got:
+            # a record outside the package: take it by the type its reference names, when no other slice could hold that type
+            named = {m[1] for p in parents if isinstance(p, dict) for m in [re.search(
+                r'(?:^|/)([A-Z][A-Za-z]+)/[^/]+$', p['type'] if isinstance(p.get('type'), str) else str(p.get('reference') or ''))] if m}
+            others = [c for c in self.kids.get(parent_id(slice_id), []) if is_slice(c['id']) and c['id'] != slice_id]
+            return bool(named & types) and not any(named & self.slice_kinds(c['id'], d)[0] for c in others)
         res = [g for g in got if isinstance(g, dict) and 'resourceType' in g]
         if not res and d['type'] == 'profile':
             return any(isinstance(g, dict) and any(self.conforms(g, u) for u in profiles) for g in got)
@@ -2958,8 +2977,10 @@ def additional_bindings(binding):
 
 
 def disc_path(path):
-    """A discriminator path's segments, keeping extension('url') and ofType(X) whole and dropping $this."""
-    return [x for x in re.findall(r"(?:[^.(]|\([^)]*\))+", path) if x != '$this']
+    """A discriminator path's segments, keeping extension('url') and ofType(X) whole and dropping $this;
+    target.reference.resolve() (STU3) resolves the Reference itself, as target.resolve() does."""
+    segs = [x for x in re.findall(r"(?:[^.(]|\([^)]*\))+", path) if x != '$this']
+    return [x for i, x in enumerate(segs) if not (x == 'reference' and segs[i + 1:i + 2] == ['resolve()'])]
 
 
 def disc_step(o, key):
