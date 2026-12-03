@@ -2349,7 +2349,9 @@ class Profile:
         n['vs']['total'] = count
         shown = [c.get('display') or c['code'] for c in contains if not unusable(c)]
         vals = n.setdefault('values', [])
-        if on and shown and listable:
+        if on == 'system' and all(re.match(r'(https?|urn):', c['code']) for c in contains if 'code' in c):
+            pass  # identifier or code system URIs mean nothing to a reader; the value set link says where they come from
+        elif on and shown and listable:
             vals.append(f"{humanize(on)}: {', '.join(shown)}")
         elif shown and listable:
             scores = [c.get('ordinal') if 'ordinal' in c else ordinal(c) for c in contains if not unusable(c)]
