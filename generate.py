@@ -74,6 +74,7 @@ def load(path):
 
 
 SNOMED = 'http://snomed.info/sct'
+LOINC_NAME = re.compile(r'^([^:]+):[^:]*:[^:]*:[^:]*:[^:]*(?::[^:]*)?$')
 SEMANTIC_TAG = re.compile(r'\s+\(([^()\d]+)\)$')
 
 
@@ -1100,9 +1101,15 @@ class Build:
                     continue
                 for inc in vs.get('compose', {}).get('include', []):
                     for c in inc.get('concept', []):
-                        if 'code' in c and lang_display(c, vs):
-                            self._vs_concepts.setdefault((inc.get('system'), c['code']), lang_display(c, vs))
-        return self._vs_concepts.get((system, code)) if system != 'http://unitsofmeasure.org' else None
+                        d = 'code' in c and lang_display(c, vs)
+                        if d and inc.get('system') == 'http://loinc.org' and LOINC_NAME.match(d):
+                            # a LOINC fully specified name, Component:Property:Time:System:Scale:Method: its component reads best
+                            self._vs_concepts.setdefault(('loinc-name', c['code']), LOINC_NAME.match(d).group(1))
+                        elif d:
+                            self._vs_concepts.setdefault((inc.get('system'), c['code']), d)
+        if system == 'http://unitsofmeasure.org':
+            return None
+        return self._vs_concepts.get((system, code)) or (self._vs_concepts.get(('loinc-name', code)) if system == 'http://loinc.org' else None)
 
     def has_lang(self, system, code):
         """Whether a code system in another language gives this code an explicit designation in the views' language."""
@@ -2390,7 +2397,12 @@ class Profile:
             n['options'] = shown[:MAX_OPTIONS]
             if total > len(n['options']):
                 n['more'] = total - len(n['options'])
-        return {c['code']: c.get('display') for c in contains if 'code' in c}
+        codes = {}
+        for c in contains:
+            if 'code' in c:
+                codes.setdefault(c['code'], set()).add(c.get('display'))
+        # a code two systems of the value set share, with different displays, is left to the example's own system
+        return {k: next(iter(v)) for k, v in codes.items() if len(v) == 1}
 
     def additional_binding(self, a):
         """An R5 binding.additional entry: its value set, purpose and the condition (usage) under which it applies."""
