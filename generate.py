@@ -65,10 +65,31 @@ LANG, DEFAULT_LANG = 'en', 'en'
 
 
 def load(path):
-    r = json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    text = Path(path).read_text(encoding='utf-8-sig')
+    r = json.loads(text)
+    if PLACEHOLDER.search(text) and isinstance(r, dict) and r.get('resourceType'):
+        unfilled(r)
     if LANG != DEFAULT_LANG and isinstance(r, dict) and r.get('resourceType') and not same_lang(r.get('language') or DEFAULT_LANG, LANG):
         localise(r)
     return r
+
+
+# a template variable left unfilled when the package was made, such as {{title}} or ${DATE, T, D, -413}
+PLACEHOLDER = re.compile(r'\{\{[^{}]*\}\}|\$\{[^{}]*\}')
+
+
+def unfilled(v):
+    """Drops every text of a resource that holds an unfilled template variable, so that it reaches no reader, and a part left
+    without its value or with nothing, such as an identifier, extension or parameter whose value was one. True when v itself is to be dropped."""
+    items = list(v.items()) if isinstance(v, dict) else list(enumerate(v)) if isinstance(v, list) else []
+    dropped = []
+    for k, x in reversed(items):
+        if isinstance(x, str) and PLACEHOLDER.search(x) or unfilled(x):
+            del v[k]
+            dropped.append(k)
+    # an identifier without its value, an extension or parameter without its value[x]; a component keeps its code
+    return isinstance(v, dict) and bool(dropped) and (not v or 'value' in dropped or set(v) <= {'id', 'url', 'name'}
+                                                      and any(re.match(r'value[A-Z]', str(k)) for k in dropped))
 
 
 WARNED = set()
