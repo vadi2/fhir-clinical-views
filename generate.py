@@ -169,7 +169,9 @@ def plain(md):
     return unescape(re.sub(r'(?m)^#+\s+', '', md))
 
 
-ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|\s)\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie))$', re.I)
+ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|[\s"\'(„“‘])\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie|abs|art|ziff|lit|bzgl|vgl|usw|inkl))$', re.I)
+
+LIST_ITEM = re.compile(r'^(?:[*+•-]|\d+[.)])\s+')
 
 
 CODE_LIST = re.compile(r'^[\w.-]+(?:\s*\|\s*[\w.-]+)+\s*\+?\s*\.?$')
@@ -222,13 +224,28 @@ def text_key(text):
     return ' '.join(re.sub(r'[\W_]', ' ', plain(first_sentence(text or '')).lower()).split())
 
 
+def wrapped(line, after):
+    """Whether a line goes on in the next one: the next goes on in lower case, or the line ends at a comma, a number or a short word such as 'zur';
+    not after the lead-in to a list."""
+    return bool(after) and not line.endswith(':') and not LIST_ITEM.match(after) and bool(re.match(r'[a-z0-9(]', after) or re.search(r'(?:[,;§]|(?:^|\s)(?:[a-zäöüß]{1,3}|\d+))$', line))
+
+
 def first_sentence(text):
-    line = ' '.join((text or '').strip().split('\n')[0].split())
-    for m in re.finditer(r'[.!?](?=\s|$)', line):
-        head = line[:m.end()]
-        # not at e.g., z.B., a list number or inside brackets
-        if not (m.group() == '.' and ABBREVIATION.search(line[:m.start()]) or head.count('(') > head.count(')')):
-            return head
+    lines = [' '.join(x.split()) for x in re.split(r'\r\n?|\n', (text or '').strip())]
+    # the first line, with any lines it is hard-wrapped onto
+    end = next((k for k, x in enumerate(lines) if k and not wrapped(lines[k - 1], x)), len(lines))
+    para = '\n'.join(lines[:end])
+    for m in re.finditer(r'[.!?](?=\s|$)', para):
+        head, rest = para[:m.end()], para[m.end():]
+        # not at e.g., z.B., a list number, inside brackets or quotes, or before a number such as Abs. 2; always at the end of a line
+        if rest[:1] == '\n' or not (m.group() == '.' and ABBREVIATION.search(para[:m.start()]) or head.count('(') > head.count(')')
+                                       or head.count('"') % 2 or rest.lstrip()[:1].isdigit()):
+            return head.replace('\n', ' ')
+    line = para.replace('\n', ' ')
+    if line.endswith(':'):
+        # a lead-in to a list goes with the list
+        items = [LIST_ITEM.sub('', x) for x in lines[end:] if x]
+        return ' '.join([line] + [x if k == len(items) - 1 or re.search(r'[.!?;:,]$', x) else x + ';' for k, x in enumerate(items)])
     return line
 
 
