@@ -1053,7 +1053,7 @@ function renderData(pane, m) {
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
         <div class="el"><div class="nm">${icon(kind(n))}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="typ" style="font-size:13px">${esc(choiceNote(n))}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
+        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="typ" style="font-size:13px">${esc(choiceNote(n))}</div>` : ''}${n.values?.length ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
@@ -1239,7 +1239,7 @@ function showDetail(el, n) {
   const kids = n.children ? `<p class="muted">${esc(t(n.children.length > 1 ? 'elementN' : 'element1', n.children.length))}: ${n.children.map(c => esc(c.label)).join(', ')}</p>` : '';
   el.innerHTML = `<div class="hd">${icon(kind(n))} ${esc(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
-    ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
+    ${n.values?.length ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
     ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
@@ -1286,7 +1286,7 @@ function formNode(n, d) {
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
       <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
-      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="note">${esc(choiceNote(n))}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
+      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="note">${esc(choiceNote(n))}</div>` : ''}${n.values?.length ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
   }
   const o = occ(n.card);
   const ex = state.example ? n.fx || n.exs || (n.ex ? [n.ex] : []) : [];

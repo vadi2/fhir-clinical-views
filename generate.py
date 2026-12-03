@@ -2141,6 +2141,8 @@ class Profile:
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(humanize(key) + ':')] + [f'{humanize(key)}: {shown}']
         if eid in self.cfg.get('values', {}):
             n['values'] = self.cfg['values'][eid] + n.get('values', [])
+        if not n.get('values', True):
+            n.pop('values')
         return n
 
     def rules(self):
