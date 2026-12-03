@@ -1307,7 +1307,7 @@ function control(n, v, id) {
     case 'bool': return `<input id="${id}" type="checkbox" ${v === 'true' ? 'checked' : ''}>`;
     case 'count': return `<input id="${id}" type="number" class="num" min="${n.range?.[0] ?? 0}"${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'decimal': return `<input id="${id}" type="number" class="num" step="any"${n.range?.[0] != null ? ` min="${n.range[0]}"` : ''}${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
-    case 'quantity': { const [a, ...b] = v.split(' '); return `<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
+    case 'quantity': { const [, cmp, rest] = v.match(/^\s*(<=|>=|<|>)?\s*(.*)$/), [a, ...b] = rest.split(' '); return `${cmp ? `<span class="sep">${esc({ '<=': '≤', '>=': '≥' }[cmp] || cmp)}</span>` : ''}<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
     case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} ${esc(t('numerator'))}"><input id="${id}-a" class="unit" placeholder="${esc(t('unit'))}" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} ${esc(t('numeratorUnit'))}"><span class="sep">${esc(t('per'))}</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} ${esc(t('denominator'))}"><input id="${id}-c" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} ${esc(t('denominatorUnit'))}">`; }
     case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' ' + t('from'), time)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), time)}`; }
     case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target === 'Any resource' ? t('anyResource') : n.target))}</span>`;
@@ -1315,21 +1315,27 @@ function control(n, v, id) {
     default: return n.type === 'text' && v.length > 40 ? `<textarea id="${id}" dir="auto" rows="${Math.min(6, Math.ceil(v.length / 70))}">${esc(v)}</textarea>` : `<input id="${id}" type="text" dir="auto" value="${esc(v)}">`;
   }
 }
-function formNode(n, d) {
+// ctx.req: every group above is mandatory; ctx.ex: the example has data in the group around
+function formNode(n, d, ctx = { req: true, ex: true }) {
   if (n.children) {
+    const sub = { req: ctx.req && (!n.card || occ(n.card).mand), ex: state.example && hasData(n) };
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
       <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)}${occ(n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
-      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
+      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1, sub)).join('')}</div></div>`;
   }
   const o = occ(n.card);
   const ex = state.example ? n.fx || n.exs || (n.ex ? [n.ex] : []) : [];
   const notes = (n.values || []).filter(x => /^(Range|Minimum|Maximum|Rule): /.test(x));
   const fixed = (n.values || []).find(x => x.startsWith('Fixed: ') || n.type === 'quantity' && x.startsWith('Unit: '));
   const vals = /\.\.1$/.test(n.card || '') ? [ex[0] || ''] : ex.length ? ex : [''];
-  // a quantity fixed to a unit alone fills the unit box, not the amount
-  if (fixed && !vals[0] && n.type !== 'link') vals[0] = n.type === 'quantity' && (fixed.startsWith('Unit: ') || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1])) ? ' ' + fixed.split(': ')[1] : fixed.slice(fixed.indexOf(': ') + 2);
+  // a quantity fixed to a unit alone fills the unit box, also beside an example amount
+  const unitOnly = fixed && n.type === 'quantity' && (fixed.startsWith('Unit: ') || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1]));
+  // any other fixed value fills only a row that is there: a mandatory one in a group that always is, or that the example has
+  const there = o.mand && (ctx.req || state.example && ctx.ex);
+  if (unitOnly) vals.forEach((v, i) => { if (!/\s/.test(v.trim())) vals[i] = `${v.trim()} ${fixed.split(': ')[1]}`; });
+  else if (fixed && !vals[0] && n.type !== 'link' && there) vals[0] = fixed.slice(fixed.indexOf(': ') + 2);
   const ctl = (v, i) => {
     const cid = esc('f-' + n.uid + (i ? '-' + i : ''));
     const h = control(n, v, cid);
@@ -1337,6 +1343,7 @@ function formNode(n, d) {
   };
   return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(kind(n))}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
 }
+const hasData = n => { let r = false; walk(n, x => { if (x.ex || x.exs?.length || x.fx?.length) r = true; }); return r; };
 function renderForm(pane, m) {
   let hasEx = false;
   walk(tree(m), n => { if (n.ex || n.exs?.length || n.fx?.length) hasEx = true; });
