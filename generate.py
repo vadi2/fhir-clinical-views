@@ -3301,8 +3301,13 @@ def build_view(b, view, shared=None):
             placed = False
             for sh in shown if eid != root else []:
                 hit, at = hits(sh, p, eid)
+                if not hit:
+                    continue
+                # a choice drawn as a group with a part per type shares its path: the rule goes on the group
+                inner = {id(c) for n in hit for c in n.get('children') or [] if c in hit}
+                hit = [n for n in hit if id(n) not in inner]
                 # shown on a row above its own field, a rule says what it is about
-                note = 'Rule: ' + ('' if at in (eid, field) else name + ': ') + text
+                note = 'Rule: ' + ('' if at == field or at.startswith((field + '.', field + ':')) else name + ': ') + text
                 for n in hit:
                     placed = True
                     if note not in n.get('values', []):
@@ -3325,12 +3330,17 @@ def build_view(b, view, shared=None):
 
 
 def hits(shown, p, eid):
-    """The nodes a rule on an element is shown at, and their element id: the element, or else the nearest shown one above it."""
+    """The nodes a rule on an element is shown at, and their element id: the element (or a choice's type slices), or else the nearest shown one above it."""
     cur = eid
     while '.' in cur:
         for at in [cur] + ([cur.rpartition(':')[0]] if ':' in cur.rpartition('.')[2] else []):
             if shown.get((id(p), at)):
                 return shown[(id(p), at)], at
+        if cur.endswith('[x]'):
+            # a choice shown only as its type slices, e.g. effective[x]:effectiveDateTime
+            typed = [n for (o, path), ns in shown.items() if o == id(p) and path.startswith(cur + ':') and '.' not in path[len(cur):] for n in ns]
+            if typed:
+                return typed, cur
         cur = cur.rpartition('.')[0]
     return [], None
 
