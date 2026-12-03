@@ -2075,7 +2075,7 @@ class Profile:
                         k.pop('more', None)
         for extra in self.cfg.get('attach', {}).get(eid, []):
             n.setdefault('children', []).append(self.node(extra))
-        self.tidy(n, e)
+        self.finish_labels(n, e)
         whole = None
         if n.get('children') and self.example and (types[:1] in (['Timing'], ['Dosage']) or eid.endswith('.repeat')):
             vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0])
@@ -2157,14 +2157,14 @@ class Profile:
             self.kids.setdefault(parent_id(c['id']), []).append(c)
         return True
 
-    def tidy(self, n, e):
+    def finish_labels(self, n, e):
         """Marks the type words a type slice's label ends in, and tidies the labels of its parts."""
         words = type_slice_words(e['id'].rpartition('.')[2], e)
         if words and n['label'].endswith(f' ({words})'):
             n['labelType'] = words
-        self.tidy_kids(n.get('children') or [])
+        self.sibling_labels(n.get('children') or [])
 
-    def tidy_kids(self, kids):
+    def sibling_labels(self, kids):
         """Labels a reader can tell apart: a group whose one part has its name gives way to that part (Location > Location),
         and siblings of one name are told apart by their own titles or names (an extension usage beside the element usage)."""
         for i, c in enumerate(kids):
@@ -4214,7 +4214,7 @@ def build_view(b, view, shared=None):
                         p.prune_fx(x)
                         out.append(x)
                         own(x, p)
-        p.tidy_kids(out)
+        p.sibling_labels(out)
         return out
     sections = [] if view.get('sections') else top(main)
     for s in view.get('sections', []):
