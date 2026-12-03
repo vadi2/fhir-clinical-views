@@ -2077,7 +2077,10 @@ class Profile:
             parts = x['id'].split('.')
             if len(parts) > 1 and parts[1].split(':')[0] in ROOT_TECH or any(
                     self.prohibited(self.by_id.get(pre) or {}) for i in range(2, len(parts) + 1)
-                    for pre in {'.'.join(parts[:i]), re.sub(r':[^.]*$', '', '.'.join(parts[:i]))}):
+                    for pre in {'.'.join(parts[:i]), re.sub(r':[^.]*$', '', '.'.join(parts[:i]))}) or any(
+                    # a type slice of a choice that no longer allows its type, e.g. valueQuantity where value[x] is only integer
+                    '[x]:' in seg and not {t.get('code') for t in (self.by_id.get('.'.join(parts[:i + 1])) or {}).get('type', [])}
+                    & set(self.types(self.by_id.get('.'.join(parts[:i] + [seg.split(':')[0]])) or {})) for i, seg in enumerate(parts)):
                 continue
             cons = list(x.get('constraint', []))
             typed, dt_keys = self.datatype_rules(x)
