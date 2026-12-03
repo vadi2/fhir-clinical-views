@@ -29,7 +29,7 @@ TYPE_MAP = {
     'code': 'coded', 'Coding': 'coded', 'CodeableConcept': 'coded',
     'Identifier': 'id', 'oid': 'id', 'uuid': 'id', 'id': 'id',
     'Quantity': 'quantity', 'SimpleQuantity': 'quantity', 'Duration': 'quantity', 'Age': 'quantity',
-    'Distance': 'quantity', 'Count': 'quantity', 'Money': 'quantity', 'Range': 'text',
+    'Distance': 'quantity', 'Count': 'quantity', 'Money': 'quantity', 'Range': 'range',
     'integer': 'count', 'positiveInt': 'count', 'unsignedInt': 'count', 'integer64': 'count', 'decimal': 'decimal',
     'Ratio': 'ratio', 'RatioRange': 'ratio',
     'date': 'date', 'dateTime': 'datetime', 'instant': 'datetime', 'time': 'time', 'Period': 'period',
@@ -49,7 +49,7 @@ NO_BUNDLE = {}
 CONTACT_SYSTEMS = {'phone', 'fax', 'email', 'pager', 'url', 'sms', 'other'}
 ADDRESS_KEYS = {'id', 'extension', 'use', 'type', 'text', 'line', 'city', 'district', 'state', 'postalCode', 'country', 'period'}
 KIND_WORDS = {'link': 'reference', 'coded': 'code', 'text': 'text', 'date': 'date', 'datetime': 'date and time', 'quantity': 'amount',
-              'count': 'number', 'decimal': 'number', 'bool': 'flag', 'id': 'identifier'}
+              'count': 'number', 'decimal': 'number', 'bool': 'flag', 'id': 'identifier', 'range': 'range'}
 UNIT_WORDS = {'s': 'second', 'min': 'minute', 'h': 'hour', 'd': 'day', 'wk': 'week', 'mo': 'month', 'a': 'year'}
 PART_BINDING = {'Coding': 'code', 'Ratio': 'numerator.code', 'Quantity': 'code', 'SimpleQuantity': 'code', 'Duration': 'code', 'Age': 'code',
                 'Distance': 'code', 'Count': 'code', 'Money': 'currency'}
@@ -191,7 +191,7 @@ TYPE_TEXT = {'boolean': 'yes / no', 'string': 'text', 'markdown': 'text', 'code'
              'canonical': 'web address', 'uri': 'web address', 'url': 'web address', 'Identifier': 'identifier', 'id': 'identifier',
              'oid': 'identifier', 'uuid': 'identifier', 'Attachment': 'attachment', 'base64Binary': 'attachment', 'Annotation': 'note',
              'Timing': 'schedule', 'Signature': 'signature', 'HumanName': 'name', 'Address': 'address', 'ContactPoint': 'contact details',
-             'Money': 'money', 'SampledData': 'measurement series', 'Dosage': 'dosage'}
+             'Money': 'money', 'SampledData': 'measurement series', 'Dosage': 'dosage', 'Expression': 'expression'}
 
 
 def type_text(types):
@@ -277,7 +277,9 @@ def humanize(name):
 
 
 TYPE_WORDS = {'dateTime': 'date and time', 'boolean': 'yes / no', 'CodeableConcept': 'coded', 'Coding': 'coded',
-              'string': 'text', 'Timing': 'schedule', 'integer': 'number', 'decimal': 'number', 'Reference': 'reference'}
+              'string': 'text', 'markdown': 'text', 'Timing': 'schedule', 'integer': 'number', 'positiveInt': 'number', 'unsignedInt': 'number',
+              'integer64': 'number', 'decimal': 'number', 'Reference': 'reference', 'instant': 'date and time', 'canonical': 'web address',
+              'uri': 'web address', 'url': 'web address'}
 
 
 def type_slice_label(last, e):
@@ -400,6 +402,20 @@ def parent_id(eid):
 
 def is_slice(eid):
     return ':' in eid.rpartition('.')[2]
+
+
+def choice_kind(types, bound):
+    """The one kind of field that holds every type of a choice, or None when they need different fields."""
+    coded = any(TYPE_MAP.get(t) == 'coded' for t in types)
+    # a coded concept has text of its own, so it takes plain text as well
+    kinds = {TYPE_MAP.get(t, 'text') for t in types if not (coded and t in ('string', 'markdown'))}
+    if kinds == {'count', 'decimal'}:
+        return 'decimal'
+    if kinds == {'date', 'datetime'}:
+        return 'datetime'
+    if kinds == {'coded', 'link'}:
+        return 'coded' if bound else 'link'
+    return next(iter(kinds)) if len(kinds) == 1 else None
 
 
 def bindable(types):
@@ -1096,6 +1112,11 @@ class Build:
                         self._address_vs.setdefault(k, vs)
         return self._address_vs.get(part)
 
+    def units_only(self, binding):
+        """True when a binding's value set holds only UCUM units."""
+        vs = (binding or {}).get('valueSet')
+        return bool(vs) and set(self.vs_systems(vs.split('|')[0])) == {'http://unitsofmeasure.org'}
+
     def vs_systems(self, url):
         """Code systems a value set draws from, for codes its (possibly truncated) expansion lacks."""
         f = self.out / f"ValueSet-{self.local_vs[url]}.json" if url in self.local_vs else self.packages().get(url)
@@ -1554,8 +1575,9 @@ class Profile:
                 kids = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')] or kids
                 for c in kids:
                     first = (c.get('exs') or [c.get('ex')])[0]
-                    if first and c.get('type') == 'bool':
-                        base = c['path'].rpartition('.')[2].split(':')[0]
+                    base = c.get('path', '').rpartition('.')[2].split(':')[0]
+                    # a yes / no, also as the value of a choice that holds other types
+                    if first and (c.get('type') == 'bool' or base.endswith('[x]') and first in ('true', 'false')):
                         first = f"{c['label'] if base in ('extension', 'modifierExtension') else humanize(base)}: {first}"
                     if first and not all(x in seen for x in first.split(', ')):
                         parts.append(first)
@@ -1615,7 +1637,7 @@ class Profile:
             self.example = None
         n = self.leaf(dict(e, type=[t for t in e.get('type', []) if t.get('code') in rest], binding=e.get('binding') if bindable(rest) else None))
         self.example = held
-        words = [TYPE_WORDS.get(t) or humanize(t).lower() for t in rest]
+        words = list(dict.fromkeys(TYPE_WORDS.get(t) or humanize(t).lower() for t in rest))
         n['label'] = f"{n['label']} ({words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'})"
         n['card'] = f"0..{e.get('max', '*')}"
         return n
@@ -1868,14 +1890,17 @@ class Profile:
         if types != ['Extension'] and not binding.get('valueSet') and len(types) == 1 and types[0][0].isupper() and types[0] not in ('Reference', 'CodeableConcept'):
             on_part = self.part_binding(eid, types[0])
         code = types[0] if types else 'string'
+        # the one type the profile marks Must Support is the one to show
+        ms = [t['code'] for t in e.get('type', []) if t.get('code') in types and any(
+            x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support' and x.get('valueBoolean') for x in t.get('extension', []))]
+        ms_code = ms[0] if len(types) > 1 and len(ms) == 1 else None
         if len(types) > 1:
-            code = self.example_type(eid) or (code if len({TYPE_MAP.get(t, 'text') for t in types}) == 1 else None)
-        if binding.get('forType') in types and not self.example_type(eid):
+            code = ms_code or self.example_type(eid) or (code if len({TYPE_MAP.get(t, 'text') for t in types}) == 1 else None)
+        if binding.get('forType') in types and not self.example_type(eid) and not ms_code:
             code = binding['forType']
         if binding.get('forType') and code and code != binding['forType']:
             binding = {}
-        if (('Quantity' in types or e.get('path', '').endswith('[x]')) and binding.get('valueSet')
-                and set(self.b.vs_systems(binding['valueSet'].split('|')[0])) == {'http://unitsofmeasure.org'}):
+        if ('Quantity' in types or e.get('path', '').endswith('[x]')) and self.b.units_only(binding):
             # a units value set binds the Quantity choice only, not the other types or their type slices
             code = code or ('Quantity' if 'Quantity' in types else None)
             if TYPE_MAP.get(code) != 'quantity' or code == 'Money':
@@ -1884,18 +1909,14 @@ class Profile:
             # a choice whose binding sits on its (possibly hidden) type slice
             typed = [x for x in self.els if x['id'].startswith(eid + ':') and '.' not in x['id'][len(eid):]
                      and x.get('max') != '0' and (x.get('binding') or {}).get('valueSet') and len(x.get('type', [])) == 1
-                     and x['type'][0]['code'] in types and bindable([x['type'][0]['code']])]
+                     and x['type'][0]['code'] in types and bindable([x['type'][0]['code']])
+                     and not (TYPE_MAP.get(x['type'][0]['code']) != 'quantity' and self.b.units_only(x['binding']))]
             code = code or (typed[0]['type'][0]['code'] if typed else None)
             pick = next((x for x in typed if x['type'][0]['code'] == code), None)
             if pick:
                 binding = pick['binding']
-        if not code:
-            # the one type the profile marks Must Support is the one to show
-            ms = [t['code'] for t in e.get('type', []) if t.get('code') in types and any(
-                x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support' and x.get('valueBoolean') for x in t.get('extension', []))]
-            code = ms[0] if len(ms) == 1 else None
-            if code and TYPE_MAP.get(code) != 'coded':
-                binding = {}
+        if ms_code and not (TYPE_MAP.get(ms_code) == 'coded' or TYPE_MAP.get(ms_code) == 'quantity' and self.b.units_only(binding)):
+            binding = {}
         if not code:
             coded = [t for t in types if TYPE_MAP.get(t) == 'coded'] if binding.get('valueSet') else []
             if len(types) > 10 and not coded:
@@ -1904,6 +1925,15 @@ class Profile:
         typ = 'link' if held_resource or code == 'canonical' and targets else TYPE_MAP.get(code, 'text')
         if code == 'CodeableReference':
             typ = 'coded' if binding.get('valueSet') else 'link'
+        if code == 'Timing' and binding.get('valueSet'):
+            # a Timing is not bindable: its binding is on its code, the common schedules
+            slice_on = 'code'
+        # a choice of types that need different fields is entered as text, not in a field that fits one of them
+        choice = len(types) > 1 and not held_resource and not ms_code
+        if choice:
+            typ = choice_kind(types, binding.get('valueSet')) or 'text'
+            if typ != 'quantity' and self.b.units_only(binding):
+                binding = {}
         conditional = not binding.get('valueSet') and any(a.get('valueSet') for a in additional_bindings(binding))
         slice_systems, open_systems = [], []
         if types[:1] == ['CodeableConcept']:
@@ -1928,18 +1958,22 @@ class Profile:
             if vs_systems and bare not in vs_systems:
                 # a suggested value set of another code system than the one the profile pins says nothing
                 binding = {}
-        if typ in ('text', 'coded'):
+        # a concept with neither codes nor a value set to choose from: its text is its value
+        free_concept = False
+        if typ in ('text', 'coded') and not choice:
             fw = self.fixed_part(eid)
             coded_fixed = (bool(slice_systems) or conditional or bool(loose) or types == ['Coding'] and isinstance(self.fixed_part(eid, 'code'), str)
                            or isinstance(fw, dict) and any('code' in c for c in fw.get('coding', [fw]) if isinstance(c, dict)) or bool(self.child_fixed(vid)))
-            typ = 'coded' if (binding.get('valueSet') or coded_fixed) and (len(types) == 1 or code in ('CodeableConcept', 'Coding', 'code')) else 'text'
+            # a binding on a structured type such as Timing binds its code part, not the field
+            free_concept = code == 'CodeableConcept' and not (binding.get('valueSet') or coded_fixed)
+            typ = 'coded' if (binding.get('valueSet') and (TYPE_MAP.get(code) == 'coded' or code in PRIMITIVES or code == 'CodeableReference') or coded_fixed or code == 'CodeableConcept') else 'text'
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
         if typ == 'coded' and code == 'code':
             n['option'] = True
         if len(types) > 1:
             n['typeText'] = type_text(types)
-        elif typ == 'text' and code in ('Range', 'Timing', 'Attachment', 'Signature'):
+        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference':
             n['typeText'] = type_text([code])
         elif self.named_profiles(e):
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
@@ -2024,7 +2058,7 @@ class Profile:
             fixed = (fixed[0], dict(fixed[1], display=self.fixed_part(eid, 'display')))
         if not fixed and typ == 'quantity' and isinstance(self.fixed_part(eid, 'value'), (int, float)):
             fixed = ('pattern', {k: v for k in ('comparator', 'value', 'unit', 'code', 'system', 'currency') for v in [self.fixed_part(eid, k)] if v is not None})
-        main = VALUE_PARTS.get(code, ()) + (('text',) if code == 'CodeableConcept' and typ == 'text' else ())
+        main = VALUE_PARTS.get(code, ()) + (('text',) if free_concept else ())
         if not fixed:
             v = next((v for rel in main for v in [self.fixed_part(eid, rel)] if isinstance(v, str)), None)
             fixed = ('fixed', v) if v else None
