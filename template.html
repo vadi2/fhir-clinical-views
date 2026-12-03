@@ -1312,8 +1312,8 @@ function control(n, v, id) {
   switch (n.type) {
     case 'coded': {
       const opts = n.options || [];
-      // an example may spell a listed code differently, e.g. "WHITE" for "White"
-      v = v && (opts.includes(v) ? v : opts.find(o => fold(o) === fold(v)) || v);
+      // an example selects the option listed for its code, or one spelled alike, e.g. "WHITE" for "White"
+      v = v && (opts.includes(n.exOpts?.[v]) ? n.exOpts[v] : opts.includes(v) ? v : opts.find(o => fold(o) === fold(v)) || v);
       // a long list is searched as one types, and a field with no listed codes takes any
       const note = n.vs ? `${n.vs.title}${n.vs.total ? ` (${t('codes', n.vs.total)})` : ''}` : (n.values || []).filter(x => /^Any code from /.test(x)).map(val).join('; ');
       if (!opts.length) return `<input id="${id}" type="text" dir="auto" placeholder="${esc(note)}" title="${esc(note)}" value="${esc(v)}">`;

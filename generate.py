@@ -1943,15 +1943,19 @@ class Profile:
             n['values'] = n.get('values', []) + t.get('values', [])
             n['vs'].setdefault('also', []).append({k: t['vs'][k] for k in ('title', 'strength', 'page', 'href', 'on') if k in t['vs']})
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
-        exs = self.example_values(eid, codes, systems)
+        opts = {}
+        exs = self.example_values(eid, codes, systems, opts=opts)
         if exs:
             n['ex'] = listing(exs)
         if len(exs) > 1:
             n['exs'] = exs[:MAX_VALUES]
         if exs and '.' in eid.partition('.')[2]:
-            fx = self.example_values(eid, codes, systems, first=True)[:MAX_VALUES]
+            fx = self.example_values(eid, codes, systems, first=True, opts=opts)[:MAX_VALUES]
             if fx != exs[:MAX_VALUES]:
                 n['fx'] = fx
+        if opts:
+            # the listed option each coded example stands for, where the form names it otherwise
+            n['exOpts'] = opts
         suggested = self.child_fixed(eid, optional=True) if typ == 'coded' and code == 'CodeableConcept' and binding.get('valueSet') else []
         if suggested and not self.child_fixed(eid):
             for c in suggested:
@@ -2014,8 +2018,11 @@ class Profile:
                 n.pop('more', None)
                 n.pop('exs', None)
                 n.pop('fx', None)
+                n.pop('exOpts', None)
                 if ex:
                     n['ex'] = ex
+                if ex and ex != shown and ',' not in ex:
+                    n['exOpts'] = {ex: shown}
             elif (isinstance(fv, str) or not codings and fixed[0].startswith('fixed')) and n['type'] == 'coded':
                 n['values'] = ['Fixed: ' + shown]
                 n['options'] = [shown]
@@ -2400,7 +2407,9 @@ class Profile:
     def example_value(self, eid, codes=None, systems=()):
         return listing(self.example_values(eid, codes, systems)) or None
 
-    def example_values(self, eid, codes=None, systems=(), first=False):
+    def example_values(self, eid, codes=None, systems=(), first=False, opts=None):
+        """The example's values at eid, as written. With an opts dict, a coded value whose code the form lists
+        under another name maps to that name there, so the form selects the listed option."""
         if not self.example:
             return []
         vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0], first)
@@ -2413,9 +2422,11 @@ class Profile:
         codes = dict(given)
 
         def listed(c):
-            # a coding's name in the value set, when it is a name: not the code again or a code-like token
-            d = given.get(c.get('code')) if isinstance(c, dict) else None
-            return d if isinstance(d, str) and d != c['code'] and not re.fullmatch(r'[\dA-Z_.:-]+', d) else None
+            # the name the value set lists a coding under, when the coding is from that value set
+            if not isinstance(c, dict) or systems and c.get('system') and c['system'] not in systems:
+                return None
+            d = given.get(c.get('code'))
+            return d if isinstance(d, str) else None
         for v in vals:
             for c in codings_in(v):
                 # the value set's display, as the form lists it, outranks the example's own
@@ -2468,15 +2479,15 @@ class Profile:
                 s = self.b.describe(v['reference']['reference'], self.example)
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})"
-            elif concept_of(v) and any(map(listed, concept_of(v)['coding'])):
-                # the name the form lists for the code, not the example's own wording of it
-                s = next(filter(None, map(listed, concept_of(v)['coding'])))
             else:
                 s = re.sub(r'(?<![\w/.:#-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
                            lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
             s = clip(s)
             if s and s not in out:
                 out.append(s)
+            opt = concept_of(v) and next(filter(None, map(listed, concept_of(v)['coding'])), None)
+            if s and opts is not None and opt and opt != s:
+                opts[s] = opt
         return out
 
     def prune_fx(self, n, shown=frozenset()):
