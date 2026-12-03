@@ -55,7 +55,14 @@ PART_BINDING = {'Coding': 'code', 'Ratio': 'numerator.code', 'Quantity': 'code',
                 'Distance': 'code', 'Count': 'code', 'Money': 'currency'}
 MAX_VALUES = 12
 MAX_OPTIONS = 60
-SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM'}
+SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM',
+                'http://hl7.org/fhir/sid/icd-10': 'ICD-10', 'http://hl7.org/fhir/sid/icd-10-cm': 'ICD-10-CM', 'http://hl7.org/fhir/sid/icd-9-cm': 'ICD-9-CM',
+                'http://www.whocc.no/atc': 'ATC', 'http://www.nlm.nih.gov/research/umls/rxnorm': 'RxNorm', 'http://hl7.org/fhir/sid/ndc': 'NDC',
+                'http://hl7.org/fhir/sid/cvx': 'CVX', 'http://www.ama-assn.org/go/cpt': 'CPT', 'http://dicom.nema.org/resources/ontology/DCM': 'DICOM',
+                'urn:iso:std:iso:3166': 'ISO 3166', 'urn:ietf:bcp:47': 'BCP 47', 'urn:iso:std:iso:11073:10101': 'ISO/IEEE 11073', 'http://www.orpha.net': 'Orphanet'}
+# short words a web address writes in lower case that stand for initials, as in icd-10-gm or local-drug-catalog
+SLUG_WORDS = {'a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'not', 'per', 'via', 'cs', 'vs', 'cat', 'day', 'way', 'use', 'new', 'old', 'all',
+              'end', 'key', 'age', 'sex', 'job', 'law', 'ear', 'eye', 'arm', 'leg', 'man', 'son', 'med', 'lab'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
 CYRILLIC = re.compile('[\u0400-\u04ff]')
 CYRILLIC_LANGS = {'ru', 'uk', 'be', 'bg', 'sr', 'mk', 'kk', 'ky', 'tg', 'mn'}
@@ -71,6 +78,8 @@ def load(path):
         unfilled(r)
     if LANG != DEFAULT_LANG and isinstance(r, dict) and r.get('resourceType') and not same_lang(r.get('language') or DEFAULT_LANG, LANG):
         localise(r)
+    if isinstance(r, dict) and 'snomed.info/sct' in text:
+        untag(r, r.get('resourceType') == 'CodeSystem' and str(r.get('url') or r.get('supplements') or '').startswith(SNOMED))
     return r
 
 
@@ -90,6 +99,28 @@ def unfilled(v):
     # an identifier without its value, an extension or parameter without its value[x]; a component keeps its code
     return isinstance(v, dict) and bool(dropped) and (not v or 'value' in dropped or set(v) <= {'id', 'url', 'name'}
                                                       and any(re.match(r'value[A-Z]', str(k)) for k in dropped))
+
+
+SNOMED = 'http://snomed.info/sct'
+LOINC_NAME = re.compile(r'^([^:]+):[^:]*:[^:]*:[^:]*:[^:]*(?::[^:]*)?$')
+SEMANTIC_TAG = re.compile(r'\s+\(([^()\d]+)\)$')
+
+
+def untag(v, snomed=False):
+    """Drops the semantic tag, such as (procedure) or (bevinding), from SNOMED CT displays: readers want the term, not the
+    fully specified name. Concepts and designations inherit SNOMED CT from the system of the include or code system holding them."""
+    if isinstance(v, list):
+        for x in v:
+            untag(x, snomed)
+    elif isinstance(v, dict):
+        sct = snomed or str(v.get('system') or '').startswith(SNOMED)
+        for k, x in v.items():
+            if isinstance(x, str) and sct and k in ('display', 'value') and (k == 'display' or 'language' in v or 'use' in v):
+                m = SEMANTIC_TAG.search(x)
+                if m and m.group(1) == m.group(1).lower() and m.start() > 0:
+                    v[k] = x[:m.start()]
+            elif isinstance(x, (dict, list)):
+                untag(x, sct and k in ('concept', 'contains', 'designation'))
 
 
 WARNED = set()
@@ -248,21 +279,97 @@ def type_text(types):
     return ' or '.join(dict.fromkeys(w for t in types for w in TYPE_TEXT.get(t, humanize(t).lower()).split(' or ')))
 
 
+UCUM_ATOMS = {'Cel': '°C', '[degF]': '°F', 'deg': '°', '[pi]': 'π', '[in_i]': 'in', '[ft_i]': 'ft', '[lb_av]': 'lb', '[oz_av]': 'oz',
+              '[iU]': 'IU', '[IU]': 'IU', 'meq': 'mEq', 'ueq': 'µEq', 'eq': 'Eq', 'mo': 'month', 'wk': 'week', 'a': 'year', 'd': 'day'}
+SUPERSCRIPT = str.maketrans('0123456789-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻')
+
+
 def unit_text(unit):
-    """A UCUM unit as read: annotations without braces, nothing for the unit 1."""
-    unit = re.sub(r'\{([^{}]*)\}', r'\1', unit).strip()
-    return '' if unit == '1' else unit
+    """A UCUM unit as read: mmHg for mm[Hg], °C for Cel, µg for ug, m² for m2, 10⁹/L for 10*9/L, L/day for L/d, annotations
+    without braces, nothing for the unit 1. A unit already written for people passes unchanged."""
+    if unit.strip() == '1':
+        return ''
+    if not re.search(r'[\[*.]|\b(?:Cel|meq|10\d|[a-zA-Z]+\d|u(?:g|L|l|mol|m|s|kat|IU|U|eq))\b|^(?:d|wk|mo|a)$|/(?:d|a|wk|mo)\b', unit):
+        return re.sub(r'\{([^{}]*)\}', r'\1', unit).strip()
+
+    def atom(m, part):
+        a = m.group(0)
+        if a in UCUM_ATOMS:
+            # day, week, month and year read as words alone or after a slash, as in L/day
+            return UCUM_ATOMS[a] if a not in ('d', 'wk', 'mo', 'a') or part.strip() == a or m.start() and part[m.start() - 1] == '/' else a
+        if a.startswith('['):
+            return a[1:-1].split('_')[0]
+        # the UCUM prefix u is micro
+        return 'µ' + a[1:] if re.fullmatch(r'u(?:g|L|l|mol|m|s|kat|IU|U|eq)', a) else a
+
+    def readable(part):
+        part = re.sub(r'\[[^\]]*\]|[A-Za-z]+', lambda m: atom(m, part), part)
+        part = re.sub(r'10[*^](-?\d+)', lambda m: '10' + m.group(1).translate(SUPERSCRIPT), part)
+        part = re.sub(r'(?<=[A-Za-zµ])(-?\d+)\b', lambda m: m.group(1).translate(SUPERSCRIPT), part)
+        return re.sub(r'(?<=[^\d\s])\.(?=[^\d\s])', '·', part)
+    # annotations in braces are words, kept as written
+    return ''.join(x[1:-1] if x.startswith('{') else readable(x) for x in re.split(r'(\{[^{}]*\})', unit) if x).strip()
 
 
 def vs_name(url, binding):
-    """A name for a value set that is not in the guide or its packages: the binding's own when its canonical ends in an OID."""
+    """A name for a value set that is not in the guide or its packages, never its URI or OID: the words of its canonical,
+    else the binding's own name or description, else 'Value set'."""
     tail = url.rstrip('/').split('/')[-1]
-    if re.fullmatch(r'(?:urn:oid:)?[0-9.]+', tail):
-        named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
-                      and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
-        about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
-        return about if 0 < len(about) <= 120 else humanize(named) if named else tail
-    return tail
+    answers = re.fullmatch(r'https?://loinc\.org/vs/(LL\d+-\d)', url)
+    if answers:
+        return f"LOINC answer list {answers.group(1)}"
+    # a web page or an OID says nothing about the codes; the binding may
+    page = re.search(r'[.](?:html?|aspx?|php)\b|[?#]', tail) or re.fullmatch(r'(?:urn:oid:)?[0-9.]+(?:--\d+)?', tail)
+    words = '' if page else address_words(url, version=True)
+    named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
+                  and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
+    about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
+    return words or (humanize(named) if named else about if 0 < len(about) <= 120 else 'Value set')
+
+
+def tidy_title(title):
+    """A value set title with letters spelled out apart joined again, as HTTP Verb for 'H T T P Verb'."""
+    return re.sub(r'\b[A-Z](?: [A-Z]\b){2,}', lambda m: m.group().replace(' ', ''), title.strip())
+
+
+def property_text(prop):
+    """A code system concept property's value as filter values write it, as 'true' or a code."""
+    for k, v in prop.items():
+        if k.startswith('value'):
+            v = v.get('code') if isinstance(v, dict) else v
+            return str(v).lower() if isinstance(v, bool) else str(v)
+    return None
+
+
+def any_code(title):
+    """The allowed values of a coded element open to a whole code system."""
+    return f"Any code from {title}" if title else 'Any code'
+
+
+def canonical_key(url):
+    """A URI with http and https, and a trailing slash, made alike for matching."""
+    return re.sub(r'^https:', 'http:', str(url).strip().rstrip('/'))
+
+
+def address_words(url, version=False):
+    """The words of a code system's web address, as 'Local drug catalog' for http://fhir.example.org/cs/local-drug-catalog;
+    '' for an OID or an address without a readable last part. With version, a value set's trailing version number
+    and ValueSet marker go, as 'Body site' for .../ValueSet/body-site-1 or .../BodySiteVS."""
+    if re.fullmatch(r'(?:urn:oid:)?[0-9.]+', url) or not re.match(r'https?://', url):
+        return ''
+    tail = url.rstrip('/').split('?')[0].split('#')[0].split('/')[-1]
+    if '/' not in url.split('//', 1)[-1].rstrip('/') or not re.search(r'[A-Za-z]{2}', tail) or re.fullmatch(r'[0-9.]+', tail):
+        return ''
+    tail = re.sub(r'\.\w+$', '', tail)
+    if version:
+        tail = re.sub(r'(?<=[A-Za-z])[-_]\d+$', '', tail)
+        tail = re.sub(r'(?i)(?<=[a-z])[-_]?(?:vs|valueset)$|(?<=[a-z])VS$|(?<=_)VS_|^VS[-_]', '', tail) or tail
+    if re.fullmatch(r'[a-z0-9_-]+', tail):
+        words = [w.upper() if w.isalpha() and len(w) <= 3 and w not in SLUG_WORDS else w for w in re.split(r'[-_]+', tail) if w]
+    else:
+        # a lower-case letter before capitals is part of the name, as in eHDSI or eReC
+        words = [x for w in re.split(r'[-_]+', tail) for x in ([w] if re.match(r'[a-z][A-Z]{2}|[a-z][A-Z][a-z][A-Z]', w) else split_name(w))]
+    return cased(words) if words else ''
 
 
 def text_key(text):
@@ -322,8 +429,10 @@ def split_name(name):
 
 def humanize(name):
     words = split_name(name)
-    if not words:
-        return name
+    return cased(words) if words else name
+
+
+def cased(words):
     out = []
     for i, w in enumerate(words):
         if len(w) > 1 and w.isupper() or sum(ch.isupper() for ch in w) > 1:
@@ -674,7 +783,7 @@ class Build:
         for f in self.out.glob('ValueSet-*.json'):
             vs = load(f)
             self.local_vs[vs.get('url')] = vs['id']
-        self._local_cs, self._vs_concepts = None, None
+        self._local_cs, self._vs_concepts, self._more = None, None, None
         self.expansions, self.known, self.known_rank, self.seen = {}, {}, {}, {}
         known_rank = self.known_rank
         exp = self.out / 'expansions.json'
@@ -773,23 +882,81 @@ class Build:
         return {'title': title, 'href': self.web_page(url, base.get('version'))}
 
     def web_page(self, url, version=None):
-        """The published page of a resource from a dependency package, from its spec.internals; None when unknown."""
+        """The published page of a resource from a dependency package, from its spec.internals; None when unknown.
+        With a version, the page of that version's release when the package cache holds it."""
         f = self.packages().get(url)
         if not f:
             return None
-        if f.parent not in self._internals:
-            internals = f.parent / 'other' / 'spec.internals'
+        home = self.release_of(f.parent, url, version) if version else f.parent
+        if home not in self._internals:
+            internals = home / 'other' / 'spec.internals'
             spec = json.loads(internals.read_text(encoding='utf-8-sig')) if internals.exists() else {}
-            pkg = f.parent / 'package.json'
+            pkg = home / 'package.json'
             web = (json.loads(pkg.read_text(encoding='utf-8-sig')).get('url') if pkg.exists() else None) or spec.get('webUrl', '')
-            self._internals[f.parent] = (spec.get('paths', {}), web.rstrip('/'))
-        paths, web = self._internals[f.parent]
+            self._internals[home] = (spec.get('paths', {}), web.rstrip('/'))
+        paths, web = self._internals[home]
         page = paths.get(url) or paths.get(f"{url}|{version}")
         return f"{web}/{page}" if page and web else None
 
+    def release_of(self, pkg, url, version):
+        """The cached release of a package that holds a resource at the given version, as US Core 7.0.0 for a binding to
+        one of its value sets with |7.0.0 when the guide depends on 6.1.0; the package itself when there is none."""
+        cache = self.__dict__.setdefault('_releases', {})
+        if (pkg, url, version) not in cache:
+            meta = pkg / 'package.json'
+            name = json.loads(meta.read_text(encoding='utf-8-sig')).get('name') if meta.exists() else None
+            found = pkg
+            for d in self.package_dirs if name else []:
+                other = d / f'{name}#{version}' / 'package'
+                idx = other / '.index.json'
+                if other != pkg and idx.exists() and any(e.get('url') == url and e.get('version') == version for e in load(idx).get('files', [])):
+                    found = other
+                    break
+            cache[(pkg, url, version)] = found
+        return cache[(pkg, url, version)]
+
     def system_title(self, url):
+        """A code system's name for readers, never its URI or OID: its title, a known name, the title of a NamingSystem for it,
+        the words of its address, or for an OID the name of the coding slice a profile of the guide gives it; '' when there are none."""
         cs = load(self.packages()[url]) if url in self.packages() else {}
-        return cs.get('title') or cs.get('name') or SYSTEM_NAMES.get(url, url)
+        return (cs.get('title') or cs.get('name') or SYSTEM_NAMES.get(url) or SYSTEM_NAMES.get(url.rstrip('/').replace('https:', 'http:'))
+                or self.naming_title(url) or address_words(url) or self.slice_title(url))
+
+    def naming_title(self, url):
+        """The title of a NamingSystem of the guide or its packages that has the URI or OID as an identifier."""
+        if getattr(self, '_naming', None) is None:
+            self._naming = {}
+            self.packages()
+            files = sorted(self.out.glob('NamingSystem-*.json'))
+            for pkg in [getattr(self, '_core_pkg', None)] + self._dep_pkgs:
+                idx = pkg / '.index.json' if pkg else None
+                files += [pkg / e['filename'] for e in (load(idx).get('files', []) if idx and idx.exists() else [])
+                          if e.get('resourceType') == 'NamingSystem' and e.get('filename')]
+            for f in files:
+                try:
+                    ns = load(f)
+                except (ValueError, OSError):
+                    continue
+                about = plain(first_sentence(ns.get('description') or '')).rstrip('.')
+                title = ns.get('title') or (about if 0 < len(about) <= 80 else humanize(ns['name']) if isinstance(ns.get('name'), str) else None)
+                for u in ns.get('uniqueId', []) if title else []:
+                    v = str(u.get('value') or '')
+                    key = f'urn:oid:{v}' if u.get('type') == 'oid' and not v.startswith('urn:') else v
+                    self._naming.setdefault(canonical_key(key), title)
+        return self._naming.get(canonical_key(url))
+
+    def slice_title(self, url):
+        """The name of a coding slice that a profile of the guide fixes to this system, as SKS for urn:oid:1.2.208.176.2.4."""
+        if getattr(self, '_slice_names', None) is None:
+            self._slice_names = {}
+            for sd in self.sds.values():
+                for e in sd.get('snapshot', {}).get('element', []):
+                    m = re.search(r'\.coding:([^.:]+)(\.system)?$', e.get('id', ''))
+                    fixed = next((v for k, v in e.items() if k.startswith(('fixed', 'pattern'))), None) if m else None
+                    system = fixed if m and m.group(2) else fixed.get('system') if isinstance(fixed, dict) else None
+                    if isinstance(system, str) and not re.fullmatch(r'(?:coding|code)?\d*', m.group(1), re.I):
+                        self._slice_names.setdefault(system, humanize(m.group(1)))
+        return self._slice_names.get(url)
 
     def title_for(self, url):
         sd = self.sd_by_url(url)
@@ -1141,23 +1308,121 @@ class Build:
             self.example_for('')
         if self.known_rank.get((system, code), 3) <= 1 and not self.has_lang(system, code):
             return self.known[(system, code)]
-        return self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
+        return (self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
+                or self.more_display(system, code))
+
+    def more_display(self, system, code):
+        """Display of a code that no code system or value set of the guide's packages gives, from other local sources: the codings
+        the guide's and its dependencies' profiles fix, the dependencies' examples, the same value sets in the other cached versions
+        of their packages, and the base specification's own expansions. No terminology server is asked."""
+        if system == 'http://unitsofmeasure.org' and isinstance(code, str):
+            return unit_text(code) if unit_text(code) not in ('', code) else None
+        if not system or not code:
+            return None
+        if self._more is None:
+            self._more = {}
+            self.packages()
+
+            def add(c, res):
+                d = lang_display(c, res) or designated(c)
+                if isinstance(d, str) and d.strip() and d != c.get('code') and not foreign_script(d):
+                    self._more.setdefault((str(c['system']).split('|')[0], c['code']), d)
+
+            def profile(sd):
+                els = sd.get('snapshot', {}).get('element') or sd.get('differential', {}).get('element') or []
+                parts = {e.get('id'): v for e in els for k, v in e.items() if k.startswith(('fixed', 'pattern'))}
+                for e in els:
+                    for k, v in e.items():
+                        if k.startswith(('fixed', 'pattern')):
+                            for c in all_codings(v):
+                                add(c, sd)
+                    # a Coding fixed part by part: .system, .code and .display
+                    eid = str(e.get('id') or '')
+                    if eid.endswith('.code') and isinstance(parts.get(eid), str) and isinstance(parts.get(eid[:-5] + '.system'), str):
+                        add({'system': parts[eid[:-5] + '.system'], 'code': parts[eid], 'display': parts.get(eid[:-5] + '.display')}, sd)
+
+            for sd in self.sds.values():
+                profile(sd)
+            for pkg in self._dep_pkgs:
+                idx = pkg / '.index.json'
+                files = [e for e in (load(idx).get('files', []) if idx.exists() else []) if e.get('resourceType') == 'StructureDefinition']
+                for e in files:
+                    try:
+                        profile(load(pkg / e['filename']))
+                    except (ValueError, OSError):
+                        continue
+                ex = pkg / 'example' / '.index.json'
+                for e in load(ex).get('files', []) if ex.exists() else []:
+                    try:
+                        r = load(pkg / 'example' / e['filename'])
+                    except (ValueError, OSError):
+                        continue
+                    for c in all_codings(r):
+                        if own_display(c, r.get('language')):
+                            add(c, {})
+            # the value sets that list codes without displays, in the versions of their packages other than the one used
+            self.vs_display('', '')
+            used = {p.resolve() for p in self._dep_pkgs}
+            for pid, urls in self._bare_vs.items():
+                others = sorted((x / 'package' for d in self.package_dirs for x in d.glob(f'{pid}#*') if (x / 'package').is_dir()
+                                 and (x / 'package').resolve() not in used), key=lambda x: semver_key(x.parent.name.split('#', 1)[1]), reverse=True)
+                for pkg in others:
+                    idx = pkg / '.index.json'
+                    for e in load(idx).get('files', []) if idx.exists() else []:
+                        if e.get('resourceType') != 'ValueSet' or e.get('url') not in urls:
+                            continue
+                        try:
+                            r = load(pkg / e['filename'])
+                        except (ValueError, OSError):
+                            continue
+                        for inc in r.get('compose', {}).get('include', []):
+                            for c in inc.get('concept', []):
+                                if 'code' in c and inc.get('system'):
+                                    add(dict(c, system=inc['system']), r)
+            # the expansions of the base specification's value sets, published in its examples package; the guide's FHIR release first
+            core = getattr(self, '_core_pkg', None)
+            rel = core.parent.name.split('#')[0].split('.')[2] if core else ''
+            found = sorted((x / 'package' / 'Bundle-valueset-expansions.json' for d in self.package_dirs for x in d.glob('hl7.fhir.r*.examples#*')
+                            if (x / 'package' / 'Bundle-valueset-expansions.json').is_file()),
+                           key=lambda f: (f.parent.parent.name.split('#')[0].split('.')[2] == rel, semver_key(f.parent.parent.name.split('#', 1)[1])), reverse=True)
+            for f in found:
+                try:
+                    bundle = load(f)
+                except (ValueError, OSError):
+                    continue
+                for e in bundle.get('entry', []):
+                    vs = e.get('resource') or {}
+                    for c in flatten_contains(vs.get('expansion', {}).get('contains', [])):
+                        if c.get('code') and c.get('system'):
+                            add(c, vs)
+        return self._more.get((system.split('|')[0], code))
 
     def vs_display(self, system, code):
         """Display a value set of the guide or its dependencies gives a code it lists, for code systems no package holds."""
         if self._vs_concepts is None:
             self._vs_concepts = {}
             self.packages()
+            self._bare_vs = {}
             for f in sorted(self.out.glob('ValueSet-*.json')) + [f for pkg in self._dep_pkgs for f in sorted(pkg.glob('ValueSet-*.json'))]:
                 try:
                     vs = load(f)
                 except (ValueError, UnicodeDecodeError):
                     continue
-                for inc in vs.get('compose', {}).get('include', []):
-                    for c in inc.get('concept', []):
-                        if 'code' in c and lang_display(c, vs):
-                            self._vs_concepts.setdefault((inc.get('system'), c['code']), lang_display(c, vs))
-        return self._vs_concepts.get((system, code)) if system != 'http://unitsofmeasure.org' else None
+                listed = [(inc.get('system'), c) for inc in vs.get('compose', {}).get('include', []) for c in inc.get('concept', [])]
+                if vs.get('url') and any('code' in c and not c.get('display') for _, c in listed):
+                    pid = self.pkg.get('name') if f.parent == self.out else f.parent.parent.name.split('#')[0]
+                    if pid:
+                        self._bare_vs.setdefault(pid, set()).add(vs['url'])
+                for sys_, c in listed + [(c.get('system'), c) for c in flatten_contains(vs.get('expansion', {}).get('contains', []))]:
+                    d = 'code' in c and (lang_display(c, vs) or designated(c))
+                    if d and sys_ == 'http://loinc.org' and LOINC_NAME.match(d):
+                        # a LOINC fully specified name, Component:Property:Time:System:Scale:Method: its component reads best
+                        self._vs_concepts.setdefault(('loinc-name', c['code']), LOINC_NAME.match(d).group(1))
+                    elif d:
+                        self._vs_concepts.setdefault((sys_, c['code']), d)
+        if system == 'http://unitsofmeasure.org':
+            return None
+        return self._vs_concepts.get((system, code)) or (self._vs_concepts.get(('loinc-name', code)) if system == 'http://loinc.org' else None)
 
     def has_lang(self, system, code):
         """Whether a code system in another language gives this code an explicit designation in the views' language."""
@@ -1179,6 +1444,15 @@ class Build:
         vs = (binding or {}).get('valueSet')
         return bool(vs) and set(self.vs_systems(vs.split('|')[0])) == {'http://unitsofmeasure.org'}
 
+    def system_codes(self, system):
+        """The usable codes, with their displays, of a complete code system the guide itself defines; None for any other."""
+        self.display(system, '')
+        f = self._local_cs.get(system)
+        cs = load(f) if f else {}
+        if cs.get('content') != 'complete':
+            return None
+        return {c['code']: self.display(system, c['code']) or c['code'] for c in flatten_concepts(cs.get('concept', [])) if 'code' in c and not unusable(c)}
+
     def vs_systems(self, url):
         """Code systems a value set draws from, for codes its (possibly truncated) expansion lacks."""
         f = self.out / f"ValueSet-{self.local_vs[url]}.json" if url in self.local_vs else self.packages().get(url)
@@ -1199,9 +1473,11 @@ class Build:
         return (ver and pkgs.get(f'{system}|{ver}')) or self._own.get(system) or beside or dep or pkgs.get(system)
 
     def filter_codes(self, inc, near=None):
-        """Codes picked by concept is-a / descendent-of / = filters on a complete package code system; None when that cannot be worked out."""
+        """Codes picked by concept is-a / descendent-of / is-not-a / = / in filters, or property = / in filters, on a complete
+        package code system; None when that cannot be worked out."""
         cs_file = self.cs_file(inc, near)
-        if not cs_file or any(f.get('property') != 'concept' or f.get('op') not in ('is-a', 'descendent-of', 'is-not-a', '=') for f in inc['filter']):
+        hierarchy = ('is-a', 'descendent-of', 'is-not-a', '=', 'in')
+        if not cs_file or any(f.get('op') not in (hierarchy if f.get('property') in ('concept', 'code') else ('=', 'in')) for f in inc['filter']):
             return None
         cs = load(cs_file)
         if cs.get('content', 'complete') != 'complete':
@@ -1213,25 +1489,34 @@ class Build:
                     kids.setdefault(parent, []).append(c['code'])
                 nest(c.get('concept', []), c['code'])
         nest(cs.get('concept', []), None)
-        codes = {c['code'] for c in flatten_concepts(cs.get('concept', []))}
-        for c in flatten_concepts(cs.get('concept', [])):
+        concepts = flatten_concepts(cs.get('concept', []))
+        codes = {c['code'] for c in concepts}
+        for c in concepts:
             for pr in c.get('property', []):
                 if pr.get('code') in ('subsumedBy', 'parent') and pr.get('valueCode'):
                     kids.setdefault(pr['valueCode'], []).append(c['code'])
         out = None
         for f in inc['filter']:
-            top = f.get('value')
-            if top not in codes:
-                return None
-            below, todo = [], list(kids.get(top, []))
-            while todo:
-                c = todo.pop(0)
-                if c not in below:
-                    below.append(c)
-                    todo += kids.get(c, [])
-            picked = ([top] if f['op'] != 'descendent-of' else []) + (below if f['op'] != '=' else [])
-            if f['op'] == 'is-not-a':
-                picked = [c['code'] for c in flatten_concepts(cs.get('concept', [])) if c['code'] != top and c['code'] not in below]
+            values = [v.strip() for v in str(f.get('value', '')).split(',')] if f['op'] == 'in' else [str(f.get('value', ''))]
+            if f.get('property') not in ('concept', 'code'):
+                picked = [c['code'] for c in concepts if any(pr.get('code') == f['property'] and property_text(pr) in values for pr in c.get('property', []))]
+            elif f['op'] == 'in':
+                if any(v not in codes for v in values):
+                    return None
+                picked = values
+            else:
+                top = values[0]
+                if top not in codes:
+                    return None
+                below, todo = [], list(kids.get(top, []))
+                while todo:
+                    c = todo.pop(0)
+                    if c not in below:
+                        below.append(c)
+                        todo += kids.get(c, [])
+                picked = ([top] if f['op'] != 'descendent-of' else []) + (below if f['op'] != '=' else [])
+                if f['op'] == 'is-not-a':
+                    picked = [c['code'] for c in concepts if c['code'] != top and c['code'] not in below]
             out = picked if out is None else [c for c in out if c in picked]
         return out or None
 
@@ -1267,10 +1552,11 @@ class Build:
                                      for x in sd.get('snapshot', {}).get('element', []) for c in x.get('constraint', [])}
         return cache[rtype]
 
-    def package_expansion(self, url):
-        """Expand an HL7 value set that the publisher did not, when it only lists whole code systems or codes."""
+    def package_expansion(self, url, within=()):
+        """Expand an HL7 value set that the publisher did not, when it only lists whole code systems, codes, filters
+        this can work out, or other such value sets."""
         f = self.packages().get(url)
-        if not f:
+        if not f or url in within:
             return None
         vs = load(f)
         contains, excluded = [], set()
@@ -1280,6 +1566,14 @@ class Build:
                 return {'title': vs.get('title'), 'name': vs.get('name')}
             excluded.update((exc['system'], c) for c in codes)
         for inc in vs.get('compose', {}).get('include', []):
+            if inc.get('valueSet') and 'system' not in inc:
+                # the codes all the named value sets share
+                parts = [self.package_expansion(v, within + (url,)) for v in inc['valueSet']]
+                if not all(x and 'expansion' in x for x in parts):
+                    return {'title': vs.get('title'), 'name': vs.get('name')}
+                shared = set.intersection(*({(c['system'], c['code']) for c in x['expansion']['contains']} for x in parts))
+                contains += [c for c in parts[0]['expansion']['contains'] if (c['system'], c['code']) in shared]
+                continue
             picked = self.filter_codes(inc, f) if inc.get('filter') and not inc.get('concept') else None
             if (inc.get('filter') and picked is None) or inc.get('valueSet') or 'system' not in inc:
                 return {'title': vs.get('title'), 'name': vs.get('name')}
@@ -2092,13 +2386,18 @@ class Profile:
             binding = held
         codes = self.add_binding(n, binding, on, pinned) if binding.get('valueSet') else {}
         if typ == 'coded' and not binding.get('valueSet') and not conditional and loose:
-            n['values'] = [f"Any code from {self.b.system_title(loose)}"]
+            own = self.b.system_codes(loose)
+            n['values'] = list(own.values()) if own and len(own) <= MAX_VALUES else [any_code(self.b.system_title(loose))]
+            if own:
+                n['options'] = list(own.values())[:MAX_OPTIONS]
+                if len(own) > MAX_OPTIONS:
+                    n['more'] = len(own) - MAX_OPTIONS
         elif typ == 'coded' and not binding.get('valueSet') and not conditional and slice_systems:
-            n['values'] = [f"Any code from {self.b.system_title(sy)}" for sy in slice_systems]
+            n['values'] = [any_code(self.b.system_title(sy)) for sy in slice_systems]
         elif typ == 'coded' and binding.get('valueSet'):
             # codings of other systems the profile pins beside the value set
             vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
-            n['values'] = n.get('values', []) + [f"Any code from {self.b.system_title(sy)}" for sy in dict.fromkeys(
+            n['values'] = n.get('values', []) + [any_code(self.b.system_title(sy)) for sy in dict.fromkeys(
                 ([bare] if bare and vs_systems else []) + open_systems) if sy not in vs_systems]
         if conditional:
             # no value set of its own: one per condition, from R5 additional bindings
@@ -2539,15 +2838,15 @@ class Profile:
         return out
 
     def add_binding(self, n, binding, on=None, system=None):
-        url = binding['valueSet'].split('|')[0]
+        url, _, version = binding['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(binding['valueSet'] if binding['valueSet'] in self.b.packages() else url)
         strength = binding.get('strength', '')
-        title = ((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding)).strip()
+        title = tidy_title((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding))
         n['vs'] = {'title': title, 'strength': strength, 'url': url}
         if url in self.b.local_vs:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
-        elif self.b.web_page(url):
-            n['vs']['href'] = self.b.web_page(url)
+        elif self.b.web_page(url, version) or re.match(r'https?://', url):
+            n['vs']['href'] = self.b.web_page(url, version) or url
         also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
         if also:
             n['vs']['also'] = also
@@ -2593,23 +2892,28 @@ class Profile:
             n['options'] = shown[:MAX_OPTIONS]
             if total > len(n['options']):
                 n['more'] = total - len(n['options'])
-        return {c['code']: c.get('display') for c in contains if 'code' in c}
+        codes = {}
+        for c in contains:
+            if 'code' in c:
+                codes.setdefault(c['code'], set()).add(c.get('display'))
+        # a code two systems of the value set share, with different displays, is left to the example's own system
+        return {k: next(iter(v)) for k, v in codes.items() if len(v) == 1}
 
     def additional_binding(self, a):
         """An R5 binding.additional entry: its value set, purpose and the condition (usage) under which it applies."""
-        url = a['valueSet'].split('|')[0]
+        url, _, version = a['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
         implicit = url[:-3] if url.endswith('/vs') else None
-        title = vs.get('title') or vs.get('name') or (f"Any code from {self.b.system_title(implicit)}"
-                                                      if implicit else vs_name(url, a))
+        title = tidy_title(vs.get('title') or vs.get('name') or (any_code(self.b.system_title(implicit))
+                                                                 if implicit else vs_name(url, a)))
         out = {'title': title, 'strength': a.get('purpose', '')}
         note = a.get('shortDoco') or (a.get('documentation') if len(a.get('documentation') or '') <= 120 else '')
         if note:
             out['note'] = note
         if url in self.b.local_vs:
             out['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
-        elif self.b.web_page(url) or (implicit and self.b.web_page(implicit)):
-            out['href'] = self.b.web_page(url) or self.b.web_page(implicit)
+        elif self.b.web_page(url, version) or (implicit and self.b.web_page(implicit)) or re.match(r'https?://', url):
+            out['href'] = self.b.web_page(url, version) or (implicit and self.b.web_page(implicit)) or url
         when = []
         for u in a.get('usage', []):
             path = (u.get('code') or {}).get('code', '')
@@ -3143,11 +3447,12 @@ def flatten_concepts(cs):
 
 def unusable(c):
     """An expansion entry or code system concept that cannot be picked for new data: abstract, or inactive, deprecated or retired."""
+    # a property is named by its code or, in some code systems, by its URI such as http://hl7.org/fhir/concept-properties#status
     return bool(c.get('abstract') or c.get('inactive') or any(
-        p.get('code') in ('notSelectable', 'abstract', 'inactive') and p.get('valueBoolean')
-        or p.get('code') == 'deprecated' and (p.get('valueDateTime') or p.get('valueBoolean'))
-        or p.get('code') == 'status' and str(p.get('valueCode') or p.get('valueString') or '').lower() in ('deprecated', 'retired', 'inactive')
-        for p in c.get('property', [])))
+        k in ('notSelectable', 'abstract', 'inactive') and p.get('valueBoolean')
+        or k == 'deprecated' and (p.get('valueDateTime') or p.get('valueBoolean'))
+        or k == 'status' and str(p.get('valueCode') or p.get('valueString') or '').lower() in ('deprecated', 'retired', 'inactive')
+        for p in c.get('property', []) if isinstance(p, dict) for k in [str(p.get('code') or '').rpartition('#')[2]]))
 
 
 def flatten_contains(cs):
