@@ -2514,9 +2514,9 @@ class Profile:
                 # a reference that resolved to nothing leaves no empty item behind
                 s = re.sub(r'^(?:, )+|(?:, )+$', '', re.sub(r', (?:, )+', ', ', s))
             s = clip(s)
-            # different records that read the same stay apart, as a form holds one link for each
+            # different records that read the same stay apart, as a form holds one link for each; so do links to one record that read differently
             ref = (v.get('reference') if isinstance(v.get('reference'), str) else (v.get('reference') or {}).get('reference')) if isinstance(v, dict) else None
-            key = ('record', id(res)) if res is not None else ('ref', ref) if isinstance(ref, str) else s
+            key = (('record', id(res)) if res is not None else ('ref', ref) if isinstance(ref, str) else None, s)
             if s and key not in keys:
                 keys.add(key)
                 out.append(s)
