@@ -3179,6 +3179,36 @@ def walk(n, fn):
         walk(c, fn)
 
 
+def undouble(tree, owner):
+    """Drops a description that repeats one above it or an earlier sibling's of the same element, as slices and choice types inherit
+    their element's: the part gets another text of its own, or none. One that repeats another element's beside it gets another text
+    of its own if it has one, as with Bundle.entry.request.ifNoneMatch and ifModifiedSince, both 'For managing cache currency'."""
+    def texts(n):
+        p = owner.get(id(n), (None,))[0]
+        e = p and p.by_id.get(n.get('path'))
+        return p.desc_texts(e, n['label']) if e else []
+
+    def visit(n, above):
+        here = above | {text_key(n.get('desc'))} - {''}
+        # the part's own texts that its parent also has, such as a slice's inherited short and definition
+        inherited = here | {text_key(x) for x, own in texts(n) if own}
+        sibs = {}
+        for c in n.get('children', []):
+            key, element = text_key(c.get('desc')), re.sub(r':[^.]+', '', c.get('path') or '')
+            mine = texts(c)
+            if key and (not mine or c['desc'] in [x for x, _ in mine]):
+                same = inherited | {k for k, e in sibs.items() if e & {element}}
+                seen = same | set(sibs)
+                if key in same:
+                    c['desc'] = next((x for x, own in mine if own and text_key(x) not in seen), '')
+                elif key in sibs:
+                    c['desc'] = next((x for x, own in mine if own and text_key(x) not in seen), c['desc'])
+            visit(c, here)
+            if text_key(c.get('desc')):
+                sibs.setdefault(text_key(c.get('desc')), set()).add(element)
+    visit(tree, set())
+
+
 def build_view(b, view, shared=None):
     profiles = {}
 
@@ -3340,6 +3370,8 @@ def build_view(b, view, shared=None):
         if len(refs) > 1:
             model['examples'] = [[r, b.example_page(r, main.example)] for r in refs]
     trees = [model['root']] + ([model['all']] if 'all' in model else [])
+    for t in trees:
+        undouble(t, owner)
     shown = [{} for _ in trees]
     for t, sh in zip(trees, shown):
         walk(t, lambda n: n.get('path') and sh.setdefault((id(owner.get(id(n), (None,))[0]), n['path']), []).append(n))
