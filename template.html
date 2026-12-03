@@ -913,12 +913,12 @@ const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) 
 const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'option': '◉', 'coded': '↕', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤', 'sliced': '⋔'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
 // ---------- helpers ----------
-const dateInput = (id, v, label, time) => {
+// a date and time field keeps its time box when a value has the date only
+const dateInput = (id, v, label, time, name = label) => {
   const lab = label ? ` aria-label="${esc(label)}"` : '';
-  if (time === false && /^\d{4}-\d\d-\d\d[T ]/.test(v)) v = v.slice(0, 10);
-  if (!v && time) return `<input id="${id}" type="datetime-local"${lab}>`;
+  const [, day, hm] = String(v || '').match(/^(\d{4}-\d\d-\d\d)(?:[T ](\d\d:\d\d))?/) || [];
+  if (time && (day || !v)) return `<input id="${id}" type="date" value="${esc(day || '')}"${lab}><input id="${id}-t" type="time" value="${esc(hm || '')}" aria-label="${esc(`${name} ${t('type.time')}`.trim())}">`;
   if (!v || /^\d{4}-\d\d-\d\d$/.test(v)) return `<input id="${id}" type="date" value="${esc(v || '')}"${lab}>`;
-  if (/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d/.test(v)) return `<input id="${id}" type="datetime-local" value="${esc(v.slice(0, 16).replace(' ', 'T'))}"${lab}>`;
   return `<input id="${id}" type="text" class="unit" placeholder="yyyy-mm-dd" value="${esc(v)}"${lab}>`;
 };
 const bindingLead = v => {
@@ -1302,14 +1302,14 @@ function control(n, v, id) {
       return `<select id="${id}" dir="auto"><option value="">${esc(t('choose'))}</option>${hasV ? `<option dir="auto" selected>${esc(v)}</option>` : ''}${opts.map(o => `<option dir="auto" ${o === v ? 'selected' : ''}${label(o) !== o ? ` value="${esc(o)}"` : ''}>${esc(label(o))}</option>`).join('')}</select>`;
     }
     case 'date': return dateInput(id, /^\d{4}-\d\d-\d\d/.test(v) ? v.slice(0, 10) : v);
-    case 'datetime': return dateInput(id, v, '', true);
+    case 'datetime': return dateInput(id, v, '', true, n.label);
     case 'time': return `<input id="${id}" type="text" class="unit" placeholder="hh:mm" value="${esc(v.slice(0, 5))}">`;
     case 'bool': return `<input id="${id}" type="checkbox" ${v === 'true' ? 'checked' : ''}>`;
     case 'count': return `<input id="${id}" type="number" class="num" min="${n.range?.[0] ?? 0}"${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'decimal': return `<input id="${id}" type="number" class="num" step="any"${n.range?.[0] != null ? ` min="${n.range[0]}"` : ''}${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'quantity': { const [, cmp, rest] = v.match(/^\s*(<=|>=|<|>)?\s*(.*)$/), [a, ...b] = rest.split(' '); return `${cmp ? `<span class="sep">${esc({ '<=': '≤', '>=': '≥' }[cmp] || cmp)}</span>` : ''}<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
     case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} ${esc(t('numerator'))}"><input id="${id}-a" class="unit" placeholder="${esc(t('unit'))}" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} ${esc(t('numeratorUnit'))}"><span class="sep">${esc(t('per'))}</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} ${esc(t('denominator'))}"><input id="${id}-c" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} ${esc(t('denominatorUnit'))}">`; }
-    case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' ' + t('from'), time)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), time)}`; }
+    case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; return `${dateInput(id, from, n.label + ' ' + t('from'), true)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), true)}`; }
     case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target === 'Any resource' ? t('anyResource') : n.target))}</span>`;
     // a long example reads whole
     default: return n.type === 'text' && v.length > 40 ? `<textarea id="${id}" dir="auto" rows="${Math.min(6, Math.ceil(v.length / 70))}">${esc(v)}</textarea>` : `<input id="${id}" type="text" dir="auto" value="${esc(v)}">`;
