@@ -186,6 +186,7 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .fs { border: 1px solid var(--line); }
 .fs > .fh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; text-align: left; border: none; background: var(--bar); color: var(--bar-ink); padding: 7px 10px; cursor: pointer; font-weight: 600; }
 .fs.d1 > .fh { background: color-mix(in srgb, var(--bar) 55%, var(--panel)); font-weight: 600; }
+.fs > .fh .req { color: var(--mand); font-weight: 700; margin-left: -4px; }
 .fs > .fh .car { font: 12px var(--font-cond); color: var(--muted); font-weight: 400; }
 .fs > .fh .tw { width: 12px; color: var(--muted); transition: transform .15s; }
 .fs.closed > .fh .tw { transform: rotate(-90deg); }
@@ -1280,7 +1281,7 @@ function formNode(n, d) {
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)}${occ(n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
   }
   const o = occ(n.card);
