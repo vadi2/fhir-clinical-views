@@ -67,7 +67,7 @@ Any text can also be a map by language, such as `{"en": "Pulse", "sv": "Puls"}`.
 
 ## Languages
 
-In other languages than the guide's own, the text comes from the translations the guide already has: translation extensions on profiles, value sets and code systems, and code designations. Anything without a translation stays in the original. The interface itself is in English, Chinese (Simplified and Traditional), Czech, Dutch, Finnish, French, German, Italian, Korean, Norwegian Bokmål, Portuguese, Russian, Spanish, Swedish and Uzbek, which covers every language used by the guides published on packages.fhir.org in October and November 2026. All but English are machine translated and need review by a native speaker, and a guide can correct any of the wording with `strings` in its configuration.
+In other languages than the guide's own, the text comes from the translations the guide already has: translation extensions on profiles, value sets and code systems, and code designations. Anything without a translation stays in the original. The interface itself is in English, Chinese (Simplified and Traditional), Czech, Dutch, Finnish, French, German, Italian, Korean, Norwegian Bokmål, Portuguese, Russian, Spanish, Swedish and Uzbek, which covers every language used by the guides published on packages.fhir.org in October and November 2026. All but English are machine translated and need review by a native speaker, though FHIR terms such as Must Support follow the IG Publisher's own translations where it has a fitting one, so they match the rest of the guide. A guide can correct any of the wording with `strings` in its configuration.
 
 ## IG Publisher
 
