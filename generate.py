@@ -1865,9 +1865,9 @@ class Profile:
             mandatory = c.get('min', 0) >= 1
             if not replaced and (binding.get('strength', 'example') == 'example' or mandatory and STRICT.index(b.get('strength', 'example'))
                                  <= STRICT.index(binding.get('strength', 'example'))):
-                binding, slice_on, replaced = b, None if mandatory else c['id'].rpartition(':')[2], True
+                binding, slice_on, replaced = b, None if mandatory else self.label(c), True
             elif b['valueSet'].split('|')[0] != binding.get('valueSet', '').split('|')[0]:
-                slice_parts.append((b, c['id'].rpartition(':')[2]))
+                slice_parts.append((b, self.label(c)))
         targets = []
         for t in e.get('type', []):
             if t['code'] in types:
@@ -2452,8 +2452,10 @@ class Profile:
         also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
         if also:
             n['vs']['also'] = also
+        # a part's name, or a coding slice's label
+        on_text = humanize(on) if on in PART_ORDER else on
         if on:
-            n['vs']['on'] = humanize(on)
+            n['vs']['on'] = on_text
         contains = [dict(c, display=(LANG != DEFAULT_LANG and designated(c)) or (self.b.display(c.get('system'), c['code']) if c.get('display') is None or self.b.display(c.get('system'), c['code'])
                                      and self.b.has_lang(c.get('system'), c['code']) else c['display'])) if 'code' in c else c
                     for c in flatten_contains((vs or {}).get('expansion', {}).get('contains', []))]
@@ -2495,7 +2497,7 @@ class Profile:
         if on == 'system' and all(re.match(r'(https?|urn):', c['code']) for c in contains if 'code' in c):
             pass  # identifier or code system URIs mean nothing to a reader; the value set link says where they come from
         elif on and shown and listable:
-            vals.append(f"{humanize(on)}: {', '.join(shown)}")
+            vals.append(f"{on_text}: {', '.join(shown)}")
         elif shown and listable:
             scores = [c.get('ordinal') if 'ordinal' in c else ordinal(c) for c in contains if not unusable(c)]
             vals.extend(f"{x} ({o:g})" if o is not None else x for x, o in zip(shown, scores))
