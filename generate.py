@@ -61,7 +61,7 @@ SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED C
                 'http://hl7.org/fhir/sid/cvx': 'CVX', 'http://www.ama-assn.org/go/cpt': 'CPT', 'http://dicom.nema.org/resources/ontology/DCM': 'DICOM',
                 'urn:iso:std:iso:3166': 'ISO 3166', 'urn:ietf:bcp:47': 'BCP 47', 'urn:iso:std:iso:11073:10101': 'ISO/IEEE 11073', 'http://www.orpha.net': 'Orphanet'}
 # short words a web address writes in lower case that stand for initials, as in icd-10-gm or local-drug-catalog
-SLUG_WORDS = {'a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'cs', 'vs', 'cat', 'day', 'way', 'use', 'new', 'old', 'all',
+SLUG_WORDS = {'a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'not', 'per', 'via', 'cs', 'vs', 'cat', 'day', 'way', 'use', 'new', 'old', 'all',
               'end', 'key', 'age', 'sex', 'job', 'law', 'ear', 'eye', 'arm', 'leg', 'man', 'son', 'med', 'lab'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
 CYRILLIC = re.compile('[\u0400-\u04ff]')
@@ -266,14 +266,24 @@ def unit_text(unit):
 
 
 def vs_name(url, binding):
-    """A name for a value set that is not in the guide or its packages: the binding's own when its canonical ends in an OID."""
+    """A name for a value set that is not in the guide or its packages, never its URI or OID: the words of its canonical,
+    else the binding's own name or description, else 'Value set'."""
     tail = url.rstrip('/').split('/')[-1]
-    if re.fullmatch(r'(?:urn:oid:)?[0-9.]+', tail):
-        named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
-                      and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
-        about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
-        return about if 0 < len(about) <= 120 else humanize(named) if named else tail
-    return tail
+    answers = re.fullmatch(r'https?://loinc\.org/vs/(LL\d+-\d)', url)
+    if answers:
+        return f"LOINC answer list {answers.group(1)}"
+    # a web page or an OID says nothing about the codes; the binding may
+    page = re.search(r'[.](?:html?|aspx?|php)\b|[?#]', tail) or re.fullmatch(r'(?:urn:oid:)?[0-9.]+(?:--\d+)?', tail)
+    words = '' if page else address_words(url, version=True)
+    named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
+                  and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
+    about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
+    return words or (humanize(named) if named else about if 0 < len(about) <= 120 else 'Value set')
+
+
+def tidy_title(title):
+    """A value set title with letters spelled out apart joined again, as HTTP Verb for 'H T T P Verb'."""
+    return re.sub(r'\b[A-Z](?: [A-Z]\b){2,}', lambda m: m.group().replace(' ', ''), title.strip())
 
 
 def any_code(title):
@@ -286,19 +296,25 @@ def canonical_key(url):
     return re.sub(r'^https:', 'http:', str(url).strip().rstrip('/'))
 
 
-def address_words(url):
+def address_words(url, version=False):
     """The words of a code system's web address, as 'Local drug catalog' for http://fhir.example.org/cs/local-drug-catalog;
-    '' for an OID or an address without a readable last part."""
+    '' for an OID or an address without a readable last part. With version, a value set's trailing version number
+    and ValueSet marker go, as 'Body site' for .../ValueSet/body-site-1 or .../BodySiteVS."""
     if re.fullmatch(r'(?:urn:oid:)?[0-9.]+', url) or not re.match(r'https?://', url):
         return ''
     tail = url.rstrip('/').split('?')[0].split('#')[0].split('/')[-1]
     if '/' not in url.split('//', 1)[-1].rstrip('/') or not re.search(r'[A-Za-z]{2}', tail) or re.fullmatch(r'[0-9.]+', tail):
         return ''
     tail = re.sub(r'\.\w+$', '', tail)
-    words = split_name(tail)
+    if version:
+        tail = re.sub(r'(?<=[A-Za-z])[-_]\d+$', '', tail)
+        tail = re.sub(r'(?i)(?<=[a-z])[-_]?(?:vs|valueset)$|(?<=[a-z])VS$|(?<=_)VS_|^VS[-_]', '', tail) or tail
     if re.fullmatch(r'[a-z0-9_-]+', tail):
         words = [w.upper() if w.isalpha() and len(w) <= 3 and w not in SLUG_WORDS else w for w in re.split(r'[-_]+', tail) if w]
-    return humanize(' '.join(words)) if words else ''
+    else:
+        # a lower-case letter before capitals is part of the name, as in eHDSI or eReC
+        words = [x for w in re.split(r'[-_]+', tail) for x in ([w] if re.match(r'[a-z][A-Z]{2}|[a-z][A-Z][a-z][A-Z]', w) else split_name(w))]
+    return cased(words) if words else ''
 
 
 def text_key(text):
@@ -343,8 +359,10 @@ def split_name(name):
 
 def humanize(name):
     words = split_name(name)
-    if not words:
-        return name
+    return cased(words) if words else name
+
+
+def cased(words):
     out = []
     for i, w in enumerate(words):
         if len(w) > 1 and w.isupper() or sum(ch.isupper() for ch in w) > 1:
@@ -2536,12 +2554,12 @@ class Profile:
         url = binding['valueSet'].split('|')[0]
         vs = self.b.expansions.get(url) or self.b.package_expansion(binding['valueSet'] if binding['valueSet'] in self.b.packages() else url)
         strength = binding.get('strength', '')
-        title = ((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding)).strip()
+        title = tidy_title((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding))
         n['vs'] = {'title': title, 'strength': strength, 'url': url}
         if url in self.b.local_vs:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
-        elif self.b.web_page(url):
-            n['vs']['href'] = self.b.web_page(url)
+        elif self.b.web_page(url) or re.match(r'https?://', url):
+            n['vs']['href'] = self.b.web_page(url) or url
         also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
         if also:
             n['vs']['also'] = also
@@ -2599,16 +2617,16 @@ class Profile:
         url = a['valueSet'].split('|')[0]
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
         implicit = url[:-3] if url.endswith('/vs') else None
-        title = vs.get('title') or vs.get('name') or (any_code(self.b.system_title(implicit))
-                                                      if implicit else vs_name(url, a))
+        title = tidy_title(vs.get('title') or vs.get('name') or (any_code(self.b.system_title(implicit))
+                                                                 if implicit else vs_name(url, a)))
         out = {'title': title, 'strength': a.get('purpose', '')}
         note = a.get('shortDoco') or (a.get('documentation') if len(a.get('documentation') or '') <= 120 else '')
         if note:
             out['note'] = note
         if url in self.b.local_vs:
             out['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
-        elif self.b.web_page(url) or (implicit and self.b.web_page(implicit)):
-            out['href'] = self.b.web_page(url) or self.b.web_page(implicit)
+        elif self.b.web_page(url) or (implicit and self.b.web_page(implicit)) or re.match(r'https?://', url):
+            out['href'] = self.b.web_page(url) or (implicit and self.b.web_page(implicit)) or url
         when = []
         for u in a.get('usage', []):
             path = (u.get('code') or {}).get('code', '')

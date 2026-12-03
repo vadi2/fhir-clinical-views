@@ -717,9 +717,9 @@ const I18N = {
 };
 // wording the generator writes in English into the data: datatypes ('tt.'), value prefixes and phrases
 const PHRASES = {
-  en: { anyCodeFrom: 'Any code from {0}', anyCode: 'Any code', sameAs: 'Same structure as {0}', or: 'or', 'value.When': 'When {0}: {1}' },
+  en: { anyCodeFrom: 'Any code from {0}', anyCode: 'Any code', valueSet: 'Value set', sameAs: 'Same structure as {0}', or: 'or', 'value.When': 'When {0}: {1}' },
   sv: {
-    anyCodeFrom: 'Valfri kod från {0}', anyCode: 'Valfri kod', sameAs: 'Samma struktur som {0}', or: 'eller', 'value.When': 'När {0}: {1}',
+    anyCodeFrom: 'Valfri kod från {0}', anyCode: 'Valfri kod', valueSet: 'Värdemängd', sameAs: 'Samma struktur som {0}', or: 'eller', 'value.When': 'När {0}: {1}',
     'value.Type': 'Typ', 'value.System': 'System', 'value.Code': 'Kod', 'value.Value': 'Värde', 'value.Content type': 'Innehållstyp', 'value.Currency': 'Valuta', 'value.Use': 'Användning',
     'tt.yes / no': 'ja / nej', 'tt.text': 'text', 'tt.code': 'kod', 'tt.number': 'tal', 'tt.date': 'datum', 'tt.date and time': 'datum och tid', 'tt.time': 'tid', 'tt.period': 'period',
     'tt.amount': 'mängd', 'tt.age': 'ålder', 'tt.duration': 'varaktighet', 'tt.range': 'intervall', 'tt.ratio': 'kvot', 'tt.reference': 'referens', 'tt.web address': 'webbadress',
@@ -727,7 +727,7 @@ const PHRASES = {
     'tt.contact details': 'kontaktuppgifter', 'tt.money': 'belopp', 'tt.measurement series': 'mätserie', 'tt.dosage': 'dosering', 'tt.any type': 'valfri typ'
   },
   ru: {
-    anyCodeFrom: 'Любой код из {0}', anyCode: 'Любой код', sameAs: 'Та же структура, что и {0}', or: 'или', 'value.When': 'Когда {0}: {1}',
+    anyCodeFrom: 'Любой код из {0}', anyCode: 'Любой код', valueSet: 'Набор значений', sameAs: 'Та же структура, что и {0}', or: 'или', 'value.When': 'Когда {0}: {1}',
     'value.Type': 'Тип', 'value.System': 'Система', 'value.Code': 'Код', 'value.Value': 'Значение', 'value.Content type': 'Тип содержимого', 'value.Currency': 'Валюта', 'value.Use': 'Использование',
     'tt.yes / no': 'да / нет', 'tt.text': 'текст', 'tt.code': 'код', 'tt.number': 'число', 'tt.date': 'дата', 'tt.date and time': 'дата и время', 'tt.time': 'время', 'tt.period': 'период',
     'tt.amount': 'количество', 'tt.age': 'возраст', 'tt.duration': 'длительность', 'tt.range': 'диапазон', 'tt.ratio': 'отношение', 'tt.reference': 'ссылка', 'tt.web address': 'веб-адрес',
@@ -735,7 +735,7 @@ const PHRASES = {
     'tt.contact details': 'контактные данные', 'tt.money': 'денежная сумма', 'tt.measurement series': 'серия измерений', 'tt.dosage': 'дозировка', 'tt.any type': 'любой тип'
   },
   uz: {
-    anyCodeFrom: '{0} dan istalgan kod', anyCode: 'Istalgan kod', sameAs: '{0} bilan bir xil tuzilma', or: 'yoki', 'value.When': '{0} bo‘lsa: {1}',
+    anyCodeFrom: '{0} dan istalgan kod', anyCode: 'Istalgan kod', valueSet: 'Qiymatlar to‘plami', sameAs: '{0} bilan bir xil tuzilma', or: 'yoki', 'value.When': '{0} bo‘lsa: {1}',
     'value.Type': 'Turi', 'value.System': 'Tizim', 'value.Code': 'Kod', 'value.Value': 'Qiymat', 'value.Content type': 'Kontent turi', 'value.Currency': 'Valyuta', 'value.Use': 'Foydalanish',
     'tt.yes / no': 'ha / yo‘q', 'tt.text': 'matn', 'tt.code': 'kod', 'tt.number': 'raqam', 'tt.date': 'sana', 'tt.date and time': 'sana va vaqt', 'tt.time': 'vaqt', 'tt.period': 'davr',
     'tt.amount': 'miqdor', 'tt.age': 'yosh', 'tt.duration': 'davomiylik', 'tt.range': 'oraliq', 'tt.ratio': 'nisbat', 'tt.reference': 'havola', 'tt.web address': 'veb-manzil',
@@ -743,7 +743,7 @@ const PHRASES = {
     'tt.contact details': 'aloqa ma’lumotlari', 'tt.money': 'pul miqdori', 'tt.measurement series': 'o‘lchovlar seriyasi', 'tt.dosage': 'dozalash', 'tt.any type': 'istalgan tur'
   },
   cs: {
-    anyCodeFrom: 'Libovolný kód ze systému {0}', anyCode: 'Libovolný kód', sameAs: 'Stejná struktura jako {0}', or: 'nebo', 'value.When': 'Pokud {0}: {1}', 'value.Type': 'Typ', 'value.System': 'Systém',
+    anyCodeFrom: 'Libovolný kód ze systému {0}', anyCode: 'Libovolný kód', valueSet: 'Sada hodnot', sameAs: 'Stejná struktura jako {0}', or: 'nebo', 'value.When': 'Pokud {0}: {1}', 'value.Type': 'Typ', 'value.System': 'Systém',
     'value.Code': 'Kód', 'value.Value': 'Hodnota', 'value.Content type': 'Typ obsahu', 'value.Currency': 'Měna', 'value.Use': 'Použití', 'tt.yes / no': 'ano / ne',
     'tt.text': 'text', 'tt.code': 'kód', 'tt.number': 'číslo', 'tt.date': 'datum', 'tt.date and time': 'datum a čas', 'tt.time': 'čas', 'tt.period': 'období',
     'tt.amount': 'množství', 'tt.age': 'věk', 'tt.duration': 'trvání', 'tt.range': 'rozsah', 'tt.ratio': 'poměr', 'tt.reference': 'odkaz', 'tt.web address': 'webová adresa',
@@ -752,7 +752,7 @@ const PHRASES = {
     'tt.any type': 'libovolný typ'
   },
   de: {
-    anyCodeFrom: 'Beliebiger Code aus {0}', anyCode: 'Beliebiger Code', sameAs: 'Gleiche Struktur wie {0}', or: 'oder', 'value.When': 'Wenn {0}: {1}', 'value.Type': 'Typ', 'value.System': 'System',
+    anyCodeFrom: 'Beliebiger Code aus {0}', anyCode: 'Beliebiger Code', valueSet: 'Werteliste', sameAs: 'Gleiche Struktur wie {0}', or: 'oder', 'value.When': 'Wenn {0}: {1}', 'value.Type': 'Typ', 'value.System': 'System',
     'value.Code': 'Code', 'value.Value': 'Wert', 'value.Content type': 'Inhaltstyp', 'value.Currency': 'Währung', 'value.Use': 'Verwendung', 'tt.yes / no': 'ja / nein',
     'tt.text': 'Text', 'tt.code': 'Code', 'tt.number': 'Zahl', 'tt.date': 'Datum', 'tt.date and time': 'Datum und Uhrzeit', 'tt.time': 'Uhrzeit', 'tt.period': 'Zeitraum',
     'tt.amount': 'Menge', 'tt.age': 'Alter', 'tt.duration': 'Dauer', 'tt.range': 'Bereich', 'tt.ratio': 'Verhältnis', 'tt.reference': 'Referenz', 'tt.web address': 'Webadresse',
@@ -761,7 +761,7 @@ const PHRASES = {
     'tt.any type': 'beliebiger Typ'
   },
   es: {
-    anyCodeFrom: 'Cualquier código de {0}', anyCode: 'Cualquier código', sameAs: 'Misma estructura que {0}', or: 'o', 'value.When': 'Cuando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
+    anyCodeFrom: 'Cualquier código de {0}', anyCode: 'Cualquier código', valueSet: 'Conjunto de valores', sameAs: 'Misma estructura que {0}', or: 'o', 'value.When': 'Cuando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
     'value.Code': 'Código', 'value.Value': 'Valor', 'value.Content type': 'Tipo de contenido', 'value.Currency': 'Moneda', 'value.Use': 'Uso', 'tt.yes / no': 'sí / no',
     'tt.text': 'texto', 'tt.code': 'código', 'tt.number': 'número', 'tt.date': 'fecha', 'tt.date and time': 'fecha y hora', 'tt.time': 'hora', 'tt.period': 'período',
     'tt.amount': 'cantidad', 'tt.age': 'edad', 'tt.duration': 'duración', 'tt.range': 'intervalo', 'tt.ratio': 'razón', 'tt.reference': 'referencia',
@@ -770,7 +770,7 @@ const PHRASES = {
     'tt.dosage': 'posología', 'tt.any type': 'cualquier tipo'
   },
   fi: {
-    anyCodeFrom: 'Mikä tahansa koodi koodistosta {0}', anyCode: 'Mikä tahansa koodi', sameAs: 'Sama rakenne kuin {0}', or: 'tai', 'value.When': 'Kun {0}: {1}', 'value.Type': 'Tyyppi',
+    anyCodeFrom: 'Mikä tahansa koodi koodistosta {0}', anyCode: 'Mikä tahansa koodi', valueSet: 'Arvojoukko', sameAs: 'Sama rakenne kuin {0}', or: 'tai', 'value.When': 'Kun {0}: {1}', 'value.Type': 'Tyyppi',
     'value.System': 'Järjestelmä', 'value.Code': 'Koodi', 'value.Value': 'Arvo', 'value.Content type': 'Sisältötyyppi', 'value.Currency': 'Valuutta', 'value.Use': 'Käyttö',
     'tt.yes / no': 'kyllä / ei', 'tt.text': 'teksti', 'tt.code': 'koodi', 'tt.number': 'luku', 'tt.date': 'päivämäärä', 'tt.date and time': 'päivämäärä ja kellonaika',
     'tt.time': 'kellonaika', 'tt.period': 'ajanjakso', 'tt.amount': 'määrä', 'tt.age': 'ikä', 'tt.duration': 'kesto', 'tt.range': 'vaihteluväli', 'tt.ratio': 'suhde',
@@ -779,7 +779,7 @@ const PHRASES = {
     'tt.measurement series': 'mittaussarja', 'tt.dosage': 'annostus', 'tt.any type': 'mikä tahansa tyyppi'
   },
   fr: {
-    anyCodeFrom: 'N\'importe quel code de {0}', anyCode: 'N\'importe quel code', sameAs: 'Même structure que {0}', or: 'ou', 'value.When': 'Si {0} : {1}', 'value.Type': 'Type', 'value.System': 'Système',
+    anyCodeFrom: 'N\'importe quel code de {0}', anyCode: 'N\'importe quel code', valueSet: 'Jeu de valeurs', sameAs: 'Même structure que {0}', or: 'ou', 'value.When': 'Si {0} : {1}', 'value.Type': 'Type', 'value.System': 'Système',
     'value.Code': 'Code', 'value.Value': 'Valeur', 'value.Content type': 'Type de contenu', 'value.Currency': 'Devise', 'value.Use': 'Usage', 'tt.yes / no': 'oui / non',
     'tt.text': 'texte', 'tt.code': 'code', 'tt.number': 'nombre', 'tt.date': 'date', 'tt.date and time': 'date et heure', 'tt.time': 'heure', 'tt.period': 'période',
     'tt.amount': 'quantité', 'tt.age': 'âge', 'tt.duration': 'durée', 'tt.range': 'plage', 'tt.ratio': 'rapport', 'tt.reference': 'référence', 'tt.web address': 'adresse web',
@@ -788,7 +788,7 @@ const PHRASES = {
     'tt.any type': 'tout type'
   },
   it: {
-    anyCodeFrom: 'Qualsiasi codice da {0}', anyCode: 'Qualsiasi codice', sameAs: 'Stessa struttura di {0}', or: 'o', 'value.When': 'Se {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
+    anyCodeFrom: 'Qualsiasi codice da {0}', anyCode: 'Qualsiasi codice', valueSet: 'Insieme di valori', sameAs: 'Stessa struttura di {0}', or: 'o', 'value.When': 'Se {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
     'value.Code': 'Codice', 'value.Value': 'Valore', 'value.Content type': 'Tipo di contenuto', 'value.Currency': 'Valuta', 'value.Use': 'Uso', 'tt.yes / no': 'sì / no',
     'tt.text': 'testo', 'tt.code': 'codice', 'tt.number': 'numero', 'tt.date': 'data', 'tt.date and time': 'data e ora', 'tt.time': 'ora', 'tt.period': 'periodo',
     'tt.amount': 'quantità', 'tt.age': 'età', 'tt.duration': 'durata', 'tt.range': 'intervallo', 'tt.ratio': 'rapporto', 'tt.reference': 'riferimento',
@@ -797,14 +797,14 @@ const PHRASES = {
     'tt.dosage': 'posologia', 'tt.any type': 'qualsiasi tipo'
   },
   ko: {
-    anyCodeFrom: '{0}의 모든 코드', anyCode: '모든 코드', sameAs: '{0}와(과) 같은 구조', or: '또는', 'value.When': '{0}인 경우: {1}', 'value.Type': '유형', 'value.System': '시스템', 'value.Code': '코드', 'value.Value': '값',
+    anyCodeFrom: '{0}의 모든 코드', anyCode: '모든 코드', valueSet: '값 집합', sameAs: '{0}와(과) 같은 구조', or: '또는', 'value.When': '{0}인 경우: {1}', 'value.Type': '유형', 'value.System': '시스템', 'value.Code': '코드', 'value.Value': '값',
     'value.Content type': '콘텐츠 유형', 'value.Currency': '통화', 'value.Use': '용도', 'tt.yes / no': '예 / 아니요', 'tt.text': '텍스트', 'tt.code': '코드', 'tt.number': '숫자', 'tt.date': '날짜',
     'tt.date and time': '날짜 및 시간', 'tt.time': '시간', 'tt.period': '기간', 'tt.amount': '수량', 'tt.age': '나이', 'tt.duration': '지속 시간', 'tt.range': '범위', 'tt.ratio': '비율',
     'tt.reference': '참조', 'tt.web address': '웹 주소', 'tt.identifier': '식별자', 'tt.attachment': '첨부 파일', 'tt.note': '메모', 'tt.schedule': '일정', 'tt.signature': '서명', 'tt.name': '이름',
     'tt.address': '주소', 'tt.contact details': '연락처', 'tt.money': '금액', 'tt.measurement series': '연속 측정값', 'tt.dosage': '용법·용량', 'tt.any type': '모든 유형'
   },
   nb: {
-    anyCodeFrom: 'Hvilken som helst kode fra {0}', anyCode: 'Hvilken som helst kode', sameAs: 'Samme struktur som {0}', or: 'eller', 'value.When': 'Når {0}: {1}', 'value.Type': 'Type', 'value.System': 'System',
+    anyCodeFrom: 'Hvilken som helst kode fra {0}', anyCode: 'Hvilken som helst kode', valueSet: 'Verdisett', sameAs: 'Samme struktur som {0}', or: 'eller', 'value.When': 'Når {0}: {1}', 'value.Type': 'Type', 'value.System': 'System',
     'value.Code': 'Kode', 'value.Value': 'Verdi', 'value.Content type': 'Innholdstype', 'value.Currency': 'Valuta', 'value.Use': 'Bruk', 'tt.yes / no': 'ja / nei',
     'tt.text': 'tekst', 'tt.code': 'kode', 'tt.number': 'tall', 'tt.date': 'dato', 'tt.date and time': 'dato og tid', 'tt.time': 'tid', 'tt.period': 'periode',
     'tt.amount': 'mengde', 'tt.age': 'alder', 'tt.duration': 'varighet', 'tt.range': 'intervall', 'tt.ratio': 'forhold', 'tt.reference': 'referanse',
@@ -813,7 +813,7 @@ const PHRASES = {
     'tt.any type': 'hvilken som helst type'
   },
   nl: {
-    anyCodeFrom: 'Elke code uit {0}', anyCode: 'Elke code', sameAs: 'Dezelfde structuur als {0}', or: 'of', 'value.When': 'Als {0}: {1}', 'value.Type': 'Type', 'value.System': 'Systeem',
+    anyCodeFrom: 'Elke code uit {0}', anyCode: 'Elke code', valueSet: 'Waardelijst', sameAs: 'Dezelfde structuur als {0}', or: 'of', 'value.When': 'Als {0}: {1}', 'value.Type': 'Type', 'value.System': 'Systeem',
     'value.Code': 'Code', 'value.Value': 'Waarde', 'value.Content type': 'Inhoudstype', 'value.Currency': 'Valuta', 'value.Use': 'Gebruik', 'tt.yes / no': 'ja / nee',
     'tt.text': 'tekst', 'tt.code': 'code', 'tt.number': 'getal', 'tt.date': 'datum', 'tt.date and time': 'datum en tijd', 'tt.time': 'tijd', 'tt.period': 'periode',
     'tt.amount': 'hoeveelheid', 'tt.age': 'leeftijd', 'tt.duration': 'duur', 'tt.range': 'bereik', 'tt.ratio': 'verhouding', 'tt.reference': 'verwijzing',
@@ -822,7 +822,7 @@ const PHRASES = {
     'tt.any type': 'willekeurig type'
   },
   pt: {
-    anyCodeFrom: 'Qualquer código de {0}', anyCode: 'Qualquer código', sameAs: 'Mesma estrutura que {0}', or: 'ou', 'value.When': 'Quando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
+    anyCodeFrom: 'Qualquer código de {0}', anyCode: 'Qualquer código', valueSet: 'Conjunto de valores', sameAs: 'Mesma estrutura que {0}', or: 'ou', 'value.When': 'Quando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
     'value.Code': 'Código', 'value.Value': 'Valor', 'value.Content type': 'Tipo de conteúdo', 'value.Currency': 'Moeda', 'value.Use': 'Uso', 'tt.yes / no': 'sim / não',
     'tt.text': 'texto', 'tt.code': 'código', 'tt.number': 'número', 'tt.date': 'data', 'tt.date and time': 'data e hora', 'tt.time': 'hora', 'tt.period': 'período',
     'tt.amount': 'quantidade', 'tt.age': 'idade', 'tt.duration': 'duração', 'tt.range': 'intervalo', 'tt.ratio': 'razão', 'tt.reference': 'referência',
@@ -831,14 +831,14 @@ const PHRASES = {
     'tt.measurement series': 'série de medições', 'tt.dosage': 'posologia', 'tt.any type': 'qualquer tipo'
   },
   zh: {
-    anyCodeFrom: '{0}中的任意代码', anyCode: '任意代码', sameAs: '与{0}结构相同', or: '或', 'value.When': '当{0}时：{1}', 'value.Type': '类型', 'value.System': '系统', 'value.Code': '代码', 'value.Value': '值',
+    anyCodeFrom: '{0}中的任意代码', anyCode: '任意代码', valueSet: '值集', sameAs: '与{0}结构相同', or: '或', 'value.When': '当{0}时：{1}', 'value.Type': '类型', 'value.System': '系统', 'value.Code': '代码', 'value.Value': '值',
     'value.Content type': '内容类型', 'value.Currency': '货币', 'value.Use': '用途', 'tt.yes / no': '是 / 否', 'tt.text': '文本', 'tt.code': '代码', 'tt.number': '数值', 'tt.date': '日期',
     'tt.date and time': '日期和时间', 'tt.time': '时间', 'tt.period': '时间段', 'tt.amount': '数量', 'tt.age': '年龄', 'tt.duration': '持续时间', 'tt.range': '范围', 'tt.ratio': '比率',
     'tt.reference': '引用', 'tt.web address': '网址', 'tt.identifier': '标识符', 'tt.attachment': '附件', 'tt.note': '备注', 'tt.schedule': '时间安排', 'tt.signature': '签名', 'tt.name': '姓名',
     'tt.address': '地址', 'tt.contact details': '联系方式', 'tt.money': '金额', 'tt.measurement series': '测量序列', 'tt.dosage': '用法用量', 'tt.any type': '任意类型'
   },
   'zh-TW': {
-    anyCodeFrom: '{0}中的任一代碼', anyCode: '任一代碼', sameAs: '與{0}結構相同', or: '或', 'value.When': '當{0}時：{1}', 'value.Type': '類型', 'value.System': '系統', 'value.Code': '代碼', 'value.Value': '值',
+    anyCodeFrom: '{0}中的任一代碼', anyCode: '任一代碼', valueSet: '值集', sameAs: '與{0}結構相同', or: '或', 'value.When': '當{0}時：{1}', 'value.Type': '類型', 'value.System': '系統', 'value.Code': '代碼', 'value.Value': '值',
     'value.Content type': '內容類型', 'value.Currency': '幣別', 'value.Use': '用途', 'tt.yes / no': '是 / 否', 'tt.text': '文字', 'tt.code': '代碼', 'tt.number': '數值', 'tt.date': '日期',
     'tt.date and time': '日期與時間', 'tt.time': '時間', 'tt.period': '期間', 'tt.amount': '數量', 'tt.age': '年齡', 'tt.duration': '持續時間', 'tt.range': '範圍', 'tt.ratio': '比率',
     'tt.reference': '參照', 'tt.web address': '網址', 'tt.identifier': '識別碼', 'tt.attachment': '附件', 'tt.note': '備註', 'tt.schedule': '時程', 'tt.signature': '簽章', 'tt.name': '姓名',
@@ -872,7 +872,8 @@ const bindingLead = v => {
   return v.when ? t('bind.when', v.when, low) : v.on ? `${STR['value.' + v.on] ?? v.on} ${low}` : lead;
 };
 const ADDITIONAL = ['maximum', 'minimum', 'current', 'ui', 'starter', 'component'];
-const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
+const vsTitle = v => v.title === 'Value set' ? t('valueSet') : v.title.replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a));
+const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(vsTitle(v))}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(vsTitle(v))}</a>` : esc(vsTitle(v));
 const STRENGTH = ['required', 'extensible', 'preferred', 'example'];
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 // unbroken runs such as base64 data or tokens mean nothing to a reader past their start
@@ -1235,7 +1236,7 @@ function control(n, v, id) {
     case 'coded': {
       const opts = n.options || [];
       const hasV = v && !opts.includes(v);
-      const listNote = n.vs && (!opts.length || n.more) ? `${n.vs.title}${n.vs.total ? ` (${t('codes', n.vs.total)})` : ''}` : '';
+      const listNote = n.vs && (!opts.length || n.more) ? `${vsTitle(n.vs)}${n.vs.total ? ` (${t('codes', n.vs.total)})` : ''}` : '';
       return `<select id="${id}"><option value="">${esc(listNote ? t('chooseFrom', listNote) : t('choose'))}</option>${hasV ? `<option selected>${esc(v)}</option>` : ''}${opts.map(o => `<option ${o === v ? 'selected' : ''}${n.scores?.[o] != null ? ` value="${esc(o)}"` : ''}>${esc(n.scores?.[o] != null ? `${o} (${n.scores[o]})` : o)}</option>`).join('')}</select>`;
     }
     case 'date': return dateInput(id, /^\d{4}-\d\d-\d\d/.test(v) ? v.slice(0, 10) : v);
