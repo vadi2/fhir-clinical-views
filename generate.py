@@ -1491,17 +1491,22 @@ class Profile:
             if not eid.endswith('[x]'):
                 self.sliced_info(n, e)
             datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower() or types[0] in ('HumanName', 'Address'))
-            # a sliced datatype keeps only the parts the profile supports (or, in All elements, constrains),
+            # the parts of the repetitions no slice takes are for All elements, and there are none under closed slicing
+            rest_parts = eid.endswith('[x]') or self.everything and (e.get('slicing') or {}).get('rules') != 'closed'
+            # a sliced datatype keeps only the parts the profile supports, makes mandatory or (in All elements) constrains,
             # not one shown only for a supported extension listed on its own
             kids = []
             for c in self.children(eid):
-                kept = self.supported(c) or self.everything and any(d == c['id'] or d.startswith((c['id'] + '.', c['id'] + ':')) for d in self.diff)
+                kept = (self.supported(c) or c.get('min', 0) >= 1
+                        or self.everything and any(d == c['id'] or d.startswith((c['id'] + '.', c['id'] + ':')) for d in self.diff))
                 if self.visible(c) and not (datatype and (is_slice(c['id']) or self.ext_only_ms(c) or not kept)):
                     cn = self.node(c['id'])
                     kids.append(cn)
                     if not datatype and not cn.get('children'):
                         kids.extend(self.leaf_extensions(c['id']))
             parts = {k['label'] for k in kids}
+            if not rest_parts:
+                kids = [k for k in kids if k.get('path') in self.show]
             for s in slices:
                 sn = self.node(s['id'])
                 # a slice named like one of the element's parts takes the element's name too, e.g. Query entity beside Query
@@ -1510,7 +1515,7 @@ class Profile:
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
-            n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype else [])
+            n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
             if rest:
                 # the choice's types that no slice takes
                 n['children'].append(self.other_types(e, rest))
