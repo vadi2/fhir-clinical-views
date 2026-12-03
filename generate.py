@@ -2501,12 +2501,12 @@ class Profile:
             self.b.cache[key] = {x.get('path'): x for x in reversed(sd.get('snapshot', {}).get('element', []))}
         return self.b.cache[key].get(path) or {}
 
-    def desc_texts(self, e, label):
-        """The texts that say more than the label, best first: not base boilerplate, a bare code list, an identifier, an element path or
+    def desc_texts(self, e, label, said=()):
+        """The texts that say more than the label (and `said`, such as a fixed value), best first: not base boilerplate, a bare code list, an identifier, an element path or
         the extension's name, nor text in another language; each with whether it is the element's own rather than its binding's or base's."""
         short, definition = e.get('short') or '', e.get('definition') or ''
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
-        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name')) if isinstance(x, str)}
+        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name'), *said) if isinstance(x, str)}
         # a short that is a code list or in another script than the definition gives way to the definition
         order = [definition, short] if ' | ' in short or foreign_script(short) and not foreign_script(definition) else [short, definition]
         core = self.core_element(e) if self.types(e) != ['Extension'] else {}
@@ -2529,9 +2529,9 @@ class Profile:
                 out.append((bool(foreign_script(x) or tag and not same_lang(tag.group(1), LANG)), bool(titled), k >= len(own), x))
         return [(x, not fallback) for _, _, fallback, x in sorted(out, key=lambda c: (c[2], c[0], c[1]))]
 
-    def description(self, e, label):
-        """The first text that says more than the label."""
-        return next((x for x, _ in self.desc_texts(e, label)), '')
+    def description(self, e, label, said=()):
+        """The first text that says more than the label (and `said`, such as a fixed value)."""
+        return next((x for x, _ in self.desc_texts(e, label, said)), '')
 
     def leaf(self, e):
         eid = e['id']
@@ -2555,9 +2555,9 @@ class Profile:
             mandatory = c.get('min', 0) >= 1
             if not replaced and (binding.get('strength', 'example') == 'example' or mandatory and STRICT.index(b.get('strength', 'example'))
                                  <= STRICT.index(binding.get('strength', 'example'))):
-                binding, slice_on, replaced = b, None if mandatory else c['id'].rpartition(':')[2], True
+                binding, slice_on, replaced = b, None if mandatory else self.label(c), True
             elif b['valueSet'].split('|')[0] != binding.get('valueSet', '').split('|')[0]:
-                slice_parts.append((b, c['id'].rpartition(':')[2]))
+                slice_parts.append((b, self.label(c)))
         targets = []
         for t in e.get('type', []):
             if t['code'] in types:
@@ -2644,10 +2644,10 @@ class Profile:
         # a code system pinned without a code: on the part itself, or as a pattern with only a system
         bare = pinned or next((c['system'] for c in (own.get('coding', [own]) if isinstance(own, dict) and types[:1] in (['CodeableConcept'], ['Coding']) else [])
                                if isinstance(c, dict) and isinstance(c.get('system'), str) and 'code' not in c), None)
-        if bare and binding.get('valueSet') and binding.get('strength') in ('preferred', 'example'):
+        if bare and binding.get('valueSet') and binding.get('strength') in ('extensible', 'preferred', 'example'):
             vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
             if vs_systems and bare not in vs_systems:
-                # a suggested value set of another code system than the one the profile pins says nothing
+                # a value set of another code system than the one the profile pins has no code that fits
                 binding = {}
         # a concept with neither codes nor a value set to choose from: its text is its value
         free_concept = False
@@ -2670,13 +2670,12 @@ class Profile:
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
         names = []
         for t in targets:
-            name = None if t.split('|')[0] in ANY_RESOURCE else self.b.title_for(t)
+            # a profile the packages don't have is named by its id, in words
+            name = None if t.split('|')[0] in ANY_RESOURCE else self.b.title_for(t) if self.b.sd_by_url(t) else humanize(self.b.title_for(t))
             if name and name not in names:
                 names.append(name)
-        if names:
-            n['target'] = ' / '.join(names)
-        elif typ == 'link' or targets:
-            n['target'] = 'Any resource'
+        if names or typ == 'link' or targets:
+            n['target'] = ' / '.join(names + (['Any resource'] if not names or any(t.split('|')[0] in ANY_RESOURCE for t in targets) else []))
         on = slice_on if binding.get('valueSet') else None
         extra_parts = []
         if not binding.get('valueSet') and not conditional and on_part:
@@ -2690,6 +2689,16 @@ class Profile:
             # a coding slice of the system the whole concept is bound to: that binding applies to it
             binding = held
         codes = self.add_binding(n, binding, on, pinned) if binding.get('valueSet') else {}
+        picked = [c.strip() for c in e.get('short', '').rstrip(' .').split('|')] if CODE_LIST.match(e.get('short', '')) and not e['short'].rstrip(' .').endswith('+') else []
+        if typ == 'coded' and picked and binding.get('strength') == 'required' and not on and set(picked) < set(codes):
+            core = self.b.sd_by_url('http://hl7.org/fhir/StructureDefinition/' + str(self.sd.get('type', ''))) or {}
+            if e['short'] != next((x.get('short') for x in core.get('snapshot', {}).get('element', []) if x.get('path') == e.get('path')), None):
+                # a short the profile rewrote to list fewer of the value set's codes, as an invariant may enforce
+                names = [codes[c] or c for c in codes if c in picked]
+                if len(names) <= MAX_VALUES:
+                    n['values'] = [f"{x} ({n['scores'][x]:g})" if x in n.get('scores', {}) else x for x in names]
+                n['options'] = names
+                n.pop('more', None)
         if typ == 'coded' and not binding.get('valueSet') and not conditional and loose:
             own = self.b.system_codes(loose)
             n['values'] = list(own.values()) if own and len(own) <= MAX_VALUES else [any_code(self.b.system_title(loose))]
@@ -2781,11 +2790,31 @@ class Profile:
                 if disp:
                     codes[c['code']] = disp
             shown = ', '.join(fmt(c, codes) for c in codings) if len(codings) > 1 else fmt(fv, codes)
+            if isinstance(fv, str) and code in ('canonical', 'uri', 'url') and eid.rpartition('.')[2] != 'url':
+                # a canonical names what it points to, as the example beside it does
+                found = self.b.packages().get(fv) or self.b.packages().get(fv.split('|')[0])
+                res = load(found) if found and not self.b.sd_by_url(fv) else {}
+                shown = (self.b.title_for(fv) if self.b.sd_by_url(fv) else self.b.describe(self.b.canonical(fv)) if self.b.canonical(fv)
+                         else res.get('title') or res.get('name') if isinstance(res.get('title') or res.get('name'), str) else shown)
             if codings and n['type'] == 'coded':
                 ex = self.example_value(eid, codes, systems)
                 if ex and ',' not in ex and SEP not in ex and shown == codings[0].get('code'):
                     shown = ex
-                n['values'] = ['Fixed: ' + shown]
+                lines = [shown]
+                if len(codings) > 1:
+                    # one line per code the concept must carry, those with a display first, each meaning said once
+                    lines, seen = [], set()
+                    for c in sorted(codings, key=lambda c: not codes.get(c.get('code'))):
+                        sy = c.get('system') if isinstance(c.get('system'), str) else ''
+                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy and not codes.get(c.get('code')) else ''
+                        x = codes.get(c.get('code')) or (f"{name} {c.get('code')}" if name and not re.match(r'(https?|urn):', name) else fmt(c, codes))
+                        # a SNOMED CT display's semantic tag, as in "(observable entity)", does not make it another meaning
+                        key = text_key(re.sub(r' \([^()]*\)$', '', x) if sy == 'http://snomed.info/sct' else x)
+                        if key not in seen:
+                            seen.add(key)
+                            lines.append(x)
+                    shown = lines[0]
+                n['values'] = ['Fixed: ' + x for x in lines]
                 n['options'] = [shown]
                 n.pop('more', None)
                 n.pop('exs', None)
@@ -2802,9 +2831,19 @@ class Profile:
                 n.pop('exs', None)
             else:
                 n.setdefault('values', []).insert(0, 'Fixed: ' + shown)
-            if n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
+            if n['type'] == 'coded' and (codings or isinstance(fv, str) or fixed[0].startswith('fixed')):
+                # a value set offers a choice that a fixed code leaves no room for
+                n.pop('vs', None)
+            elif n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
                 # a suggested value set says nothing once the code is fixed
                 n.pop('vs')
+            if n.get('ex') == shown:
+                for k in ('ex', 'exs', 'fx'):
+                    n.pop(k, None)
+            said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
+            if eid not in self.descs and text_key(n['desc']) in {text_key(x) for x in said if isinstance(x, str)}:
+                # a description that only names the fixed value
+                n['desc'] = self.description(e, n['label'], said)
         src = [e] + ([self.by_id[eid + '.value']] if typ == 'quantity' and eid + '.value' in self.by_id else [])
         if [t.get('code') for t in e.get('type', [])] == ['Extension']:
             if eid + '.value[x]' in self.by_id:
@@ -2839,11 +2878,22 @@ class Profile:
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(n['vs']['title']) and x.split(' (')[0] not in n.get('options', [])]
                     n['options'] = [shown]
                     n.pop('more', None)
+                elif shown and 'vs' in n and humanize(key) in [v.get('on') for v in [n['vs']] + n['vs'].get('also', [])]:
+                    # the value set of a part the profile fixes, e.g. an identifier's type, offers no choice
+                    rest = [v for v in [n['vs']] + n['vs'].get('also', []) if v.get('on') != humanize(key)]
+                    if n['vs'].get('on') == humanize(key):
+                        n.pop('options', None)
+                        n.pop('more', None)
+                    n.pop('vs')
+                    if rest:
+                        n['vs'] = dict({k: v for k, v in rest[0].items() if k != 'also'}, **({'also': rest[1:]} if rest[1:] else {}))
                 if shown:
                     done.add(key)
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(humanize(key) + ':')] + [f'{humanize(key)}: {shown}']
         if eid in self.cfg.get('values', {}):
             n['values'] = self.cfg['values'][eid] + n.get('values', [])
+        if not n.get('values', True):
+            n.pop('values')
         return n
 
     def rules(self):
@@ -3171,8 +3221,10 @@ class Profile:
         also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
         if also:
             n['vs']['also'] = also
+        # a part's name, or a coding slice's label
+        on_text = humanize(on) if on in PART_ORDER else on
         if on:
-            n['vs']['on'] = humanize(on)
+            n['vs']['on'] = on_text
         contains = [dict(c, display=(LANG != DEFAULT_LANG and designated(c)) or (self.b.display(c.get('system'), c['code']) if c.get('display') is None or self.b.display(c.get('system'), c['code'])
                                      and self.b.has_lang(c.get('system'), c['code']) else c['display'])) if 'code' in c else c
                     for c in flatten_contains((vs or {}).get('expansion', {}).get('contains', []))]
@@ -3195,12 +3247,39 @@ class Profile:
                  else total)
         listable = isinstance(count, int) and total <= MAX_VALUES
         n['vs']['total'] = count
-        shown = [c.get('display') or c['code'] for c in contains if not unusable(c)]
+        usable = [c for c in contains if not unusable(c)]
+        shown = [c.get('display') or c['code'] for c in usable]
+        same = {}
+        for i, x in enumerate(shown):
+            same.setdefault(x.casefold(), []).append(i)
+        names = {}
+        labels = {}
+        for group in same.values():
+            cs = [usable[i] for i in group]
+            if len(group) < 2 or len({(c.get('system'), c['code']) for c in cs}) < 2:
+                continue
+            # options that read the same are told apart by their code, or their code system when the codes match too
+            tags = []
+            for i, c in zip(group, cs):
+                if shown[i] == c['code'] or len({d['code'] for d in cs}) < len(cs):
+                    sy = str(c.get('system') or '')
+                    if sy not in names:
+                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy else ''
+                        names[sy] = name.rstrip('/').rpartition('/')[2] if re.match(r'(https?|urn):', name) else name
+                    tags.append(names[sy])
+                else:
+                    tags.append(c['code'])
+            if len(set(tags)) < 2:
+                continue  # codes that differ only by case already read apart
+            for i, c, tag in zip(group, cs, tags):
+                if tag:
+                    shown[i] = f"{shown[i]} ({tag})"
+                    labels[(c.get('system'), c['code'])] = shown[i]
         vals = n.setdefault('values', [])
         if on == 'system' and all(re.match(r'(https?|urn):', c['code']) for c in contains if 'code' in c):
             pass  # identifier or code system URIs mean nothing to a reader; the value set link says where they come from
         elif on and shown and listable:
-            vals.append(f"{humanize(on)}: {', '.join(shown)}")
+            vals.append(f"{on_text}: {', '.join(shown)}")
         elif shown and listable:
             scores = [c.get('ordinal') if 'ordinal' in c else ordinal(c) for c in contains if not unusable(c)]
             vals.extend(f"{x} ({o:g})" if o is not None else x for x, o in zip(shown, scores))
@@ -3216,7 +3295,7 @@ class Profile:
         codes = {}
         for c in contains:
             if 'code' in c:
-                codes.setdefault(c['code'], set()).add(c.get('display'))
+                codes.setdefault(c['code'], set()).add(labels.get((c.get('system'), c['code']), c.get('display')))
         # a code two systems of the value set share, with different displays, is left to the example's own system
         return {k: next(iter(v)) for k, v in codes.items() if len(v) == 1}
 
