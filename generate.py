@@ -1729,7 +1729,9 @@ class Profile:
                     and x['id'] not in self.used and self.visible(x)
                     and all(self.by_id.get(a, {}).get('max') != '0' for a in self.ancestors(x['id'], eid))
                     and not any(is_slice(a) and a.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension')
-                                for a in self.ancestors(x['id'], eid)[1:])):
+                                for a in self.ancestors(x['id'], eid)[1:])
+                    # the same extension on a choice and on its type slice is one
+                    and not (x['id'].startswith(eid + ':') and self.visible(self.by_id.get(eid + x['id'][x['id'].find('.', len(eid)):], {'id': '', 'path': ''})))):
                 n = self.node(x['id'])
                 # optional when anything from it up to where it is drawn is, and repeating when any of that repeats: inside eid's group, or beside eid
                 if n.get('card'):
@@ -1753,6 +1755,10 @@ class Profile:
                 if last == 'value' or last == 'value[x]' and head.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension'):
                     owner_id = head
                 owner = self.label(self.by_id[owner_id]) if owner_id in self.by_id else self.labels.get(owner_id) or humanize(owner_id.rpartition('.')[2].split(':')[-1])
+                # one on a part of a part of a field drawn beside it also names that field, e.g. Category display translation
+                if not inside and eid in self.by_id and owner_id.startswith(eid) and re.sub(r'^:[^.]*', '', owner_id[len(eid):]).count('.') > 1:
+                    field = re.sub(r' \([^()]*\)$', '', self.label(self.by_id[eid]))
+                    owner = f"{field} {owner[0].lower() + owner[1:] if owner[1:2].islower() else owner}"
                 if x['id'] not in self.labels:
                     n['label'] = self.owned_label(owner, n, x)
                 out.append(n)
