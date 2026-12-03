@@ -877,6 +877,7 @@ const STRENGTH = ['required', 'extensible', 'preferred', 'example'];
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 // unbroken runs such as base64 data or tokens mean nothing to a reader past their start
 const clip = s => String(s).replace(/\S{120,}/g, w => w.slice(0, 80) + '…');
+const fold = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // links come from the guide and its dependency packages: only web, mail and relative ones are followed
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
@@ -1234,6 +1235,8 @@ function control(n, v, id) {
   switch (n.type) {
     case 'coded': {
       const opts = n.options || [];
+      // an example may spell a listed code differently, e.g. "WHITE" for "White"
+      v = v && (opts.includes(v) ? v : opts.find(o => fold(o) === fold(v)) || v);
       const hasV = v && !opts.includes(v);
       const listNote = n.vs && (!opts.length || n.more) ? `${n.vs.title}${n.vs.total ? ` (${t('codes', n.vs.total)})` : ''}` : '';
       return `<select id="${id}"><option value="">${esc(listNote ? t('chooseFrom', listNote) : t('choose'))}</option>${hasV ? `<option selected>${esc(v)}</option>` : ''}${opts.map(o => `<option ${o === v ? 'selected' : ''}${n.scores?.[o] != null ? ` value="${esc(o)}"` : ''}>${esc(n.scores?.[o] != null ? `${o} (${n.scores[o]})` : o)}</option>`).join('')}</select>`;

@@ -2463,6 +2463,9 @@ class Profile:
                 s = self.b.describe(v['reference']['reference'], self.example)
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})"
+            elif concept_of(v) and any(given.get(c.get('code')) for c in concept_of(v)['coding'] if isinstance(c, dict)):
+                # the name the form lists for the code, not the example's own wording of it
+                s = next(given[c['code']] for c in concept_of(v)['coding'] if isinstance(c, dict) and given.get(c.get('code')))
             else:
                 s = re.sub(r'(?<![\w/.:#-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
                            lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
@@ -2893,6 +2896,17 @@ def choice(o, key):
     if key in o:
         return o[key]
     return next((o[k] for k in o if k.startswith(key) and k[len(key):][:1].isupper()), None)
+
+
+def concept_of(v):
+    """The CodeableConcept a value is: itself, a CodeableReference's concept or an extension's value."""
+    if isinstance(v, dict) and 'url' in v:
+        v = v.get('valueCodeableConcept')
+    elif isinstance(v, dict) and isinstance(v.get('concept'), dict) and not v.get('reference'):
+        v = v['concept']
+    if isinstance(v, dict) and isinstance(v.get('coding'), list) and not {k for k in v if k[:1] != '_'} - {'coding', 'text', 'id', 'extension'}:
+        return v
+    return None
 
 
 def codings_in(v):
