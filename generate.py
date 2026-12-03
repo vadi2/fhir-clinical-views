@@ -54,7 +54,7 @@ UNIT_WORDS = {'s': 'second', 'min': 'minute', 'h': 'hour', 'd': 'day', 'wk': 'we
 PART_BINDING = {'Coding': 'code', 'Ratio': 'numerator.code', 'Quantity': 'code', 'SimpleQuantity': 'code', 'Duration': 'code', 'Age': 'code',
                 'Distance': 'code', 'Count': 'code', 'Money': 'currency'}
 MAX_VALUES = 12
-MAX_OPTIONS = 60
+MAX_OPTIONS = 500
 SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
 CYRILLIC = re.compile('[\u0400-\u04ff]')
