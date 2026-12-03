@@ -3125,7 +3125,7 @@ def fmt(v, codes=None):
         # an Expression: what it is for, else the expression itself, not its language
         return lang_text(v, 'description') or v.get('expression') or v.get('name') or v.get('reference') or ''
     if 'contentType' in v or 'data' in v or ('url' in v and ('title' in v or set(v) <= {'url', 'size', 'hash', 'creation', 'language', 'height', 'width', 'frames', 'duration', 'pages'})):
-        return v.get('title') or attachment_text(v) or v.get('url') or ''
+        return v.get('title') or attachment_text(v)
     if 'telecom' in v and ('name' in v or 'purpose' in v or 'organization' in v):
         return ', '.join(filter(None, [fmt(v.get('name'), codes) or fmt(v.get('purpose'), codes), fmt(v.get('telecom'), codes)]))
     if 'concept' in v or 'reference' in v and isinstance(v.get('reference'), dict):
@@ -3169,8 +3169,8 @@ def fmt(v, codes=None):
         return v.get('text') or ', '.join(filter(None, v.get('line', []) + [(codes or {}).get(v.get(k)) or v.get(k) for k in ('city', 'district', 'state', 'postalCode', 'country')
                                                                         if isinstance(v.get(k), str)]))
     if 'div' in v:
-        # a generated narrative only repeats the record's own data
-        return '' if v.get('status') in ('generated', 'extensions', 'empty') else fmt(v['div'])
+        # a narrative the publisher generated only repeats the record's own data (fmt drops it); an authored one, as in a section, is content
+        return '' if v.get('status') == 'empty' else fmt(v['div'])
     if isinstance(v.get('resourceType'), str):
         return f"{v['resourceType']}/{v['id']}" if isinstance(v.get('id'), str) else v['resourceType']
     if 'doseAndRate' in v or any(k.startswith('asNeeded') for k in v) or 'timing' in v and ('route' in v or 'sequence' in v):
@@ -3194,7 +3194,7 @@ def fmt(v, codes=None):
 
 
 def attachment_text(v):
-    """The text of an attachment holding text, else its content type and size."""
+    """The text of an attachment holding text, else where it is, else its content type and size."""
     data = v.get('data') if isinstance(v.get('data'), str) else ''
     kind = v.get('contentType') if isinstance(v.get('contentType'), str) else ''
     if data and re.match(r'text/|application/(?:[\w.+-]*[+/])?(?:json|xml|markdown)\b', kind):
@@ -3204,6 +3204,8 @@ def attachment_text(v):
             text = ''
         if text.strip():
             return clip(re.sub(r'\s+', ' ', text).strip())
+    if isinstance(v.get('url'), str) and not v['url'].startswith('urn:'):
+        return v['url']
     size = v.get('size') if isinstance(v.get('size'), int) else len(data) * 3 // 4
     return f"{kind} ({data_size(size)})" if kind and size else kind
 
