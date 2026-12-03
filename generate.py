@@ -286,6 +286,15 @@ def tidy_title(title):
     return re.sub(r'\b[A-Z](?: [A-Z]\b){2,}', lambda m: m.group().replace(' ', ''), title.strip())
 
 
+def property_text(prop):
+    """A code system concept property's value as filter values write it, as 'true' or a code."""
+    for k, v in prop.items():
+        if k.startswith('value'):
+            v = v.get('code') if isinstance(v, dict) else v
+            return str(v).lower() if isinstance(v, bool) else str(v)
+    return None
+
+
 def any_code(title):
     """The allowed values of a coded element open to a whole code system."""
     return f"Any code from {title}" if title else 'Any code'
@@ -1334,6 +1343,15 @@ class Build:
                         self._address_vs.setdefault(k, vs)
         return self._address_vs.get(part)
 
+    def system_codes(self, system):
+        """The usable codes, with their displays, of a complete code system the guide itself defines; None for any other."""
+        self.display(system, '')
+        f = self._local_cs.get(system)
+        cs = load(f) if f else {}
+        if cs.get('content') != 'complete':
+            return None
+        return {c['code']: self.display(system, c['code']) or c['code'] for c in flatten_concepts(cs.get('concept', [])) if 'code' in c and not unusable(c)}
+
     def vs_systems(self, url):
         """Code systems a value set draws from, for codes its (possibly truncated) expansion lacks."""
         f = self.out / f"ValueSet-{self.local_vs[url]}.json" if url in self.local_vs else self.packages().get(url)
@@ -1354,9 +1372,11 @@ class Build:
         return (ver and pkgs.get(f'{system}|{ver}')) or self._own.get(system) or beside or dep or pkgs.get(system)
 
     def filter_codes(self, inc, near=None):
-        """Codes picked by concept is-a / descendent-of / = filters on a complete package code system; None when that cannot be worked out."""
+        """Codes picked by concept is-a / descendent-of / is-not-a / = / in filters, or property = / in filters, on a complete
+        package code system; None when that cannot be worked out."""
         cs_file = self.cs_file(inc, near)
-        if not cs_file or any(f.get('property') != 'concept' or f.get('op') not in ('is-a', 'descendent-of', 'is-not-a', '=') for f in inc['filter']):
+        hierarchy = ('is-a', 'descendent-of', 'is-not-a', '=', 'in')
+        if not cs_file or any(f.get('op') not in (hierarchy if f.get('property') in ('concept', 'code') else ('=', 'in')) for f in inc['filter']):
             return None
         cs = load(cs_file)
         if cs.get('content', 'complete') != 'complete':
@@ -1368,25 +1388,34 @@ class Build:
                     kids.setdefault(parent, []).append(c['code'])
                 nest(c.get('concept', []), c['code'])
         nest(cs.get('concept', []), None)
-        codes = {c['code'] for c in flatten_concepts(cs.get('concept', []))}
-        for c in flatten_concepts(cs.get('concept', [])):
+        concepts = flatten_concepts(cs.get('concept', []))
+        codes = {c['code'] for c in concepts}
+        for c in concepts:
             for pr in c.get('property', []):
                 if pr.get('code') in ('subsumedBy', 'parent') and pr.get('valueCode'):
                     kids.setdefault(pr['valueCode'], []).append(c['code'])
         out = None
         for f in inc['filter']:
-            top = f.get('value')
-            if top not in codes:
-                return None
-            below, todo = [], list(kids.get(top, []))
-            while todo:
-                c = todo.pop(0)
-                if c not in below:
-                    below.append(c)
-                    todo += kids.get(c, [])
-            picked = ([top] if f['op'] != 'descendent-of' else []) + (below if f['op'] != '=' else [])
-            if f['op'] == 'is-not-a':
-                picked = [c['code'] for c in flatten_concepts(cs.get('concept', [])) if c['code'] != top and c['code'] not in below]
+            values = [v.strip() for v in str(f.get('value', '')).split(',')] if f['op'] == 'in' else [str(f.get('value', ''))]
+            if f.get('property') not in ('concept', 'code'):
+                picked = [c['code'] for c in concepts if any(pr.get('code') == f['property'] and property_text(pr) in values for pr in c.get('property', []))]
+            elif f['op'] == 'in':
+                if any(v not in codes for v in values):
+                    return None
+                picked = values
+            else:
+                top = values[0]
+                if top not in codes:
+                    return None
+                below, todo = [], list(kids.get(top, []))
+                while todo:
+                    c = todo.pop(0)
+                    if c not in below:
+                        below.append(c)
+                        todo += kids.get(c, [])
+                picked = ([top] if f['op'] != 'descendent-of' else []) + (below if f['op'] != '=' else [])
+                if f['op'] == 'is-not-a':
+                    picked = [c['code'] for c in concepts if c['code'] != top and c['code'] not in below]
             out = picked if out is None else [c for c in out if c in picked]
         return out or None
 
@@ -1422,10 +1451,11 @@ class Build:
                                      for x in sd.get('snapshot', {}).get('element', []) for c in x.get('constraint', [])}
         return cache[rtype]
 
-    def package_expansion(self, url):
-        """Expand an HL7 value set that the publisher did not, when it only lists whole code systems or codes."""
+    def package_expansion(self, url, within=()):
+        """Expand an HL7 value set that the publisher did not, when it only lists whole code systems, codes, filters
+        this can work out, or other such value sets."""
         f = self.packages().get(url)
-        if not f:
+        if not f or url in within:
             return None
         vs = load(f)
         contains, excluded = [], set()
@@ -1435,6 +1465,14 @@ class Build:
                 return {'title': vs.get('title'), 'name': vs.get('name')}
             excluded.update((exc['system'], c) for c in codes)
         for inc in vs.get('compose', {}).get('include', []):
+            if inc.get('valueSet') and 'system' not in inc:
+                # the codes all the named value sets share
+                parts = [self.package_expansion(v, within + (url,)) for v in inc['valueSet']]
+                if not all(x and 'expansion' in x for x in parts):
+                    return {'title': vs.get('title'), 'name': vs.get('name')}
+                shared = set.intersection(*({(c['system'], c['code']) for c in x['expansion']['contains']} for x in parts))
+                contains += [c for c in parts[0]['expansion']['contains'] if (c['system'], c['code']) in shared]
+                continue
             picked = self.filter_codes(inc, f) if inc.get('filter') and not inc.get('concept') else None
             if (inc.get('filter') and picked is None) or inc.get('valueSet') or 'system' not in inc:
                 return {'title': vs.get('title'), 'name': vs.get('name')}
@@ -2162,7 +2200,12 @@ class Profile:
             binding = held
         codes = self.add_binding(n, binding, on, pinned) if binding.get('valueSet') else {}
         if typ == 'coded' and not binding.get('valueSet') and not conditional and loose:
-            n['values'] = [any_code(self.b.system_title(loose))]
+            own = self.b.system_codes(loose)
+            n['values'] = list(own.values()) if own and len(own) <= MAX_VALUES else [any_code(self.b.system_title(loose))]
+            if own:
+                n['options'] = list(own.values())[:MAX_OPTIONS]
+                if len(own) > MAX_OPTIONS:
+                    n['more'] = len(own) - MAX_OPTIONS
         elif typ == 'coded' and not binding.get('valueSet') and not conditional and slice_systems:
             n['values'] = [any_code(self.b.system_title(sy)) for sy in slice_systems]
         elif typ == 'coded' and binding.get('valueSet'):
