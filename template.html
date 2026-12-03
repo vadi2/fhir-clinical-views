@@ -73,6 +73,8 @@ button { font: inherit; color: inherit; }
 .titlebar h2 { font-size: 18px; display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; min-width: 0; }
 .titlebar .meta { color: var(--muted); font-size: 13px; }
 .status { font-family: var(--font-cond); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; background: var(--ms-soft); color: var(--ms); padding: 2px 8px; border-radius: 3px; margin-left: auto; }
+.status.draft { background: var(--accent-soft); color: var(--accent); }
+.status.retired, .status.unknown { background: var(--bar); color: var(--muted); }
 
 .views { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 12px 0; background: var(--bar); border-bottom: 1px solid var(--line); }
 .views [role="tab"], .views [role="tab"]:visited, .views [role="tab"]:hover { border: 1px solid transparent; border-bottom: none; background: transparent; padding: 6px 14px; border-radius: 4px 4px 0 0; cursor: pointer; color: var(--bar-ink); white-space: nowrap; text-decoration: none; }
@@ -104,7 +106,8 @@ button { font: inherit; color: inherit; }
 .chip.ref { background: var(--link-soft); color: var(--link); white-space: normal; overflow-wrap: anywhere; }
 
 /* overview */
-.ov { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+.ov { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
+.ov.bare { grid-template-columns: minmax(0, 340px); }
 .ov dl { margin: 0; display: grid; grid-template-columns: 150px minmax(0,1fr); align-content: start; border-top: 1px solid var(--line); }
 .ov dt, .ov dd { padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0; overflow-wrap: anywhere; }
 .ov dt { font-weight: 600; padding-right: 12px; }
@@ -117,10 +120,10 @@ button { font: inherit; color: inherit; }
 .side h3 { font-size: 13px; font-weight: 600; }
 .side .v { color: var(--muted); word-break: break-word; }
 .side .v code { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
-.counts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
-.counts div { background: var(--bar); padding: 8px; text-align: center; border-radius: 3px; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.counts div { background: var(--bar); padding: 8px 2px; text-align: center; border-radius: 3px; }
 .counts b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
-.counts span { font-size: 11px; color: var(--muted); }
+.counts span { display: block; font: 11px/1.3 var(--font-cond); color: var(--muted); hyphens: auto; overflow-wrap: anywhere; }
 .legend { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 12px; }
 .legend div { display: flex; align-items: center; gap: 8px; font-size: 12px; }
 .uses { display: grid; gap: 6px; }
@@ -292,7 +295,7 @@ const I18N = {
     useCase: 'Use case - combines several profiles', experimental: 'experimental',
     concept: 'Concept', description: 'Description', purpose: 'Purpose', use: 'Use', misuse: 'Misuse', rules: 'Rules', keywords: 'Keywords',
     dataElements: 'data elements', mandatoryCount: 'mandatory', mustSupportCount: 'must support', resource: 'FHIR resource', basedOn: 'Based on', profileVersion: 'Profile (version {0})',
-    specification: 'Specification', openIn: 'Open in the {0}', examplesFrom: 'Example values from', publisher: 'Publisher', languages: 'Languages', builtFrom: 'Built from', dataTypes: 'Data types',
+    specification: 'Specification', openIn: 'Open in {0}', examplesFrom: 'Example values from', publisher: 'Publisher', languages: 'Languages', builtFrom: 'Built from', dataTypes: 'Data types',
     refersTo: 'Refers to', example: 'Example', allowedValues: 'Allowed values', showPaths: 'Show FHIR paths', system: 'System', dataHint: 'Grey bars are groups, purple dashed items link to another record.',
     dataElement: 'Data element',
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', expandAll: 'Expand all', collapseAll: 'Collapse all', element1: '{0} element', elementN: '{0} elements', fhirDefinition: 'FHIR definition',
@@ -965,7 +968,7 @@ function render() {
   document.getElementById('titlebar').innerHTML =
     `<h2><span class="ti group" style="width:26px;height:22px;font-size:12px">${esc(m.icon)}</span>${esc(m.title)}</h2>
      <span class="meta">${kind} · ${esc(m.resource)}</span>
-     <span class="status">${esc(cap(STR['status.' + m.status] ?? m.status))}${m.experimental ? ' · ' + esc(t('experimental')) : ''}</span>`;
+     <span class="status ${esc(m.status)}">${esc(cap(STR['status.' + m.status] ?? m.status))}${m.experimental ? ' · ' + esc(t('experimental')) : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
     `<a role="tab" href="${viewHash(m, v)}"${MODE === 'profile' ? ` id="${viewHash(m, v).slice(1)}"` : ''} aria-selected="${v === state.view}" data-view="${v}">${esc(t('view.' + v))}</a>`).join('') +
     (m.all && SCOPED.includes(state.view) ? `<span class="scope" role="group" aria-label="${esc(t('elementsShown'))}">
@@ -996,37 +999,34 @@ window.addEventListener('hashchange', () => { const v = state.view, m = state.mo
 
 // ---------- overview ----------
 function renderOverview(pane, m) {
+  // the same rows, badges and icons the key elements' data table shows
   let total = 0, mand = 0, ms = 0;
-  // an element is mandatory only when every element above it is too; a required group with no such part counts once
-  const count = (n, req) => (n.children || []).reduce((any, c) => {
-    const r = req && (!c.card || occ(c.card).mand), before = mand;
-    if (!c.children || c.type === 'link') { total++; if (r && c.card) mand++; if (c.ms) ms++; }
-    if (c.children && !count(c, r) && r && c.card && c.type !== 'link') mand++;
-    return any || mand > before;
-  }, false);
-  count(m.root, true);
+  const kinds = new Set();
+  walk(m.root, n => { if (n === m.root || !n.card) return; total++; if (occ(n.card).mand) mand++; if (n.ms) ms++; });
+  [m.root, m.all].forEach(r => r && walk(r, n => { if (n !== r) kinds.add(kind(n)); }));
+  const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+  const concept = !same(m.concept, m.title) && m.concept, description = !same(m.description, m.title) && !same(m.description, m.concept) && m.description;
   const usesBlock = m.uses ? `<div><h3>${t('builtFrom')}</h3><div class="uses v">${m.uses.map(([t, p]) => `<a href="${href(IG + p)}"${TGT}>${icon('link')} ${esc(t)}</a>`).join('')}</div></div>` : '';
-  pane.innerHTML = `<div class="ov">
-    <dl>
-      ${m.concept ? `<dt>${t('concept')}</dt><dd><p><b>${esc(m.concept)}</b></p></dd>` : ''}
-      ${m.description ? `<dt>${t('description')}</dt><dd><p>${esc(m.description)}</p></dd>` : ''}
+  const facts = `${concept ? `<dt>${t('concept')}</dt><dd><p><b>${esc(concept)}</b></p></dd>` : ''}
+      ${description ? `<dt>${t('description')}</dt><dd><p>${esc(description)}</p></dd>` : ''}
       ${m.purpose ? `<dt>${t('purpose')}</dt><dd><p>${esc(m.purpose)}</p></dd>` : ''}
       ${m.use && m.use.length ? `<dt>${t('use')}</dt><dd>${m.use.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
       ${m.misuse && m.misuse.length ? `<dt>${t('misuse')}</dt><dd>${m.misuse.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
       ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p>${esc(r)}</p>`).join('')}</dd>` : ''}
-      ${m.keywords && m.keywords.length ? `<dt>${t('keywords')}</dt><dd><div class="kw">${m.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div></dd>` : ''}
-    </dl>
-    <aside class="side">
+      ${m.keywords && m.keywords.length ? `<dt>${t('keywords')}</dt><dd><div class="kw">${m.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div></dd>` : ''}`.trim();
+  pane.innerHTML = `<div class="ov${facts ? '' : ' bare'}">
+    ${facts ? `<dl>${facts}</dl>` : ''}
+    <aside class="side" lang="${esc(LANG)}">
       <div class="counts"><div><b>${total}</b><span>${t('dataElements')}</span></div><div><b>${mand}</b><span>${t('mandatoryCount')}</span></div><div><b>${ms}</b><span>${t('mustSupportCount')}</span></div></div>
       <div><h3>${t('resource')}</h3><div class="v">${esc(m.resource)}</div></div>
       ${m.base ? `<div><h3>${t('basedOn')}</h3><div class="v">${m.base.href ? `<a href="${href(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
       <div><h3>${esc(t('profileVersion', m.version))}</h3><div class="v"><code>${esc(m.profile)}</code></div></div>
       <div><h3>${t('specification')}</h3><div class="v"><a href="${href(IG + m.igPage)}"${TGT}>${esc(t('openIn', DATA.meta.guideName))}</a></div></div>
       ${m.example ? `<div><h3>${t('examplesFrom')}</h3><div class="v">${(m.examples || [[m.example, m.examplePage]]).map(([r, pg]) => pg ? `<a href="${href(IG + pg + '.html')}"${TGT}>${esc(r)}</a>` : esc(r)).join('<br>')}</div></div>` : ''}
-      <div><h3>${t('publisher')}</h3><div class="v">${esc(m.publisher)}</div></div>
+      ${m.publisher ? `<div><h3>${t('publisher')}</h3><div class="v">${esc(m.publisher)}</div></div>` : ''}
       ${DATA.meta.languages.length ? `<div><h3>${t('languages')}</h3><div class="v">${esc(DATA.meta.languages.join(', '))}</div></div>` : ''}
       ${usesBlock}
-      <div><h3>${t('dataTypes')}</h3><div class="legend">${Object.keys(TYPES).map(t => `<div>${icon(t)} ${esc(TYPES[t][1])}</div>`).join('')}</div></div>
+      <div><h3>${t('dataTypes')}</h3><div class="legend">${Object.keys(TYPES).filter(k => kinds.has(k)).map(t => `<div>${icon(t)} ${esc(TYPES[t][1])}</div>`).join('')}</div></div>
     </aside>
   </div>`;
 }
