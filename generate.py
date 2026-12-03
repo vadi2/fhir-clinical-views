@@ -3342,8 +3342,22 @@ def auto_view(b, sd):
 def views_for(b, cfg, args):
     """The views of one language and the page facts they share."""
     views = [dict(v, featured=True, kind=v.get('kind', 'profile')) for v in cfg.get('views', [])]
+
+    def named(pid):
+        sd = b.sds[pid]
+        title = sd.get('title') or sd.get('name')
+        return f'{title} ({pid})' if title and title != pid else pid
+    keep = []
+    for v in views:
+        bare = [pid for pid in dict.fromkeys([v['profile']] + [s['from'] for s in v.get('sections', []) if s.get('from')] + v.get('coverage', []))
+                if pid in b.sds and 'snapshot' not in b.sds[pid]]
+        if bare:
+            warn(f"view {v['id']} is left out: {', '.join(named(x) for x in bare)} has no snapshot (build the guide to make one)")
+        else:
+            keep.append(v)
+    curated = {v['id'] for v in views} | {v['profile'] for v in views if v.get('kind') != 'use-case'}
+    views = keep
     if not args.no_auto and cfg.get('autoProfiles', True):
-        curated = {v['id'] for v in views} | {v['profile'] for v in views if v.get('kind') != 'use-case'}
         bare = []
         for sd in sorted(b.sds.values(), key=lambda x: (x.get('type', ''), x.get('title') or x.get('name', ''))):
             if (sd.get('derivation') == 'constraint' and sd.get('kind') == 'resource' and not sd.get('abstract')
@@ -3354,7 +3368,8 @@ def views_for(b, cfg, args):
                     bare.append(sd['id'])
         bare = [x for x in bare if not args.only or x in args.only.split(',')]
         if bare:
-            warn(f"{len(bare)} resource profiles have no snapshot and get no view (build the guide to make one): {', '.join(sorted(bare))}")
+            warn(f"{len(bare)} resource profiles have no snapshot and get no view (build the guide to make one):"
+                 + ''.join(f'\n  {named(x)}' for x in sorted(bare)))
     if args.only:
         keep = set(args.only.split(','))
         views = [v for v in views if v['id'] in keep or v['profile'] in keep]
