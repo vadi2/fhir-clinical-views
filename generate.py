@@ -4560,6 +4560,8 @@ IG_BASE = """
 .cv [hidden] { display: none !important; }
 .cv-host { contain: inline-size; }
 .cv .side code { white-space: normal; overflow-wrap: anywhere; }
+#tabs-clinical { container: cv-tab / inline-size; }
+@container cv-tab (max-width: 640px) { #tabs-clinical .cv { margin-inline: -13px; } }
 """
 
 

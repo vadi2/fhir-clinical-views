@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; }
 .models .pick.on select { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
 .models small { font-weight: 400; font-family: var(--font-cond); opacity: .85; }
 
-.sheet { background: var(--panel); border: 1px solid var(--line); border-top: none; box-shadow: var(--shadow); }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-top: none; box-shadow: var(--shadow); container: cv-sheet / inline-size; }
 .titlebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px 10px; border-bottom: 1px solid var(--line); }
 .titlebar h2 { font-size: 18px; display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; min-width: 0; }
 .titlebar .meta { color: var(--muted); font-size: 13px; }
@@ -239,6 +239,9 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; font-size: 13px; margin-top: 12px; max-width: 70ch; }
 
 
+@container cv-sheet (max-width: 640px) {
+  .pane { padding: 12px 8px; }
+}
 @container (max-width: 600px) {
   table.data { min-width: 0; border: none; }
   table.data thead { display: none; }
