@@ -2081,6 +2081,12 @@ class Profile:
                 if disp:
                     codes[c['code']] = disp
             shown = ', '.join(fmt(c, codes) for c in codings) if len(codings) > 1 else fmt(fv, codes)
+            if isinstance(fv, str) and code in ('canonical', 'uri', 'url') and eid.rpartition('.')[2] != 'url':
+                # a canonical names what it points to, as the example beside it does
+                found = self.b.packages().get(fv) or self.b.packages().get(fv.split('|')[0])
+                res = load(found) if found and not self.b.sd_by_url(fv) else {}
+                shown = (self.b.title_for(fv) if self.b.sd_by_url(fv) else self.b.describe(self.b.canonical(fv)) if self.b.canonical(fv)
+                         else res.get('title') or res.get('name') if isinstance(res.get('title') or res.get('name'), str) else shown)
             if codings and n['type'] == 'coded':
                 ex = self.example_value(eid, codes, systems)
                 if ex and ',' not in ex and shown == codings[0].get('code'):
