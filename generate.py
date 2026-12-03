@@ -1733,7 +1733,19 @@ class Profile:
                 n = self.node(x['id'])
                 # optional when anything from it up to where it is drawn is, and repeating when any of that repeats: inside eid's group, or beside eid
                 if n.get('card'):
-                    n['card'] = self.effective_card(x['id'], stop=eid if inside else parent_id(eid))
+                    stop = eid if inside else parent_id(eid)
+                    n['card'] = self.effective_card(x['id'], stop=stop)
+                    # under a repeating part it is also given per repetition, e.g. 1..1 per line
+                    cur = x['id']
+                    while parent_id(cur) and parent_id(cur) not in (stop, self.els[0]['id']):
+                        par = parent_id(cur)
+                        if not is_slice(cur) and self.by_id.get(par, {}).get('max', '1') != '1':
+                            each = self.effective_card(x['id'], stop=par)
+                            if each != n['card']:
+                                per = self.label(self.by_id[par])
+                                n['each'], n['per'] = each, per[0].lower() + per[1:] if per[1:2].islower() else per
+                            break
+                        cur = par
                 owner_id = parent_id(parent_id(x['id']))
                 # an extension on a datatype's value part, or on another extension's value, belongs to that datatype or extension
                 head, _, last = owner_id.rpartition('.')
