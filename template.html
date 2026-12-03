@@ -196,13 +196,14 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .fs.link { border-style: dashed; border-color: var(--link); }
 .fs.link > .fh { background: var(--link-soft); }
 .fs .note, .fc .note { font-size: 12px; color: var(--muted); }
-.fr { display: grid; grid-template-columns: minmax(150px, 240px) minmax(0, 1fr); gap: 8px 12px; align-items: center; }
-.fr .fl { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.fr { display: grid; grid-template-columns: minmax(150px, 240px) minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+.fr .fl { display: flex; align-items: center; gap: 6px; font-size: 13px; min-height: 30px; }
 .fr .fl .car { font: 11px var(--font-cond); color: var(--muted); }
 .fr .fl .req { color: var(--mand); font-weight: 700; }
-.fc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
-.fc input, .fc select { font: inherit; font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 6px; min-width: 0; max-width: 100%; }
+.fc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; min-height: 30px; }
+.fc input, .fc select, .fc textarea { font: inherit; font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 6px; min-width: 0; max-width: 100%; }
 .fc input[type=text] { width: 260px; }
+.fc textarea { width: min(100%, 540px); resize: vertical; }
 .fc input.num { width: 90px; }
 .fc input.unit { width: 110px; }
 .fc .sep { color: var(--muted); font-size: 12px; }
@@ -1310,7 +1311,8 @@ function control(n, v, id) {
     case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} ${esc(t('numerator'))}"><input id="${id}-a" class="unit" placeholder="${esc(t('unit'))}" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} ${esc(t('numeratorUnit'))}"><span class="sep">${esc(t('per'))}</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} ${esc(t('denominator'))}"><input id="${id}-c" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} ${esc(t('denominatorUnit'))}">`; }
     case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' ' + t('from'), time)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), time)}`; }
     case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target === 'Any resource' ? t('anyResource') : n.target))}</span>`;
-    default: return `<input id="${id}" type="text" value="${esc(v)}">`;
+    // a long example reads whole
+    default: return n.type === 'text' && v.length > 40 ? `<textarea id="${id}" dir="auto" rows="${Math.min(6, Math.ceil(v.length / 70))}">${esc(v)}</textarea>` : `<input id="${id}" type="text" dir="auto" value="${esc(v)}">`;
   }
 }
 function formNode(n, d) {
