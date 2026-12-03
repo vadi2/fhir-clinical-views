@@ -1893,6 +1893,8 @@ class Profile:
             typ = 'coded' if (binding.get('valueSet') or coded_fixed) and (len(types) == 1 or code in ('CodeableConcept', 'Coding', 'code')) else 'text'
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
+        if typ == 'coded' and code == 'code':
+            n['option'] = True
         if len(types) > 1:
             n['typeText'] = type_text(types)
         elif typ == 'text' and code in ('Range', 'Timing', 'Attachment', 'Signature'):
