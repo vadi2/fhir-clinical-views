@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 
 ROOT_TECH = {'meta', 'implicitRules', 'language', 'text', 'contained'}
 ANY_TECH = {'id', 'extension', 'modifierExtension'}
+DOC_KEYS = {'short', 'definition', 'comment', 'requirements', 'alias'}
 LEAF_TYPES = {
     'Identifier', 'CodeableConcept', 'Coding', 'Quantity', 'SimpleQuantity', 'Duration', 'Age', 'Distance', 'Count',
     'Period', 'Reference', 'CodeableReference', 'Ratio', 'RatioRange', 'Range', 'Annotation', 'ContactPoint', 'Money',
@@ -643,6 +644,12 @@ def is_tech(e):
     return not is_slice(e['id']) and (last in ANY_TECH or (last in ROOT_TECH and e['path'].count('.') == 1))
 
 
+def is_technical(e):
+    """An element only systems use, with all its parts: the resource's id, meta, implicitRules, language, text, contained, and a Bundle entry's fullUrl."""
+    segs = e['path'].split('.')
+    return len(segs) > 1 and (segs[1] in ROOT_TECH or segs[1:] == ['id']) or e['path'] == 'Bundle.entry.fullUrl'
+
+
 def is_type_marker(by_id, eid):
     """The cross-version _datatype sub-extension, which only names the datatype the extension stands for."""
     return fixed_value(by_id.get(eid + '.url')) == 'http://hl7.org/fhir/StructureDefinition/_datatype'
@@ -803,6 +810,7 @@ class Build:
         self._dep_pkgs, self._dep_examples = [], None
         self._ref_of, self._claimed = {}, {}
         self.copies = {}  # id of a working copy of an example -> the example, for Bundle lookups
+        self.missing = set()  # extension definitions not found, warned about once
         self._describing = set()
         igs = [load(f) for f in sorted(self.out.glob('ImplementationGuide-*.json'))]
         self.pkg = next((load(f) for f in (self.out / 'package.manifest.json', self.out / 'package.json') if f.exists()), {})
@@ -1750,6 +1758,9 @@ class Profile:
         self.by_id = {e['id']: e for e in self.els}
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
         self.kids = {}
+        # in a profile without Must Support, what it constrains: not an element whose only change is its documentation
+        self.constrained = {e['id'] for e in sd.get('differential', {}).get('element', [])
+                            if set(e) - DOC_KEYS - {'_' + k for k in DOC_KEYS} - {'id', 'path', 'sliceName'}}
         for e in self.els[1:]:
             self.kids.setdefault(parent_id(e['id']), []).append(e)
         self.labels = cfg.get('labels', {})
@@ -1783,14 +1794,20 @@ class Profile:
 
     # ---------- selection ----------
     def children(self, eid):
-        """Child elements, with the extension and modifierExtension elements replaced by their slices."""
+        """Child elements, with the extension and modifierExtension elements replaced by their slices, the extensions after the element's own parts."""
+        later = []
         for c in self.kids.get(eid, []):
             if is_slice(c['id']):
                 continue
             if c['id'] in (eid + '.extension', eid + '.modifierExtension'):
-                yield from (x for x in self.kids.get(c['id'], []) if is_slice(x['id']))
+                found = [x for x in self.kids.get(c['id'], []) if is_slice(x['id'])]
+                if c['id'] == eid + '.extension':
+                    later = found
+                else:
+                    yield from found
             else:
                 yield c
+        yield from later
 
     def visible(self, e):
         if e['id'] not in self._visible:
@@ -1805,6 +1822,9 @@ class Profile:
             return False
         if eid in self.show:
             return True
+        # Key elements leave out what only systems use, even when supported or mandatory
+        if not self.everything and is_technical(e) and not any(x == eid or x.startswith((eid + '.', eid + ':')) for x in self.show):
+            return False
         if (e.get('mustSupport') or eid in self.ms_under) and eid.rpartition('.')[2] not in ('extension', 'modifierExtension'):
             return True
         if is_tech(e) and not (e.get('min', 0) >= 1 and e['path'].count('.') == 1 and e['path'].split('.')[-1] in ROOT_TECH):
@@ -1812,7 +1832,7 @@ class Profile:
         # the parts of a technical element (meta, text) shown for being mandatory are shown as in the key view
         if self.everything and not (eid.count('.') > 1 and eid.split('.')[1].split(':')[0] in ROOT_TECH):
             return True
-        if self.no_ms and any(d == eid or d.startswith(eid + '.') or d.startswith(eid + ':') for d in self.diff):
+        if self.no_ms and any(d == eid or d.startswith(eid + '.') or d.startswith(eid + ':') for d in self.constrained):
             return True
         root = self.els[0]['id']
         if e.get('min', 0) < 1:
@@ -1825,7 +1845,7 @@ class Profile:
         # a datatype's mandatory parts show once the datatype itself is drawn as a group
         if (not is_slice(eid) and par is not None and par is not self.els[0] and self.visible(par)
                 and (any(c is not e and (c['id'] in self.show or c.get('mustSupport') or c['id'] in self.ms_under
-                             or self.no_ms and any(d == c['id'] or d.startswith(c['id'] + '.') for d in self.diff))
+                             or self.no_ms and any(d == c['id'] or d.startswith(c['id'] + '.') for d in self.constrained))
                          for c in self.children(par['id']))
                      or any(is_slice(c['id']) and self.visible(c) for c in self.kids.get(par['id'], [])))):
             return True
@@ -1978,39 +1998,55 @@ class Profile:
             if not eid.endswith('[x]'):
                 self.sliced_info(n, e)
             datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower() or types[0] in ('HumanName', 'Address'))
-            # a sliced datatype keeps only the parts the profile supports (or, in All elements, constrains),
+            # the parts of the repetitions no slice takes are for All elements, and there are none under closed slicing
+            rest_parts = eid.endswith('[x]') or self.everything and (e.get('slicing') or {}).get('rules') != 'closed'
+            # a sliced datatype keeps only the parts the profile supports, makes mandatory or (in All elements) constrains,
             # not one shown only for a supported extension listed on its own
             kids = []
             for c in self.children(eid):
-                kept = self.supported(c) or self.everything and any(d == c['id'] or d.startswith((c['id'] + '.', c['id'] + ':')) for d in self.diff)
+                kept = (self.supported(c) or c.get('min', 0) >= 1
+                        or self.everything and any(d == c['id'] or d.startswith((c['id'] + '.', c['id'] + ':')) for d in self.diff))
                 if self.visible(c) and not (datatype and (is_slice(c['id']) or self.ext_only_ms(c) or not kept)):
                     cn = self.node(c['id'])
                     kids.append(cn)
                     if not datatype and not cn.get('children'):
                         kids.extend(self.leaf_extensions(c['id']))
             parts = {k['label'] for k in kids}
+            if not rest_parts:
+                kids = [k for k in kids if k.get('path') in self.show]
             for s in slices:
                 sn = self.node(s['id'])
                 # a slice named like one of the element's parts takes the element's name too, e.g. Query entity beside Query
                 if sn['label'] in parts and s['id'] not in self.labels:
                     sn['label'] = f"{sn['label']} {n['label'][0].lower()}{n['label'][1:]}"
+                one = sn.get('children') or []
+                if (len(one) == 1 and not one[0].get('children') and any(v.startswith('Fixed: ') for v in one[0].get('values', []))
+                        and self.types(s) in ([], ['BackboneElement'], ['Element'])):
+                    # a slice of parts whose one part shown is its fixed code is one row
+                    sn = dict({k: v for k, v in one[0].items() if k not in ('def', 'ms', 'collapsed')},
+                              **{k: sn[k] for k in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed') if k in sn})
+                    kids.append(sn)
+                    continue
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
-            n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype else [])
+            n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
             if rest:
                 # the choice's types that no slice takes
                 n['children'].append(self.other_types(e, rest))
         elif types and (types[0] in LEAF_TYPES or types[0][0].islower() or self.resource_types(types)
                         or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid)) and eid not in self.expand:
             n = self.leaf(e)
+            self.part_notes(n, e)
         else:
             kids = [c for c in self.children(eid) if self.visible(c)]
             plain_kids = [c for c in self.children(eid) if not self.prohibited(c) and not is_tech(c) and not is_slice(c['id'])
-                          and c['id'] not in self.hide]
+                          and c['id'] not in self.hide and (self.everything or not is_technical(c))]
             if not kids:
-                # an element shown without visible parts: show what it must contain, or else everything it can
-                kids = [c for c in plain_kids if c.get('min', 0) >= 1] or plain_kids
+                # an element shown without visible parts: show what it must contain, or else everything it can;
+                # a Bundle entry shown for its technical full URL alone shows the resource it holds
+                tech = not self.everything and any(is_technical(c) and (c.get('mustSupport') or c['id'] in self.ms_under or c.get('min', 0) >= 1) for c in self.children(eid))
+                kids = [c for c in plain_kids if c.get('min', 0) >= 1] or [c for c in plain_kids if not tech or c['path'] == 'Bundle.entry.resource']
             built = []
             for c in kids:
                 cn = self.node(c['id'])
@@ -2189,6 +2225,20 @@ class Profile:
         n['card'] = f"0..{e.get('max', '*')}"
         return n
 
+    def part_notes(self, n, e):
+        """The parts of an element drawn as one field that the profile makes mandatory or supports, e.g. 'Requires: Start, End' on a period.
+        A field holding supported parts is itself supported."""
+        if self.types(e) in (['Extension'], ['Narrative']):
+            return
+        parts = [c for c in self.kids.get(e['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
+        if any(c.get('mustSupport') for c in parts):
+            n['ms'] = True
+        parts = [c for c in parts if fixed_value(c) is None]
+        need = [c for c in parts if c.get('min', 0) >= 1 and (c.get('base') or {}).get('min', 0) < 1]
+        for word, cs in (('Requires', need), ('Must support', [c for c in parts if c.get('mustSupport') and c not in need])):
+            if cs:
+                n.setdefault('values', []).append(f"{word}: {', '.join(self.label(c) for c in cs)}")
+
     def resource_types(self, types):
         """True when an element holds a resource inline (Bundle entry, contained, parameter) rather than a datatype."""
         return bool(types) and all(t not in TYPE_MAP and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}).get('kind') == 'resource'
@@ -2196,11 +2246,11 @@ class Profile:
 
     def parts_supported(self, eid):
         """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
-        return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.diff)
+        return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.constrained)
 
     def supported(self, c):
         """A part the profile marks itself: Must Support (or holding such parts), configured to show, or constrained by a profile without Must Support."""
-        return bool(c.get('mustSupport') or c['id'] in self.show or self.parts_supported(c['id']) or self.no_ms and c['id'] in self.diff)
+        return bool(c.get('mustSupport') or c['id'] in self.show or self.parts_supported(c['id']) or self.no_ms and c['id'] in self.constrained)
 
     def sliced_info(self, n, e):
         """What a sliced element drawn as a group says of the values no slice takes: its binding and reference targets."""
@@ -2233,11 +2283,25 @@ class Profile:
                     and x['id'] not in self.used and self.visible(x)
                     and all(self.by_id.get(a, {}).get('max') != '0' for a in self.ancestors(x['id'], eid))
                     and not any(is_slice(a) and a.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension')
-                                for a in self.ancestors(x['id'], eid)[1:])):
+                                for a in self.ancestors(x['id'], eid)[1:])
+                    # the same extension on a choice and on its type slice is one
+                    and not (x['id'].startswith(eid + ':') and self.visible(self.by_id.get(eid + x['id'][x['id'].find('.', len(eid)):], {'id': '', 'path': ''})))):
                 n = self.node(x['id'])
                 # optional when anything from it up to where it is drawn is, and repeating when any of that repeats: inside eid's group, or beside eid
                 if n.get('card'):
-                    n['card'] = self.effective_card(x['id'], stop=eid if inside else parent_id(eid))
+                    stop = eid if inside else parent_id(eid)
+                    n['card'] = self.effective_card(x['id'], stop=stop)
+                    # under a repeating part it is also given per repetition, e.g. 1..1 per line
+                    cur = x['id']
+                    while parent_id(cur) and parent_id(cur) not in (stop, self.els[0]['id']):
+                        par = parent_id(cur)
+                        if not is_slice(cur) and self.by_id.get(par, {}).get('max', '1') != '1':
+                            each = self.effective_card(x['id'], stop=par)
+                            if each != n['card']:
+                                per = self.label(self.by_id[par])
+                                n['each'], n['per'] = each, per[0].lower() + per[1:] if per[1:2].islower() else per
+                            break
+                        cur = par
                 owner_id = parent_id(parent_id(x['id']))
                 # an extension on a datatype's value part, or on another extension's value, belongs to that datatype or extension
                 head, _, last = owner_id.rpartition('.')
@@ -2245,6 +2309,10 @@ class Profile:
                 if last == 'value' or last == 'value[x]' and head.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension'):
                     owner_id = head
                 owner = self.label(self.by_id[owner_id]) if owner_id in self.by_id else self.labels.get(owner_id) or humanize(owner_id.rpartition('.')[2].split(':')[-1])
+                # one on a part of a part of a field drawn beside it also names that field, e.g. Category display translation
+                if not inside and eid in self.by_id and owner_id.startswith(eid) and re.sub(r'^:[^.]*', '', owner_id[len(eid):]).count('.') > 1:
+                    field = re.sub(r' \([^()]*\)$', '', self.label(self.by_id[eid]))
+                    owner = f"{field} {owner[0].lower() + owner[1:] if owner[1:2].islower() else owner}"
                 if x['id'] not in self.labels:
                     n['label'] = self.owned_label(owner, n, x)
                 out.append(n)
@@ -2396,6 +2464,8 @@ class Profile:
              'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
             n['ms'] = True
+        if self.everything and is_technical(e):
+            n['tech'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
         if not isinstance(system, str) and isinstance(fixed_value(e), dict):
             system = fixed_value(e).get('system')
@@ -3044,6 +3114,15 @@ class Profile:
         els = (ext or {}).get('snapshot', {}).get('element')
         if els and not info:
             info = self.ext_value(els, els[0]['id'])
+        if not info and not els:
+            # an extension whose definition is not loaded takes its type from the example
+            url = (e.get('type', [{}])[0].get('profile') or [''])[0]
+            if url and url not in self.b.missing:
+                self.b.missing.add(url)
+                print(f"warning: {self.pid}: extension {url} not found; add the package that defines it", file=sys.stderr)
+            seen = self.example_type(eid)
+            if seen:
+                return [seen], {}, []
         return info or (['string'], {}, [])
 
     def complex_extension(self, e):
@@ -4200,6 +4279,9 @@ def build_view(b, view, shared=None):
             name = p.label(p.by_id[field]) if field in p.by_id else humanize(field.rpartition('.')[2].split(':')[-1])
             placed = False
             for sh in shown if eid != root else []:
+                # Key elements leave out technical elements, and their rules with them
+                if sh is shown[0] and eid in p.by_id and is_technical(p.by_id[eid]):
+                    continue
                 hit, at = hits(sh, p, eid)
                 if not hit:
                     continue
