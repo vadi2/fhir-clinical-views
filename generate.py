@@ -7,6 +7,7 @@ views.json adds curated views and per-profile wording (see README.md).
 Usage: generate.py [--output-dir output] [--config views.json] [-o clinical-views.html] [--only id,id] [--no-auto]
 """
 import argparse
+import base64
 from html import escape, unescape
 import json
 import re
@@ -2461,9 +2462,8 @@ class Profile:
                 # a contained resource reads its #refs and language from the container; a Bundle entry stands alone
                 inside = res is v and any(c is res or c == res for c in as_list((self.example or {}).get('contained')))
                 s = self.b.summarize(res, self.example if inside else None) or fmt(res)
-            elif isinstance(v, str) and types == ['base64Binary']:
-                size = len(v) * 3 // 4
-                s = f'{size} bytes of data' if size < 1024 else f'{round(size / 1024)} kB of data'
+            elif isinstance(v, str) and (types == ['base64Binary'] or len(v) >= 100 and re.fullmatch(r'[A-Za-z0-9+/]+={0,2}', v)):
+                s = f'{data_size(len(v) * 3 // 4)} of data'
             elif isinstance(v, str) and literal:
                 s = v
             elif eid.rpartition('.')[2] != 'url' and self.b.canonical(v):
@@ -2957,7 +2957,8 @@ def fmt(v, codes=None):
         if re.match(r'^\d\d:\d\d:\d\d$', v):
             return v[:5]
         if v.startswith('<div'):
-            return clip(re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip())
+            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip()
+            return '' if text.startswith('Generated Narrative') else clip(text)
         return codes.get(v) or v
     if isinstance(v, list):
         return ', '.join(filter(None, (fmt(x, codes) for x in v)))
@@ -3020,15 +3021,18 @@ def fmt(v, codes=None):
         step = f"{v['period']} ms" if 'period' in v else f"{v['interval']} {v.get('intervalUnit', 'ms')}" if 'interval' in v else ''
         return ', '.join(filter(None, [f"{n} samples" if n else 'samples', f"every {step}" if step else '',
                                        f"{v['dimensions']} channels" if v.get('dimensions', 1) > 1 else '']))
+    if isinstance(v.get('language'), str) and ('expression' in v or 'reference' in v) and set(v) <= {'id', 'extension', 'description', 'name', 'language', 'expression', 'reference'}:
+        # an Expression: what it is for, else the expression itself, not its language
+        return lang_text(v, 'description') or v.get('expression') or v.get('name') or v.get('reference') or ''
     if 'contentType' in v or 'data' in v or ('url' in v and ('title' in v or set(v) <= {'url', 'size', 'hash', 'creation', 'language', 'height', 'width', 'frames', 'duration', 'pages'})):
-        return v.get('title') or v.get('url') or v.get('contentType', '')
+        return v.get('title') or attachment_text(v) or v.get('url') or ''
     if 'telecom' in v and ('name' in v or 'purpose' in v or 'organization' in v):
         return ', '.join(filter(None, [fmt(v.get('name'), codes) or fmt(v.get('purpose'), codes), fmt(v.get('telecom'), codes)]))
     if 'concept' in v or 'reference' in v and isinstance(v.get('reference'), dict):
         return fmt(v.get('concept'), codes) or fmt(v.get('reference'), codes)
     if isinstance(v.get('text'), str) and {k for k in v if k[:1] != '_'} - {'id', 'extension'} <= {'text', 'time', 'authorReference', 'authorString'} and len(v) > 1:
-        # an Annotation: the note first, then who wrote it and when
-        return ', '.join(filter(None, [lang_text(v, 'text'), fmt(choice(v, 'author'), codes), fmt(v.get('time'))]))
+        # an Annotation: the note alone, as who wrote it and when are not part of what was written
+        return lang_text(v, 'text')
     if 'coding' in v or (isinstance(v.get('text'), str) and len(v) <= 2 and not any(k.startswith('asNeeded') for k in v)):
         if v.get('text'):
             return lang_text(v, 'text')
@@ -3065,7 +3069,8 @@ def fmt(v, codes=None):
         return v.get('text') or ', '.join(filter(None, v.get('line', []) + [(codes or {}).get(v.get(k)) or v.get(k) for k in ('city', 'district', 'state', 'postalCode', 'country')
                                                                         if isinstance(v.get(k), str)]))
     if 'div' in v:
-        return fmt(v['div'])
+        # a generated narrative only repeats the record's own data
+        return '' if v.get('status') in ('generated', 'extensions', 'empty') else fmt(v['div'])
     if isinstance(v.get('resourceType'), str):
         return f"{v['resourceType']}/{v['id']}" if isinstance(v.get('id'), str) else v['resourceType']
     if 'doseAndRate' in v or any(k.startswith('asNeeded') for k in v) or 'timing' in v and ('route' in v or 'sequence' in v):
@@ -3086,6 +3091,25 @@ def fmt(v, codes=None):
     parts = [f"{humanize(re.sub('Boolean$', '', k))}: {fmt(x)}" if isinstance(x, bool) else fmt(x, codes)
              for k, x in v.items() if k not in ('id', 'extension', 'modifierExtension', 'url', 'resourceType')]
     return clip(', '.join(filter(None, parts)))
+
+
+def attachment_text(v):
+    """The text of an attachment holding text, else its content type and size."""
+    data = v.get('data') if isinstance(v.get('data'), str) else ''
+    kind = v.get('contentType') if isinstance(v.get('contentType'), str) else ''
+    if data and re.match(r'text/|application/(?:[\w.+-]*[+/])?(?:json|xml|markdown)\b', kind):
+        try:
+            text = base64.b64decode(data, validate=False).decode('utf-8')
+        except (ValueError, UnicodeDecodeError):
+            text = ''
+        if text.strip():
+            return clip(re.sub(r'\s+', ' ', text).strip())
+    size = v.get('size') if isinstance(v.get('size'), int) else len(data) * 3 // 4
+    return f"{kind} ({data_size(size)})" if kind and size else kind
+
+
+def data_size(n):
+    return f'{n} bytes' if n < 1024 else f'{round(n / 1024)} kB'
 
 
 def clip(text, most=200):
