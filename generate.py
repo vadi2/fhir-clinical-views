@@ -2481,23 +2481,31 @@ class Profile:
         usable = [c for c in contains if not unusable(c)]
         shown = [c.get('display') or c['code'] for c in usable]
         same = {}
-        for c, x in zip(usable, shown):
-            same.setdefault(x.casefold(), []).append(c)
+        for i, x in enumerate(shown):
+            same.setdefault(x.casefold(), []).append(i)
         names = {}
-        for i, (c, x) in enumerate(zip(usable, shown)):
-            group = same[x.casefold()]
-            if len(group) > 1 and len({(d.get('system'), d['code']) for d in group}) > 1:
-                # options that read the same are told apart by their code, or their code system when the codes match too
-                if x == c['code'] or len({d['code'] for d in group}) < len(group):
+        labels = {}
+        for group in same.values():
+            cs = [usable[i] for i in group]
+            if len(group) < 2 or len({(c.get('system'), c['code']) for c in cs}) < 2:
+                continue
+            # options that read the same are told apart by their code, or their code system when the codes match too
+            tags = []
+            for i, c in zip(group, cs):
+                if shown[i] == c['code'] or len({d['code'] for d in cs}) < len(cs):
                     sy = str(c.get('system') or '')
                     if sy not in names:
                         name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy else ''
                         names[sy] = name.rstrip('/').rpartition('/')[2] if re.match(r'(https?|urn):', name) else name
-                    tag = names[sy]
+                    tags.append(names[sy])
                 else:
-                    tag = c['code']
-                shown[i] = f"{x} ({tag})" if tag else x
-        labels = {(c.get('system'), c['code']): x for c, x in zip(usable, shown)}
+                    tags.append(c['code'])
+            if len(set(tags)) < 2:
+                continue  # codes that differ only by case already read apart
+            for i, c, tag in zip(group, cs, tags):
+                if tag:
+                    shown[i] = f"{shown[i]} ({tag})"
+                    labels[(c.get('system'), c['code'])] = shown[i]
         vals = n.setdefault('values', [])
         if on == 'system' and all(re.match(r'(https?|urn):', c['code']) for c in contains if 'code' in c):
             pass  # identifier or code system URIs mean nothing to a reader; the value set link says where they come from
