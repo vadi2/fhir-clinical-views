@@ -1621,7 +1621,10 @@ class Profile:
         return n
 
     def tidy(self, n, e):
-        """Tidies the labels of a node's parts."""
+        """Marks the type words a type slice's label ends in, and tidies the labels of its parts."""
+        words = type_slice_words(e['id'].rpartition('.')[2], e)
+        if words and n['label'].endswith(f' ({words})'):
+            n['labelType'] = words
         self.tidy_kids(n.get('children') or [])
 
     def tidy_kids(self, kids):
@@ -1680,7 +1683,8 @@ class Profile:
         n = self.leaf(dict(e, type=[t for t in e.get('type', []) if t.get('code') in rest], binding=e.get('binding') if bindable(rest) else None))
         self.example = held
         words = list(dict.fromkeys(type_word(t) for t in rest))
-        n['label'] = f"{n['label']} ({words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'})"
+        n['labelType'] = words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'
+        n['label'] = f"{n['label']} ({n['labelType']})"
         n['card'] = f"0..{e.get('max', '*')}"
         return n
 
