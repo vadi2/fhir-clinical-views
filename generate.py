@@ -226,10 +226,36 @@ def type_text(types):
     return ' or '.join(dict.fromkeys(w for t in types for w in TYPE_TEXT.get(t, humanize(t).lower()).split(' or ')))
 
 
+UCUM_ATOMS = {'Cel': '°C', '[degF]': '°F', 'deg': '°', '[pi]': 'π', '[in_i]': 'in', '[ft_i]': 'ft', '[lb_av]': 'lb', '[oz_av]': 'oz',
+              '[iU]': 'IU', '[IU]': 'IU', 'meq': 'mEq', 'ueq': 'µEq', 'eq': 'Eq', 'mo': 'month', 'wk': 'week', 'a': 'year', 'd': 'day'}
+SUPERSCRIPT = str.maketrans('0123456789-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻')
+
+
 def unit_text(unit):
-    """A UCUM unit as read: annotations without braces, nothing for the unit 1."""
-    unit = re.sub(r'\{([^{}]*)\}', r'\1', unit).strip()
-    return '' if unit == '1' else unit
+    """A UCUM unit as read: mmHg for mm[Hg], °C for Cel, µg for ug, m² for m2, 10⁹/L for 10*9/L, L/day for L/d, annotations
+    without braces, nothing for the unit 1. A unit already written for people passes unchanged."""
+    if unit.strip() == '1':
+        return ''
+    if not re.search(r'[\[*.]|\b(?:Cel|meq|10\d|[a-zA-Z]+\d|u(?:g|L|l|mol|m|s|kat|IU|U|eq))\b|^(?:d|wk|mo|a)$|/(?:d|a|wk|mo)\b', unit):
+        return re.sub(r'\{([^{}]*)\}', r'\1', unit).strip()
+
+    def atom(m, part):
+        a = m.group(0)
+        if a in UCUM_ATOMS:
+            # day, week, month and year read as words alone or after a slash, as in L/day
+            return UCUM_ATOMS[a] if a not in ('d', 'wk', 'mo', 'a') or part.strip() == a or m.start() and part[m.start() - 1] == '/' else a
+        if a.startswith('['):
+            return a[1:-1].split('_')[0]
+        # the UCUM prefix u is micro
+        return 'µ' + a[1:] if re.fullmatch(r'u(?:g|L|l|mol|m|s|kat|IU|U|eq)', a) else a
+
+    def readable(part):
+        part = re.sub(r'\[[^\]]*\]|[A-Za-z]+', lambda m: atom(m, part), part)
+        part = re.sub(r'10[*^](-?\d+)', lambda m: '10' + m.group(1).translate(SUPERSCRIPT), part)
+        part = re.sub(r'(?<=[A-Za-zµ])(-?\d+)\b', lambda m: m.group(1).translate(SUPERSCRIPT), part)
+        return re.sub(r'(?<=[^\d\s])\.(?=[^\d\s])', '·', part)
+    # annotations in braces are words, kept as written
+    return ''.join(x[1:-1] if x.startswith('{') else readable(x) for x in re.split(r'(\{[^{}]*\})', unit) if x).strip()
 
 
 def vs_name(url, binding):
@@ -1095,7 +1121,9 @@ class Build:
         """Display of a code that no code system or value set of the guide's packages gives, from other local sources: the codings
         the guide's and its dependencies' profiles fix, the dependencies' examples, the same value sets in the other cached versions
         of their packages, and the base specification's own expansions. No terminology server is asked."""
-        if not system or not code or system == 'http://unitsofmeasure.org':
+        if system == 'http://unitsofmeasure.org' and isinstance(code, str):
+            return unit_text(code) if unit_text(code) not in ('', code) else None
+        if not system or not code:
             return None
         if self._more is None:
             self._more = {}
