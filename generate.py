@@ -1830,11 +1830,12 @@ class Profile:
         return [x if isinstance(x, str) else '' for x in (root.get('short'), ext.get('description'), root.get('definition'),
                                                           (self.by_id.get(e['id'] + '.value[x]') or {}).get('short'))]
 
-    def description(self, e, label):
-        """The first text that says more than the label: not base boilerplate, a bare code list, an identifier or the extension's name."""
+    def description(self, e, label, said=()):
+        """The first text that says more than the label (and `said`, such as a fixed value): not base boilerplate, a bare code list,
+        an identifier or the extension's name."""
         short, definition = e.get('short') or '', first_sentence(e.get('definition'))
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
-        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name')) if isinstance(x, str)}
+        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name'), *said) if isinstance(x, str)}
         # a short that is a code list or in another script than the definition gives way to the definition
         order = [definition, short] if ' | ' in short or foreign_script(short) and not foreign_script(definition) else [short, definition]
         cands = [plain(x).strip() for x in order + [first_sentence(x) for x in self.ext_texts(e)]]
@@ -2128,6 +2129,10 @@ class Profile:
             if n.get('ex') == shown:
                 for k in ('ex', 'exs', 'fx'):
                     n.pop(k, None)
+            said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
+            if eid not in self.descs and text_key(n['desc']) in {text_key(x) for x in said if isinstance(x, str)}:
+                # a description that only names the fixed value
+                n['desc'] = self.description(e, n['label'], said)
         src = [e] + ([self.by_id[eid + '.value']] if typ == 'quantity' and eid + '.value' in self.by_id else [])
         if [t.get('code') for t in e.get('type', [])] == ['Extension']:
             if eid + '.value[x]' in self.by_id:
