@@ -2917,11 +2917,12 @@ def flatten_concepts(cs):
 
 def unusable(c):
     """An expansion entry or code system concept that cannot be picked for new data: abstract, or inactive, deprecated or retired."""
+    # a property is named by its code or, in some code systems, by its URI such as http://hl7.org/fhir/concept-properties#status
     return bool(c.get('abstract') or c.get('inactive') or any(
-        p.get('code') in ('notSelectable', 'abstract', 'inactive') and p.get('valueBoolean')
-        or p.get('code') == 'deprecated' and (p.get('valueDateTime') or p.get('valueBoolean'))
-        or p.get('code') == 'status' and str(p.get('valueCode') or p.get('valueString') or '').lower() in ('deprecated', 'retired', 'inactive')
-        for p in c.get('property', [])))
+        k in ('notSelectable', 'abstract', 'inactive') and p.get('valueBoolean')
+        or k == 'deprecated' and (p.get('valueDateTime') or p.get('valueBoolean'))
+        or k == 'status' and str(p.get('valueCode') or p.get('valueString') or '').lower() in ('deprecated', 'retired', 'inactive')
+        for p in c.get('property', []) if isinstance(p, dict) for k in [str(p.get('code') or '').rpartition('#')[2]]))
 
 
 def flatten_contains(cs):
