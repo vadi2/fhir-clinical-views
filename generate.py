@@ -734,8 +734,7 @@ class Build:
         if not url or url == f"http://hl7.org/fhir/StructureDefinition/{sd.get('type')}":
             return None
         base = self.sd_by_url(url) or {}
-        title = base.get('title') or base.get('name') or url.rstrip('/').split('/')[-1]
-        return {'title': title, 'href': self.web_page(url, base.get('version'))}
+        return {'title': self.title_for(url), 'href': self.web_page(url, base.get('version'))}
 
     def web_page(self, url, version=None):
         """The published page of a resource from a dependency package, from its spec.internals; None when unknown."""
@@ -760,10 +759,51 @@ class Build:
         sd = self.sd_by_url(url)
         if sd:
             return self.sd_title(sd)
-        return url.split('|')[0].rstrip('/').split('/')[-1]
+        # a profile outside the packages: its id in words
+        return self.name_words(url.split('|')[0].rstrip('/').split('/')[-1])
 
     def short(self, title):
-        return title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
+        """A title without the guide's titlePrefix, unless that leaves a single word, as WEST-A Patient would read as Patient."""
+        rest = title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
+        return rest if len(rest.split()) > 1 else title
+
+    def brands(self):
+        """Folded name -> the run-together, mixed-case way the guide writes it, as MedCom, eHealth or DigiDOT."""
+        if ('brands',) not in self.cache:
+            texts = [self.ig.get('title'), self.ig.get('name'), self.ig.get('publisher'), self.ig.get('description')]
+            texts += [sd.get(k) for sd in self.sds.values() for k in ('title', 'description', 'publisher')]
+            found = {}
+            for w in re.findall(r'\b[A-Za-z]*[a-z][A-Z][A-Za-z]*\b', ' '.join(t for t in texts if isinstance(t, str))):
+                # a name of two parts, one of them short, rather than an id such as MedComCorePatient or QuestionnaireLinkage
+                if len(w) > 8 or len(split_name(w)) != 2 or min(len(x) for x in split_name(w)) > 3:
+                    continue
+                found.setdefault(fold(w), {}).setdefault(w, 0)
+                found[fold(w)][w] += 1
+            # but not FHIR's own names, as MedicationRequest
+            found = {k: v for k, v in found.items() if k not in self.type_names()}
+            self.cache[('brands',)] = {k: max(v, key=v.get) for k, v in found.items()}
+        return self.cache[('brands',)]
+
+    def name_words(self, name):
+        """An id or code name in words (KT2_Patient as KT2 Patient), keeping names the guide writes run together (MedCom)
+        and acronyms it writes in capitals (PHD)."""
+        words, brands, case = split_name(name), self.brands(), self.acronym_case()
+        out, i = [], 0
+        while i < len(words):
+            j = next((j for j in range(len(words), i, -1) if fold(''.join(words[i:j])) in brands), None)
+            if j:
+                out.append(brands[fold(''.join(words[i:j]))])
+                i = j
+                continue
+            w = words[i]
+            if w.isalpha() and sum(ch.isupper() for ch in w) <= 1:
+                # a run-together type name in words (activitydefinition, Careteam)
+                full = self.type_names().get(fold(w))
+                w = case.get(fold(w)) or (' '.join(split_name(full)) if full and w.istitle() else humanize(full).lower() if full else w)
+            out.append(w)
+            i += 1
+        text = ' '.join(out)
+        return text[:1].upper() + text[1:] if text[:1].islower() and not re.match('[a-z]+[A-Z]', text) else text
 
     def generic(self, types):
         """Texts that say nothing about an element: base extension texts and a datatype's own description."""
@@ -817,11 +857,12 @@ class Build:
         return self.cache[('acronyms',)]
 
     def sd_title(self, sd):
-        title = self.short(sd.get('title') or sd['name'])
-        # a profile with only a name, such as PhdDeviceAlert
-        if sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title):
-            return ' '.join(split_name(title))
-        return title
+        title = sd.get('title') or sd.get('name') or sd['id']
+        # a title that is an id or code name, such as KT2_Patient, ehealth-patient, or a profile with only a name, such as MedComCorePatient
+        if re.fullmatch('[A-Za-z0-9]+(?:[_.-][A-Za-z0-9]+)+', title) or (
+                sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title)):
+            title = self.name_words(title)
+        return self.short(title)
 
     def example_page(self, ref, within=None):
         """The guide page showing an example: its own, or that of the Bundle holding it (the one holding `within` first)."""
