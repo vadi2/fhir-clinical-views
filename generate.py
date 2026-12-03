@@ -57,7 +57,7 @@ PART_BINDING = {'Coding': 'code', 'Ratio': 'numerator.code', 'Quantity': 'code',
 MAX_VALUES = 12
 # between example values of different repetitions, so that values holding commas stay apart
 SEP = ' · '
-MAX_OPTIONS = 60
+MAX_OPTIONS = 500
 SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM',
                 'http://hl7.org/fhir/sid/icd-10': 'ICD-10', 'http://hl7.org/fhir/sid/icd-10-cm': 'ICD-10-CM', 'http://hl7.org/fhir/sid/icd-9-cm': 'ICD-9-CM',
                 'http://www.whocc.no/atc': 'ATC', 'http://www.nlm.nih.gov/research/umls/rxnorm': 'RxNorm', 'http://hl7.org/fhir/sid/ndc': 'NDC',
@@ -2645,15 +2645,19 @@ class Profile:
             n['values'] = n.get('values', []) + t.get('values', [])
             n['vs'].setdefault('also', []).append({k: t['vs'][k] for k in ('title', 'strength', 'page', 'href', 'on') if k in t['vs']})
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
-        exs = self.example_values(eid, codes, systems)
+        opts = {}
+        exs = self.example_values(eid, codes, systems, opts=opts)
         if exs:
             n['ex'] = listing(exs)
         if len(exs) > 1:
             n['exs'] = exs[:MAX_VALUES]
         if exs and '.' in eid.partition('.')[2]:
-            fx = self.example_values(eid, codes, systems, first=True)[:MAX_VALUES]
+            fx = self.example_values(eid, codes, systems, first=True, opts=opts)[:MAX_VALUES]
             if fx != exs[:MAX_VALUES]:
                 n['fx'] = fx
+        if opts:
+            # the listed option each coded example stands for, where the form names it otherwise
+            n['exOpts'] = opts
         suggested = self.child_fixed(eid, optional=True) if typ == 'coded' and code == 'CodeableConcept' and binding.get('valueSet') else []
         if suggested and not self.child_fixed(eid):
             for c in suggested:
@@ -2716,8 +2720,11 @@ class Profile:
                 n.pop('more', None)
                 n.pop('exs', None)
                 n.pop('fx', None)
+                n.pop('exOpts', None)
                 if ex:
                     n['ex'] = ex
+                if ex and ex != shown and ',' not in ex:
+                    n['exOpts'] = {ex: shown}
             elif (isinstance(fv, str) or not codings and fixed[0].startswith('fixed')) and n['type'] == 'coded':
                 n['values'] = ['Fixed: ' + shown]
                 n['options'] = [shown]
@@ -3165,7 +3172,9 @@ class Profile:
     def example_value(self, eid, codes=None, systems=()):
         return listing(self.example_values(eid, codes, systems)) or None
 
-    def example_values(self, eid, codes=None, systems=(), first=False):
+    def example_values(self, eid, codes=None, systems=(), first=False, opts=None):
+        """The example's values at eid, as written. With an opts dict, a coded value whose code the form lists
+        under another name maps to that name there, so the form selects the listed option."""
         if not self.example:
             return []
         vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0], first)
@@ -3176,6 +3185,13 @@ class Profile:
                 vals = [lang_text(x, key) for x in parents]
         given = codes or {}
         codes = dict(given)
+
+        def listed(c):
+            # the name the value set lists a coding under, when the coding is from that value set
+            if not isinstance(c, dict) or systems and c.get('system') and c['system'] not in systems:
+                return None
+            d = given.get(c.get('code'))
+            return d if isinstance(d, str) else None
         for v in vals:
             for c in codings_in(v):
                 # the value set's display, as the form lists it, outranks the example's own
@@ -3244,6 +3260,9 @@ class Profile:
             if s and key not in keys:
                 keys.add(key)
                 out.append(s)
+            opt = concept_of(v) and next(filter(None, map(listed, concept_of(v)['coding'])), None)
+            if s and opts is not None and opt and opt != s:
+                opts[s] = opt
         return out
 
     def target_kind(self, eid, ref):
@@ -3728,6 +3747,17 @@ def choice(o, key):
     if key in o:
         return o[key]
     return next((o[k] for k in o if k.startswith(key) and k[len(key):][:1].isupper()), None)
+
+
+def concept_of(v):
+    """The CodeableConcept a value is: itself, a CodeableReference's concept or an extension's value."""
+    if isinstance(v, dict) and 'url' in v:
+        v = v.get('valueCodeableConcept')
+    elif isinstance(v, dict) and isinstance(v.get('concept'), dict) and not v.get('reference'):
+        v = v['concept']
+    if isinstance(v, dict) and isinstance(v.get('coding'), list) and not {k for k in v if k[:1] != '_'} - {'coding', 'text', 'id', 'extension'}:
+        return v
+    return None
 
 
 def codings_in(v):
