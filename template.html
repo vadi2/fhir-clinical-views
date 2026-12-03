@@ -94,7 +94,7 @@ button { font: inherit; color: inherit; }
 .ti.date, .ti.datetime, .ti.time, .ti.period { color: var(--t-date); }
 .ti.id { color: var(--t-id); }
 .ti.bool { color: var(--t-bool); }
-.ti.link { color: var(--link); border-style: dashed; }
+.ti-ref { width: 16px; height: 16px; margin: 0 2px; flex: none; vertical-align: -3px; }
 .ti.group { color: var(--bar-ink); background: var(--bar); border-color: var(--line); }
 .chip { display: inline-block; font: 500 11px/1.6 var(--font-cond); letter-spacing: .03em; padding: 0 6px; border-radius: 3px; white-space: nowrap; }
 .chip.mand { background: var(--mand-soft); color: var(--mand); }
@@ -880,7 +880,9 @@ const clip = s => String(s).replace(/\S{120,}/g, w => w.slice(0, 80) + '…');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // links come from the guide and its dependency packages: only web, mail and relative ones are followed
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
-const icon = t => `<span class="ti ${t}" title="${esc(TYPES[t][1])}" aria-label="${esc(TYPES[t][1])}">${TYPES[t][0]}</span>`;
+// the IG Publisher's own reference icon, so links look the same as in the guide's structure tables
+const REF_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAadEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjEwMPRyoQAAAFxJREFUOE/NjEEOACEIA/0o/38GGw+agoXYeNnDJDCUDnd/gkoFKhWozJiZI3gLwY6rAgxhsPKTPUzycTl8lAryMyMsVQG6TFi6cHULyz8KOjC7OIQKlQpU3uPjAwhX2CCcGsgOAAAAAElFTkSuQmCC';
+const icon = t => t === 'link' ? `<img class="ti-ref" src="${REF_ICON}" alt="${esc(TYPES[t][1])}" title="${esc(TYPES[t][1])}">` : `<span class="ti ${t}" title="${esc(TYPES[t][1])}" aria-label="${esc(TYPES[t][1])}">${TYPES[t][0]}</span>`;
 function occ(card) {
   if (!card) return { mand: false, rep: false };
   const [min, max] = card.split('..');
@@ -1170,7 +1172,8 @@ function drawMindmap(box, m, detail) {
     let tx = p.x + 12;
     if (n.type !== 'group') {
       const col = getComputedStyle(ROOT || document.documentElement).getPropertyValue(`--${n.type === 'link' ? 'link' : 't-' + ({ count: 'qty', decimal: 'qty', ratio: 'qty', quantity: 'qty', datetime: 'date', time: 'date', period: 'date' }[n.type] || n.type)}`);
-      g += `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3" ${n.type === 'link' ? 'stroke-dasharray="3 2"' : ''}/><text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[n.type][0])}</text></g>`;
+      g += n.type === 'link' ? `<image href="${REF_ICON}" x="${p.x + 10}" y="${p.y + 5}" width="16" height="16"/>`
+        : `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3"/><text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[n.type][0])}</text></g>`;
       tx = p.x + 34;
     }
     g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}</text>`;
