@@ -427,6 +427,12 @@ def is_tech(e):
     return not is_slice(e['id']) and (last in ANY_TECH or (last in ROOT_TECH and e['path'].count('.') == 1))
 
 
+def is_technical(e):
+    """An element only systems use, with all its parts: the resource's id, meta, implicitRules, language, text, contained, and a Bundle entry's fullUrl."""
+    segs = e['path'].split('.')
+    return len(segs) > 1 and (segs[1] in ROOT_TECH or segs[1:] == ['id']) or e['path'] == 'Bundle.entry.fullUrl'
+
+
 def is_type_marker(by_id, eid):
     """The cross-version _datatype sub-extension, which only names the datatype the extension stands for."""
     return fixed_value(by_id.get(eid + '.url')) == 'http://hl7.org/fhir/StructureDefinition/_datatype'
@@ -1305,6 +1311,9 @@ class Profile:
             return False
         if eid in self.show:
             return True
+        # Key elements leave out what only systems use, even when supported or mandatory
+        if not self.everything and is_technical(e) and not any(x == eid or x.startswith((eid + '.', eid + ':')) for x in self.show):
+            return False
         if (e.get('mustSupport') or eid in self.ms_under) and eid.rpartition('.')[2] not in ('extension', 'modifierExtension'):
             return True
         if is_tech(e) and not (e.get('min', 0) >= 1 and e['path'].count('.') == 1 and e['path'].split('.')[-1] in ROOT_TECH):
@@ -1507,7 +1516,7 @@ class Profile:
         else:
             kids = [c for c in self.children(eid) if self.visible(c)]
             plain_kids = [c for c in self.children(eid) if not self.prohibited(c) and not is_tech(c) and not is_slice(c['id'])
-                          and c['id'] not in self.hide]
+                          and c['id'] not in self.hide and (self.everything or not is_technical(c))]
             if not kids:
                 # an element shown without visible parts: show what it must contain, or else everything it can
                 kids = [c for c in plain_kids if c.get('min', 0) >= 1] or plain_kids
@@ -1805,6 +1814,8 @@ class Profile:
              'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
             n['ms'] = True
+        if self.everything and is_technical(e):
+            n['tech'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
         if not isinstance(system, str) and isinstance(fixed_value(e), dict):
             system = fixed_value(e).get('system')

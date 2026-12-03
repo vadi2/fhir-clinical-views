@@ -1281,6 +1281,7 @@ function control(n, v, id) {
   }
 }
 function formNode(n, d) {
+  if (n.tech) return '';
   if (n.children) {
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
@@ -1304,7 +1305,7 @@ function formNode(n, d) {
 }
 function renderForm(pane, m) {
   let hasEx = false;
-  walk(tree(m), n => { if (n.ex || n.exs?.length || n.fx?.length) hasEx = true; });
+  walk(tree(m), n => { if (!n.tech && (n.ex || n.exs?.length || n.fx?.length)) hasEx = true; });
   pane.innerHTML = `<div class="toolbar">
       ${hasEx ? `<button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>` : `<button class="tbtn" aria-disabled="true" title="${esc(t('noExamples'))}">${t('fill')}</button>`}
       <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> ${t('formHint')}</span></div>
