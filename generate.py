@@ -1999,6 +1999,16 @@ class Profile:
             # a coding slice of the system the whole concept is bound to: that binding applies to it
             binding = held
         codes = self.add_binding(n, binding, on, pinned) if binding.get('valueSet') else {}
+        picked = [c.strip() for c in e.get('short', '').rstrip(' .').split('|')] if CODE_LIST.match(e.get('short', '')) and not e['short'].rstrip(' .').endswith('+') else []
+        if typ == 'coded' and picked and binding.get('strength') == 'required' and not on and set(picked) < set(codes):
+            core = self.b.sd_by_url('http://hl7.org/fhir/StructureDefinition/' + str(self.sd.get('type', ''))) or {}
+            if e['short'] != next((x.get('short') for x in core.get('snapshot', {}).get('element', []) if x.get('path') == e.get('path')), None):
+                # a short the profile rewrote to list fewer of the value set's codes, as an invariant may enforce
+                names = [codes[c] or c for c in codes if c in picked]
+                if len(names) <= MAX_VALUES:
+                    n['values'] = [f"{x} ({n['scores'][x]:g})" if x in n.get('scores', {}) else x for x in names]
+                n['options'] = names
+                n.pop('more', None)
         if typ == 'coded' and not binding.get('valueSet') and not conditional and loose:
             n['values'] = [f"Any code from {self.b.system_title(loose)}"]
         elif typ == 'coded' and not binding.get('valueSet') and not conditional and slice_systems:
