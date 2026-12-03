@@ -2082,7 +2082,10 @@ class Profile:
             cons = list(x.get('constraint', []))
             typed, dt_keys = self.datatype_rules(x)
             if [t.get('code') for t in x.get('type', [])] == ['Extension'] and x['type'][0].get('profile'):
-                cons += [c for y in (self.ext_sd(x) or {}).get('snapshot', {}).get('element', []) if y.get('max') != '0' for c in y.get('constraint', [])]
+                xels = (self.ext_sd(x) or {}).get('snapshot', {}).get('element') or [{'id': ''}]
+                # a part the profile's snapshot also lists carries its own rules
+                cons += [c for y in xels if y.get('max') != '0' and (y is xels[0] or x['id'] + y['id'][len(xels[0]['id']):] not in self.by_id)
+                         for c in y.get('constraint', [])]
             for c in cons:
                 src = str(c.get('source') or '').split('|')[0]
                 base = self.b.sd_by_url(src) if src else None
@@ -3279,21 +3282,32 @@ def build_view(b, view, shared=None):
     rules = []
     for p in [main] + [p for p in profiles.values() if p is not main]:
         head = '' if p is main else b.sd_title(p.sd) + ': '
-        for eid, text in p.rules():
-            for sh in shown[1:]:
-                for n in hits(sh, p, eid):
-                    if 'Rule: ' + text not in n.get('values', []):
-                        n.setdefault('values', []).append('Rule: ' + text)
-            hit = hits(shown[0], p, eid)
-            named = eid
-            while not hit and named.count('.') > 1 and [t.get('code') for t in (p.by_id.get(named.rpartition('.')[0]) or {}).get('type', [])] not in ([], ['BackboneElement'], ['Element']):
-                named = named.rpartition('.')[0]
-            at = '' if eid == p.els[0]['id'] else (hit[0]['label'] if hit else p.labels.get(named) or humanize(named.rpartition('.')[2].split(':')[-1])) + ': '
-            if head + at + text not in rules:
-                rules.append(head + at + text)
-            for n in hit:
-                if 'Rule: ' + text not in n.get('values', []):
-                    n.setdefault('values', []).append('Rule: ' + text)
+        found = p.rules()
+        root = p.els[0]['id']
+        # the profile's own rules go on the overview, a field's on its row; a field rule the profile also states is shown once
+        whole = {text for eid, text in found if eid == root}
+        for eid, text in found:
+            if eid != root and text in whole:
+                continue
+            # the field the element is drawn in: Patient.name for Patient.name.family, an extension for its value
+            field = eid
+            while field.count('.') > 1 and not re.search(r'\.(modifierE|e)xtension:[^.]*$', field) and [
+                    t.get('code') for t in (p.by_id.get(field.rpartition('.')[0]) or {}).get('type', [])] not in ([], ['BackboneElement'], ['Element']):
+                field = field.rpartition('.')[0]
+            name = p.label(p.by_id[field]) if field in p.by_id else humanize(field.rpartition('.')[2].split(':')[-1])
+            placed = False
+            for sh in shown if eid != root else []:
+                hit, at = hits(sh, p, eid)
+                # shown on a row above its own field, a rule says what it is about
+                note = 'Rule: ' + ('' if at in (eid, field) else name + ': ') + text
+                for n in hit:
+                    placed = True
+                    if note not in n.get('values', []):
+                        n.setdefault('values', []).append(note)
+            if not placed:
+                at = '' if eid == root else name + ': '
+                if head + at + text not in rules:
+                    rules.append(head + at + text)
     if rules:
         model['rules'] = rules
     uid = 0
@@ -3308,13 +3322,14 @@ def build_view(b, view, shared=None):
 
 
 def hits(shown, p, eid):
-    """The nodes a rule on an element is shown at: the element, or else the nearest shown one above it."""
-    hit, cur = [], eid
-    while not hit and '.' in cur:
-        last = cur.rpartition('.')[2]
-        hit = shown.get((id(p), cur)) or (shown.get((id(p), cur.rpartition(':')[0])) if ':' in last else None) or []
+    """The nodes a rule on an element is shown at, and their element id: the element, or else the nearest shown one above it."""
+    cur = eid
+    while '.' in cur:
+        for at in [cur] + ([cur.rpartition(':')[0]] if ':' in cur.rpartition('.')[2] else []):
+            if shown.get((id(p), at)):
+                return shown[(id(p), at)], at
         cur = cur.rpartition('.')[0]
-    return hit
+    return [], None
 
 
 def auto_view(b, sd):
