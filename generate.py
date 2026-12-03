@@ -856,7 +856,8 @@ class Build:
         found, text = self.summary_of(ref, within)
         if text:
             return text
-        m = re.search(r'(?:^|/)([A-Z][A-Za-z]+)(?:/[^/?#]+(?:/_history/[^/]+)?|\?.*)$', ref)
+        # Type/id, with any version, operation ($accept) or query after it, or a search (Type?...)
+        m = re.search(r'(?:^|/)([A-Z][A-Za-z]+)(?:/[^/?#$]+(?:/_history/[^/?]+)?(?:/\$[\w-]+)?(?:\?.*)?|\?.*)$', ref)
         rtype = found.get('resourceType') if isinstance(found, dict) else m.group(1) if m and self.is_resource(m.group(1)) else None
         return humanize(rtype) if isinstance(rtype, str) else ''
 
@@ -1567,7 +1568,9 @@ class Profile:
                     first = (c.get('exs') or [c.get('ex')])[0]
                     # the address of a record, such as a Bundle entry's full URL, says nothing about it
                     address = re.fullmatch(r'https?://\S+/([A-Z][A-Za-z]+)/[A-Za-z0-9.-]{1,64}', first or '')
-                    if first and (first.startswith(('urn:uuid:', 'urn:oid:')) or address and self.b.is_resource(address[1])):
+                    ts = self.types(self.by_id.get(c.get('path', '')) or {})
+                    if first and ts and set(ts) <= {'uri', 'url'} and (
+                            first.startswith(('urn:uuid:', 'urn:oid:')) or address and self.b.is_resource(address[1])):
                         continue
                     if first and c.get('type') == 'bool':
                         base = c['path'].rpartition('.')[2].split(':')[0]
@@ -2479,6 +2482,8 @@ class Profile:
         out, keys = [], set()
         types = self.types(self.by_id.get(eid) or {})
         literal = eid.rpartition('.')[2] == 'url' or bool(types) and set(types) <= {'uri', 'url'}
+        # an identifier's value is the data itself, even when it reads like a link
+        ident = 'Identifier' in types or 'Identifier' in self.types(self.by_id.get(eid.rpartition('.')[0]) or {})
         for v in vals:
             if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict)):
                 v = choice(v, 'value')
@@ -2500,8 +2505,11 @@ class Profile:
                 s = self.b.describe(v['reference']['reference'], self.example) or self.target_kind(eid, v['reference'])
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})" if s else fmt(v['concept'], codes)
+            elif ident:
+                s = fmt(v, codes)
             else:
-                s = re.sub(r'(?<![\w/.:#-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
+                # references inside a value, but not the ones a search query names (author=Practitioner/1)
+                s = re.sub(r'(?<![\w/.:#=?&-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
                            lambda m: self.b.describe(m.group(0), self.example) or ('' if m.group(0).startswith(('#', 'urn:')) else m.group(0)), fmt(v, codes))
                 # a reference that resolved to nothing leaves no empty item behind
                 s = re.sub(r'^(?:, )+|(?:, )+$', '', re.sub(r', (?:, )+', ', ', s))
