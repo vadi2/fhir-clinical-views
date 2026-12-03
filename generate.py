@@ -65,10 +65,11 @@ LANG, DEFAULT_LANG = 'en', 'en'
 
 
 def load(path):
-    r = json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    text = Path(path).read_text(encoding='utf-8-sig')
+    r = json.loads(text)
     if LANG != DEFAULT_LANG and isinstance(r, dict) and r.get('resourceType') and not same_lang(r.get('language') or DEFAULT_LANG, LANG):
         localise(r)
-    if isinstance(r, dict):
+    if isinstance(r, dict) and 'snomed.info/sct' in text:
         untag(r, r.get('resourceType') == 'CodeSystem' and str(r.get('url') or r.get('supplements') or '').startswith(SNOMED))
     return r
 
@@ -620,7 +621,7 @@ class Build:
         for f in self.out.glob('ValueSet-*.json'):
             vs = load(f)
             self.local_vs[vs.get('url')] = vs['id']
-        self._local_cs, self._vs_concepts = None, None
+        self._local_cs, self._vs_concepts, self._more = None, None, None
         self.expansions, self.known, self.known_rank, self.seen = {}, {}, {}, {}
         known_rank = self.known_rank
         exp = self.out / 'expansions.json'
@@ -1087,26 +1088,116 @@ class Build:
             self.example_for('')
         if self.known_rank.get((system, code), 3) <= 1 and not self.has_lang(system, code):
             return self.known[(system, code)]
-        return self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
+        return (self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
+                or self.more_display(system, code))
+
+    def more_display(self, system, code):
+        """Display of a code that no code system or value set of the guide's packages gives, from other local sources: the codings
+        the guide's and its dependencies' profiles fix, the dependencies' examples, the same value sets in the other cached versions
+        of their packages, and the base specification's own expansions. No terminology server is asked."""
+        if not system or not code or system == 'http://unitsofmeasure.org':
+            return None
+        if self._more is None:
+            self._more = {}
+            self.packages()
+
+            def add(c, res):
+                d = lang_display(c, res) or designated(c)
+                if isinstance(d, str) and d.strip() and d != c.get('code') and not foreign_script(d):
+                    self._more.setdefault((str(c['system']).split('|')[0], c['code']), d)
+
+            def profile(sd):
+                els = sd.get('snapshot', {}).get('element') or sd.get('differential', {}).get('element') or []
+                parts = {e.get('id'): v for e in els for k, v in e.items() if k.startswith(('fixed', 'pattern'))}
+                for e in els:
+                    for k, v in e.items():
+                        if k.startswith(('fixed', 'pattern')):
+                            for c in all_codings(v):
+                                add(c, sd)
+                    # a Coding fixed part by part: .system, .code and .display
+                    eid = str(e.get('id') or '')
+                    if eid.endswith('.code') and isinstance(parts.get(eid), str) and isinstance(parts.get(eid[:-5] + '.system'), str):
+                        add({'system': parts[eid[:-5] + '.system'], 'code': parts[eid], 'display': parts.get(eid[:-5] + '.display')}, sd)
+
+            for sd in self.sds.values():
+                profile(sd)
+            for pkg in self._dep_pkgs:
+                idx = pkg / '.index.json'
+                files = [e for e in (load(idx).get('files', []) if idx.exists() else []) if e.get('resourceType') == 'StructureDefinition']
+                for e in files:
+                    try:
+                        profile(load(pkg / e['filename']))
+                    except (ValueError, OSError):
+                        continue
+                ex = pkg / 'example' / '.index.json'
+                for e in load(ex).get('files', []) if ex.exists() else []:
+                    try:
+                        r = load(pkg / 'example' / e['filename'])
+                    except (ValueError, OSError):
+                        continue
+                    for c in all_codings(r):
+                        if own_display(c, r.get('language')):
+                            add(c, {})
+            # the value sets that list codes without displays, in the versions of their packages other than the one used
+            self.vs_display('', '')
+            used = {p.resolve() for p in self._dep_pkgs}
+            for pid, urls in self._bare_vs.items():
+                others = sorted((x / 'package' for d in self.package_dirs for x in d.glob(f'{pid}#*') if (x / 'package').is_dir()
+                                 and (x / 'package').resolve() not in used), key=lambda x: semver_key(x.parent.name.split('#', 1)[1]), reverse=True)
+                for pkg in others:
+                    idx = pkg / '.index.json'
+                    for e in load(idx).get('files', []) if idx.exists() else []:
+                        if e.get('resourceType') != 'ValueSet' or e.get('url') not in urls:
+                            continue
+                        try:
+                            r = load(pkg / e['filename'])
+                        except (ValueError, OSError):
+                            continue
+                        for inc in r.get('compose', {}).get('include', []):
+                            for c in inc.get('concept', []):
+                                if 'code' in c and inc.get('system'):
+                                    add(dict(c, system=inc['system']), r)
+            # the expansions of the base specification's value sets, published in its examples package; the guide's FHIR release first
+            core = getattr(self, '_core_pkg', None)
+            rel = core.parent.name.split('#')[0].split('.')[2] if core else ''
+            found = sorted((x / 'package' / 'Bundle-valueset-expansions.json' for d in self.package_dirs for x in d.glob('hl7.fhir.r*.examples#*')
+                            if (x / 'package' / 'Bundle-valueset-expansions.json').is_file()),
+                           key=lambda f: (f.parent.parent.name.split('#')[0].split('.')[2] == rel, semver_key(f.parent.parent.name.split('#', 1)[1])), reverse=True)
+            for f in found:
+                try:
+                    bundle = load(f)
+                except (ValueError, OSError):
+                    continue
+                for e in bundle.get('entry', []):
+                    vs = e.get('resource') or {}
+                    for c in flatten_contains(vs.get('expansion', {}).get('contains', [])):
+                        if c.get('code') and c.get('system'):
+                            add(c, vs)
+        return self._more.get((system.split('|')[0], code))
 
     def vs_display(self, system, code):
         """Display a value set of the guide or its dependencies gives a code it lists, for code systems no package holds."""
         if self._vs_concepts is None:
             self._vs_concepts = {}
             self.packages()
+            self._bare_vs = {}
             for f in sorted(self.out.glob('ValueSet-*.json')) + [f for pkg in self._dep_pkgs for f in sorted(pkg.glob('ValueSet-*.json'))]:
                 try:
                     vs = load(f)
                 except (ValueError, UnicodeDecodeError):
                     continue
-                for inc in vs.get('compose', {}).get('include', []):
-                    for c in inc.get('concept', []):
-                        d = 'code' in c and lang_display(c, vs)
-                        if d and inc.get('system') == 'http://loinc.org' and LOINC_NAME.match(d):
-                            # a LOINC fully specified name, Component:Property:Time:System:Scale:Method: its component reads best
-                            self._vs_concepts.setdefault(('loinc-name', c['code']), LOINC_NAME.match(d).group(1))
-                        elif d:
-                            self._vs_concepts.setdefault((inc.get('system'), c['code']), d)
+                listed = [(inc.get('system'), c) for inc in vs.get('compose', {}).get('include', []) for c in inc.get('concept', [])]
+                if vs.get('url') and any('code' in c and not c.get('display') for _, c in listed):
+                    pid = self.pkg.get('name') if f.parent == self.out else f.parent.parent.name.split('#')[0]
+                    if pid:
+                        self._bare_vs.setdefault(pid, set()).add(vs['url'])
+                for sys_, c in listed + [(c.get('system'), c) for c in flatten_contains(vs.get('expansion', {}).get('contains', []))]:
+                    d = 'code' in c and (lang_display(c, vs) or designated(c))
+                    if d and sys_ == 'http://loinc.org' and LOINC_NAME.match(d):
+                        # a LOINC fully specified name, Component:Property:Time:System:Scale:Method: its component reads best
+                        self._vs_concepts.setdefault(('loinc-name', c['code']), LOINC_NAME.match(d).group(1))
+                    elif d:
+                        self._vs_concepts.setdefault((sys_, c['code']), d)
         if system == 'http://unitsofmeasure.org':
             return None
         return self._vs_concepts.get((system, code)) or (self._vs_concepts.get(('loinc-name', code)) if system == 'http://loinc.org' else None)
