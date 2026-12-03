@@ -781,13 +781,14 @@ class Build:
                     declared.setdefault(ref, []).append(self.sds[example_for]['url'])
 
             def claim(found, entry):
-                for x, size, ref in found:
+                for x, size, ref, *own in found:
                     # the IG may list a Bundle as an example of a profile on one of its entries
                     listed = [p for p in declared.get(ref, []) if (self.by_url.get(p) or {}).get('type', x.get('resourceType')) == x.get('resourceType')]
                     for prof in dict.fromkeys(p.split('|')[0] for p in x.get('meta', {}).get('profile', []) + listed if isinstance(p, str)):
-                        self._claims.setdefault(prof, []).append((size, ref, fields(x), x if entry else None))
+                        self._claims.setdefault(prof, []).append((size, ref, fields(own[0] if own else x), x if entry else None))
             for f in sorted(self.out.glob('*-*.json')):
-                if f.name.split('-')[0] in CONFORMANCE:
+                kind = f.name.split('-')[0]
+                if kind in ('package', 'expansions', 'qa'):
                     continue
                 try:
                     r = load(f)
@@ -795,7 +796,8 @@ class Build:
                     continue
                 if not isinstance(r, dict) or 'id' not in r:
                     continue
-                for c in all_codings(r):
+                # conformance resources only claim profiles; their codings are not example data
+                for c in all_codings(r) if kind not in CONFORMANCE else ():
                     if c.get('display'):
                         self.seen.setdefault((c['system'], c['code']), c['display'])
                 found = [(r, f.stat().st_size, f"{r.get('resourceType')}/{r['id']}")]
@@ -818,6 +820,15 @@ class Build:
                         # each copy claims its own profiles, so Bundles reusing an id each keep their example
                         found.append((x, key[1], ref))
                     self._full_page[id(full)] = f.stem
+                # a contained resource claiming a profile reads its #refs and language from its container
+                for holder, _, href in list(found):
+                    for c in as_list(holder.get('contained')):
+                        if isinstance(c, dict) and isinstance(c.get('id'), str) and c.get('meta', {}).get('profile'):
+                            x = dict(c, contained=holder['contained'], language=c.get('language') or holder.get('language'))
+                            self.copies[id(x)] = holder
+                            ref = f"{href}#{c['id']}"
+                            self._bundle_page.setdefault(ref, f.stem)
+                            found.append((x, len(json.dumps(c, indent=2)), ref, c))
                 claim(found[:1], False)
                 bundled.extend(found[1:])
             claim(bundled, True)
