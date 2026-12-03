@@ -950,6 +950,11 @@ const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const clip = s => String(s).replace(/\S{120,}/g, w => w.slice(0, 80) + '…');
 const fold = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// right-to-left text (Hebrew, Arabic) is isolated so it keeps its own direction on a left-to-right page,
+// and each item of a value list on its own, so the list keeps its order
+const RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+const bx = s => RTL.test(s = String(s ?? '')) ? `<bdi>${esc(s)}</bdi>` : esc(s);
+const bxs = s => RTL.test(s = String(s ?? '')) ? s.split(/(: |, |; | · )/).map((x, i) => i % 2 ? esc(x) : x && bx(x)).join('') : esc(s);
 // links come from the guide and its dependency packages: only web, mail and relative ones are followed
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
 // the IG Publisher's own reference icon, so links look the same as in the guide's structure tables
@@ -1018,7 +1023,7 @@ function render() {
     </select></label>` : '');
   const kind = esc(t(m.kind === 'use-case' ? 'useCase' : 'profile'));
   document.getElementById('titlebar').innerHTML =
-    `<h2><span class="ti group" style="width:26px;height:22px;font-size:12px">${esc(m.icon)}</span>${esc(m.title)}</h2>
+    `<h2><span class="ti group" style="width:26px;height:22px;font-size:12px">${esc(m.icon)}</span>${bx(m.title)}</h2>
      <span class="meta">${kind} · ${esc(m.resource)}</span>
      <span class="status ${esc(m.status)}">${esc(cap(STR['status.' + m.status] ?? m.status))}${m.experimental ? ' · ' + esc(t('experimental')) : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
@@ -1059,13 +1064,13 @@ function renderOverview(pane, m) {
   const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
   const concept = !same(m.concept, m.title) && m.concept, description = !same(m.description, m.title) && !same(m.description, m.concept) && m.description;
   const usesBlock = m.uses ? `<div><h3>${t('builtFrom')}</h3><div class="uses v">${m.uses.map(([t, p]) => `<a href="${href(IG + p)}"${TGT}>${icon('link')} ${esc(t)}</a>`).join('')}</div></div>` : '';
-  const facts = `${concept ? `<dt>${t('concept')}</dt><dd><p><b>${esc(concept)}</b></p></dd>` : ''}
-      ${description ? `<dt>${t('description')}</dt><dd><p>${esc(description)}</p></dd>` : ''}
-      ${m.purpose ? `<dt>${t('purpose')}</dt><dd><p>${esc(m.purpose)}</p></dd>` : ''}
-      ${m.use && m.use.length ? `<dt>${t('use')}</dt><dd>${m.use.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
-      ${m.misuse && m.misuse.length ? `<dt>${t('misuse')}</dt><dd>${m.misuse.map(p => `<p>${esc(p)}</p>`).join('')}</dd>` : ''}
-      ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p>${esc(r)}</p>`).join('')}</dd>` : ''}
-      ${m.keywords && m.keywords.length ? `<dt>${t('keywords')}</dt><dd><div class="kw">${m.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div></dd>` : ''}`.trim();
+  const facts = `${concept ? `<dt>${t('concept')}</dt><dd><p dir="auto"><b>${esc(concept)}</b></p></dd>` : ''}
+      ${description ? `<dt>${t('description')}</dt><dd><p dir="auto">${esc(description)}</p></dd>` : ''}
+      ${m.purpose ? `<dt>${t('purpose')}</dt><dd><p dir="auto">${esc(m.purpose)}</p></dd>` : ''}
+      ${m.use && m.use.length ? `<dt>${t('use')}</dt><dd>${m.use.map(p => `<p dir="auto">${esc(p)}</p>`).join('')}</dd>` : ''}
+      ${m.misuse && m.misuse.length ? `<dt>${t('misuse')}</dt><dd>${m.misuse.map(p => `<p dir="auto">${esc(p)}</p>`).join('')}</dd>` : ''}
+      ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p dir="auto">${esc(r)}</p>`).join('')}</dd>` : ''}
+      ${m.keywords && m.keywords.length ? `<dt>${t('keywords')}</dt><dd><div class="kw">${m.keywords.map(k => `<span>${bx(k)}</span>`).join('')}</div></dd>` : ''}`.trim();
   pane.innerHTML = `<div class="ov${facts ? '' : ' bare'}">
     ${facts ? `<dl>${facts}</dl>` : ''}
     <aside class="side" lang="${esc(LANG)}">
@@ -1086,10 +1091,10 @@ function renderOverview(pane, m) {
 // ---------- data table ----------
 function consHtml(n) {
   let h = '';
-  if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
+  if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${bxs(val(v))}</li>`).join('')}</ul>`;
   if (n.target && n.type !== 'link') h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
   if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
-  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(clip(yn(n.ex)))}</b></div>`;
+  if (n.ex) h += `<div class="ex">${t('example')}: <b>${bx(clip(yn(n.ex)))}</b></div>`;
   return h;
 }
 function renderData(pane, m) {
@@ -1100,15 +1105,15 @@ function renderData(pane, m) {
     const path = state.paths ? `${n.path ? `<div class="path">${esc(n.path)}</div>` : ''}${n.system ? `<div class="path">${t('system')}: ${esc(n.system)}</div>` : ''}` : '';
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
-        <div class="el"><div class="nm">${icon(kind(n))}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
+        <div class="el"><div class="nm">${icon(kind(n))}<span class="gname">${bx(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
+        ${n.desc ? `<div class="typ" style="font-size:13px" dir="auto">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => bxs(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
-        <div class="nm">${icon(kind(n))}${esc(n.label)}</div>
+        <div class="nm">${icon(kind(n))}${bx(n.label)}</div>
         <div class="typ">${esc(TYPES[kind(n)][1])}${n.typeText ? ` (${esc(typeText(n.typeText))})` : ''}</div>
         <div class="tags">${tags(n)}</div>${path}</div></td>
-      <td><div class="desc">${esc(n.desc || '')}</div></td>
+      <td><div class="desc" dir="auto">${esc(n.desc || '')}</div></td>
       <td><div class="cons">${consHtml(n)}</div></td></tr>`;
   });
   pane.innerHTML = `<div class="toolbar">
@@ -1288,13 +1293,13 @@ function showDetail(el, n) {
   if (!n) return;
   el.hidden = false;
   const kids = n.children ? `<p class="muted">${esc(t(n.children.length > 1 ? 'elementN' : 'element1', n.children.length))}: ${n.children.map(c => esc(c.label)).join(', ')}</p>` : '';
-  el.innerHTML = `<div class="hd">${icon(kind(n))} ${esc(n.label)} ${tags(n)}</div>
-    ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
-    ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
+  el.innerHTML = `<div class="hd">${icon(kind(n))} ${bx(n.label)} ${tags(n)}</div>
+    ${n.desc ? `<p dir="auto">${esc(n.desc)}</p>` : ''}
+    ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => bxs(val(x))).join(' · ')}</p>` : ''}
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
     ${n.target && n.type !== 'link' ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
-    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(yn(n.ex)))}</b></p>` : ''}
+    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${bx(clip(yn(n.ex)))}</b></p>` : ''}
     ${kids}
     ${n.system ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${t('system')}: ${esc(n.system)}</p>` : ''}
     ${n.path ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${esc(n.path)}</p>` : ''}`;
@@ -1338,8 +1343,8 @@ function formNode(n, d, ctx = { req: true, ex: true }) {
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)}${occ(n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
-      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1, sub)).join('')}</div></div>`;
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${bx(n.label)}${occ(n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
+      <div class="fb">${n.desc ? `<div class="note" dir="auto">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => bxs(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1, sub)).join('')}</div></div>`;
   }
   const o = occ(n.card);
   const ex = state.example ? n.fx || n.exs || (n.ex ? [n.ex] : []) : [];
@@ -1357,7 +1362,7 @@ function formNode(n, d, ctx = { req: true, ex: true }) {
     const h = control(n, v, cid);
     return i ? h.replace(new RegExp(`id="${cid}"(?![^>]*aria-label)`), `id="${cid}" aria-label="${esc(n.label)} ${i + 1}"`) : h;
   };
-  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(kind(n))}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
+  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(kind(n))}<span>${bx(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note" dir="auto">${bxs(val(x))}</div>`).join('')}</div></div>`;
 }
 const hasData = n => { let r = false; walk(n, x => { if (x.ex || x.exs?.length || x.fx?.length) r = true; }); return r; };
 function renderForm(pane, m) {
@@ -1382,7 +1387,7 @@ function renderExchange(pane, m) {
   const pkg = (labels, asRef) => labels.map(l => {
     const n = byLabel(l); if (!n) return '';
     const leaves = []; walk(n, x => { if (!x.children) leaves.push(x); });
-    return `<div class="item ${asRef || n.type === 'link' ? 'link' : ''}"><div class="hd">${icon(asRef ? 'link' : kind(n))} ${esc(n.label)} ${asRef ? `<span class="chip ref">${t('refOnly')}</span>` : ''}</div>
+    return `<div class="item ${asRef || n.type === 'link' ? 'link' : ''}"><div class="hd">${icon(asRef ? 'link' : kind(n))} ${bx(n.label)} ${asRef ? `<span class="chip ref">${t('refOnly')}</span>` : ''}</div>
       ${asRef ? `<div class="note" style="font-size:12px;color:var(--muted)">${esc(t('sentAsLink', n.label.toLowerCase()))}</div>` :
         `<div class="fields">${leaves.map(x => `<span title="${esc(TYPES[kind(x)][1])}">${icon(kind(x))}${esc(x.label)}</span>`).join('')}</div>`}</div>`;
   }).join('');
