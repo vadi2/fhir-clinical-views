@@ -2179,6 +2179,7 @@ class Profile:
         same = {}
         for c in kids:
             same.setdefault(label_key(c['label']), []).append(c)
+        ext_title = lambda x: (self.ext_sd(x) or {}).get('title') if x and self.types(x) == ['Extension'] else None
         for group in (g for g in same.values() if len(g) > 1):
             # the base element keeps the name, the extensions and slices beside it take their own
             group = sorted(group, key=lambda c: is_slice(c.get('path', '')))
@@ -2187,10 +2188,13 @@ class Profile:
                 x = self.by_id.get(c.get('path'))
                 if x is None or c['path'] in self.labels or x.get('label'):
                     continue
-                title = (self.ext_sd(x) or {}).get('title') if self.types(x) == ['Extension'] else None
+                title = ext_title(x)
                 last = x['id'].rpartition('.')[2]
-                for cand in (title, x.get('short'), humanize(last.partition(':')[2] or last)):
-                    if self.name_like(cand, x) and label_key(name_text(cand)) not in taken:
+                # the profile's own short first; a text the others of the name share, as the same extension on two fields, tells nothing apart
+                own = x.get('short') if text_key(x.get('short')) not in {text_key(t) for t in [title] + self.ext_texts(x) if t} else None
+                shared = {text_key(t) for o in group if o is not c for y in [self.by_id.get(o.get('path'), {})] for t in (y.get('short'), ext_title(y)) if t}
+                for cand in (own, title, x.get('short'), humanize(last.partition(':')[2] or last)):
+                    if self.name_like(cand, x) and label_key(name_text(cand)) not in taken and text_key(cand) not in shared:
                         c['label'] = self.words(name_text(cand), x)
                         taken.add(label_key(c['label']))
                         break
@@ -2434,7 +2438,10 @@ class Profile:
         said |= {w[:-k] for w in said for k in (1, 2) if w.endswith('es'[2 - k:])}
         known = {fold(w) for w in list(ACRONYMS.values()) + list(ABBREVIATIONS.values())}
         # a long word is a word of its own, though a text spells a longer one (Antagonist, Antagonistensituation)
-        odd = [fold(w) for w in re.findall(f'[{LATIN}]+', humanize(' '.join(words))) if fold(w) not in said | known and not w.isdigit() and len(fold(w)) <= 5]
+        # and so is one the texts join to part of the next, as Teil in TeilSummen (Teilsumme), unlike max in maxOccurs
+        ws = [fold(w) for w in re.findall(f'[{LATIN}]+', humanize(' '.join(words)))]
+        odd = [w for i, w in enumerate(ws) if w not in said | known and not w.isdigit() and len(w) <= 5
+               and not (i + 1 < len(ws) and any(s.startswith(w + ws[i + 1][:3]) for s in said) and not any(s.startswith(w + ws[i + 1]) for s in said))]
         if odd:
             others = [c for c in self.kids.get(parent_id(e['id']), []) if is_slice(c['id']) and c['id'] != e['id']]
             taken = {c.get('short') for c in others} | {(self.ext_sd(c) or {}).get('title') for c in others}
