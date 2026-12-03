@@ -2085,7 +2085,21 @@ class Profile:
                 ex = self.example_value(eid, codes, systems)
                 if ex and ',' not in ex and shown == codings[0].get('code'):
                     shown = ex
-                n['values'] = ['Fixed: ' + shown]
+                lines = [shown]
+                if len(codings) > 1:
+                    # one line per code the concept must carry, those with a display first, each meaning said once
+                    lines, seen = [], set()
+                    for c in sorted(codings, key=lambda c: not codes.get(c.get('code'))):
+                        sy = c.get('system') if isinstance(c.get('system'), str) else ''
+                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy and not codes.get(c.get('code')) else ''
+                        x = codes.get(c.get('code')) or (f"{name} {c.get('code')}" if name and not re.match(r'(https?|urn):', name) else fmt(c, codes))
+                        # a SNOMED CT display's semantic tag, as in "(observable entity)", does not make it another meaning
+                        key = text_key(re.sub(r' \([^()]*\)$', '', x) if sy == 'http://snomed.info/sct' else x)
+                        if key not in seen:
+                            seen.add(key)
+                            lines.append(x)
+                    shown = lines[0]
+                n['values'] = ['Fixed: ' + x for x in lines]
                 n['options'] = [shown]
                 n.pop('more', None)
                 n.pop('exs', None)
