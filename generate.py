@@ -1294,14 +1294,20 @@ class Profile:
 
     # ---------- selection ----------
     def children(self, eid):
-        """Child elements, with the extension and modifierExtension elements replaced by their slices."""
+        """Child elements, with the extension and modifierExtension elements replaced by their slices, the extensions after the element's own parts."""
+        later = []
         for c in self.kids.get(eid, []):
             if is_slice(c['id']):
                 continue
             if c['id'] in (eid + '.extension', eid + '.modifierExtension'):
-                yield from (x for x in self.kids.get(c['id'], []) if is_slice(x['id']))
+                found = [x for x in self.kids.get(c['id'], []) if is_slice(x['id'])]
+                if c['id'] == eid + '.extension':
+                    later = found
+                else:
+                    yield from found
             else:
                 yield c
+        yield from later
 
     def visible(self, e):
         if e['id'] not in self._visible:
