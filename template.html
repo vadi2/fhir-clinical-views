@@ -1251,31 +1251,38 @@ function control(n, v, id) {
     default: return `<input id="${id}" type="text" value="${esc(v)}">`;
   }
 }
-function formNode(n, d) {
+// fill: the values of the group repetition this node sits in, keyed by path; key: what tells the repetitions' controls apart
+function formNode(n, d, fill, key = '') {
   if (n.children) {
-    const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
-    const lk = n.type === 'link';
-    return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
-      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
+    const own = fill ? fill[n.path] : n.fill;
+    const reps = state.example && Array.isArray(own) && own.length ? own : [fill];
+    return reps.map((f, r) => {
+      const k = reps.length > 1 ? key + '~' + r : key, uid = n.uid + k;
+      const closed = formClosed[uid] ?? (d > 1 && !!n.collapsed);
+      const lk = n.type === 'link';
+      return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(uid)}">
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)}${reps.length > 1 ? ' ' + (r + 1) : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
+      <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1, f, k)).join('')}</div></div>`;
+    }).join('');
   }
   const o = occ(n.card);
-  const ex = state.example ? n.fx || n.exs || (n.ex ? [n.ex] : []) : [];
+  const ex = !state.example ? [] : fill ? fill[n.path] || [] : n.fx || n.exs || (n.ex ? [n.ex] : []);
   const notes = (n.values || []).filter(x => /^(Range|Minimum|Maximum|Rule): /.test(x));
   const fixed = (n.values || []).find(x => x.startsWith('Fixed: ') || n.type === 'quantity' && x.startsWith('Unit: '));
   const vals = /\.\.1$/.test(n.card || '') ? [ex[0] || ''] : ex.length ? ex : [''];
   // a quantity fixed to a unit alone fills the unit box, not the amount
   if (fixed && !vals[0] && n.type !== 'link') vals[0] = n.type === 'quantity' && (fixed.startsWith('Unit: ') || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1])) ? ' ' + fixed.split(': ')[1] : fixed.slice(fixed.indexOf(': ') + 2);
+  const base = 'f-' + n.uid + key;
   const ctl = (v, i) => {
-    const cid = esc('f-' + n.uid + (i ? '-' + i : ''));
+    const cid = esc(base + (i ? '-' + i : ''));
     const h = control(n, v, cid);
     return i ? h.replace(new RegExp(`id="${cid}"(?![^>]*aria-label)`), `id="${cid}" aria-label="${esc(n.label)} ${i + 1}"`) : h;
   };
-  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(kind(n))}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
+  return `<div class="fr"><label class="fl" for="${esc(base)}">${icon(kind(n))}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
 }
 function renderForm(pane, m) {
   let hasEx = false;
-  walk(tree(m), n => { if (n.ex || n.exs?.length || n.fx?.length) hasEx = true; });
+  walk(tree(m), n => { if (n.ex || n.exs?.length || n.fx?.length || n.fill?.length) hasEx = true; });
   pane.innerHTML = `<div class="toolbar">
       ${hasEx ? `<button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>` : `<button class="tbtn" aria-disabled="true" title="${esc(t('noExamples'))}">${t('fill')}</button>`}
       <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> ${t('formHint')}</span></div>

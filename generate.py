@@ -55,6 +55,8 @@ UNIT_WORDS = {'s': 'second', 'min': 'minute', 'h': 'hour', 'd': 'day', 'wk': 'we
 PART_BINDING = {'Coding': 'code', 'Ratio': 'numerator.code', 'Quantity': 'code', 'SimpleQuantity': 'code', 'Duration': 'code', 'Age': 'code',
                 'Distance': 'code', 'Count': 'code', 'Money': 'currency'}
 MAX_VALUES = 12
+# between example values of different repetitions, so that values holding commas stay apart
+SEP = ' · '
 MAX_OPTIONS = 60
 SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
@@ -1534,29 +1536,30 @@ class Profile:
             n['ex'] = whole
         elif n.get('children'):
             reps = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0]) if self.example and '.' in eid else []
-            drop = {id(r) for r in reps[1:] if r is not reps[0]} if not slices else set()
-
-            def prune(o):
-                if isinstance(o, dict):
-                    return {k: prune(v) for k, v in o.items()}
-                return [prune(v) for v in o if id(v) not in drop] if isinstance(o, list) else o
-            one = prune(self.example) if drop else None
-            if one and len(self.resolve([one], eid.split('.')[1:], eid.split('.')[0])) < len(reps):
-                # summarize the first repetition alone, so values of different ones are not combined
+            full, used, fill, parts, sep = self.example, self.used, [], [], SEP
+            for r in reps[:MAX_VALUES] if not slices and len(reps) > 1 else ():
+                one = prune(full, {id(x) for x in reps if x is not r})
+                if one is full or len(self.resolve([one], eid.split('.')[1:], eid.split('.')[0])) >= len(reps):
+                    fill, parts = [], []
+                    break
+                # each repetition on its own, so values of different ones are not combined
                 # parts are placed again, so forget they were (leaf extensions skip placed ids)
-                full, used, self.example = self.example, self.used, one
-                self.used = {u for u in used if not u.startswith((eid + '.', eid + ':'))}
+                self.example, self.used = one, {u for u in used if not u.startswith((eid + '.', eid + ':'))}
                 self.b.copies[id(one)] = full
-                one = self.node(eid)
-                self.b.copies.pop(id(self.example))
-                self.example, self.used = full, used
-                # the form fills a repeated group from its first repetition only
-                firsts = {}
-                walk_leaves(one, lambda c: firsts.setdefault(c.get('path'), form_values(c)))
-                walk_leaves(n, lambda c: c.get('path') in firsts and firsts[c['path']] != form_values(c) and c.update(fx=firsts[c['path']]))
-                parts = [one['ex']] if one.get('ex') else []
+                try:
+                    rep = self.node(eid)
+                finally:
+                    self.b.copies.pop(id(one))
+                    self.example, self.used = full, used
+                fill.append(rep_values(rep))
+                if rep.get('ex'):
+                    parts.append(rep['ex'])
+            if fill:
+                # the form fills the group once for each repetition
+                n['fill'] = fill
+                walk_leaves(n, lambda c: c.pop('fx', None))
             else:
-                parts, seen = [], set()
+                parts, seen, sep = [], set(), ', '
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
                 # a sliced element: one value per slice
                 kids = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')] or kids
@@ -1575,9 +1578,9 @@ class Profile:
                 listed = {t['code'] for s in slices for t in s.get('type', [])}
                 if not parts and (slices or any(is_slice(c.get('path', '')) for c in n['children'])) and not (
                         eid.endswith('[x]') and self.example_type(eid) not in listed):
-                    parts = self.example_values(eid)
+                    parts, sep = self.example_values(eid), SEP
             if parts:
-                n['ex'] = listing(parts)
+                n['ex'] = listing(parts, sep=sep)
             else:
                 n.pop('ex', None)
         if eid in self.collapsed:
@@ -2042,7 +2045,7 @@ class Profile:
             shown = ', '.join(fmt(c, codes) for c in codings) if len(codings) > 1 else fmt(fv, codes)
             if codings and n['type'] == 'coded':
                 ex = self.example_value(eid, codes, systems)
-                if ex and ',' not in ex and shown == codings[0].get('code'):
+                if ex and ',' not in ex and SEP not in ex and shown == codings[0].get('code'):
                     shown = ex
                 n['values'] = ['Fixed: ' + shown]
                 n['options'] = [shown]
@@ -2816,9 +2819,38 @@ def lang_text(r, key):
     return translation(r.get('_' + key)) or r.get(key)
 
 
-def listing(vals, most=4):
-    """Example values for the data table, saying when there are more than it lists."""
-    return ', '.join(vals) if len(vals) <= most + 1 else ', '.join(vals[:most]) + ', ...'
+def listing(vals, most=4, sep=None):
+    """Example values for the data table, saying when there are more than it lists; repetitions are set apart more than the parts of one."""
+    sep = sep or SEP
+    return sep.join(vals) if len(vals) <= most + 1 else sep.join(vals[:most]) + sep + '...'
+
+
+def prune(o, drop):
+    """o without the list items whose ids are in drop, sharing what is left unchanged."""
+    if isinstance(o, dict):
+        new = {k: prune(v, drop) for k, v in o.items()}
+        return o if all(new[k] is o[k] for k in o) else new
+    if isinstance(o, list):
+        new = [prune(v, drop) for v in o if id(v) not in drop]
+        return o if len(new) == len(o) and all(a is b for a, b in zip(new, o)) else new
+    return o
+
+
+def rep_values(n):
+    """What the form fills in for one repetition of a group: the values of each part, and the repetitions of a repeating group inside it."""
+    out = {}
+
+    def go(c):
+        for x in c.get('children', []):
+            if x.get('children'):
+                if x.get('fill') and x.get('path'):
+                    out.setdefault(x['path'], x['fill'])
+                else:
+                    go(x)
+            elif x.get('path') and form_values(x):
+                out.setdefault(x['path'], form_values(x))
+    go(n)
+    return out
 
 
 def fields(r):
