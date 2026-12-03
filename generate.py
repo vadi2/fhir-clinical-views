@@ -850,24 +850,35 @@ class Build:
         return list(dict.fromkeys(c[1] for c in sorted(self._claims.get(url, []), key=lambda c: -c[0])))
 
     def describe(self, ref, within=None):
-        """A short human summary of a referenced resource; "#id" refers to a resource contained in `within`."""
+        """What a reference points to, for readers: a summary of the resource, else its type in plain words, else ''."""
+        found, text = self.summary_of(ref, within)
+        if text:
+            return text
+        m = re.search(r'(?:^|/)([A-Z][A-Za-z]+)(?:/[^/?#]+(?:/_history/[^/]+)?|\?.*)$', ref)
+        rtype = found.get('resourceType') if isinstance(found, dict) else m.group(1) if m and self.is_resource(m.group(1)) else None
+        return humanize(rtype) if isinstance(rtype, str) else ''
+
+    def is_resource(self, name):
+        return (self.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{name}') or {}).get('kind') == 'resource'
+
+    def summary_of(self, ref, within=None):
+        """(resource, summary) of a reference: "#id" refers to a resource contained in `within`; either may be None."""
         if ref.startswith('#'):
             r = next((c for c in as_list((within or {}).get('contained')) if isinstance(c, dict) and c.get('id') == ref[1:]), None)
             if r is None or id(r) in self._describing:
-                return ref
+                return r, None
             self._describing.add(id(r))
             try:
-                return self.summarize(r, within) or ref
+                return r, self.summarize(r, within)
             finally:
                 self._describing.discard(id(r))
-        key = (ref, id(self.bundle_for(within)))
+        key = ('summary', ref, id(self.bundle_for(within)))
         if key in self.cache:
             return self.cache[key]
-        self.cache[key] = ref
+        self.cache[key] = (None, None)
         r = self.find_instance(ref, within) if '/' in ref or ref.startswith('urn:') else None
-        text = (self.summarize(r) if r else None) or (self.ref_of(r) if r and ref.startswith('urn:') else ref)
-        self.cache[key] = text
-        return text
+        self.cache[key] = (r, self.summarize(r) if r else None)
+        return self.cache[key]
 
     def summarize(self, r, within=None):
         container = within or r
@@ -881,15 +892,18 @@ class Build:
             if as_list(v) and all(isinstance(x, str) for x in as_list(v)):
                 # a canonical names what it points to; a text or code is said as is
                 local = self.canonical(as_list(v)[0])
-                text = self.describe(local) if local else '' if '://' in as_list(v)[0] else clip(fmt(v, codes))
-                return (text.partition(': ')[2] or text) if local else text
+                return (self.summary_of(local)[1] or '') if local else '' if '://' in as_list(v)[0] else clip(fmt(v, codes))
             ref = v.get('reference') if isinstance(v, dict) else None
             ref = ref.get('reference') if isinstance(ref, dict) else ref
             if isinstance(ref, str):
                 inner = v['reference'] if isinstance(v.get('reference'), dict) else v
-                text = inner.get('display') if isinstance(inner.get('display'), str) else self.describe(ref, container)
                 # a reference to nothing in the guide says nothing about this resource
-                return '' if text == ref else text.partition(': ')[2] or text
+                return inner['display'] if isinstance(inner.get('display'), str) else self.summary_of(ref, container)[1] or ''
+            # a code without a display or text says nothing to a reader
+            cs = list(codings_in(v))
+            if cs and not any(isinstance(x, dict) and isinstance(x.get('text'), str) for x in as_list(v)) and not any(
+                    c.get('display') or codes.get(c['code']) for c in cs):
+                return ''
             return fmt(v, codes)
         def first(k):
             v = r
@@ -910,14 +924,19 @@ class Build:
                 return label or fmt(name[0])
         if title:
             return title
+        if r.get('resourceType') == 'Binary':
+            return attachment_text(r) or None
         keys = (('device',) if r.get('resourceType') in ('DeviceUseStatement', 'DeviceUsage', 'DeviceDispense', 'DeviceAssociation') else ()) + DESCRIBE_KEYS[:WHAT_KEYS]
         if what(keys):
-            return f"{r.get('resourceType')}: {what(keys)}"
-        if r.get('identifier'):
-            ident = as_list(r['identifier'])[0]
-            return f"{r.get('resourceType')} {ident.get('value', '') if isinstance(ident, dict) else ''}".strip()
+            return what(keys)
+        kind = humanize(r['resourceType']) if isinstance(r.get('resourceType'), str) else ''
+        ident = next((x['value'] for x in as_list(r.get('identifier')) if isinstance(x, dict) and isinstance(x.get('value'), str)
+                      and not re.match(r'urn:|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-|[0-9a-fA-F]{32,}$', x['value'])), None)
+        if ident:
+            return f"{kind} {ident}".strip()
+        # described by who it is about or who holds it, so say what it is too
         if what(DESCRIBE_KEYS[WHAT_KEYS:]):
-            return f"{r.get('resourceType')}: {what(DESCRIBE_KEYS[WHAT_KEYS:])}"
+            return f"{kind} ({what(DESCRIBE_KEYS[WHAT_KEYS:])})" if kind else what(DESCRIBE_KEYS[WHAT_KEYS:])
         return None
 
     def canonical(self, url):
@@ -1543,6 +1562,10 @@ class Profile:
                 kids = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')] or kids
                 for c in kids:
                     first = (c.get('exs') or [c.get('ex')])[0]
+                    # the address of a record, such as a Bundle entry's full URL, says nothing about it
+                    address = re.fullmatch(r'https?://\S+/([A-Z][A-Za-z]+)/[A-Za-z0-9.-]{1,64}', first or '')
+                    if first and (first.startswith(('urn:uuid:', 'urn:oid:')) or address and self.b.is_resource(address[1])):
+                        continue
                     if first and c.get('type') == 'bool':
                         base = c['path'].rpartition('.')[2].split(':')[0]
                         first = f"{c['label'] if base in ('extension', 'modifierExtension') else humanize(base)}: {first}"
@@ -2461,7 +2484,7 @@ class Profile:
             if res is not None:
                 # a contained resource reads its #refs and language from the container; a Bundle entry stands alone
                 inside = res is v and any(c is res or c == res for c in as_list((self.example or {}).get('contained')))
-                s = self.b.summarize(res, self.example if inside else None) or fmt(res)
+                s = self.b.summarize(res, self.example if inside else None) or humanize(res['resourceType'])
             elif isinstance(v, str) and (types == ['base64Binary'] or len(v) >= 100 and re.fullmatch(r'[A-Za-z0-9+/]+={0,2}', v)):
                 s = f'{data_size(len(v) * 3 // 4)} of data'
             elif isinstance(v, str) and literal:
@@ -2469,18 +2492,30 @@ class Profile:
             elif eid.rpartition('.')[2] != 'url' and self.b.canonical(v):
                 s = self.b.describe(self.b.canonical(v))
             elif isinstance(v, dict) and isinstance(v.get('reference'), str) and not v.get('display'):
-                s = self.b.describe(v['reference'], self.example)
+                s = self.b.describe(v['reference'], self.example) or self.target_kind(eid, v)
             elif isinstance(v, dict) and isinstance(v.get('reference'), dict) and not v['reference'].get('display') and 'reference' in v['reference']:
-                s = self.b.describe(v['reference']['reference'], self.example)
+                s = self.b.describe(v['reference']['reference'], self.example) or self.target_kind(eid, v['reference'])
                 if v.get('concept'):
-                    s = f"{fmt(v['concept'], codes)} ({s})"
+                    s = f"{fmt(v['concept'], codes)} ({s})" if s else fmt(v['concept'], codes)
             else:
                 s = re.sub(r'(?<![\w/.:#-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
-                           lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
+                           lambda m: self.b.describe(m.group(0), self.example) or ('' if m.group(0).startswith(('#', 'urn:')) else m.group(0)), fmt(v, codes))
+                # a reference that resolved to nothing leaves no empty item behind
+                s = re.sub(r'^(?:, )+|(?:, )+$', '', re.sub(r', (?:, )+', ', ', s))
             s = clip(s)
             if s and s not in out:
                 out.append(s)
         return out
+
+    def target_kind(self, eid, ref):
+        """The resource type a reference points to, in plain words: its own type, else the element's only target type."""
+        t = ref.get('type') if isinstance(ref.get('type'), str) else None
+        if not t:
+            kinds = {(self.b.sd_by_url(u) or {}).get('type') or u.split('|')[0] for x in (self.by_id.get(eid) or {}).get('type', [])
+                     for u in x.get('targetProfile', [])}
+            t = kinds.pop() if len(kinds) == 1 else None
+        t = t and t.rstrip('/').rpartition('/')[2]
+        return humanize(t) if t and t != 'Resource' else ''
 
     def prune_fx(self, n, shown=frozenset()):
         """Keep a leaf's first-repetition form values only when each repeating parent shows as a group above it."""
