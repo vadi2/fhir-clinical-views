@@ -1233,6 +1233,18 @@ function drawMindmap(box, m, detail) {
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e); } });
   return { W, Ht };
 }
+// what a definition says beyond the description: nothing when it has the same words or the description starts with all of it, the
+// sentences after an ellipsis when it starts with the description's sentence, else all of it
+const plainWords = s => (s || '').toLowerCase().replace(/[\p{P}\p{S}\s]+/gu, ' ').trim();
+function defBeyond(def, desc) {
+  const a = plainWords(def), b = plainWords(desc);
+  if (!a || !b) return def;
+  if (a === b || b.startsWith(a + ' ')) return '';
+  if (!a.startsWith(b + ' ')) return def;
+  const last = [...def.matchAll(/[^\p{P}\p{S}\s]+/gu)][b.split(' ').length - 1], rest = def.slice(last.index + last[0].length);
+  const end = rest.match(/^[\s'"’”)\]]*[.!?]\s+/u);
+  return end ? '… ' + rest.slice(end[0].length) : def;
+}
 function showDetail(el, n) {
   if (!n) return;
   el.hidden = false;
@@ -1242,7 +1254,7 @@ function showDetail(el, n) {
     ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
     ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
-    ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
+    ${defBeyond(n.def, n.desc) ? `<p class="muted">${t('fhirDefinition')}: ${esc(defBeyond(n.def, n.desc))}</p>` : ''}
     ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(n.ex))}</b></p>` : ''}
     ${kids}
     ${n.system ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${t('system')}: ${esc(n.system)}</p>` : ''}

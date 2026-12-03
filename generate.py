@@ -65,10 +65,31 @@ LANG, DEFAULT_LANG = 'en', 'en'
 
 
 def load(path):
-    r = json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    text = Path(path).read_text(encoding='utf-8-sig')
+    r = json.loads(text)
+    if PLACEHOLDER.search(text) and isinstance(r, dict) and r.get('resourceType'):
+        unfilled(r)
     if LANG != DEFAULT_LANG and isinstance(r, dict) and r.get('resourceType') and not same_lang(r.get('language') or DEFAULT_LANG, LANG):
         localise(r)
     return r
+
+
+# a template variable left unfilled when the package was made, such as {{title}} or ${DATE, T, D, -413}
+PLACEHOLDER = re.compile(r'\{\{[^{}]*\}\}|\$\{[^{}]*\}')
+
+
+def unfilled(v):
+    """Drops every text of a resource that holds an unfilled template variable, so that it reaches no reader, and a part left
+    without its value or with nothing, such as an identifier, extension or parameter whose value was one. True when v itself is to be dropped."""
+    items = list(v.items()) if isinstance(v, dict) else list(enumerate(v)) if isinstance(v, list) else []
+    dropped = []
+    for k, x in reversed(items):
+        if isinstance(x, str) and PLACEHOLDER.search(x) or unfilled(x):
+            del v[k]
+            dropped.append(k)
+    # an identifier without its value, an extension or parameter without its value[x]; a component keeps its code
+    return isinstance(v, dict) and bool(dropped) and (not v or 'value' in dropped or set(v) <= {'id', 'url', 'name'}
+                                                      and any(re.match(r'value[A-Z]', str(k)) for k in dropped))
 
 
 WARNED = set()
@@ -157,19 +178,44 @@ def in_language(v, langs):
 
 
 def plain(md):
-    """Markdown from the IG as readable plain text: link text kept, emphasis and code marks dropped."""
+    """Markdown from the IG as readable plain text: link text kept, emphasis, code marks, escapes and tables dropped, list items as bullets."""
     if not isinstance(md, str):
         return md
+    # mathematical bold and italic letters, used as emphasis in plain text, as the letters they are
+    md = re.sub('[\U0001D400-\U0001D7FF]', lambda m: unicodedata.normalize('NFKC', m.group()), md)
     md = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', md)
+    md = re.sub(r'\[\[([^\]|]+?)\s*(?:\|[^\]]*)?\]\]', r'\1', md)
     md = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', md)
+    md = re.sub(r'(?m)^\s*\[[^\]]+\]:\s*\S+.*$', '', md)
+    md = re.sub(r'\[([^\]]+)\]\[[^\]]*\]', r'\1', md)
+    md = re.sub(r'(?m)^\s*\|.*\|\s*$', '', md)
     md = re.sub(r'(\*\*|__)(.+?)\1', r'\2', md)
+    md = re.sub(r'(?<![\w*\\])([*_])(?=[^\s*_])([^*_\n]*?[^\s*_\\])\1(?![\w*])', r'\2', md)
     md = re.sub(r'`([^`]+)`', r'\1', md)
+    md = re.sub(r'(?m)^(\s*)[*+-]\s+', r'\1• ', md)
+    md = re.sub(r'\\([\\`*_{}\[\]()#+.!|<>-])', r'\1', md)
     md = re.sub(r'</?(?:br|p|li|div|tr|td|th|h\d|ul|ol|table|blockquote)\b[^<>]*>', ' ', md, flags=re.I)
-    md = re.sub(r'</?(?:a|abbr|b|code|em|i|span|strong|sub|sup|u|small)\b[^<>]*>', '', md, flags=re.I)
+    md = re.sub(r'</?(?:a|abbr|b|code|em|i|mark|span|strong|sub|sup|u|small)\b[^<>]*>', '', md, flags=re.I)
     return unescape(re.sub(r'(?m)^#+\s+', '', md))
 
 
-ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|\s)\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie))$', re.I)
+ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|[\s"\'(„“‘])\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie|abs|art|ziff|lit|bzgl|vgl|usw|inkl))$', re.I)
+
+LIST_ITEM = re.compile(r'^(?:[*+•-]|\d+[.)])\s+')
+
+
+PLACEHOLDER_TEXTS = {'todo', 'tbd', 'tba', 'to do', 'to be done', 'to be defined'}
+LANG_TAG = re.compile(r'^\[([a-z]{2,3}(?:-[a-z]{2,4})?)\]\s*', re.I)
+FHIR_PATH = re.compile(r'[A-Z][A-Za-z]+(?:\.[a-z][A-Za-z]*(?:\[x\])?)+')
+
+
+def tidy(text):
+    """An element's text as read: plain, without the US Core USCDI marker; nothing for a bare element path, or a cross-version
+    extension's text about one, such as 'R5: Immunization.basedOn (new:Reference(...))'."""
+    t = re.sub(r'^(?:\(USCDI\)|ADDITIONAL USCDI:)\s*', '', plain(text or '').strip())
+    xver = re.match(r'R\d[A-Z]?:\s*', t)
+    t = re.sub(r'\s*\(new\)$', '', t[xver.end():]) if xver else t
+    return '' if FHIR_PATH.fullmatch(t.rstrip('.')) or xver and FHIR_PATH.match(t) else t
 
 
 CODE_LIST = re.compile(r'^[\w.-]+(?:\s*\|\s*[\w.-]+)+\s*\+?\s*\.?$')
@@ -179,7 +225,8 @@ GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional
            'additional content defined by implementations', 'extensions that cannot be ignored',
            'may be used to represent additional information that is not part of the basic definition of the element',
            'may be used to represent additional information that is not part of the basic definition of the resource',
-           'value of extension - must be one of a constrained set of the data types (see extensibility for a list)'}
+           'value of extension - must be one of a constrained set of the data types (see extensibility for a list)',
+           'value of extension - may be a resource or one of a constrained set of the data types (see extensibility in the spec for list)'}
 
 
 ANY_RESOURCE = {'http://hl7.org/fhir/StructureDefinition/Resource', 'http://hl7.org/fhir/StructureDefinition/DomainResource'}
@@ -222,13 +269,28 @@ def text_key(text):
     return ' '.join(re.sub(r'[\W_]', ' ', plain(first_sentence(text or '')).lower()).split())
 
 
+def wrapped(line, after):
+    """Whether a line goes on in the next one: the next goes on in lower case, or the line ends at a comma, a number or a short word such as 'zur';
+    not after the lead-in to a list."""
+    return bool(after) and not line.endswith(':') and not LIST_ITEM.match(after) and bool(re.match(r'[a-z0-9(]', after) or re.search(r'(?:[,;§]|(?:^|\s)(?:[a-zäöüß]{1,3}|\d+))$', line))
+
+
 def first_sentence(text):
-    line = ' '.join((text or '').strip().split('\n')[0].split())
-    for m in re.finditer(r'[.!?](?=\s|$)', line):
-        head = line[:m.end()]
-        # not at e.g., z.B., a list number or inside brackets
-        if not (m.group() == '.' and ABBREVIATION.search(line[:m.start()]) or head.count('(') > head.count(')')):
-            return head
+    lines = [' '.join(x.split()) for x in re.split(r'\r\n?|\n', (text or '').strip())]
+    # the first line, with any lines it is hard-wrapped onto
+    end = next((k for k, x in enumerate(lines) if k and not wrapped(lines[k - 1], x)), len(lines))
+    para = '\n'.join(lines[:end])
+    for m in re.finditer(r'[.!?](?=\s|$)', para):
+        head, rest = para[:m.end()], para[m.end():]
+        # not at e.g., z.B., a list number, inside brackets or quotes, or before a number such as Abs. 2; always at the end of a line
+        if rest[:1] == '\n' or not (m.group() == '.' and ABBREVIATION.search(para[:m.start()]) or head.count('(') > head.count(')')
+                                       or head.count('"') % 2 or rest.lstrip()[:1].isdigit()):
+            return head.replace('\n', ' ')
+    line = para.replace('\n', ' ')
+    if line.endswith(':'):
+        # a lead-in to a list goes with the list
+        items = [LIST_ITEM.sub('', x) for x in lines[end:] if x]
+        return ' '.join([line] + [x if k == len(items) - 1 or re.search(r'[.!?;:,]$', x) else x + ';' for k, x in enumerate(items)])
     return line
 
 
@@ -1813,8 +1875,9 @@ class Profile:
         if isinstance(system, str) and system:
             n['system'] = system
         definition = next((d for d in [e.get('definition')] + self.ext_texts(e)[1:3] if d and text_key(d) not in self.b.generic(self.types(e))), None)
-        if definition and definition != short:
-            n['def'] = plain(definition)
+        definition = re.sub(r'^(?:ext|extension)\s*:\s*', '', tidy(definition), flags=re.I)
+        if definition and definition != short and not CODE_LIST.match(definition):
+            n['def'] = definition
         if typ == 'group':
             ex = self.example_value(eid)
             if ex:
@@ -1822,25 +1885,54 @@ class Profile:
         return n
 
     def ext_texts(self, e):
-        """An extension's short, description and definition from its own definition, then its value's short."""
+        """An extension's short, description and definition from its own definition, then its value's short and definition."""
         if [t.get('code') for t in e.get('type', [])] != ['Extension']:
             return []
         ext = self.ext_sd(e) or {}
         root = (ext.get('snapshot', {}).get('element') or [{}])[0]
-        return [x if isinstance(x, str) else '' for x in (root.get('short'), ext.get('description'), root.get('definition'),
-                                                          (self.by_id.get(e['id'] + '.value[x]') or {}).get('short'))]
+        value = self.by_id.get(e['id'] + '.value[x]') or {}
+        return [x if isinstance(x, str) else '' for x in (root.get('short'), ext.get('description'), root.get('definition'), value.get('short'), value.get('definition'))]
 
-    def description(self, e, label):
-        """The first text that says more than the label: not base boilerplate, a bare code list, an identifier or the extension's name."""
-        short, definition = e.get('short') or '', first_sentence(e.get('definition'))
+    def core_element(self, e):
+        """The element of the base resource that an element of the profile constrains."""
+        path = (e.get('base') or {}).get('path') or e.get('path') or ''
+        key = ('core', path.split('.')[0])
+        if key not in self.b.cache:
+            sd = self.b.sd_by_url(f"http://hl7.org/fhir/StructureDefinition/{path.split('.')[0]}") or {}
+            self.b.cache[key] = {x.get('path'): x for x in reversed(sd.get('snapshot', {}).get('element', []))}
+        return self.b.cache[key].get(path) or {}
+
+    def desc_texts(self, e, label):
+        """The texts that say more than the label, best first: not base boilerplate, a bare code list, an identifier, an element path or
+        the extension's name, nor text in another language; each with whether it is the element's own rather than its binding's or base's."""
+        short, definition = e.get('short') or '', e.get('definition') or ''
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
         skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name')) if isinstance(x, str)}
         # a short that is a code list or in another script than the definition gives way to the definition
         order = [definition, short] if ' | ' in short or foreign_script(short) and not foreign_script(definition) else [short, definition]
-        cands = [plain(x).strip() for x in order + [first_sentence(x) for x in self.ext_texts(e)]]
-        cands = [x for x in cands if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & skip
-                 and not CODE_LIST.match(x) and not IDENTIFIER.match(x)]
-        return next((x for x in cands if not foreign_script(x)), cands[0] if cands else '')
+        core = self.core_element(e) if self.types(e) != ['Extension'] else {}
+        # when the profile's own texts say nothing, its binding's description or the base resource's
+        rest = [(e.get('binding') or {}).get('description'), core.get('short'), core.get('definition')]
+        own = order + self.ext_texts(e)
+        out = []
+        for k, raw in enumerate(own + rest):
+            raw = raw if raw is short else first_sentence(raw) if isinstance(raw, str) else ''
+            x = tidy(raw)
+            tag = LANG_TAG.match(x)
+            named = re.match(r'(?:ext|extension)\s*:\s*', x[tag.end():] if tag else x, re.I)
+            x = x[(tag.end() if tag else 0) + (named.end() if named else 0):]
+            # a cross-version extension's title is the other version's short text, so says more than a name
+            xver = re.match(r'R\d[A-Z]?:', raw.strip())
+            if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) \
+                    and (xver or text_key(raw) not in skip):
+                # text marked as in another language than the views', and an extension's 'Extension: Its Title' or title, come last
+                titled = named and all(w[0].isupper() for w in re.findall(r'[^\W\d_]{4,}', x)) or xver and text_key(raw) in skip
+                out.append((bool(foreign_script(x) or tag and not same_lang(tag.group(1), LANG)), bool(titled), k >= len(own), x))
+        return [(x, not fallback) for _, _, fallback, x in sorted(out, key=lambda c: (c[2], c[0], c[1]))]
+
+    def description(self, e, label):
+        """The first text that says more than the label."""
+        return next((x for x, _ in self.desc_texts(e, label)), '')
 
     def leaf(self, e):
         eid = e['id']
@@ -3221,6 +3313,38 @@ def walk(n, fn):
         walk(c, fn)
 
 
+def undouble(tree, owner):
+    """Drops a description that repeats one shown above it or an earlier sibling's of the same element, as slices and choice types
+    inherit their element's: the part gets another text of its own, or none. One that repeats another element's beside it gets another text
+    of its own if it has one, as with Bundle.entry.request.ifNoneMatch and ifModifiedSince, both 'For managing cache currency'."""
+    def texts(n):
+        p = owner.get(id(n), (None,))[0]
+        e = p and p.by_id.get(n.get('path'))
+        return p.desc_texts(e, n['label']) if e else []
+
+    def visit(n, above):
+        # only the descriptions this tree shows count as repeated: an element left out of it, such as a choice shown only as its
+        # type slice, does not take its text from the part
+        here = above | {text_key(n.get('desc'))} - {''}
+        # the parent's other texts, not to be picked instead, as a slice inherits its element's short and definition
+        inherited = {text_key(x) for x, own in texts(n) if own}
+        sibs = {}
+        for c in n.get('children', []):
+            key, element = text_key(c.get('desc')), re.sub(r':[^.]+', '', c.get('path') or '')
+            mine = texts(c)
+            if key and (not mine or c['desc'] in [x for x, _ in mine]):
+                same = here | {k for k, e in sibs.items() if e & {element}}
+                seen = same | inherited | set(sibs)
+                if key in same:
+                    c['desc'] = next((x for x, own in mine if own and text_key(x) not in seen), '')
+                elif key in sibs:
+                    c['desc'] = next((x for x, own in mine if own and text_key(x) not in seen), c['desc'])
+            visit(c, here)
+            if text_key(c.get('desc')):
+                sibs.setdefault(text_key(c.get('desc')), set()).add(element)
+    visit(tree, set())
+
+
 def build_view(b, view, shared=None):
     profiles = {}
 
@@ -3382,6 +3506,8 @@ def build_view(b, view, shared=None):
         if len(refs) > 1:
             model['examples'] = [[r, b.example_page(r, main.example)] for r in refs]
     trees = [model['root']] + ([model['all']] if 'all' in model else [])
+    for t in trees:
+        undouble(t, owner)
     shown = [{} for _ in trees]
     for t, sh in zip(trees, shown):
         walk(t, lambda n: n.get('path') and sh.setdefault((id(owner.get(id(n), (None,))[0]), n['path']), []).append(n))
