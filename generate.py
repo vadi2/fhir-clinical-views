@@ -1377,7 +1377,8 @@ class Profile:
         if e.get('contentReference') and not slices:
             # a shown element with no shown parts lists all of them; a contentReference's own parts are its slices
             slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and c.get('max') != '0' and c['id'] not in self.hide]
-        if e.get('contentReference') and not slices and not any(self.visible(c) for c in self.children(eid)):
+        if (e.get('contentReference') and not slices and not any(self.visible(c) for c in self.children(eid))
+                and not any(True for _ in self.children(eid)) and not self.content_parts(e)):
             n = self.base(e, 'text')
             target = e['contentReference'].split('#')[-1]
             n['typeText'] = f"Same structure as {self.labels.get(target) or humanize(target.rpartition('.')[2])}"
@@ -1548,6 +1549,25 @@ class Profile:
         if eid in self.collapsed:
             n['collapsed'] = True
         return n
+
+    def content_parts(self, e):
+        """Gives an element that has the same structure as another (a contentReference) a copy of that element's parts
+        from the base definition, so it is drawn as the group it is; False for one that repeats an element it sits in."""
+        url, _, target = e['contentReference'].partition('#')
+        if e.get('copied') or e['path'].startswith(target + '.') or e['path'] == target:
+            return False
+        base = self.b.sd_by_url(url or 'http://hl7.org/fhir/StructureDefinition/' + target.split('.')[0]) or self.sd
+        parts = [x for x in base.get('snapshot', {}).get('element', []) if str(x.get('id', '')).startswith(target + '.')
+                 and not is_slice(x['id']) and x['path'].startswith(target + '.')]
+        if not parts:
+            return False
+        copies = [dict({k: v for k, v in x.items() if k != 'mustSupport'}, id=e['id'] + x['id'][len(target):],
+                       path=e['path'] + x['path'][len(target):], copied=True) for x in parts]
+        self.els = self.els + copies
+        for c in copies:
+            self.by_id[c['id']] = c
+            self.kids.setdefault(parent_id(c['id']), []).append(c)
+        return True
 
     def plain_type_slice(self, c, e):
         """A type slice of a choice that only restates one of its types, as snapshot generators add one per type."""
