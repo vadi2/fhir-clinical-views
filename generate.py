@@ -2153,24 +2153,82 @@ class Profile:
             parts = x['id'].split('.')
             if len(parts) > 1 and parts[1].split(':')[0] in ROOT_TECH or any(
                     self.prohibited(self.by_id.get(pre) or {}) for i in range(2, len(parts) + 1)
-                    for pre in {'.'.join(parts[:i]), re.sub(r':[^.]*$', '', '.'.join(parts[:i]))}):
+                    for pre in {'.'.join(parts[:i]), re.sub(r':[^.]*$', '', '.'.join(parts[:i]))}) or any(
+                    # a type slice of a choice that no longer allows its type, e.g. valueQuantity where value[x] is only integer
+                    '[x]:' in seg and not {t.get('code') for t in (self.by_id.get('.'.join(parts[:i + 1])) or {}).get('type', [])}
+                    & set(self.types(self.by_id.get('.'.join(parts[:i] + [seg.split(':')[0]])) or {})) for i, seg in enumerate(parts)):
                 continue
             cons = list(x.get('constraint', []))
+            typed, dt_keys, profiled, prof_keys = self.datatype_rules(x)
             if [t.get('code') for t in x.get('type', [])] == ['Extension'] and x['type'][0].get('profile'):
-                cons += [c for y in (self.ext_sd(x) or {}).get('snapshot', {}).get('element', []) if y.get('max') != '0' for c in y.get('constraint', [])]
+                xels = (self.ext_sd(x) or {}).get('snapshot', {}).get('element') or [{'id': ''}]
+                # a part the profile's snapshot also lists carries its own rules
+                cons += [c for y in xels if y.get('max') != '0' and (y is xels[0] or x['id'] + y['id'][len(xels[0]['id']):] not in self.by_id)
+                         for c in y.get('constraint', [])]
             for c in cons:
                 src = str(c.get('source') or '').split('|')[0]
                 base = self.b.sd_by_url(src) if src else None
                 if (c.get('key') in own or c.get('key') in ('ele-1', 'ext-1') or (c.get('key'), ' '.join(str(c.get('expression') or '').split()), c.get('severity')) in restated
+                        or src in typed or c.get('key') in dt_keys
                         or re.sub(r':[^.]*', '', x['id']) != x['id'] and c.get('key') in {k.get('key') for k in (self.by_id.get(re.sub(r':[^.]*', '', x['id'])) or {}).get('constraint', [])}
                         or (c.get('key'), ' '.join(str(c.get('expression') or '').split())) in self.b.core_keys() or (x['id'], c.get('key')) in seen
                         or not isinstance(c.get('human'), str)
                         or src.startswith('http://hl7.org/fhir/StructureDefinition/') and (base or {}).get('kind') != 'resource'
                         and (not base or c.get('key') in {k.get('key') for y in base.get('snapshot', {}).get('element', []) for k in y.get('constraint', [])})):
                     continue
+                # a datatype profile's rule, e.g. a national Address profile's: kept unless it is about a part this field prohibits
+                typerule = c in x.get('constraint', []) and (src in profiled or c.get('key') in prof_keys or (base or {}).get('kind') in (
+                    'complex-type', 'primitive-type') and base.get('type') != 'Extension')
+                if typerule and self.inapplicable(x, c):
+                    continue
                 seen.add((x['id'], c.get('key')))
-                out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else '')))
-        return out
+                out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else ''),
+                            (x['id'].rpartition(':')[0], c.get('key')) if typerule and ':' in x['id'].rpartition('.')[2] else None))
+        # the same datatype profile rule on several slices of a field is shown once, on the field
+        many = {}
+        for _, t, g in out:
+            if g:
+                many[(g, t)] = many.get((g, t), 0) + 1
+        done = set()
+        rules = []
+        for eid, text, g in out:
+            if g and many[(g, text)] > 1:
+                if (g, text) not in done:
+                    done.add((g, text))
+                    rules.append((g[0], text))
+            else:
+                rules.append((eid, text))
+        return rules
+
+    def inapplicable(self, e, c):
+        """Whether a datatype profile's rule is about an extension or part the element prohibits, e.g. a house number rule on a post box address."""
+        expr = str(c.get('expression') or '')
+        under = [x for x in self.els if x['id'].startswith(e['id'] + '.')]
+        for url in re.findall(r"'(https?://[^']+)'", expr):
+            exts = [x for x in under if any(url in [p.split('|')[0] for p in t.get('profile', [])] for t in x.get('type', []))]
+            if exts and all(x.get('max') == '0' for x in exts):
+                return True
+        return any(k.get('max') == '0' and ':' not in k['id'].rpartition('.')[2] and k['id'].rpartition('.')[2] not in ('id', 'extension', 'modifierExtension')
+                   and re.search(r'\b' + re.escape(k['id'].rpartition('.')[2].replace('[x]', '')) + r'\b', expr) for k in self.kids.get(e['id'], []))
+
+    def datatype_rules(self, e):
+        """The core datatypes and the datatype profiles of an element, each with the keys of the invariants they define on themselves:
+        (core urls, core keys, profile urls, profile keys). Core rules such as ref-1 on a Reference every use of the type carries."""
+        urls, keys, purls, pkeys = set(), set(), set(), set()
+        todo = [u.split('|')[0] for t in e.get('type', []) if t.get('code') != 'Extension'
+                for u in ['http://hl7.org/fhir/StructureDefinition/' + str(t.get('code'))] + t.get('profile', [])]
+        while todo:
+            url = todo.pop()
+            if url in urls or url in purls:
+                continue
+            core = url.startswith('http://hl7.org/fhir/StructureDefinition/')
+            (urls if core else purls).add(url)
+            sd = self.b.sd_by_url(url) or {}
+            if sd.get('kind') in ('complex-type', 'primitive-type'):
+                (keys if core else pkeys).update(c.get('key') for c in ((sd.get('snapshot') or sd.get('differential') or {}).get('element') or [{}])[0].get('constraint', []))
+                if sd.get('baseDefinition'):
+                    todo.append(sd['baseDefinition'].split('|')[0])
+        return urls, keys, purls, pkeys - keys
 
     def child_fixed(self, eid, optional=False):
         """Codings fixed on an element's parts: coding.code, or the required coding slices of a CodeableConcept."""
@@ -3334,21 +3392,37 @@ def build_view(b, view, shared=None):
     rules = []
     for p in [main] + [p for p in profiles.values() if p is not main]:
         head = '' if p is main else b.sd_title(p.sd) + ': '
-        for eid, text in p.rules():
-            for sh in shown[1:]:
-                for n in hits(sh, p, eid):
-                    if 'Rule: ' + text not in n.get('values', []):
-                        n.setdefault('values', []).append('Rule: ' + text)
-            hit = hits(shown[0], p, eid)
-            named = eid
-            while not hit and named.count('.') > 1 and [t.get('code') for t in (p.by_id.get(named.rpartition('.')[0]) or {}).get('type', [])] not in ([], ['BackboneElement'], ['Element']):
-                named = named.rpartition('.')[0]
-            at = '' if eid == p.els[0]['id'] else (hit[0]['label'] if hit else p.labels.get(named) or humanize(named.rpartition('.')[2].split(':')[-1])) + ': '
-            if head + at + text not in rules:
-                rules.append(head + at + text)
-            for n in hit:
-                if 'Rule: ' + text not in n.get('values', []):
-                    n.setdefault('values', []).append('Rule: ' + text)
+        found = p.rules()
+        root = p.els[0]['id']
+        # the profile's own rules go on the overview, a field's on its row; a field rule the profile also states is shown once
+        whole = {text for eid, text in found if eid == root}
+        for eid, text in found:
+            if eid != root and text in whole:
+                continue
+            # the field the element is drawn in: Patient.name for Patient.name.family, an extension for its value
+            field = eid
+            while field.count('.') > 1 and not re.search(r'\.(modifierE|e)xtension:[^.]*$', field) and [
+                    t.get('code') for t in (p.by_id.get(field.rpartition('.')[0]) or {}).get('type', [])] not in ([], ['BackboneElement'], ['Element']):
+                field = field.rpartition('.')[0]
+            name = p.label(p.by_id[field]) if field in p.by_id else humanize(field.rpartition('.')[2].split(':')[-1])
+            placed = False
+            for sh in shown if eid != root else []:
+                hit, at = hits(sh, p, eid)
+                if not hit:
+                    continue
+                # a choice drawn as a group with a part per type shares its path: the rule goes on the group
+                inner = {id(c) for n in hit for c in n.get('children') or [] if c in hit}
+                hit = [n for n in hit if id(n) not in inner]
+                # shown on a row above its own field, a rule says what it is about
+                note = 'Rule: ' + ('' if at == field or at.startswith((field + '.', field + ':')) else name + ': ') + text
+                for n in hit:
+                    placed = True
+                    if note not in n.get('values', []):
+                        n.setdefault('values', []).append(note)
+            if not placed:
+                at = '' if eid == root else name + ': '
+                if head + at + text not in rules:
+                    rules.append(head + at + text)
     if rules:
         model['rules'] = rules
     uid = 0
@@ -3363,13 +3437,19 @@ def build_view(b, view, shared=None):
 
 
 def hits(shown, p, eid):
-    """The nodes a rule on an element is shown at: the element, or else the nearest shown one above it."""
-    hit, cur = [], eid
-    while not hit and '.' in cur:
-        last = cur.rpartition('.')[2]
-        hit = shown.get((id(p), cur)) or (shown.get((id(p), cur.rpartition(':')[0])) if ':' in last else None) or []
+    """The nodes a rule on an element is shown at, and their element id: the element (or a choice's type slices), or else the nearest shown one above it."""
+    cur = eid
+    while '.' in cur:
+        for at in [cur] + ([cur.rpartition(':')[0]] if ':' in cur.rpartition('.')[2] else []):
+            if shown.get((id(p), at)):
+                return shown[(id(p), at)], at
+        if cur.endswith('[x]'):
+            # a choice shown only as its type slices, e.g. effective[x]:effectiveDateTime
+            typed = [n for (o, path), ns in shown.items() if o == id(p) and path.startswith(cur + ':') and '.' not in path[len(cur):] for n in ns]
+            if typed:
+                return typed, cur
         cur = cur.rpartition('.')[0]
-    return hit
+    return [], None
 
 
 def auto_view(b, sd):
@@ -3382,8 +3462,22 @@ def auto_view(b, sd):
 def views_for(b, cfg, args):
     """The views of one language and the page facts they share."""
     views = [dict(v, featured=True, kind=v.get('kind', 'profile')) for v in cfg.get('views', [])]
+
+    def named(pid):
+        sd = b.sds[pid]
+        title = sd.get('title') or sd.get('name')
+        return f'{title} ({pid})' if title and title != pid else pid
+    keep = []
+    for v in views:
+        bare = [pid for pid in dict.fromkeys([v['profile']] + [s['from'] for s in v.get('sections', []) if s.get('from')] + v.get('coverage', []))
+                if pid in b.sds and 'snapshot' not in b.sds[pid]]
+        if bare:
+            warn(f"view {v['id']} is left out: {', '.join(named(x) for x in bare)} has no snapshot (build the guide to make one)")
+        else:
+            keep.append(v)
+    curated = {v['id'] for v in views} | {v['profile'] for v in views if v.get('kind') != 'use-case'}
+    views = keep
     if not args.no_auto and cfg.get('autoProfiles', True):
-        curated = {v['id'] for v in views} | {v['profile'] for v in views if v.get('kind') != 'use-case'}
         bare = []
         for sd in sorted(b.sds.values(), key=lambda x: (x.get('type', ''), x.get('title') or x.get('name', ''))):
             if (sd.get('derivation') == 'constraint' and sd.get('kind') == 'resource' and not sd.get('abstract')
@@ -3394,7 +3488,8 @@ def views_for(b, cfg, args):
                     bare.append(sd['id'])
         bare = [x for x in bare if not args.only or x in args.only.split(',')]
         if bare:
-            warn(f"{len(bare)} resource profiles have no snapshot and get no view (build the guide to make one): {', '.join(sorted(bare))}")
+            warn(f"{len(bare)} resource profiles have no snapshot and get no view (build the guide to make one):"
+                 + ''.join(f'\n  {named(x)}' for x in sorted(bare)))
     if args.only:
         keep = set(args.only.split(','))
         views = [v for v in views if v['id'] in keep or v['profile'] in keep]
