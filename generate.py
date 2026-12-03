@@ -1518,8 +1518,10 @@ class Profile:
             plain_kids = [c for c in self.children(eid) if not self.prohibited(c) and not is_tech(c) and not is_slice(c['id'])
                           and c['id'] not in self.hide and (self.everything or not is_technical(c))]
             if not kids:
-                # an element shown without visible parts: show what it must contain, or else everything it can
-                kids = [c for c in plain_kids if c.get('min', 0) >= 1] or plain_kids
+                # an element shown without visible parts: show what it must contain, or else everything it can;
+                # a Bundle entry shown for its technical full URL alone shows the resource it holds
+                tech = not self.everything and any(is_technical(c) and (c.get('mustSupport') or c['id'] in self.ms_under or c.get('min', 0) >= 1) for c in self.children(eid))
+                kids = [c for c in plain_kids if c.get('min', 0) >= 1] or [c for c in plain_kids if not tech or c['path'] == 'Bundle.entry.resource']
             built = []
             for c in kids:
                 cn = self.node(c['id'])
@@ -2162,7 +2164,7 @@ class Profile:
         out, seen = [], set()
         for x in self.els:
             parts = x['id'].split('.')
-            if len(parts) > 1 and parts[1].split(':')[0] in ROOT_TECH or any(
+            if is_technical(x) or any(
                     self.prohibited(self.by_id.get(pre) or {}) for i in range(2, len(parts) + 1)
                     for pre in {'.'.join(parts[:i]), re.sub(r':[^.]*$', '', '.'.join(parts[:i]))}):
                 continue
