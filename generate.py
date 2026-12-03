@@ -1512,6 +1512,14 @@ class Profile:
                 # a slice named like one of the element's parts takes the element's name too, e.g. Query entity beside Query
                 if sn['label'] in parts and s['id'] not in self.labels:
                     sn['label'] = f"{sn['label']} {n['label'][0].lower()}{n['label'][1:]}"
+                one = sn.get('children') or []
+                if (len(one) == 1 and not one[0].get('children') and any(v.startswith('Fixed: ') for v in one[0].get('values', []))
+                        and self.types(s) in ([], ['BackboneElement'], ['Element'])):
+                    # a slice of parts whose one part shown is its fixed code is one row
+                    sn = dict({k: v for k, v in one[0].items() if k not in ('def', 'ms', 'collapsed')},
+                              **{k: sn[k] for k in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed') if k in sn})
+                    kids.append(sn)
+                    continue
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
