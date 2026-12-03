@@ -45,7 +45,7 @@ It needs only Python 3 and works on any STU3 or later guide. It reads the publis
 
 ## What it shows
 
-With no configuration, every profile gets a view with its Must Support elements, the mandatory ones, and the elements that contain them. A profile with no Must Support shows the elements it constrains. Datatypes such as Identifier or CodeableConcept show as one field, with the codes the profile allows, and a Range as a low and a high value, each with its unit. An element that allows several datatypes shows as one field that fits all of them, with the types listed, or as the type slices the profile constrains, of which one is given. An element defined as the same structure as another shows that element's parts. Example values come from the largest example that claims the profile, passing over one that fills far fewer fields than another.
+With no configuration, every profile gets a view with its Must Support elements, the mandatory ones, and the elements that contain them, leaving out those only systems use, such as the resource's id, meta, text and language, which All elements still lists. A profile with no Must Support shows the elements it constrains. Datatypes such as Identifier or CodeableConcept show as one field, with the codes the profile allows, and a Range as a low and a high value, each with its unit. An element that allows several datatypes shows as one field that fits all of them, with the types listed, or as the type slices the profile constrains, of which one is given. An element defined as the same structure as another shows that element's parts. Example values come from the largest example that claims the profile, passing over one that fills far fewer fields than another.
 
 ## Configuration
 
