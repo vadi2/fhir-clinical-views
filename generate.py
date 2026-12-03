@@ -2838,7 +2838,7 @@ class Profile:
                 # a suggested value set says nothing once the code is fixed
                 n.pop('vs')
             if n.get('ex') == shown:
-                for k in ('ex', 'exs', 'fx'):
+                for k in ('ex', 'exs', 'fx', 'exOpts'):
                     n.pop(k, None)
             said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
             if eid not in self.descs and text_key(n['desc']) in {text_key(x) for x in said if isinstance(x, str)}:
