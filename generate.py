@@ -2083,7 +2083,7 @@ class Profile:
                     & set(self.types(self.by_id.get('.'.join(parts[:i] + [seg.split(':')[0]])) or {})) for i, seg in enumerate(parts)):
                 continue
             cons = list(x.get('constraint', []))
-            typed, dt_keys = self.datatype_rules(x)
+            typed, dt_keys, profiled, prof_keys = self.datatype_rules(x)
             if [t.get('code') for t in x.get('type', [])] == ['Extension'] and x['type'][0].get('profile'):
                 xels = (self.ext_sd(x) or {}).get('snapshot', {}).get('element') or [{'id': ''}]
                 # a part the profile's snapshot also lists carries its own rules
@@ -2094,34 +2094,65 @@ class Profile:
                 base = self.b.sd_by_url(src) if src else None
                 if (c.get('key') in own or c.get('key') in ('ele-1', 'ext-1') or (c.get('key'), ' '.join(str(c.get('expression') or '').split()), c.get('severity')) in restated
                         or src in typed or c.get('key') in dt_keys
-                        or (base or {}).get('kind') in ('complex-type', 'primitive-type') and base.get('type') != 'Extension'
                         or re.sub(r':[^.]*', '', x['id']) != x['id'] and c.get('key') in {k.get('key') for k in (self.by_id.get(re.sub(r':[^.]*', '', x['id'])) or {}).get('constraint', [])}
                         or (c.get('key'), ' '.join(str(c.get('expression') or '').split())) in self.b.core_keys() or (x['id'], c.get('key')) in seen
                         or not isinstance(c.get('human'), str)
                         or src.startswith('http://hl7.org/fhir/StructureDefinition/') and (base or {}).get('kind') != 'resource'
                         and (not base or c.get('key') in {k.get('key') for y in base.get('snapshot', {}).get('element', []) for k in y.get('constraint', [])})):
                     continue
+                # a datatype profile's rule, e.g. a national Address profile's: kept unless it is about a part this field prohibits
+                typerule = c in x.get('constraint', []) and (src in profiled or c.get('key') in prof_keys or (base or {}).get('kind') in (
+                    'complex-type', 'primitive-type') and base.get('type') != 'Extension')
+                if typerule and self.inapplicable(x, c):
+                    continue
                 seen.add((x['id'], c.get('key')))
-                out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else '')))
-        return out
+                out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else ''),
+                            (x['id'].rpartition(':')[0], c.get('key')) if typerule and ':' in x['id'].rpartition('.')[2] else None))
+        # the same datatype profile rule on several slices of a field is shown once, on the field
+        many = {}
+        for _, t, g in out:
+            if g:
+                many[(g, t)] = many.get((g, t), 0) + 1
+        done = set()
+        rules = []
+        for eid, text, g in out:
+            if g and many[(g, text)] > 1:
+                if (g, text) not in done:
+                    done.add((g, text))
+                    rules.append((g[0], text))
+            else:
+                rules.append((eid, text))
+        return rules
+
+    def inapplicable(self, e, c):
+        """Whether a datatype profile's rule is about an extension or part the element prohibits, e.g. a house number rule on a post box address."""
+        expr = str(c.get('expression') or '')
+        under = [x for x in self.els if x['id'].startswith(e['id'] + '.')]
+        for url in re.findall(r"'(https?://[^']+)'", expr):
+            exts = [x for x in under if any(url in [p.split('|')[0] for p in t.get('profile', [])] for t in x.get('type', []))]
+            if exts and all(x.get('max') == '0' for x in exts):
+                return True
+        return any(k.get('max') == '0' and ':' not in k['id'].rpartition('.')[2] and k['id'].rpartition('.')[2] not in ('id', 'extension', 'modifierExtension')
+                   and re.search(r'\b' + re.escape(k['id'].rpartition('.')[2].replace('[x]', '')) + r'\b', expr) for k in self.kids.get(e['id'], []))
 
     def datatype_rules(self, e):
-        """The datatypes and datatype profiles of an element, with the keys of the invariants they define on themselves:
-        rules every use of the type carries, such as ref-1 on a Reference or a national Address profile's rules."""
-        urls, keys = set(), set()
+        """The core datatypes and the datatype profiles of an element, each with the keys of the invariants they define on themselves:
+        (core urls, core keys, profile urls, profile keys). Core rules such as ref-1 on a Reference every use of the type carries."""
+        urls, keys, purls, pkeys = set(), set(), set(), set()
         todo = [u.split('|')[0] for t in e.get('type', []) if t.get('code') != 'Extension'
                 for u in ['http://hl7.org/fhir/StructureDefinition/' + str(t.get('code'))] + t.get('profile', [])]
         while todo:
             url = todo.pop()
-            if url in urls:
+            if url in urls or url in purls:
                 continue
-            urls.add(url)
+            core = url.startswith('http://hl7.org/fhir/StructureDefinition/')
+            (urls if core else purls).add(url)
             sd = self.b.sd_by_url(url) or {}
             if sd.get('kind') in ('complex-type', 'primitive-type'):
-                keys |= {c.get('key') for c in ((sd.get('snapshot') or sd.get('differential') or {}).get('element') or [{}])[0].get('constraint', [])}
+                (keys if core else pkeys).update(c.get('key') for c in ((sd.get('snapshot') or sd.get('differential') or {}).get('element') or [{}])[0].get('constraint', []))
                 if sd.get('baseDefinition'):
                     todo.append(sd['baseDefinition'].split('|')[0])
-        return urls, keys
+        return urls, keys, purls, pkeys - keys
 
     def child_fixed(self, eid, optional=False):
         """Codings fixed on an element's parts: coding.code, or the required coding slices of a CodeableConcept."""
