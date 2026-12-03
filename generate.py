@@ -1369,14 +1369,30 @@ class Profile:
         slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and (self.visible(c) or c.get('min', 0) >= 1 and not self.prohibited(c) and c['id'] not in self.hide)]
         rest = []
         if eid.endswith('[x]'):
-            slices = [c for c in slices if not self.plain_type_slice(c, e)]
-            # the types no slice takes; a profile that supports some type slices lists the others in All elements only
-            if self.everything or not any(c.get('mustSupport') for c in slices):
-                rest = [t for t in self.types(e) if slices and t not in {k['code'] for c in slices for k in c.get('type', [])}]
+            # a drawn choice shows the type slices the profile itself constrains, such as one with a pattern
+            slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and (c in slices or not self.prohibited(c) and c['id'] not in self.hide
+                      and any(d == c['id'] or d.startswith((c['id'] + '.', c['id'] + ':')) for d in self.diff)) and not self.plain_type_slice(c, e)]
+            taken = {k['code'] for c in slices for k in c.get('type', [])}
+            # the types no slice takes; a profile that supports some type slices lists the others in All elements only,
+            # unless the choice itself is supported with no type singled out, or the type is
+            flagged = {t['code'] for t in e.get('type', []) if any(x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support'
+                                                                    for x in t.get('extension', []))}
+            supported = {t['code'] for t in e.get('type', []) if any(x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support'
+                                                                      and x.get('valueBoolean') for x in t.get('extension', []))}
+            rest = [t for t in self.types(e) if slices and t not in taken and (
+                self.everything or not any(c.get('mustSupport') for c in slices) or e.get('mustSupport') and (not flagged or t in supported))]
         if eid.endswith('[x]') and len(slices) == 1 and not rest:
-            n = self.node(slices[0]['id'])
+            one = slices[0]
+            n = self.node(one['id'])
             # a required type slice makes the choice required
-            n['card'] = f"{max(e['min'], slices[0].get('min', 0))}..{e['max']}"
+            n['card'] = f"{max(e['min'], one.get('min', 0))}..{e['max']}"
+            if e.get('mustSupport'):
+                n['ms'] = True
+            # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
+            if one['id'] not in self.labels and not one.get('label') and type_slice_label(one['id'].rpartition('.')[2], one):
+                n['label'] = self.label(e)
+            if one.get('min', 0) < 1 and any(t not in taken for t in self.types(e)):
+                n['typeText'] = type_text(self.types(e))
             if eid in self.labels:
                 n['label'] = self.labels[eid]
             return n
