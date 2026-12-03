@@ -873,7 +873,8 @@ function typeLine(n) {
   const line = n.type === 'text' ? esc(cap(list)) : `${esc(head)}, ${esc(t('or'))} ${esc(list)}`;
   return shown.length > 4 ? `<span title="${esc(typeText(x))}">${line}</span>` : line;
 }
-const refTarget = n => n.target === 'Any resource' ? t('anyResource').replace(/^./, c => c.toUpperCase()) : n.target;
+// 'Any resource' may close a list of targets: Reference(Patient | Resource)
+const refTarget = (n, lower) => String(n.target ?? '').split(' / ').map((x, i) => x !== 'Any resource' ? x : i || lower ? t('anyResource') : cap(t('anyResource'))).join(' / ');
 const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
 const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'option': '◉', 'coded': '↕', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'range': '|-|', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤', 'sliced': '⋔'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
@@ -1276,7 +1277,7 @@ function control(n, v, id) {
       return `${end(id, a[1], ua, 'low')}<span class="sep">${esc(t('to'))}</span>${end(id + '-b', b[1], b[2], 'high')}`;
     }
     case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' ' + t('from'), time)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), time)}`; }
-    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target === 'Any resource' ? t('anyResource') : n.target))}</span>`;
+    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', refTarget(n, true)))}</span>`;
     default: return `<input id="${id}" type="text" value="${esc(v)}">`;
   }
 }

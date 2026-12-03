@@ -1980,13 +1980,12 @@ class Profile:
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
         names = []
         for t in targets:
-            name = None if t.split('|')[0] in ANY_RESOURCE else self.b.title_for(t)
+            # a profile the packages don't have is named by its id, in words
+            name = None if t.split('|')[0] in ANY_RESOURCE else self.b.title_for(t) if self.b.sd_by_url(t) else humanize(self.b.title_for(t))
             if name and name not in names:
                 names.append(name)
-        if names:
-            n['target'] = ' / '.join(names)
-        elif typ == 'link' or targets:
-            n['target'] = 'Any resource'
+        if names or typ == 'link' or targets:
+            n['target'] = ' / '.join(names + (['Any resource'] if not names or any(t.split('|')[0] in ANY_RESOURCE for t in targets) else []))
         on = slice_on if binding.get('valueSet') else None
         extra_parts = []
         if not binding.get('valueSet') and not conditional and on_part:
