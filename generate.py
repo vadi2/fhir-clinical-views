@@ -1954,10 +1954,10 @@ class Profile:
         # a code system pinned without a code: on the part itself, or as a pattern with only a system
         bare = pinned or next((c['system'] for c in (own.get('coding', [own]) if isinstance(own, dict) and types[:1] in (['CodeableConcept'], ['Coding']) else [])
                                if isinstance(c, dict) and isinstance(c.get('system'), str) and 'code' not in c), None)
-        if bare and binding.get('valueSet') and binding.get('strength') in ('preferred', 'example'):
+        if bare and binding.get('valueSet') and binding.get('strength') in ('extensible', 'preferred', 'example'):
             vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
             if vs_systems and bare not in vs_systems:
-                # a suggested value set of another code system than the one the profile pins says nothing
+                # a value set of another code system than the one the profile pins has no code that fits
                 binding = {}
         # a concept with neither codes nor a value set to choose from: its text is its value
         free_concept = False
