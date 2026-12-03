@@ -805,19 +805,38 @@ class Build:
         return {'title': title, 'href': self.web_page(url, base.get('version'))}
 
     def web_page(self, url, version=None):
-        """The published page of a resource from a dependency package, from its spec.internals; None when unknown."""
+        """The published page of a resource from a dependency package, from its spec.internals; None when unknown.
+        With a version, the page of that version's release when the package cache holds it."""
         f = self.packages().get(url)
         if not f:
             return None
-        if f.parent not in self._internals:
-            internals = f.parent / 'other' / 'spec.internals'
+        home = self.release_of(f.parent, url, version) if version else f.parent
+        if home not in self._internals:
+            internals = home / 'other' / 'spec.internals'
             spec = json.loads(internals.read_text(encoding='utf-8-sig')) if internals.exists() else {}
-            pkg = f.parent / 'package.json'
+            pkg = home / 'package.json'
             web = (json.loads(pkg.read_text(encoding='utf-8-sig')).get('url') if pkg.exists() else None) or spec.get('webUrl', '')
-            self._internals[f.parent] = (spec.get('paths', {}), web.rstrip('/'))
-        paths, web = self._internals[f.parent]
+            self._internals[home] = (spec.get('paths', {}), web.rstrip('/'))
+        paths, web = self._internals[home]
         page = paths.get(url) or paths.get(f"{url}|{version}")
         return f"{web}/{page}" if page and web else None
+
+    def release_of(self, pkg, url, version):
+        """The cached release of a package that holds a resource at the given version, as US Core 7.0.0 for a binding to
+        one of its value sets with |7.0.0 when the guide depends on 6.1.0; the package itself when there is none."""
+        cache = self.__dict__.setdefault('_releases', {})
+        if (pkg, url, version) not in cache:
+            meta = pkg / 'package.json'
+            name = json.loads(meta.read_text(encoding='utf-8-sig')).get('name') if meta.exists() else None
+            found = pkg
+            for d in self.package_dirs if name else []:
+                other = d / f'{name}#{version}' / 'package'
+                idx = other / '.index.json'
+                if other != pkg and idx.exists() and any(e.get('url') == url and e.get('version') == version for e in load(idx).get('files', [])):
+                    found = other
+                    break
+            cache[(pkg, url, version)] = found
+        return cache[(pkg, url, version)]
 
     def system_title(self, url):
         """A code system's name for readers, never its URI or OID: its title, a known name, the title of a NamingSystem for it,
@@ -2594,15 +2613,15 @@ class Profile:
         return out
 
     def add_binding(self, n, binding, on=None, system=None):
-        url = binding['valueSet'].split('|')[0]
+        url, _, version = binding['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(binding['valueSet'] if binding['valueSet'] in self.b.packages() else url)
         strength = binding.get('strength', '')
         title = tidy_title((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding))
         n['vs'] = {'title': title, 'strength': strength, 'url': url}
         if url in self.b.local_vs:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
-        elif self.b.web_page(url) or re.match(r'https?://', url):
-            n['vs']['href'] = self.b.web_page(url) or url
+        elif self.b.web_page(url, version) or re.match(r'https?://', url):
+            n['vs']['href'] = self.b.web_page(url, version) or url
         also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
         if also:
             n['vs']['also'] = also
@@ -2657,7 +2676,7 @@ class Profile:
 
     def additional_binding(self, a):
         """An R5 binding.additional entry: its value set, purpose and the condition (usage) under which it applies."""
-        url = a['valueSet'].split('|')[0]
+        url, _, version = a['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
         implicit = url[:-3] if url.endswith('/vs') else None
         title = tidy_title(vs.get('title') or vs.get('name') or (any_code(self.b.system_title(implicit))
@@ -2668,8 +2687,8 @@ class Profile:
             out['note'] = note
         if url in self.b.local_vs:
             out['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
-        elif self.b.web_page(url) or (implicit and self.b.web_page(implicit)) or re.match(r'https?://', url):
-            out['href'] = self.b.web_page(url) or (implicit and self.b.web_page(implicit)) or url
+        elif self.b.web_page(url, version) or (implicit and self.b.web_page(implicit)) or re.match(r'https?://', url):
+            out['href'] = self.b.web_page(url, version) or (implicit and self.b.web_page(implicit)) or url
         when = []
         for u in a.get('usage', []):
             path = (u.get('code') or {}).get('code', '')
