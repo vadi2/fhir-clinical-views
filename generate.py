@@ -2080,12 +2080,15 @@ class Profile:
                     for pre in {'.'.join(parts[:i]), re.sub(r':[^.]*$', '', '.'.join(parts[:i]))}):
                 continue
             cons = list(x.get('constraint', []))
+            typed, dt_keys = self.datatype_rules(x)
             if [t.get('code') for t in x.get('type', [])] == ['Extension'] and x['type'][0].get('profile'):
                 cons += [c for y in (self.ext_sd(x) or {}).get('snapshot', {}).get('element', []) if y.get('max') != '0' for c in y.get('constraint', [])]
             for c in cons:
                 src = str(c.get('source') or '').split('|')[0]
                 base = self.b.sd_by_url(src) if src else None
                 if (c.get('key') in own or c.get('key') in ('ele-1', 'ext-1') or (c.get('key'), ' '.join(str(c.get('expression') or '').split()), c.get('severity')) in restated
+                        or src in typed or c.get('key') in dt_keys
+                        or (base or {}).get('kind') in ('complex-type', 'primitive-type') and base.get('type') != 'Extension'
                         or re.sub(r':[^.]*', '', x['id']) != x['id'] and c.get('key') in {k.get('key') for k in (self.by_id.get(re.sub(r':[^.]*', '', x['id'])) or {}).get('constraint', [])}
                         or (c.get('key'), ' '.join(str(c.get('expression') or '').split())) in self.b.core_keys() or (x['id'], c.get('key')) in seen
                         or not isinstance(c.get('human'), str)
@@ -2095,6 +2098,24 @@ class Profile:
                 seen.add((x['id'], c.get('key')))
                 out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else '')))
         return out
+
+    def datatype_rules(self, e):
+        """The datatypes and datatype profiles of an element, with the keys of the invariants they define on themselves:
+        rules every use of the type carries, such as ref-1 on a Reference or a national Address profile's rules."""
+        urls, keys = set(), set()
+        todo = [u.split('|')[0] for t in e.get('type', []) if t.get('code') != 'Extension'
+                for u in ['http://hl7.org/fhir/StructureDefinition/' + str(t.get('code'))] + t.get('profile', [])]
+        while todo:
+            url = todo.pop()
+            if url in urls:
+                continue
+            urls.add(url)
+            sd = self.b.sd_by_url(url) or {}
+            if sd.get('kind') in ('complex-type', 'primitive-type'):
+                keys |= {c.get('key') for c in ((sd.get('snapshot') or sd.get('differential') or {}).get('element') or [{}])[0].get('constraint', [])}
+                if sd.get('baseDefinition'):
+                    todo.append(sd['baseDefinition'].split('|')[0])
+        return urls, keys
 
     def child_fixed(self, eid, optional=False):
         """Codings fixed on an element's parts: coding.code, or the required coding slices of a CodeableConcept."""
