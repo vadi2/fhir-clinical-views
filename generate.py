@@ -55,7 +55,14 @@ PART_BINDING = {'Coding': 'code', 'Ratio': 'numerator.code', 'Quantity': 'code',
                 'Distance': 'code', 'Count': 'code', 'Money': 'currency'}
 MAX_VALUES = 12
 MAX_OPTIONS = 60
-SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM'}
+SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM',
+                'http://hl7.org/fhir/sid/icd-10': 'ICD-10', 'http://hl7.org/fhir/sid/icd-10-cm': 'ICD-10-CM', 'http://hl7.org/fhir/sid/icd-9-cm': 'ICD-9-CM',
+                'http://www.whocc.no/atc': 'ATC', 'http://www.nlm.nih.gov/research/umls/rxnorm': 'RxNorm', 'http://hl7.org/fhir/sid/ndc': 'NDC',
+                'http://hl7.org/fhir/sid/cvx': 'CVX', 'http://www.ama-assn.org/go/cpt': 'CPT', 'http://dicom.nema.org/resources/ontology/DCM': 'DICOM',
+                'urn:iso:std:iso:3166': 'ISO 3166', 'urn:ietf:bcp:47': 'BCP 47', 'urn:iso:std:iso:11073:10101': 'ISO/IEEE 11073', 'http://www.orpha.net': 'Orphanet'}
+# short words a web address writes in lower case that stand for initials, as in icd-10-gm or local-drug-catalog
+SLUG_WORDS = {'a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'cs', 'vs', 'cat', 'day', 'way', 'use', 'new', 'old', 'all',
+              'end', 'key', 'age', 'sex', 'job', 'law', 'ear', 'eye', 'arm', 'leg', 'man', 'son', 'med', 'lab'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
 CYRILLIC = re.compile('[\u0400-\u04ff]')
 CYRILLIC_LANGS = {'ru', 'uk', 'be', 'bg', 'sr', 'mk', 'kk', 'ky', 'tg', 'mn'}
@@ -267,6 +274,31 @@ def vs_name(url, binding):
         about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
         return about if 0 < len(about) <= 120 else humanize(named) if named else tail
     return tail
+
+
+def any_code(title):
+    """The allowed values of a coded element open to a whole code system."""
+    return f"Any code from {title}" if title else 'Any code'
+
+
+def canonical_key(url):
+    """A URI with http and https, and a trailing slash, made alike for matching."""
+    return re.sub(r'^https:', 'http:', str(url).strip().rstrip('/'))
+
+
+def address_words(url):
+    """The words of a code system's web address, as 'Local drug catalog' for http://fhir.example.org/cs/local-drug-catalog;
+    '' for an OID or an address without a readable last part."""
+    if re.fullmatch(r'(?:urn:oid:)?[0-9.]+', url) or not re.match(r'https?://', url):
+        return ''
+    tail = url.rstrip('/').split('?')[0].split('#')[0].split('/')[-1]
+    if '/' not in url.split('//', 1)[-1].rstrip('/') or not re.search(r'[A-Za-z]{2}', tail) or re.fullmatch(r'[0-9.]+', tail):
+        return ''
+    tail = re.sub(r'\.\w+$', '', tail)
+    words = split_name(tail)
+    if re.fullmatch(r'[a-z0-9_-]+', tail):
+        words = [w.upper() if w.isalpha() and len(w) <= 3 and w not in SLUG_WORDS else w for w in re.split(r'[-_]+', tail) if w]
+    return humanize(' '.join(words)) if words else ''
 
 
 def text_key(text):
@@ -761,8 +793,47 @@ class Build:
         return f"{web}/{page}" if page and web else None
 
     def system_title(self, url):
+        """A code system's name for readers, never its URI or OID: its title, a known name, the title of a NamingSystem for it,
+        the name of the coding slice a profile of the guide gives it, or the words of its address; '' when there are none."""
         cs = load(self.packages()[url]) if url in self.packages() else {}
-        return cs.get('title') or cs.get('name') or SYSTEM_NAMES.get(url, url)
+        return (cs.get('title') or cs.get('name') or SYSTEM_NAMES.get(url) or SYSTEM_NAMES.get(url.rstrip('/').replace('https:', 'http:'))
+                or self.naming_title(url) or self.slice_title(url) or address_words(url))
+
+    def naming_title(self, url):
+        """The title of a NamingSystem of the guide or its packages that has the URI or OID as an identifier."""
+        if getattr(self, '_naming', None) is None:
+            self._naming = {}
+            self.packages()
+            files = sorted(self.out.glob('NamingSystem-*.json'))
+            for pkg in [getattr(self, '_core_pkg', None)] + self._dep_pkgs:
+                idx = pkg / '.index.json' if pkg else None
+                files += [pkg / e['filename'] for e in (load(idx).get('files', []) if idx and idx.exists() else [])
+                          if e.get('resourceType') == 'NamingSystem' and e.get('filename')]
+            for f in files:
+                try:
+                    ns = load(f)
+                except (ValueError, OSError):
+                    continue
+                about = plain(first_sentence(ns.get('description') or '')).rstrip('.')
+                title = ns.get('title') or (about if 0 < len(about) <= 80 else humanize(ns['name']) if isinstance(ns.get('name'), str) else None)
+                for u in ns.get('uniqueId', []) if title else []:
+                    v = str(u.get('value') or '')
+                    key = f'urn:oid:{v}' if u.get('type') == 'oid' and not v.startswith('urn:') else v
+                    self._naming.setdefault(canonical_key(key), title)
+        return self._naming.get(canonical_key(url))
+
+    def slice_title(self, url):
+        """The name of a coding slice that a profile of the guide fixes to this system, as SKS for urn:oid:1.2.208.176.2.4."""
+        if getattr(self, '_slice_names', None) is None:
+            self._slice_names = {}
+            for sd in self.sds.values():
+                for e in sd.get('snapshot', {}).get('element', []):
+                    m = re.search(r'\.coding:([^.:]+)(\.system)?$', e.get('id', ''))
+                    fixed = next((v for k, v in e.items() if k.startswith(('fixed', 'pattern'))), None) if m else None
+                    system = fixed if m and m.group(2) else fixed.get('system') if isinstance(fixed, dict) else None
+                    if isinstance(system, str) and not re.fullmatch(r'(?:coding|code)?\d*', m.group(1), re.I):
+                        self._slice_names.setdefault(system, humanize(m.group(1)))
+        return self._slice_names.get(url)
 
     def title_for(self, url):
         sd = self.sd_by_url(url)
@@ -2073,13 +2144,13 @@ class Profile:
             binding = held
         codes = self.add_binding(n, binding, on, pinned) if binding.get('valueSet') else {}
         if typ == 'coded' and not binding.get('valueSet') and not conditional and loose:
-            n['values'] = [f"Any code from {self.b.system_title(loose)}"]
+            n['values'] = [any_code(self.b.system_title(loose))]
         elif typ == 'coded' and not binding.get('valueSet') and not conditional and slice_systems:
-            n['values'] = [f"Any code from {self.b.system_title(sy)}" for sy in slice_systems]
+            n['values'] = [any_code(self.b.system_title(sy)) for sy in slice_systems]
         elif typ == 'coded' and binding.get('valueSet'):
             # codings of other systems the profile pins beside the value set
             vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
-            n['values'] = n.get('values', []) + [f"Any code from {self.b.system_title(sy)}" for sy in dict.fromkeys(
+            n['values'] = n.get('values', []) + [any_code(self.b.system_title(sy)) for sy in dict.fromkeys(
                 ([bare] if bare and vs_systems else []) + open_systems) if sy not in vs_systems]
         if conditional:
             # no value set of its own: one per condition, from R5 additional bindings
@@ -2528,7 +2599,7 @@ class Profile:
         url = a['valueSet'].split('|')[0]
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
         implicit = url[:-3] if url.endswith('/vs') else None
-        title = vs.get('title') or vs.get('name') or (f"Any code from {self.b.system_title(implicit)}"
+        title = vs.get('title') or vs.get('name') or (any_code(self.b.system_title(implicit))
                                                       if implicit else vs_name(url, a))
         out = {'title': title, 'strength': a.get('purpose', '')}
         note = a.get('shortDoco') or (a.get('documentation') if len(a.get('documentation') or '') <= 120 else '')
