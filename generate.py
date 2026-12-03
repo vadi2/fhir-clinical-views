@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 
 ROOT_TECH = {'meta', 'implicitRules', 'language', 'text', 'contained'}
 ANY_TECH = {'id', 'extension', 'modifierExtension'}
+DOC_KEYS = {'short', 'definition', 'comment', 'requirements', 'alias'}
 LEAF_TYPES = {
     'Identifier', 'CodeableConcept', 'Coding', 'Quantity', 'SimpleQuantity', 'Duration', 'Age', 'Distance', 'Count',
     'Period', 'Reference', 'CodeableReference', 'Ratio', 'RatioRange', 'Range', 'Annotation', 'ContactPoint', 'Money',
@@ -1256,6 +1257,9 @@ class Profile:
         self.by_id = {e['id']: e for e in self.els}
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
         self.kids = {}
+        # in a profile without Must Support, what it constrains: not an element whose only change is its documentation
+        self.constrained = {e['id'] for e in sd.get('differential', {}).get('element', [])
+                            if set(e) - DOC_KEYS - {'_' + k for k in DOC_KEYS} - {'id', 'path', 'sliceName'}}
         for e in self.els[1:]:
             self.kids.setdefault(parent_id(e['id']), []).append(e)
         self.labels = cfg.get('labels', {})
@@ -1321,7 +1325,7 @@ class Profile:
         # the parts of a technical element (meta, text) shown for being mandatory are shown as in the key view
         if self.everything and not (eid.count('.') > 1 and eid.split('.')[1].split(':')[0] in ROOT_TECH):
             return True
-        if self.no_ms and any(d == eid or d.startswith(eid + '.') or d.startswith(eid + ':') for d in self.diff):
+        if self.no_ms and any(d == eid or d.startswith(eid + '.') or d.startswith(eid + ':') for d in self.constrained):
             return True
         root = self.els[0]['id']
         if e.get('min', 0) < 1:
@@ -1334,7 +1338,7 @@ class Profile:
         # a datatype's mandatory parts show once the datatype itself is drawn as a group
         if (not is_slice(eid) and par is not None and par is not self.els[0] and self.visible(par)
                 and (any(c is not e and (c['id'] in self.show or c.get('mustSupport') or c['id'] in self.ms_under
-                             or self.no_ms and any(d == c['id'] or d.startswith(c['id'] + '.') for d in self.diff))
+                             or self.no_ms and any(d == c['id'] or d.startswith(c['id'] + '.') for d in self.constrained))
                          for c in self.children(par['id']))
                      or any(is_slice(c['id']) and self.visible(c) for c in self.kids.get(par['id'], [])))):
             return True
@@ -1660,11 +1664,11 @@ class Profile:
 
     def parts_supported(self, eid):
         """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
-        return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.diff)
+        return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.constrained)
 
     def supported(self, c):
         """A part the profile marks itself: Must Support (or holding such parts), configured to show, or constrained by a profile without Must Support."""
-        return bool(c.get('mustSupport') or c['id'] in self.show or self.parts_supported(c['id']) or self.no_ms and c['id'] in self.diff)
+        return bool(c.get('mustSupport') or c['id'] in self.show or self.parts_supported(c['id']) or self.no_ms and c['id'] in self.constrained)
 
     def sliced_info(self, n, e):
         """What a sliced element drawn as a group says of the values no slice takes: its binding and reference targets."""
