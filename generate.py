@@ -3180,8 +3180,8 @@ def walk(n, fn):
 
 
 def undouble(tree, owner):
-    """Drops a description that repeats one above it or an earlier sibling's of the same element, as slices and choice types inherit
-    their element's: the part gets another text of its own, or none. One that repeats another element's beside it gets another text
+    """Drops a description that repeats one shown above it or an earlier sibling's of the same element, as slices and choice types
+    inherit their element's: the part gets another text of its own, or none. One that repeats another element's beside it gets another text
     of its own if it has one, as with Bundle.entry.request.ifNoneMatch and ifModifiedSince, both 'For managing cache currency'."""
     def texts(n):
         p = owner.get(id(n), (None,))[0]
@@ -3189,16 +3189,18 @@ def undouble(tree, owner):
         return p.desc_texts(e, n['label']) if e else []
 
     def visit(n, above):
+        # only the descriptions this tree shows count as repeated: an element left out of it, such as a choice shown only as its
+        # type slice, does not take its text from the part
         here = above | {text_key(n.get('desc'))} - {''}
-        # the part's own texts that its parent also has, such as a slice's inherited short and definition
-        inherited = here | {text_key(x) for x, own in texts(n) if own}
+        # the parent's other texts, not to be picked instead, as a slice inherits its element's short and definition
+        inherited = {text_key(x) for x, own in texts(n) if own}
         sibs = {}
         for c in n.get('children', []):
             key, element = text_key(c.get('desc')), re.sub(r':[^.]+', '', c.get('path') or '')
             mine = texts(c)
             if key and (not mine or c['desc'] in [x for x, _ in mine]):
-                same = inherited | {k for k, e in sibs.items() if e & {element}}
-                seen = same | set(sibs)
+                same = here | {k for k, e in sibs.items() if e & {element}}
+                seen = same | inherited | set(sibs)
                 if key in same:
                     c['desc'] = next((x for x, own in mine if own and text_key(x) not in seen), '')
                 elif key in sibs:
