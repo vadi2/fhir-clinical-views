@@ -4578,7 +4578,7 @@ def scope_css(css):
             k += 1
         body = css[j + 1:k - 1]
         i = k
-        if head.startswith('@media'):
+        if head.startswith(('@media', '@container')):
             if 'prefers-color-scheme' not in head:
                 out.append(f'{head} {{\n{scope_css(body)}\n}}')
         elif head == ':root':
