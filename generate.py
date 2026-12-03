@@ -2483,14 +2483,19 @@ class Profile:
         same = {}
         for c, x in zip(usable, shown):
             same.setdefault(x.casefold(), []).append(c)
+        names = {}
         for i, (c, x) in enumerate(zip(usable, shown)):
             group = same[x.casefold()]
-            if len({(d.get('system'), d['code']) for d in group}) > 1:
+            if len(group) > 1 and len({(d.get('system'), d['code']) for d in group}) > 1:
                 # options that read the same are told apart by their code, or their code system when the codes match too
-                sy = str(c.get('system') or '')
-                name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy else ''
-                name = name.rstrip('/').rpartition('/')[2] if re.match(r'(https?|urn):', name) else name
-                tag = name if x == c['code'] or len({d['code'] for d in group}) < len(group) else c['code']
+                if x == c['code'] or len({d['code'] for d in group}) < len(group):
+                    sy = str(c.get('system') or '')
+                    if sy not in names:
+                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy else ''
+                        names[sy] = name.rstrip('/').rpartition('/')[2] if re.match(r'(https?|urn):', name) else name
+                    tag = names[sy]
+                else:
+                    tag = c['code']
                 shown[i] = f"{x} ({tag})" if tag else x
         labels = {(c.get('system'), c['code']): x for c, x in zip(usable, shown)}
         vals = n.setdefault('values', [])
