@@ -68,7 +68,30 @@ def load(path):
     r = json.loads(Path(path).read_text(encoding='utf-8-sig'))
     if LANG != DEFAULT_LANG and isinstance(r, dict) and r.get('resourceType') and not same_lang(r.get('language') or DEFAULT_LANG, LANG):
         localise(r)
+    if isinstance(r, dict):
+        untag(r, r.get('resourceType') == 'CodeSystem' and str(r.get('url') or r.get('supplements') or '').startswith(SNOMED))
     return r
+
+
+SNOMED = 'http://snomed.info/sct'
+SEMANTIC_TAG = re.compile(r'\s+\(([^()\d]+)\)$')
+
+
+def untag(v, snomed=False):
+    """Drops the semantic tag, such as (procedure) or (bevinding), from SNOMED CT displays: readers want the term, not the
+    fully specified name. Concepts and designations inherit SNOMED CT from the system of the include or code system holding them."""
+    if isinstance(v, list):
+        for x in v:
+            untag(x, snomed)
+    elif isinstance(v, dict):
+        sct = snomed or str(v.get('system') or '').startswith(SNOMED)
+        for k, x in v.items():
+            if isinstance(x, str) and sct and k in ('display', 'value') and (k == 'display' or 'language' in v or 'use' in v):
+                m = SEMANTIC_TAG.search(x)
+                if m and m.group(1) == m.group(1).lower() and m.start() > 0:
+                    v[k] = x[:m.start()]
+            elif isinstance(x, (dict, list)):
+                untag(x, sct and k in ('concept', 'contains', 'designation'))
 
 
 WARNED = set()
