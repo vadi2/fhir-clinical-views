@@ -2466,7 +2466,21 @@ class Profile:
                  else total)
         listable = isinstance(count, int) and total <= MAX_VALUES
         n['vs']['total'] = count
-        shown = [c.get('display') or c['code'] for c in contains if not unusable(c)]
+        usable = [c for c in contains if not unusable(c)]
+        shown = [c.get('display') or c['code'] for c in usable]
+        same = {}
+        for c, x in zip(usable, shown):
+            same.setdefault(x.casefold(), []).append(c)
+        for i, (c, x) in enumerate(zip(usable, shown)):
+            group = same[x.casefold()]
+            if len({(d.get('system'), d['code']) for d in group}) > 1:
+                # options that read the same are told apart by their code, or their code system when the codes match too
+                sy = str(c.get('system') or '')
+                name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy else ''
+                name = name.rstrip('/').rpartition('/')[2] if re.match(r'(https?|urn):', name) else name
+                tag = name if x == c['code'] or len({d['code'] for d in group}) < len(group) else c['code']
+                shown[i] = f"{x} ({tag})" if tag else x
+        labels = {(c.get('system'), c['code']): x for c, x in zip(usable, shown)}
         vals = n.setdefault('values', [])
         if on == 'system' and all(re.match(r'(https?|urn):', c['code']) for c in contains if 'code' in c):
             pass  # identifier or code system URIs mean nothing to a reader; the value set link says where they come from
@@ -2484,7 +2498,7 @@ class Profile:
             n['options'] = shown[:MAX_OPTIONS]
             if total > len(n['options']):
                 n['more'] = total - len(n['options'])
-        return {c['code']: c.get('display') for c in contains if 'code' in c}
+        return {c['code']: labels.get((c.get('system'), c['code']), c.get('display')) for c in contains if 'code' in c}
 
     def additional_binding(self, a):
         """An R5 binding.additional entry: its value set, purpose and the condition (usage) under which it applies."""
