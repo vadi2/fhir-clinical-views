@@ -1330,7 +1330,13 @@ class Profile:
         return [t for t in dict.fromkeys(t['code'] for t in e.get('type', []) if 'code' in t) if t not in barred]
 
     def prohibited(self, e):
-        return e.get('max') == '0' or bool(e.get('type')) and not self.types(e)
+        if e.get('max') == '0' or bool(e.get('type')) and not self.types(e):
+            return True
+        # a type slice kept from the base profile for a type the profile no longer allows
+        eid = str(e.get('id', ''))
+        choice = self.by_id.get(parent_id(eid)) if is_slice(eid) and parent_id(eid).endswith('[x]') else None
+        return bool(choice and e.get('type') and choice.get('type')
+                    and not {t.get('code') for t in e['type']} & {t.get('code') for t in choice['type']})
 
     def example_type(self, eid):
         """The datatype a choice element has in the example, e.g. valueString -> string."""
