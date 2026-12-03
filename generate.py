@@ -594,6 +594,7 @@ class Build:
         self._dep_pkgs, self._dep_examples = [], None
         self._ref_of, self._claimed = {}, {}
         self.copies = {}  # id of a working copy of an example -> the example, for Bundle lookups
+        self.missing = set()  # extension definitions not found, warned about once
         self._describing = set()
         igs = [load(f) for f in sorted(self.out.glob('ImplementationGuide-*.json'))]
         self.pkg = next((load(f) for f in (self.out / 'package.manifest.json', self.out / 'package.json') if f.exists()), {})
@@ -2416,6 +2417,15 @@ class Profile:
         els = (ext or {}).get('snapshot', {}).get('element')
         if els and not info:
             info = self.ext_value(els, els[0]['id'])
+        if not info and not els:
+            # an extension whose definition is not loaded takes its type from the example
+            url = (e.get('type', [{}])[0].get('profile') or [''])[0]
+            if url and url not in self.b.missing:
+                self.b.missing.add(url)
+                print(f"warning: {self.pid}: extension {url} not found; add the package that defines it", file=sys.stderr)
+            seen = self.example_type(eid)
+            if seen:
+                return [seen], {}, []
         return info or (['string'], {}, [])
 
     def complex_extension(self, e):
