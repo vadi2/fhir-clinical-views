@@ -2411,6 +2411,11 @@ class Profile:
                 vals = [lang_text(x, key) for x in parents]
         given = codes or {}
         codes = dict(given)
+
+        def listed(c):
+            # a coding's name in the value set, when it is a name: not the code again or a code-like token
+            d = given.get(c.get('code')) if isinstance(c, dict) else None
+            return d if isinstance(d, str) and d != c['code'] and not re.fullmatch(r'[\dA-Z_.:-]+', d) else None
         for v in vals:
             for c in codings_in(v):
                 # the value set's display, as the form lists it, outranks the example's own
@@ -2463,9 +2468,9 @@ class Profile:
                 s = self.b.describe(v['reference']['reference'], self.example)
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})"
-            elif concept_of(v) and any(given.get(c.get('code')) for c in concept_of(v)['coding'] if isinstance(c, dict)):
+            elif concept_of(v) and any(map(listed, concept_of(v)['coding'])):
                 # the name the form lists for the code, not the example's own wording of it
-                s = next(given[c['code']] for c in concept_of(v)['coding'] if isinstance(c, dict) and given.get(c.get('code')))
+                s = next(filter(None, map(listed, concept_of(v)['coding'])))
             else:
                 s = re.sub(r'(?<![\w/.:#-])(?:(?:[A-Z][A-Za-z]+/|#)[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?|urn:uuid:[0-9a-fA-F-]{36})(?![\w/.-])',
                            lambda m: self.b.describe(m.group(0), self.example), fmt(v, codes))
