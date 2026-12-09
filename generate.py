@@ -482,7 +482,7 @@ def cased(words):
 # the template translates these words where they end a label, as it does TYPE_TEXT
 TYPE_WORDS = {'dateTime': 'date and time', 'boolean': 'yes / no', 'CodeableConcept': 'coded', 'Coding': 'coded',
               'string': 'text', 'markdown': 'text', 'Timing': 'schedule', 'integer': 'number', 'positiveInt': 'number', 'unsignedInt': 'number',
-              'integer64': 'number', 'decimal': 'number', 'Reference': 'reference', 'instant': 'date and time', 'canonical': 'web address',
+              'integer64': 'number', 'decimal': 'number', 'Reference': 'reference', 'instant': 'date and time', 'canonical': 'reference',
               'uri': 'web address', 'url': 'web address', 'Quantity': 'quantity', 'SimpleQuantity': 'quantity'}
 
 
@@ -2270,6 +2270,34 @@ class Profile:
                         c['label'] = self.words(name_text(cand), x)
                         taken.add(label_key(c['label']))
                         break
+            # those no text of their own tells apart are told apart by where they hang
+            still = [c for c in group if label_key(c['label']) == label_key(group[0]['label'])]
+            for c in still if len(still) > 1 else []:
+                tail = self.hung_on(c, still)
+                if tail and c.get('path') not in self.labels and label_key(f"{c['label']} ({tail})") not in taken:
+                    c['label'] = f"{c['label']} ({tail})"
+                    taken.add(label_key(c['label']))
+
+    def hung_on(self, c, group):
+        """What tells a node apart from others of its name by where it hangs: the slice or element it is drawn from (view type in
+        orderDetail:viewType.extension:orderDetailType), or being an extension beside an element of the name; None when nothing does."""
+        own = (c.get('path') or '').split('.')
+        others = [o['path'].split('.') for o in group if o is not c and o.get('path')]
+        if not others or len(own) < 2:
+            return None
+        k = next((k for k in range(len(own)) if any(len(p) <= k or p[k] != own[k] for p in others)), len(own))
+        if k >= len(own):
+            return None
+        seg = own[k]
+        if k == len(own) - 1:
+            ext = lambda segs: segs[-1].split(':')[0] in ('extension', 'modifierExtension')
+            return 'extension' if ext(own) and not all(ext(p) for p in others) else None
+        # a remainder of the slices beside it is the element itself
+        if ':' not in seg and any(len(p) > k and p[k].split(':')[0] == seg for p in others):
+            return None
+        e = self.by_id.get('.'.join(own[:k + 1]))
+        label = self.label(e) if e else humanize(seg.partition(':')[2] or seg)
+        return label[:1].lower() + label[1:] if label[1:2].islower() else label
 
     def plain_type_slice(self, c, e):
         """A type slice of a choice that only restates one of its types, as snapshot generators add one per type."""
