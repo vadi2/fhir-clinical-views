@@ -497,6 +497,15 @@ def type_slice_words(last, e):
     return None
 
 
+def typed_choice(last, e):
+    """'value' for a choice an STU3 snapshot names by its one type, as valueQuantity for value[x]; None for any other element."""
+    base = ((e.get('base') or {}).get('path') or '').rpartition('.')[2]
+    codes = [t.get('code') or '' for t in e.get('type', [])]
+    if base.endswith('[x]') and len(codes) == 1 and last == base[:-3] + codes[0][:1].upper() + codes[0][1:]:
+        return base[:-3]
+    return None
+
+
 def type_slice_label(last, e):
     """'Deceased (date and time)' for a value[x] type slice such as deceased[x]:deceasedDateTime."""
     words = type_slice_words(last, e)
@@ -2384,7 +2393,7 @@ class Profile:
             return self.labels.get(eid) or e['label'].strip()
         typed = type_slice_label(last, e)
         if typed or ':' not in last:
-            return self.words(acronyms(typed or humanize(last), e.get('short', '')), e)
+            return self.words(acronyms(typed or humanize(typed_choice(last, e) or last), e.get('short', '')), e)
         return self.words(self.slice_label(e, last.split(':')[1]), e)
 
     def words(self, label, e):
