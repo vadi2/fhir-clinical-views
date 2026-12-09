@@ -630,6 +630,9 @@ def choice_kind(types, bound):
         return 'decimal'
     if kinds == {'date', 'datetime'}:
         return 'datetime'
+    # a date and time is a period with a start
+    if 'period' in kinds and kinds <= {'date', 'datetime', 'period'}:
+        return 'period'
     if kinds == {'coded', 'link'}:
         return 'coded' if bound else 'link'
     return next(iter(kinds)) if len(kinds) == 1 else None
