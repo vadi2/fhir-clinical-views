@@ -4132,9 +4132,15 @@ def fmt(v, codes=None):
         return v.get('display') or v.get('reference', '')
     if 'family' in v or 'given' in v:
         return v.get('text') or ' '.join(filter(None, v.get('prefix', []) + v.get('given', []) + [v.get('family', '')] + v.get('suffix', [])))
-    if any(k in v for k in ('line', 'city', 'district', 'postalCode')) or set(v) <= ADDRESS_KEYS and (isinstance(v.get('text'), str) or 'country' in v or 'state' in v):
-        return v.get('text') or ', '.join(filter(None, v.get('line', []) + [(codes or {}).get(v.get(k)) or v.get(k) for k in ('city', 'district', 'state', 'postalCode', 'country')
-                                                                        if isinstance(v.get(k), str)]))
+    keys = {k.lstrip('_') for k in v}
+    if any(k in keys for k in ('line', 'city', 'district', 'postalCode')) or keys <= ADDRESS_KEYS and (isinstance(v.get('text'), str) or keys & {'country', 'state'}):
+        # an Address; a part may be given only by an extension on it (_state: a region code), and its use alone is no address
+        def part(k):
+            if isinstance(v.get(k), str):
+                return (codes or {}).get(v[k]) or v[k]
+            return fmt((v.get('_' + k) or {}).get('extension'), codes) if isinstance(v.get('_' + k), dict) else ''
+        return v.get('text') or ', '.join(filter(None, [x for x in v.get('line', []) if isinstance(x, str)] + [
+            part(k) for k in ('city', 'district', 'state', 'postalCode', 'country')]))
     if 'div' in v:
         # a narrative the publisher generated only repeats the record's own data (fmt drops it); an authored one, as in a section, is content
         return '' if v.get('status') == 'empty' else fmt(v['div'])
