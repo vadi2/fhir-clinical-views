@@ -2609,8 +2609,8 @@ class Profile:
             else:
                 parts, seen, sep = [], set(), ', '
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
-                # a sliced element: one value per slice
-                kids = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')] or kids
+                # a sliced element: one value per slice, and those of the repetitions no slice takes
+                kids = [c for c in kids if (c.get('path', '').startswith(eid + ':') or c.get('path') == eid and c.get('labelType') == 'other') and c.get('ex')] or kids
                 given, named = 0, []
                 for c in kids:
                     first = (c.get('exs') or [c.get('ex')])[0]
@@ -2853,10 +2853,24 @@ class Profile:
         return n
 
     def other_part(self, e):
-        """One field for the repetitions of an open-sliced datatype that no slice takes, e.g. Identifier (other)."""
-        held, self.example = self.example, None
-        n = self.leaf(e)
-        self.example = held
+        """One field for the repetitions of an open-sliced datatype that no slice takes, e.g. Identifier (other), with the example's ones."""
+        held, eid = self.example, e['id']
+        if held:
+            # the example's repetitions a slice takes are that slice's: what is left in each object holding them is this field's
+            owners, key = [], eid.rpartition('.')[2].partition(':')[0]
+            self.resolve([held], eid.split('.')[1:], eid.split('.')[0], owners=owners)
+            taken = [v for s in self.kids.get(eid, []) if is_slice(s['id']) for v in self.resolve([held], s['id'].split('.')[1:], s['id'].split('.')[0])]
+            cut = {id(o): {k: [x for x in as_list(v) if not any(x is t for t in taken)] if k == key else v for k, v in o.items()}
+                   for o in owners if isinstance(o, dict) and any(x is t for x in as_list(o.get(key)) for t in taken)}
+            self.example = replace(held, cut) if cut else held
+            if self.example is not held:
+                self.b.copies[id(self.example)] = held
+        try:
+            n = self.leaf(e)
+        finally:
+            if self.example is not held:
+                self.b.copies.pop(id(self.example), None)
+            self.example = held
         self.part_notes(n, e)
         n['labelType'] = 'other'
         n['label'] = f"{n['label']} (other)"
@@ -4721,6 +4735,19 @@ def prune(o, drop):
     if isinstance(o, list):
         new = [prune(v, drop) for v in o if id(v) not in drop]
         return o if len(new) == len(o) and all(a is b for a, b in zip(new, o)) else new
+    return o
+
+
+def replace(o, by):
+    """o with the objects whose ids are keys of by put in their place, sharing what is left unchanged."""
+    if id(o) in by:
+        return by[id(o)]
+    if isinstance(o, dict):
+        new = {k: replace(v, by) for k, v in o.items()}
+        return o if all(new[k] is o[k] for k in o) else new
+    if isinstance(o, list):
+        new = [replace(v, by) for v in o]
+        return o if all(a is b for a, b in zip(new, o)) else new
     return o
 
 
