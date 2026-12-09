@@ -1822,14 +1822,16 @@ class Profile:
     def children(self, eid):
         """Child elements, with the extension and modifierExtension elements replaced by their slices, the extensions after the element's own
         parts but before its first part of parts (a backbone), so that they stay next to the fields of the element they belong to."""
-        later = []
+        later, done = [], set()
         for c in self.kids.get(eid, []):
             if is_slice(c['id']):
                 continue
             if c['id'] in (eid + '.extension', eid + '.modifierExtension'):
                 found = [x for x in self.kids.get(c['id'], []) if is_slice(x['id'])]
                 if c['id'] == eid + '.extension':
-                    later = found
+                    # a snapshot may list the extension element twice: its slices once
+                    later += [x for x in found if x['id'] not in done]
+                    done.update(x['id'] for x in found)
                 else:
                     yield from found
             else:
