@@ -947,6 +947,7 @@ const choiceNote = n => n.path && /\[x\]$/.test(n.path) && (n.children || []).le
 function typeLine(n) {
   const head = TYPES[kind(n)][1], x = n.typeText, words = x && !/^Same structure as /.test(x) ? x.split(' or ') : null;
   if (!x) return esc(head);
+  if (n.type === 'quantity' && x === 'money') return esc(cap(typeText(x)));
   if (!words || words.some(w => !(w in TT_KIND))) return `${esc(head)} (${esc(typeText(x))})`;
   const rest = words.filter(w => !TT_KIND[w].split(' ').includes(kind(n)));
   if (!rest.length) return esc(head);
@@ -1418,7 +1419,7 @@ function control(n, v, id) {
     case 'bool': return `<input id="${id}" type="checkbox" ${v === 'true' ? 'checked' : ''}>`;
     case 'count': return `<input id="${id}" type="number" class="num" min="${n.range?.[0] ?? 0}"${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'decimal': return `<input id="${id}" type="number" class="num" step="any"${n.range?.[0] != null ? ` min="${n.range[0]}"` : ''}${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
-    case 'quantity': { const [, cmp, rest] = v.match(/^(?:\s*(<=|>=|<|>)\s*)?(.*)$/s), [a, ...b] = rest.split(' '); return `${cmp ? `<span class="sep">${esc({ '<=': '≤', '>=': '≥' }[cmp] || cmp)}</span>` : ''}<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
+    case 'quantity': { const [, cmp, rest] = v.match(/^(?:\s*(<=|>=|<|>)\s*)?(.*)$/s), [a, ...b] = rest.split(' '), u = n.typeText === 'money' ? STR['value.Currency'] ?? 'Currency' : t('unit'); return `${cmp ? `<span class="sep">${esc({ '<=': '≤', '>=': '≥' }[cmp] || cmp)}</span>` : ''}<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(u)}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(u)}">`; }
     case 'ratio': {
       const halves = x => { const cut = x.lastIndexOf(' / '); return (cut >= 0 ? [x.slice(0, cut), x.slice(cut + 3)] : [x.split('/')[0], x.split('/').slice(1).join('/')]).map(h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []); };
       // a part the profile fixes is shown as it is; a ratio whose example and fixed parts have no units, such as a titer 1:160, takes none
@@ -1464,10 +1465,10 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
   const o = occ(n.each || n.card);
   const ex = !state.example ? [] : fill ? fill[n.path] || [] : n.fx || n.exs || (n.ex ? [n.ex] : []);
   const notes = (n.values || []).filter(x => /^(Range|Minimum|Maximum|Rule|Requires|Must support): /.test(x));
-  const fixed = (n.values || []).find(x => x.startsWith('Fixed: ') || n.type === 'quantity' && x.startsWith('Unit: '));
+  const fixed = (n.values || []).find(x => x.startsWith('Fixed: ') || n.type === 'quantity' && /^(Unit|Currency): /.test(x));
   const vals = /\.\.1$/.test(n.card || '') ? [ex[0] || ''] : ex.length ? ex : [''];
-  // a quantity fixed to a unit alone fills the unit box, also beside an example amount
-  const unitOnly = fixed && n.type === 'quantity' && (fixed.startsWith('Unit: ') || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1]));
+  // a quantity fixed to a unit or currency alone fills the unit box, also beside an example amount
+  const unitOnly = fixed && n.type === 'quantity' && (/^(Unit|Currency): /.test(fixed) || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1]));
   // any other fixed value fills only a row that is there: a mandatory one in a group that always is, or that the example has;
   // a fixed code is also chosen on the empty form, and on fill when the example carries it
   const there = o.mand && (ctx.req || state.example && ctx.ex) || (state.example ? !fill && n.exfix : n.type === 'coded');

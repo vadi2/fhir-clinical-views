@@ -2671,7 +2671,7 @@ class Profile:
             n['option'] = True
         if len(types) > 1:
             n['typeText'] = type_text(types)
-        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference':
+        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code in ('CodeableReference', 'Money'):
             n['typeText'] = type_text([code])
         elif self.named_profiles(e):
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
