@@ -2144,6 +2144,10 @@ class Profile:
                     if first and ts and set(ts) <= {'uri', 'url'} and (
                             first.startswith(('urn:uuid:', 'urn:oid:')) or address and self.b.is_resource(address[1])):
                         continue
+                    # nor does where a picture is, or a questionnaire item's link id and kind of answer
+                    if first and (('Attachment' in ts or c.get('typeText') == 'attachment') and re.fullmatch(r'https?://\S+', first)
+                                  or eid + '.linkId' in self.by_id and c.get('path') in (eid + '.linkId', eid + '.type')):
+                        continue
                     base = c.get('path', '').rpartition('.')[2].split(':')[0]
                     # a yes / no, also as the value of a choice that holds other types
                     if first and (c.get('type') == 'bool' or base.endswith('[x]') and first in ('true', 'false')):
@@ -3419,6 +3423,9 @@ class Profile:
         for v, owner in zip(vals, owners):
             if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict)):
                 v = choice(v, 'value')
+            if isinstance(v, str) and 'markdown' in types:
+                # markdown as the plain text it stands for
+                v = ' '.join(plain(v).split())
             res = v if isinstance(v, dict) and isinstance(v.get('resourceType'), str) else (
                 v.get('resource') if isinstance(v, dict) and isinstance(v.get('resource'), dict) and isinstance(v['resource'].get('resourceType'), str) else None)
             if res is not None:
@@ -4088,8 +4095,11 @@ def fmt(v, codes=None):
     if 'concept' in v or 'reference' in v and isinstance(v.get('reference'), dict):
         return fmt(v.get('concept'), codes) or fmt(v.get('reference'), codes)
     if isinstance(v.get('text'), str) and {k for k in v if k[:1] != '_'} - {'id', 'extension'} <= {'text', 'time', 'authorReference', 'authorString'} and len(v) > 1:
-        # an Annotation: the note alone, as who wrote it and when are not part of what was written
-        return lang_text(v, 'text')
+        # an Annotation: the note alone, as who wrote it and when are not part of what was written; its markdown as plain text
+        return ' '.join(plain(lang_text(v, 'text')).split())
+    if isinstance(v.get('linkId'), str):
+        # a questionnaire item: its question, else the items in it, and any answer; not its link id, type or pictures
+        return ', '.join(filter(None, [lang_text(v, 'text') if isinstance(v.get('text'), str) else fmt(v.get('item'), codes), fmt(v.get('answer'), codes)]))
     if 'coding' in v or (isinstance(v.get('text'), str) and len(v) <= 2 and not any(k.startswith('asNeeded') for k in v)):
         if v.get('text'):
             return lang_text(v, 'text')
