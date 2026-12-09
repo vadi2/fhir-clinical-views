@@ -925,12 +925,33 @@ const PHRASES = {
   }
 };
 Object.entries(PHRASES).forEach(([l, x]) => { I18N[l] = Object.assign({}, x, I18N[l]); });
+// the tag the generator gives warning rules
+const WORDS = {
+  en: { recommended: 'recommended' },
+  sv: { recommended: 'rekommenderas' },
+  ru: { recommended: 'рекомендуется' },
+  uz: { recommended: 'tavsiya etiladi' },
+  cs: { recommended: 'doporučeno' },
+  de: { recommended: 'empfohlen' },
+  es: { recommended: 'recomendado' },
+  fi: { recommended: 'suositus' },
+  fr: { recommended: 'recommandé' },
+  it: { recommended: 'raccomandato' },
+  ko: { recommended: '권장' },
+  nb: { recommended: 'anbefalt' },
+  nl: { recommended: 'aanbevolen' },
+  pt: { recommended: 'recomendado' },
+  zh: { recommended: '推荐' },
+  'zh-TW': { recommended: '建議' }
+};
+Object.entries(WORDS).forEach(([l, x]) => { I18N[l] = Object.assign({}, x, I18N[l]); });
 const LANG = String(DATA.meta.lang || document.documentElement.lang || 'en');
 const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Object.assign({}, I18N[l], (DATA.meta.strings || {})[l])));
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
 // generated values start with an English word the app also reads, so they are translated only for display
 const yn = x => x === 'true' ? t('yes') : x === 'false' ? t('no') : x;
-const val = x => String(x).replace(/^((?:[^:]+: )?)(true|false)$/, (_, a, b) => a + yn(b)).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use|Requires|Must support): /, (_, w) => (w === 'Must support' ? t('mustSupport') : STR['value.' + w] ?? w) + ': ')
+const val = x => String(x).replace(/^(Rule: .*) \(recommended\)$/, (_, a) => `${a} (${t('recommended')})`)
+  .replace(/^((?:[^:]+: )?)(true|false)$/, (_, a, b) => a + yn(b)).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use|Requires|Must support): /, (_, w) => (w === 'Must support' ? t('mustSupport') : STR['value.' + w] ?? w) + ': ')
   .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^Any code$/, () => t('anyCode')).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b))
   .replace(/^(.+?: )(true|false)$/, (_, a, b) => a + t('bool.' + b));
 const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
@@ -1111,7 +1132,7 @@ function renderOverview(pane, m) {
       ${m.purpose ? `<dt>${t('purpose')}</dt><dd><p dir="auto">${esc(m.purpose)}</p></dd>` : ''}
       ${m.use && m.use.length ? `<dt>${t('use')}</dt><dd>${m.use.map(p => `<p dir="auto">${esc(p)}</p>`).join('')}</dd>` : ''}
       ${m.misuse && m.misuse.length ? `<dt>${t('misuse')}</dt><dd>${m.misuse.map(p => `<p dir="auto">${esc(p)}</p>`).join('')}</dd>` : ''}
-      ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p dir="auto">${esc(r)}</p>`).join('')}</dd>` : ''}
+      ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p dir="auto">${esc(r.replace(/ \(recommended\)$/, () => ` (${t('recommended')})`))}</p>`).join('')}</dd>` : ''}
       ${m.keywords && m.keywords.length ? `<dt>${t('keywords')}</dt><dd><div class="kw">${m.keywords.map(k => `<span>${bx(k)}</span>`).join('')}</div></dd>` : ''}`.trim();
   pane.innerHTML = `<div class="ov${facts ? '' : ' bare'}">
     ${facts ? `<dl>${facts}</dl>` : ''}
