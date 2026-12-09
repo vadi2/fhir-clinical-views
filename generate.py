@@ -2176,8 +2176,9 @@ class Profile:
                     if first and ts and set(ts) <= {'uri', 'url'} and (
                             first.startswith(('urn:uuid:', 'urn:oid:')) or address and self.b.is_resource(address[1])):
                         continue
-                    # nor does where a picture is, or a questionnaire item's link id and kind of answer
+                    # nor does where a picture is, a generated identifier (urn:uuid), or a questionnaire item's link id and kind of answer
                     if first and (('Attachment' in ts or c.get('typeText') == 'attachment') and re.fullmatch(r'https?://\S+', first)
+                                  or re.fullmatch(r'urn:(?:uuid|oid):\S+', first)
                                   or eid + '.linkId' in self.by_id and c.get('path') in (eid + '.linkId', eid + '.type')):
                         continue
                     base = c.get('path', '').rpartition('.')[2].split(':')[0]
