@@ -2544,7 +2544,7 @@ class Profile:
         own = order + self.ext_texts(e)
         out = []
         for k, raw in enumerate(own + rest):
-            raw = raw if raw is short else first_sentence(raw) if isinstance(raw, str) else ''
+            raw = raw if raw is short else self.lead_sentence(raw, skip) if isinstance(raw, str) else ''
             x = tidy(raw)
             tag = LANG_TAG.match(x)
             named = re.match(r'(?:ext|extension)\s*:\s*', x[tag.end():] if tag else x, re.I)
@@ -2558,6 +2558,15 @@ class Profile:
                 titled = named and all(w[0].isupper() for w in re.findall(r'[^\W\d_]{4,}', x)) or xver and text_key(raw) in skip
                 out.append((bool(foreign_script(x) or tag and not same_lang(tag.group(1), LANG)), bool(titled), k >= len(own), x))
         return [(x, not fallback) for _, _, fallback, x in sorted(out, key=lambda c: (c[2], c[0], c[1]))]
+
+    def lead_sentence(self, text, skip):
+        """A text's first sentence, or its second when the first only repeats the label or title, as in 'Long Term Condition Indicator.
+        A long term condition can be defined as ...'."""
+        head = first_sentence(text)
+        flat = ' '.join(text.split())
+        if text_key(tidy(head)) in skip and flat.startswith(head) and flat[len(head):].strip():
+            return first_sentence(flat[len(head):].strip()) or head
+        return head
 
     def description(self, e, label, said=()):
         """The first text that says more than the label (and `said`, such as a fixed value)."""
