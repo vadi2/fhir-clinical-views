@@ -682,6 +682,26 @@ def ordinal(c):
     return None
 
 
+def example_files(pkg):
+    """(resourceType, id, file) of the examples in a package's example folders, such as example/ or examples/,
+    from a folder's .index.json or, without one, from its files."""
+    out = []
+    for d in sorted(x for x in pkg.glob('example*') if x.is_dir()):
+        idx = d / '.index.json'
+        if idx.exists():
+            out += [(e['resourceType'], e['id'], d / e['filename']) for e in load(idx).get('files', [])
+                    if e.get('resourceType') and e.get('id') and e.get('filename')]
+            continue
+        for f in sorted(d.glob('*.json')):
+            try:
+                r = load(f)
+            except (ValueError, UnicodeDecodeError, OSError):
+                continue
+            if isinstance(r, dict) and isinstance(r.get('resourceType'), str) and isinstance(r.get('id'), str):
+                out.append((r['resourceType'], r['id'], f))
+    return out
+
+
 def fixed_value(e):
     return next((v for k, v in (e or {}).items() if k.startswith(('fixed', 'pattern'))), None)
 
@@ -885,10 +905,8 @@ class Build:
             self.packages()
             self._dep_examples = {}
             for pkg in self._dep_pkgs:
-                idx = pkg / 'example' / '.index.json'
-                for e in (load(idx).get('files', []) if idx.exists() else []):
-                    if e.get('resourceType') and e.get('id') and e.get('filename'):
-                        self._dep_examples.setdefault(f"{e['resourceType']}/{e['id']}", pkg / 'example' / e['filename'])
+                for rtype, rid, f in example_files(pkg):
+                    self._dep_examples.setdefault(f'{rtype}/{rid}', f)
         f = self._dep_examples.get(ref)
         return load(f) if f else None
 
@@ -1503,10 +1521,9 @@ class Build:
                         profile(load(pkg / e['filename']))
                     except (ValueError, OSError):
                         continue
-                ex = pkg / 'example' / '.index.json'
-                for e in load(ex).get('files', []) if ex.exists() else []:
+                for _, _, f in example_files(pkg):
                     try:
-                        r = load(pkg / 'example' / e['filename'])
+                        r = load(f)
                     except (ValueError, OSError):
                         continue
                     for c in all_codings(r):
