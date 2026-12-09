@@ -2870,7 +2870,7 @@ class Profile:
             elif n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
                 # a suggested value set says nothing once the code is fixed
                 n.pop('vs')
-            if n.get('ex') == shown:
+            if n.get('ex') == shown or n.get('ex') and set(exs) == {shown}:
                 for k in ('ex', 'exs', 'fx', 'exOpts'):
                     n.pop(k, None)
             said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
