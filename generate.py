@@ -2609,8 +2609,10 @@ class Profile:
             else:
                 parts, seen, sep = [], set(), ', '
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
-                # a sliced element: one value per slice, and those of the repetitions no slice takes
-                kids = [c for c in kids if (c.get('path', '').startswith(eid + ':') or c.get('path') == eid and c.get('labelType') == 'other') and c.get('ex')] or kids
+                # a sliced element: one value per slice, and one of the repetitions no slice takes beside them; else the element's values as a whole
+                per_slice = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')]
+                others = [c for c in kids if c.get('path') == eid and c.get('labelType') == 'other']
+                kids = per_slice + [c for c in others if c.get('ex')] if per_slice else [c for c in kids if not any(c is o for o in others)]
                 given, named = 0, []
                 for c in kids:
                     first = (c.get('exs') or [c.get('ex')])[0]
