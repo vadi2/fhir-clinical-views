@@ -1403,10 +1403,14 @@ function control(n, v, id) {
       // an example selects the option listed for its code, or one spelled alike, e.g. "WHITE" for "White"
       v = v && (opts.includes(n.exOpts?.[v]) ? n.exOpts[v] : opts.includes(v) ? v : opts.find(o => fold(o) === fold(v)) || v);
       // a long list is searched as one types, and a field with no listed codes takes any
-      const note = n.vs ? `${vsTitle(n.vs)}${n.vs.total ? ` (${t('codes', n.vs.total)})` : ''}` : (n.values || []).filter(x => /^Any code from /.test(x)).map(val).join('; ');
+      // with the code systems the profile pins beside the value set, those first when the value set only suggests codes
+      const any = (n.values || []).filter(x => /^Any code from /.test(x)).map(val), weak = ['example', 'preferred'].includes(n.vs?.strength);
+      const vsNote = n.vs ? [`${vsTitle(n.vs)}${n.vs.total ? ` (${t('codes', n.vs.total)})` : ''}`] : [];
+      const note = (weak ? [...any, ...vsNote] : [...vsNote, ...any]).join('; ');
       if (!opts.length) return `<input id="${id}" type="text" dir="auto" placeholder="${esc(note)}" title="${esc(note)}" value="${esc(v)}">`;
       const label = o => n.scores?.[o] != null ? `${o} (${n.scores[o]})` : o;
-      if (opts.length > SELECT_MAX || n.more) return `<input id="${id}" type="text" dir="auto" list="${id}-l" placeholder="${esc(t('search', note))}" title="${esc(note)}" value="${esc(v)}"><datalist id="${id}-l">${opts.map(o => `<option dir="auto" value="${esc(o)}"${label(o) !== o ? ` label="${esc(label(o))}"` : ''}></option>`).join('')}</datalist>${n.more ? `<div class="note">${esc(t('firstCodes', opts.length, opts.length + n.more))}</div>` : ''}`;
+      // a long list is searched as one types; so is one that may lack codes or a value set that only suggests codes, whose field takes any
+      if (opts.length > SELECT_MAX || n.more || weak || /\+$/.test(n.vs?.total ?? '')) return `<input id="${id}" type="text" dir="auto" list="${id}-l" placeholder="${esc(t('search', note))}" title="${esc(note)}" value="${esc(v)}"><datalist id="${id}-l">${opts.map(o => `<option dir="auto" value="${esc(o)}"${label(o) !== o ? ` label="${esc(label(o))}"` : ''}></option>`).join('')}</datalist>${n.more ? `<div class="note">${esc(t('firstCodes', opts.length, opts.length + n.more))}</div>` : ''}`;
       const hasV = v && !opts.includes(v);
       return `<select id="${id}" dir="auto"><option value="">${esc(t('choose'))}</option>${hasV ? `<option dir="auto" selected>${esc(v)}</option>` : ''}${opts.map(o => `<option dir="auto" ${o === v ? 'selected' : ''}${label(o) !== o ? ` value="${esc(o)}"` : ''}>${esc(label(o))}</option>`).join('')}</select>`;
     }

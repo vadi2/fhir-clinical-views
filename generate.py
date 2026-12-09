@@ -68,6 +68,8 @@ SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED C
 SLUG_WORDS = {'a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'not', 'per', 'via', 'cs', 'vs', 'cat', 'day', 'way', 'use', 'new', 'old', 'all',
               'end', 'key', 'age', 'sex', 'job', 'law', 'ear', 'eye', 'arm', 'leg', 'man', 'son', 'med', 'lab'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
+# a code that is only an identifier, a UUID or an OID
+OPAQUE_CODE = re.compile(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|(?:urn:oid:)?[0-2](?:\.\d+){3,}')
 CYRILLIC = re.compile('[\u0400-\u04ff]')
 CYRILLIC_LANGS = {'ru', 'uk', 'be', 'bg', 'sr', 'mk', 'kk', 'ky', 'tg', 'mn'}
 TRANSLATION = 'http://hl7.org/fhir/StructureDefinition/translation'
@@ -322,13 +324,21 @@ def vs_name(url, binding):
     answers = re.fullmatch(r'https?://loinc\.org/vs/(LL\d+-\d)', url)
     if answers:
         return f"LOINC answer list {answers.group(1)}"
-    # a web page or an OID says nothing about the codes; the binding may
-    page = re.search(r'[.](?:html?|aspx?|php)\b|[?#]', tail) or re.fullmatch(r'(?:urn:oid:)?[0-9.]+(?:--\d+)?', tail)
+    # a web page, an OID or a bare 'vs' says nothing about the codes; the binding may
+    page = (re.search(r'[.](?:html?|aspx?|php)\b|[?#]', tail) or re.fullmatch(r'(?:urn:oid:)?[0-9.]+(?:--\d+)?', tail)
+            or tail.lower() in ('vs', 'valueset', 'value-set'))
     words = '' if page else address_words(url, version=True)
     named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
                   and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
     about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
     return words or (humanize(named) if named else about if 0 < len(about) <= 120 else 'Value set')
+
+
+def implicit_system(url):
+    """The code system an implicit value set holds every code of: http://loinc.org for http://loinc.org/vs,
+    http://snomed.info/sct for http://snomed.info/sct?fhir_vs; None for any other value set."""
+    m = re.fullmatch(r'(.+?)(?:/vs|\?(?:fhir_)?vs)', url)
+    return m.group(1) if m else None
 
 
 def tidy_title(title):
@@ -1004,6 +1014,16 @@ class Build:
         return (cs.get('title') or cs.get('name') or SYSTEM_NAMES.get(url) or SYSTEM_NAMES.get(url.rstrip('/').replace('https:', 'http:'))
                 or self.naming_title(url) or address_words(url) or self.slice_title(url))
 
+    def implicit_title(self, url):
+        """'Any code from' the code system of an implicit value set, named by its title or, for a .../vs with none,
+        by its web address's host, as NZMT for http://nzmt.org.nz/vs; '' for any other value set."""
+        system = implicit_system(url)
+        name = self.system_title(system) if system else ''
+        if system and not name and url.endswith('/vs'):
+            host = re.sub(r'^(?:www|fhir|terminology|tx)\.', '', re.sub(r'^\w+://', '', system).split('/')[0]).split('.')[0]
+            name = (host.upper() if len(host) <= 5 else host.capitalize()) if host.isalpha() else ''
+        return any_code(name) if name else ''
+
     def naming_title(self, url):
         """The title of a NamingSystem of the guide or its packages that has the URI or OID as an identifier."""
         if getattr(self, '_naming', None) is None:
@@ -1494,6 +1514,27 @@ class Build:
         return (self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
                 or self.more_display(system, code))
 
+    def parent_code(self, system, code):
+        """The code of a concept's parent in its code system, nested or named by a parent or subsumedBy property; None when unknown."""
+        cache = self.__dict__.setdefault('_parents', {})
+        if system not in cache:
+            f = self.cs_file({'system': system}) if system else None
+            concepts = load(Path(f)).get('concept', []) if f else []
+            up = {}
+
+            def nest(cs, parent):
+                for c in cs:
+                    if parent and 'code' in c:
+                        up.setdefault(c['code'], parent)
+                    nest(c.get('concept', []), c.get('code'))
+            nest(concepts, None)
+            for c in flatten_concepts(concepts):
+                for pr in c.get('property', []):
+                    if pr.get('code') in ('parent', 'subsumedBy') and pr.get('valueCode') and 'code' in c:
+                        up.setdefault(c['code'], pr['valueCode'])
+            cache[system] = up
+        return cache[system].get(code)
+
     def more_display(self, system, code):
         """Display of a code that no code system or value set of the guide's packages gives, from other local sources: the codings
         the guide's and its dependencies' profiles fix, the dependencies' examples, the same value sets in the other cached versions
@@ -1739,12 +1780,13 @@ class Build:
 
     def package_expansion(self, url, within=()):
         """Expand an HL7 value set that the publisher did not, when it only lists whole code systems, codes, filters
-        this can work out, or other such value sets."""
+        this can work out, or other such value sets. An include this cannot work out leaves the expansion partial
+        (marked unclosed) with the codes of the others; one with none of them has no expansion."""
         f = self.packages().get(url)
         if not f or url in within:
             return None
         vs = load(f)
-        contains, excluded = [], set()
+        contains, excluded, partial = [], set(), False
         for exc in vs.get('compose', {}).get('exclude', []):
             codes = self.filter_codes(exc, f) if exc.get('filter') and not exc.get('concept') else [c['code'] for c in exc.get('concept', [])]
             if codes is None or exc.get('valueSet') or 'system' not in exc or not codes:
@@ -1755,18 +1797,22 @@ class Build:
                 # the codes all the named value sets share
                 parts = [self.package_expansion(v, within + (url,)) for v in inc['valueSet']]
                 if not all(x and 'expansion' in x for x in parts):
-                    return {'title': vs.get('title'), 'name': vs.get('name')}
+                    partial = True
+                    continue
+                partial = partial or any(truncated(x) for x in parts)
                 shared = set.intersection(*({(c['system'], c['code']) for c in x['expansion']['contains']} for x in parts))
                 contains += [c for c in parts[0]['expansion']['contains'] if (c['system'], c['code']) in shared]
                 continue
             picked = self.filter_codes(inc, f) if inc.get('filter') and not inc.get('concept') else None
             if (inc.get('filter') and picked is None) or inc.get('valueSet') or 'system' not in inc:
-                return {'title': vs.get('title'), 'name': vs.get('name')}
+                partial = True
+                continue
             cs_file = self.cs_file(inc, f)
             cs = load(cs_file) if cs_file else {}
             if not inc.get('concept') and not inc.get('filter') and (not cs or cs.get('content') == 'not-present'):
                 # the whole of a code system the packages do not hold
-                return {'title': vs.get('title'), 'name': vs.get('name')}
+                partial = True
+                continue
             concepts = {c['code']: c for c in flatten_concepts(cs.get('concept', []))}
             for c in inc.get('concept') or ([concepts[x] for x in picked if x in concepts] if picked is not None else concepts.values()):
                 full, key = concepts.get(c['code'], c), (inc['system'], c['code'])
@@ -1776,6 +1822,11 @@ class Build:
                                  or lang_display(full, cs) or self.known.get(key)})
         seen = set(excluded)
         contains = [c for c in contains if (c['system'], c['code']) not in seen and not seen.add((c['system'], c['code']))]
+        if partial and not contains:
+            return {'title': vs.get('title'), 'name': vs.get('name')}
+        if partial:
+            return {'title': vs.get('title'), 'name': vs.get('name'), 'expansion': {
+                'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/valueset-unclosed', 'valueBoolean': True}], 'contains': contains}}
         return {'title': vs.get('title'), 'name': vs.get('name'), 'expansion': {'total': len(contains), 'contains': contains}}
 
 
@@ -2689,6 +2740,11 @@ class Profile:
             if vs_systems and bare not in vs_systems:
                 # a value set of another code system than the one the profile pins has no code that fits
                 binding = {}
+        elif slice_systems and binding.get('valueSet') and binding.get('strength') == 'example':
+            vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
+            if vs_systems and not set(slice_systems) & set(vs_systems):
+                # codings the profile slices by other code systems than an example value set's
+                binding = {}
         # a concept with neither codes nor a value set to choose from: its text is its value
         free_concept = False
         if typ in ('text', 'coded') and not choice:
@@ -2761,6 +2817,8 @@ class Profile:
         for b2, on2 in extra_parts:
             t = {}
             codes = {**self.add_binding(t, b2, on2), **codes}
+            if t['vs']['url'] == n['vs'].get('url'):
+                continue  # a slice or part bound to the value set the field shows already
             n['values'] = n.get('values', []) + t.get('values', [])
             n['vs'].setdefault('also', []).append({k: t['vs'][k] for k in ('title', 'strength', 'page', 'href', 'on') if k in t['vs']})
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
@@ -2842,17 +2900,24 @@ class Profile:
                     shown = ex
                 lines = [shown]
                 if len(codings) > 1:
-                    # one line per code the concept must carry, those with a display first, each meaning said once
-                    lines, seen = [], set()
+                    # the codes the concept must carry together, those with a display first, each meaning said once
+                    lines, tagged, seen = [], [], set()
+                    # each named by its code system, when they come from several
+                    several = len({c.get('system') for c in codings}) > 1
                     for c in sorted(codings, key=lambda c: not codes.get(c.get('code'))):
                         sy = c.get('system') if isinstance(c.get('system'), str) else ''
-                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy and not codes.get(c.get('code')) else ''
-                        x = codes.get(c.get('code')) or (f"{name} {c.get('code')}" if name and not re.match(r'(https?|urn):', name) else fmt(c, codes))
+                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy else ''
+                        name = '' if re.match(r'(https?|urn):', name) else name
+                        x = codes.get(c.get('code')) or (f"{name} {c.get('code')}" if name else fmt(c, codes))
                         # a SNOMED CT display's semantic tag, as in "(observable entity)", does not make it another meaning
                         key = text_key(re.sub(r' \([^()]*\)$', '', x) if sy == 'http://snomed.info/sct' else x)
                         if key not in seen:
                             seen.add(key)
                             lines.append(x)
+                            tagged.append(f"{x} ({name})" if several and name and codes.get(c.get('code')) else x)
+                    # one value, so that codes required together do not read as alternatives; an example of one of them says no more
+                    ex = ' + '.join(tagged) if ex in lines else ex
+                    lines = [' + '.join(tagged)]
                     shown = lines[0]
                 n['values'] = ['Fixed: ' + x for x in lines]
                 n['options'] = [shown]
@@ -3275,13 +3340,15 @@ class Profile:
         url, _, version = binding['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(binding['valueSet'] if binding['valueSet'] in self.b.packages() else url)
         strength = binding.get('strength', '')
-        title = tidy_title((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding))
+        title = tidy_title((vs or {}).get('title') or (vs or {}).get('name') or self.b.implicit_title(url) or vs_name(url, binding))
         n['vs'] = {'title': title, 'strength': strength, 'url': url}
         if url in self.b.local_vs:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
         elif self.b.web_page(url, version) or re.match(r'https?://', url):
             n['vs']['href'] = self.b.web_page(url, version) or url
-        also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
+        # an additional binding to the main value set says nothing more, unless it comes with a condition or a note
+        also = [x for a in additional_bindings(binding) if a.get('valueSet') for x in [self.additional_binding(a)]
+                if a['valueSet'].partition('|')[0] != url or x.get('when') or x.get('note')]
         if also:
             n['vs']['also'] = also
         # a part's name, or a coding slice's label
@@ -3308,7 +3375,8 @@ class Profile:
             total -= dropped
         count = (f'up to {total}' if upto else (f'{total}+' if total else '') if trunc and total <= len(contains) and not complete
                  else total)
-        listable = isinstance(count, int) and total <= MAX_VALUES
+        # an example value set's codes are suggestions, not allowed values
+        listable = isinstance(count, int) and total <= MAX_VALUES and strength != 'example'
         n['vs']['total'] = count
         usable = [c for c in contains if not unusable(c)]
         shown = [c.get('display') or c['code'] for c in usable]
@@ -3321,9 +3389,12 @@ class Profile:
             cs = [usable[i] for i in group]
             if len(group) < 2 or len({(c.get('system'), c['code']) for c in cs}) < 2:
                 continue
-            # options that read the same are told apart by their code, or their code system when the codes match too
+            # options that read the same are told apart by their code, or their code system when the codes match too;
+            # codes that mean nothing to a reader, as UUIDs, by their parent concepts when those differ
+            ups = [self.b.display(c.get('system'), up) if up else None for c in cs for up in [self.b.parent_code(c.get('system'), c['code'])]]
+            ups = ups if all(OPAQUE_CODE.fullmatch(c['code']) for c in cs) and all(ups) and len(set(ups)) == len(ups) else None
             tags = []
-            for i, c in zip(group, cs):
+            for k, (i, c) in enumerate(zip(group, cs)):
                 if shown[i] == c['code'] or len({d['code'] for d in cs}) < len(cs):
                     sy = str(c.get('system') or '')
                     if sy not in names:
@@ -3331,7 +3402,7 @@ class Profile:
                         names[sy] = name.rstrip('/').rpartition('/')[2] if re.match(r'(https?|urn):', name) else name
                     tags.append(names[sy])
                 else:
-                    tags.append(c['code'])
+                    tags.append(ups[k] if ups else c['code'])
             if len(set(tags)) < 2:
                 continue  # codes that differ only by case already read apart
             for i, c, tag in zip(group, cs, tags):
@@ -3366,9 +3437,8 @@ class Profile:
         """An R5 binding.additional entry: its value set, purpose and the condition (usage) under which it applies."""
         url, _, version = a['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
-        implicit = url[:-3] if url.endswith('/vs') else None
-        title = tidy_title(vs.get('title') or vs.get('name') or (any_code(self.b.system_title(implicit))
-                                                                 if implicit else vs_name(url, a)))
+        implicit = implicit_system(url)
+        title = tidy_title(vs.get('title') or vs.get('name') or self.b.implicit_title(url) or vs_name(url, a))
         out = {'title': title, 'strength': a.get('purpose', '')}
         note = a.get('shortDoco') or (a.get('documentation') if len(a.get('documentation') or '') <= 120 else '')
         if note:
