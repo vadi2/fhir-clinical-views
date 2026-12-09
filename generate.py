@@ -2617,6 +2617,11 @@ class Profile:
             binding = binding if binding.get('valueSet') else xb
             vid = eid + '.value[x]' if eid + '.value[x]' in self.by_id else eid
             slice_parts, slice_on = [], None
+            if binding.get('codingSlices'):
+                # one line per coding slice, its codes for that coding only unless it must be given
+                (c, b), rest = binding['codingSlices'][0], binding['codingSlices'][1:]
+                binding, slice_on = b, None if c.get('min', 0) >= 1 else self.label(c)
+                slice_parts = [(b2, self.label(c2)) for c2, b2 in rest if b2['valueSet'].split('|')[0] != b['valueSet'].split('|')[0]]
         if types == ['Reference']:
             # a choice's binding is inherited by its Reference type slice, which it cannot bind
             binding = {}
@@ -3213,6 +3218,13 @@ class Profile:
         part = next((x for x in parts if x.get('binding')), None)
         binding = (vx.get('binding') or (dict(part['binding'], forType=part['type'][0]['code']) if part else None)
                    or next((x['binding'] for x in els if x['id'] in within and x.get('binding')), {}))
+        # coding slices that bind their own codings, the mandatory ones first, when the value as a whole has no binding
+        coded = sorted((x for x in els if x['id'].startswith(vx['id'] + '.coding:') and '.' not in x['id'][len(vx['id']) + 8:] and x.get('max') != '0'),
+                       key=lambda x: x.get('min', 0) < 1)
+        bound = [(x, b) for x in coded for b in [x.get('binding') or next((y['binding'] for y in els if y['id'] == x['id'] + '.code' and y.get('binding')), {})]
+                 if b.get('valueSet')]
+        if not binding.get('valueSet') and bound:
+            binding = dict(bound[0][1], codingSlices=bound)
         by_type = {x['type'][0]['code']: x for x in parts if len(x.get('type', [])) == 1}
         targets = [p for x in used for t in x.get('type', []) if t['code'] not in barred
                    for p in (by_type.get(t['code'], {}).get('type', [t])[0] if used is not parts else t).get('targetProfile', [])]
