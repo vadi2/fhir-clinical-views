@@ -2785,6 +2785,10 @@ class Profile:
             return None
         e = self.by_id.get('.'.join(own[:k + 1]))
         label = self.label(e) if e else humanize(seg.partition(':')[2] or seg)
+        # a choice's type slice named by its type is told by the type alone: Value uncertainty (range), not (value (range))
+        words = type_slice_words(seg, e) if e else None
+        if words and label_key(label) == label_key(type_slice_label(seg, e)):
+            return words
         return label[:1].lower() + label[1:] if label[1:2].islower() else label
 
     def plain_type_slice(self, c, e):
