@@ -1056,7 +1056,7 @@ class Build:
         self._listed = {'/'.join(str(ref).split('/')[-2:]) for res in self.ig.get('definition', {}).get('resource', [])
                         + [x for pk in self.ig.get('package', []) for x in pk.get('resource', [])] if isinstance(res, dict)
                         for ref in [(res.get('reference') or res.get('sourceReference') or {}).get('reference')] if ref}
-        for f in self.out.glob('StructureDefinition-*.json'):
+        for f in sorted(self.out.glob('StructureDefinition-*.json')):
             sd = load(f)
             if sd.get('resourceType') != 'StructureDefinition':
                 continue
