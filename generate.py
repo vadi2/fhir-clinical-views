@@ -822,6 +822,10 @@ class Build:
                or [g for g in igs if canon and str(g.get('url', '')).startswith(canon + '/')])
         # one IG published under another package name is still the guide's own, unless its canonical says otherwise
         self.ig = (own or [g for g in igs if not self.pkg or len(igs) == 1 and ('packageId' not in g or not canon)] or [{}])[0]
+        # the Type/id of the resources the IG lists, which hold a canonical URL several of the guide's resources share
+        self._listed = {'/'.join(str(ref).split('/')[-2:]) for res in self.ig.get('definition', {}).get('resource', [])
+                        + [x for pk in self.ig.get('package', []) for x in pk.get('resource', [])] if isinstance(res, dict)
+                        for ref in [(res.get('reference') or res.get('sourceReference') or {}).get('reference')] if ref}
         for f in self.out.glob('StructureDefinition-*.json'):
             sd = load(f)
             if sd.get('resourceType') != 'StructureDefinition':
@@ -831,11 +835,18 @@ class Build:
                 warn(f"skipped {f.name}: its elements have no ids (FHIR DSTU2 or older)")
                 continue
             self.sds[sd['id']] = sd
-            self.by_url[sd['url']] = sd
-        self.local_vs = {}
-        for f in self.out.glob('ValueSet-*.json'):
+            if self.canon_wins(sd, self.by_url.get(sd['url'])):
+                self.by_url[sd['url']] = sd
+        self.local_vs, held, self._lost_vs = {}, {}, set()
+        for f in sorted(self.out.glob('ValueSet-*.json')):
             vs = load(f)
-            self.local_vs[vs.get('url')] = vs['id']
+            url = vs.get('url')
+            if self.canon_wins(vs, held.get(url, (None,))[0]):
+                if url in held:
+                    self._lost_vs.add(held[url][1])
+                held[url], self.local_vs[url] = (vs, f.name), vs['id']
+            else:
+                self._lost_vs.add(f.name)
         self._local_cs, self._vs_concepts, self._more = None, None, None
         self.expansions, self.known, self.known_rank, self.seen = {}, {}, {}, {}
         known_rank = self.known_rank
@@ -857,6 +868,25 @@ class Build:
                     self.expansions[vs['url']] = vs
         else:
             warn(f'{exp} missing, coded values will list codes only for value sets that are plain lists from HL7 packages')
+
+    def canon_wins(self, r, held):
+        """Whether resource r takes a canonical URL from `held`, the guide's resource already holding it: always when none does, never
+        from one of another type (the index's own order decides), else when r ranks first by being listed in the IG's resources, then
+        by the highest version, then by an id equal to the URL's last segment, then by the lower id."""
+        if held is None:
+            return True
+        if r.get('resourceType') != held.get('resourceType'):
+            return False
+        a, b = (f"{x.get('resourceType')}/{x.get('id')}" in self._listed for x in (r, held))
+        if a != b:
+            return a
+        a, b = (semver_key(str(x.get('version') or '')) for x in (r, held))
+        if a != b:
+            return a > b
+        a, b = (str(x.get('id')) == str(x.get('url') or '').rstrip('/').rpartition('/')[2] for x in (r, held))
+        if a != b:
+            return a
+        return str(r.get('id')) < str(held.get('id'))
 
     def sd(self, pid):
         if pid not in self.sds:
@@ -1308,14 +1338,14 @@ class Build:
     def canonical(self, url):
         """The local "Type/id" of a canonical URL, ignoring any |version."""
         if self._canon is None:
-            self._canon = {}
-            for f in self.out.glob('*-*.json'):
+            self._canon, held = {}, {}
+            for f in sorted(self.out.glob('*-*.json')):
                 try:
                     r = load(f)
                 except (ValueError, UnicodeDecodeError):
                     continue
-                if isinstance(r, dict) and isinstance(r.get('url'), str) and 'id' in r and 'resourceType' in r:
-                    self._canon.setdefault(r['url'], f"{r['resourceType']}/{r['id']}")
+                if isinstance(r, dict) and isinstance(r.get('url'), str) and 'id' in r and 'resourceType' in r and self.canon_wins(r, held.get(r['url'])):
+                    held[r['url']], self._canon[r['url']] = r, f"{r['resourceType']}/{r['id']}"
         return self._canon.get(url.split('|')[0]) if isinstance(url, str) else None
 
     def packages(self):
@@ -1323,13 +1353,14 @@ class Build:
             self._pkg, self._in_pkg, self._copies = {}, {}, {}
             fv = as_list(self.ig.get('fhirVersion') or self.pkg.get('fhirVersions') or self.pkg.get('fhirVersion') or '5.0.0')[0]
             core = {'3.0': 'r3', '4.0': 'r4', '4.3': 'r4b', '5.0': 'r5', '6.0': 'r6'}.get(fv[:3], 'r5')
-            for f in list(self.out.glob('ValueSet-*.json')) + list(self.out.glob('CodeSystem-*.json')):
+            held = {}
+            for f in sorted(self.out.glob('ValueSet-*.json')) + sorted(self.out.glob('CodeSystem-*.json')):
                 try:
                     r = load(f)
                 except ValueError:
                     continue
-                if r.get('url'):
-                    self._pkg.setdefault(r['url'], f)
+                if r.get('url') and self.canon_wins(r, held.get(r['url'])):
+                    held[r['url']], self._pkg[r['url']] = r, f
             self._own = dict(self._pkg)
             # the IG's dependsOn, then package.json's (a package may have no IG resource, or a stale one), then theirs in turn
             direct = {}
@@ -1424,14 +1455,14 @@ class Build:
         if key not in self.cache:
             self.cache[key] = {}
             if self._local_cs is None:
-                self._local_cs, self._supplements = {}, {}
+                self._local_cs, self._supplements, held = {}, {}, {}
                 for f in sorted(self.out.glob('CodeSystem-*.json')):
                     cs = load(f)
                     if cs.get('content') == 'supplement' and isinstance(cs.get('supplements'), str):
                         if same_lang(cs.get('language', 'en'), LANG):
                             self._supplements.setdefault(cs['supplements'].split('|')[0], []).append(cs)
-                    else:
-                        self._local_cs[cs.get('url')] = f
+                    elif self.canon_wins(cs, held.get(cs.get('url'))):
+                        held[cs.get('url')], self._local_cs[cs.get('url')] = cs, f
             f = self._local_cs.get(system) or self.cs_file({'system': system}) or self.packages().get(system)
             if f:
                 cs = load(Path(f))
@@ -1555,7 +1586,9 @@ class Build:
             self._vs_concepts = {}
             self.packages()
             self._bare_vs = {}
-            for f in sorted(self.out.glob('ValueSet-*.json')) + [f for pkg in self._dep_pkgs for f in sorted(pkg.glob('ValueSet-*.json'))]:
+            # a value set that lost its canonical URL to another of the guide's (canon_wins) gives displays after the others
+            local = sorted(sorted(self.out.glob('ValueSet-*.json')), key=lambda f: f.name in self._lost_vs)
+            for f in local + [f for pkg in self._dep_pkgs for f in sorted(pkg.glob('ValueSet-*.json'))]:
                 try:
                     vs = load(f)
                 except (ValueError, UnicodeDecodeError):
