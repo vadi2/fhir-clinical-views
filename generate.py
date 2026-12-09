@@ -2628,12 +2628,20 @@ class Profile:
         part_b = self.by_id.get(f'{eid}.{part}', {}).get('binding') if part else None
         if part_b and part_b.get('valueSet') and STRICT.index(part_b.get('strength', 'example')) <= STRICT.index(binding.get('strength', 'example')):
             binding = part_b
+        # a code or reference the profile limits to one of them: a code (reference 0..0) or a link (concept 0..0)
+        kind = None
+        if types == ['CodeableReference']:
+            kind = next((k for k, p in (('link', 'concept'), ('coded', 'reference')) if (self.by_id.get(f'{eid}.{p}') or {}).get('max') == '0'), None)
+        # the concept of a code or reference is where its codings are
+        cc = eid + '.concept' if types == ['CodeableReference'] else eid
         # a binding on CodeableConcept.coding binds every coding, so the concept as a whole
-        coding_b = self.by_id.get(eid + '.coding', {}).get('binding') or self.by_id.get(eid + '.coding.code', {}).get('binding') or {}
+        coding_b = self.by_id.get(cc + '.coding', {}).get('binding') or self.by_id.get(cc + '.coding.code', {}).get('binding') or {}
         if coding_b.get('valueSet') and (not binding.get('valueSet') or STRICT.index(coding_b.get('strength', 'example'))
                                          <= STRICT.index(binding.get('strength', 'example'))):
             binding = coding_b
-        cslices = [c for c in self.kids.get(eid + '.coding', []) if is_slice(c['id']) and c.get('max') != '0']
+        if kind == 'link':
+            binding = {}
+        cslices = [c for c in self.kids.get(cc + '.coding', []) if is_slice(c['id']) and c.get('max') != '0'] if kind != 'link' else []
         slice_bs = [(c, b) for c in sorted(cslices, key=lambda c: c.get('min', 0) < 1)
                     for b in [c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding')] if b and b.get('valueSet')]
         # an optional coding slice's binding binds that coding only; a mandatory one's, or any next to an example binding, the concept
@@ -2649,6 +2657,11 @@ class Profile:
         for t in e.get('type', []):
             if t['code'] in types:
                 targets += t.get('targetProfile', [])
+        if kind == 'coded':
+            targets = []
+        elif kind == 'link':
+            # the targets the profile narrows the reference part to
+            targets = [p for t in (self.by_id.get(eid + '.reference') or {}).get('type', []) for p in t.get('targetProfile', [])] or targets
         vid = eid
         if types == ['Extension']:
             types, xb, targets = self.extension_info(e)
@@ -2702,7 +2715,7 @@ class Profile:
             code = next(iter(coded), None) or next((t for t in types if TYPE_MAP.get(t, 'text') not in ('text', 'coded')), types[0])
         typ = 'link' if held_resource or code == 'canonical' and targets else TYPE_MAP.get(code, 'text')
         if code == 'CodeableReference':
-            typ = 'coded' if binding.get('valueSet') else 'link'
+            typ = kind or ('coded' if binding.get('valueSet') else 'link')
         if code == 'Timing' and binding.get('valueSet'):
             # a Timing is not bindable: its binding is on its code, the common schedules
             slice_on = 'code'
@@ -2752,7 +2765,7 @@ class Profile:
             n['option'] = True
         if len(types) > 1:
             n['typeText'] = type_text(types)
-        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference':
+        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference' and not kind:
             n['typeText'] = type_text([code])
         elif self.named_profiles(e):
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
