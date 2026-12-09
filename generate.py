@@ -251,9 +251,9 @@ def tidy(text):
     xver = re.match(r'R\d[A-Z]?:\s*', t)
     t = re.sub(r'\s*\(new\)$', '', t[xver.end():]) if xver else t
     # a pointer to a web page, as Bundle.link.relation's '... - see http://www.iana.org/assignments/link-relations/...', goes
-    t = re.sub(r'(?:^|[\s,;(–-]+)\bsee:?\s+<?\w+://[^\s<>]+>?\)?\.?$', '', t, flags=re.I)
+    t = re.sub(r'(?:^|\s*[,;(–-]\s*|(?<=[.!?])\s+)see:?\s+<?\w+://[^\s<>]+>?\)?\.?$', '', t, flags=re.I)
     # and so does one to the element's comment, which the views do not show
-    t = re.sub(r'(?:^|[\s,;(–-]+)\bsee\s+(?:the\s+)?comments?\)?\.?$', '', t, flags=re.I)
+    t = re.sub(r'(?:^|\s*[,;(–-]\s*|(?<=[.!?])\s+)see\s+(?:the\s+)?comments?\)?\.?$', '', t, flags=re.I)
     return '' if FHIR_PATH.fullmatch(t.rstrip('.')) or xver and FHIR_PATH.match(t) else t
 
 
