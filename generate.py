@@ -2040,7 +2040,7 @@ class Profile:
                 # the choice's types that no slice takes
                 n['children'].append(self.other_types(e, rest))
         elif types and (types[0] in LEAF_TYPES or types[0][0].islower() or self.resource_types(types)
-                        or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid)) and eid not in self.expand:
+                        or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid, own=True)) and eid not in self.expand:
             n = self.leaf(e)
             self.part_notes(n, e)
         else:
@@ -2273,9 +2273,14 @@ class Profile:
         return bool(types) and all(t not in TYPE_MAP and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}).get('kind') == 'resource'
                                    for t in types)
 
-    def parts_supported(self, eid):
-        """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
-        return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.constrained)
+    def parts_supported(self, eid, own=False):
+        """True when the profile supports parts of an element, or constrains them in a profile without Must Support;
+        with own, not counting extensions, which are listed beside an element drawn as one field."""
+        if not own:
+            return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.constrained)
+        under = [d['id'] for d in self.els if d['id'].startswith((eid + '.', eid + ':')) and (d.get('mustSupport') or d['id'] in self.show)] if eid in self.ms_under else []
+        under += [d for d in self.constrained if d.startswith((eid + '.', eid + ':'))] if self.no_ms else []
+        return any(not any(seg.split(':')[0] in ('extension', 'modifierExtension') for seg in d[len(eid) + 1:].split('.')) for d in under)
 
     def supported(self, c):
         """A part the profile marks itself: Must Support (or holding such parts), configured to show, or constrained by a profile without Must Support."""
