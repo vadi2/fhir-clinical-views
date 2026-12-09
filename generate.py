@@ -1413,7 +1413,7 @@ class Build:
                     files = [(e.get('resourceType'), e.get('url'), e.get('filename'), e.get('version')) for e in load(idx).get('files', [])]
                 else:
                     files = []
-                    for f in pkg.glob('*.json'):
+                    for f in sorted(pkg.glob('*.json')):
                         try:
                             r = load(f)
                         except ValueError:
