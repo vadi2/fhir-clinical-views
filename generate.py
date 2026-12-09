@@ -3421,7 +3421,9 @@ class Profile:
         # an identifier's value is the data itself, even when it reads like a link
         ident = 'Identifier' in types or 'Identifier' in self.types(self.by_id.get(eid.rpartition('.')[0]) or {})
         for v, owner in zip(vals, owners):
-            if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict)):
+            # an extension holding an identifier gives its value as is, like an identifier element (urn:uuid:...)
+            held_ident = isinstance(v, dict) and 'url' in v and isinstance(v.get('valueIdentifier'), dict)
+            if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict) or held_ident):
                 v = choice(v, 'value')
             if isinstance(v, str) and 'markdown' in types:
                 # markdown as the plain text it stands for
@@ -3444,7 +3446,7 @@ class Profile:
                 s = self.b.describe(v['reference']['reference'], self.example) or self.target_kind(eid, v['reference'])
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})" if s else fmt(v['concept'], codes)
-            elif ident:
+            elif ident or held_ident:
                 s = fmt(v, codes)
             else:
                 # references inside a value, but not the ones a search query names (author=Practitioner/1)
