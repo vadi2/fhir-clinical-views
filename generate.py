@@ -2010,9 +2010,13 @@ class Profile:
         if not sub and types[:1] in (['CodeableConcept'], ['CodeableReference']) and len(cslices) > 1 and eid not in self.expand and (
                 len(bound) > 1 or len(required) > 1 and open_codes or optional_codes):
             sub = [self.node(c['id']) for c in cslices if self.visible(c) or c.get('min', 0) >= 1 and c['id'] not in self.hide]
-            # the concept's own supported parts, such as its text, stay beside the codings
+            coding = self.by_id[eid + '.coding']
+            if self.everything and (coding.get('slicing') or {}).get('rules') != 'closed':
+                # in All elements, the codings no slice takes are one field after the slices
+                sub.append(self.other_part(coding if (coding.get('binding') or {}).get('valueSet') else dict(coding, binding=e.get('binding'))))
+            # the concept's own supported parts, such as its text, stay beside the codings, and all of them in All elements
             for c in self.children(eid):
-                if c['id'] != eid + '.coding' and self.visible(c) and self.supported(c) and not self.ext_only_ms(c):
+                if c['id'] != eid + '.coding' and self.visible(c) and (self.everything or self.supported(c)) and not self.ext_only_ms(c):
                     cn = self.node(c['id'])
                     sub.append(cn)
                     if not cn.get('children'):
@@ -2025,6 +2029,10 @@ class Profile:
                 t = {}
                 self.add_binding(t, e['binding'])
                 n['vs'] = t['vs']
+            coding = self.by_id.get(eid + '.coding') if cslices else None
+            if coding and coding.get('min', 0) >= 1 and (coding.get('base') or {}).get('min', 0) < 1:
+                # the codings split out are each optional, but one must be given
+                n.setdefault('values', []).append(f"Requires: {self.label(coding)}")
         elif slices:
             n = self.base(e, 'group')
             if not eid.endswith('[x]'):
