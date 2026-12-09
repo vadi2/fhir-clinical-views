@@ -3422,7 +3422,8 @@ class Profile:
             if not isinstance(c, dict) or systems and c.get('system') and c['system'] not in systems:
                 return None
             d = given.get(c.get('code'))
-            return d if isinstance(d, str) else None
+            # a listed code without a display is listed as the code itself
+            return d if isinstance(d, str) else c['code'] if c.get('code') in given and d is None else None
         for v in vals:
             for c in codings_in(v):
                 # the value set's display, as the form lists it, outranks the example's own
