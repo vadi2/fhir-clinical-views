@@ -4252,6 +4252,12 @@ def undouble(tree, owner):
             if text_key(c.get('desc')):
                 sibs.setdefault(text_key(c.get('desc')), set()).add(element)
     visit(tree, set())
+    # a description that only names a value shown, as an identifier slice's 'Type: ...', or the value set, also after its 'Metadata:'
+    def named(n):
+        vs = [n['vs']] + n['vs'].get('also', []) if isinstance(n.get('vs'), dict) else []
+        texts = [x.split(': ', 1)[1] for x in n.get('values', []) if isinstance(x, str) and ': ' in x]
+        return {text_key(x) for x in texts + [t for v in vs for t in (v.get('title'), re.sub(r'^\w+:\s*', '', v.get('title') or ''))] if isinstance(x, str)}
+    walk(tree, lambda n: text_key(n.get('desc')) in named(n) and n['desc'] in [x for x, _ in texts(n)] and n.update(desc=''))
     # a part of a slice that shows only its base text, as each component slice's code 'Describes what was observed', shows it once:
     # not when the element's own part shows it, else on the first slice's part only
     cousins = {}
