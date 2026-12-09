@@ -2812,6 +2812,8 @@ class Profile:
             n['values'] = ['Unit: ' + unit_text(unit)]
             n['options'] = [unit_text(unit)]
             n.pop('more', None)
+            # a units value set offers a choice that a fixed unit leaves no room for
+            n.pop('vs', None)
         if fixed:
             fv = fixed[1]
             codings = fv.get('coding', []) if isinstance(fv, dict) else []
@@ -2910,6 +2912,10 @@ class Profile:
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(n['vs']['title']) and x.split(' (')[0] not in n.get('options', [])]
                     n['options'] = [shown]
                     n.pop('more', None)
+                    # and its value set no choice; the value sets of other parts stay
+                    rest = n.pop('vs').get('also', [])
+                    if rest:
+                        n['vs'] = dict(rest[0], **({'also': rest[1:]} if rest[1:] else {}))
                 elif shown and 'vs' in n and humanize(key) in [v.get('on') for v in [n['vs']] + n['vs'].get('also', [])]:
                     # the value set of a part the profile fixes, e.g. an identifier's type, offers no choice
                     rest = [v for v in [n['vs']] + n['vs'].get('also', []) if v.get('on') != humanize(key)]
