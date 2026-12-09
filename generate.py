@@ -428,6 +428,8 @@ LATIN = '0-9A-Za-z\u00c0-\u024f'
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
 # words a slice name leaves out of the phrase it stands for, as in lieuDepart for 'Lieu de départ'
 LINKS = {'d', 'l', 'de', 'du', 'des', 'la', 'le', 'da', 'do', 'dos', 'das', 'di', 'del', 'van', 'der', 'den', 'von', 'zu', 'zur', 'zum'}
+# short words that join others into a phrase rather than a name
+LINK_WORDS = {'of', 'to', 'as', 'at', 'in', 'on', 'by', 'or', 'and', 'for', 'is'}
 # two consonants that can start a word, as in IClaim or hRDrzava
 ONSETS = {'bl', 'br', 'ch', 'cl', 'cr', 'dr', 'fl', 'fr', 'gl', 'gn', 'gr', 'kl', 'kn', 'kr', 'kv', 'ph', 'pf', 'pl', 'pr', 'ps', 'qu', 'sc', 'sh', 'sk', 'sl',
           'sm', 'sn', 'sp', 'st', 'sv', 'sw', 'th', 'tr', 'tw', 'vl', 'wh', 'wr', 'zw'}
@@ -1043,6 +1045,9 @@ class Build:
                 # a name of two parts, one of them short, rather than an id such as MedComCorePatient or QuestionnaireLinkage
                 if len(w) > 8 or len(split_name(w)) != 2 or min(len(x) for x in split_name(w)) > 3:
                     continue
+                # nor a phrase run together, as partOf or MotherOf
+                if any(x.lower() in LINK_WORDS for x in split_name(w)):
+                    continue
                 found.setdefault(fold(w), {}).setdefault(w, 0)
                 found[fold(w)][w] += 1
             # but not FHIR's own names, as MedicationRequest
@@ -1127,6 +1132,11 @@ class Build:
         # a title that is an id or code name, such as KT2_Patient, ehealth-patient, or a profile with only a name, such as MedComCorePatient
         if re.fullmatch('[A-Za-z0-9]+(?:[_.-][A-Za-z0-9]+)+', title) or (
                 sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title)):
+            # a prefix most of the guide's ids share, as bc- in bc-VitaminKAdministration, in capitals when short, as slice labels have it, else dropped
+            head = re.match(r'([a-z]+)[_.-](?=[A-Za-z0-9])', title)
+            if head and head.group(1) in self.id_prefixes():
+                rest = title[head.end():]
+                title = head.group(1).upper() + ' ' + rest if len(head.group(1)) <= 3 else rest if len(split_name(rest)) > 1 else title
             title = self.name_words(title)
         return self.short(title)
 
