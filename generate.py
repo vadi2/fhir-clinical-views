@@ -4153,7 +4153,45 @@ def undouble(tree, owner):
         e = p and p.by_id.get(n.get('path'))
         return p.desc_texts(e, n['label']) if e else []
 
+    def base(n):
+        """The texts an element inherits from the base resource's element, as Bundle.entry's 'Entry in the bundle'."""
+        p = owner.get(id(n), (None,))[0]
+        e = p and p.by_id.get(n.get('path'))
+        core = p.core_element(e) if e and p.types(e) != ['Extension'] else {}
+        return {text_key(core.get('short')), text_key(core.get('definition'))} - {''}
+
+    def twins(n, above):
+        """Slices of one element that all show one text show it once: on their element when it shows nothing or only its base text,
+        nowhere when it or one above shows it or when it is the base text; else on every one, not just the first. Moved or dropped,
+        each slice shows instead a text of its own that the others do not share, if it has one."""
+        groups, kept = {}, set()
+        for c in n.get('children', []):
+            if ':' in (c.get('path') or '').rpartition('.')[2]:
+                groups.setdefault(re.sub(r':[^.]+', '', c['path']), []).append(c)
+        for element, cs in groups.items():
+            said = [c for c in cs if text_key(c.get('desc'))]
+            if len(said) < 2 or len({text_key(c['desc']) for c in said}) > 1 or any(c['desc'] not in [x for x, _ in texts(c)] for c in said):
+                continue
+            key, text, mine = text_key(said[0]['desc']), said[0]['desc'], text_key(n.get('desc'))
+            inherited = all(key in base(c) for c in said)
+            above_them = n.get('path') and re.sub(r':[^.]+', '', n['path']) == element
+            if key in above | {mine}:
+                pass
+            elif above_them and (not mine or mine in base(n) and not inherited):
+                n['desc'] = text
+            elif not inherited:
+                kept |= {id(c) for c in said}
+                continue
+            # each takes a text of its own that the others do not share, or none
+            seen = above | {text_key(n.get('desc')), key} | {text_key(x) for x, own in texts(n) if own}
+            alts = [next((x for x, own in texts(c) if own and text_key(x) not in seen | base(c)), '') for c in said]
+            for c, x in zip(said, alts):
+                c['desc'] = x if [text_key(a) for a in alts].count(text_key(x)) == 1 else ''
+            kept |= {id(c) for c in said}
+        return kept
+
     def visit(n, above):
+        kept = twins(n, above)
         # only the descriptions this tree shows count as repeated: an element left out of it, such as a choice shown only as its
         # type slice, does not take its text from the part
         here = above | {text_key(n.get('desc'))} - {''}
@@ -4163,7 +4201,7 @@ def undouble(tree, owner):
         for c in n.get('children', []):
             key, element = text_key(c.get('desc')), re.sub(r':[^.]+', '', c.get('path') or '')
             mine = texts(c)
-            if key and (not mine or c['desc'] in [x for x, _ in mine]):
+            if key and id(c) not in kept and (not mine or c['desc'] in [x for x, _ in mine]):
                 same = here | {k for k, e in sibs.items() if e & {element}}
                 seen = same | inherited | set(sibs)
                 if key in same:
