@@ -428,6 +428,8 @@ LATIN = '0-9A-Za-z\u00c0-\u024f'
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
 # words a slice name leaves out of the phrase it stands for, as in lieuDepart for 'Lieu de départ'
 LINKS = {'d', 'l', 'de', 'du', 'des', 'la', 'le', 'da', 'do', 'dos', 'das', 'di', 'del', 'van', 'der', 'den', 'von', 'zu', 'zur', 'zum'}
+# realms that profile ids start with, as us in us-core-patient
+REALMS = {'us', 'uv', 'au', 'ca', 'ch', 'eu', 'uk', 'nz', 'dk', 'se', 'no', 'fi', 'nl', 'de', 'fr', 'be', 'at', 'il', 'ips'}
 # short words that join others into a phrase rather than a name
 LINK_WORDS = {'of', 'to', 'as', 'at', 'in', 'on', 'by', 'or', 'and', 'for', 'is'}
 # two consonants that can start a word, as in IClaim or hRDrzava
@@ -1067,6 +1069,15 @@ class Build:
         # a profile outside the packages: its id in words
         return self.name_words(url.split('|')[0].rstrip('/').split('/')[-1])
 
+    def target_text(self, names):
+        """Reference target names joined, a FHIR type's name in words when the titles beside it write type names so
+        (NutritionOrder / Care Plan as Nutrition Order / Care Plan), not when they run them together (PractitionerRole (EU core))."""
+        names, types = list(names), self.type_names()
+        titles = [x for x in names if types.get(fold(x)) != x]
+        spaced = any(re.search(rf"\b{' '.join(split_name(t))}\b", x, re.I) for x in titles for t in types.values()) and not any(
+            re.search(rf'\b{t}\b', x) for x in titles for t in types.values())
+        return ' / '.join(' '.join(split_name(x)) if spaced and types.get(fold(x)) == x else x for x in names)
+
     def short(self, title):
         """A title without the guide's titlePrefix, unless that leaves a single word, as WEST-A Patient would read as Patient."""
         rest = title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
@@ -1096,6 +1107,9 @@ class Build:
         """An id or code name in words (KT2_Patient as KT2 Patient), keeping names the guide writes run together (MedCom)
         and acronyms it writes in capitals (PHD)."""
         words, brands, case = split_name(name), self.brands(), self.acronym_case()
+        # a realm an id starts with, as us in us-core-patient
+        if len(words) > 1 and words[0].lower() in REALMS:
+            words[0] = words[0].upper()
         out, i = [], 0
         while i < len(words):
             j = next((j for j in range(len(words), i, -1) if fold(''.join(words[i:j])) in brands), None)
@@ -2323,7 +2337,7 @@ class Profile:
             n['vs'] = t['vs']
         targets = [p for t in e.get('type', []) if t.get('code') in types for p in t.get('targetProfile', [])]
         if targets:
-            n['target'] = ' / '.join(dict.fromkeys(self.b.title_for(t) for t in targets))
+            n['target'] = self.b.target_text(dict.fromkeys(self.b.title_for(t) for t in targets))
         if types and all(t == 'Reference' for t in types):
             n['type'] = 'link'
             n.setdefault('target', 'Any resource')
@@ -2746,7 +2760,7 @@ class Profile:
             if name and name not in names:
                 names.append(name)
         if names or typ == 'link' or targets:
-            n['target'] = ' / '.join(names + (['Any resource'] if not names or any(t.split('|')[0] in ANY_RESOURCE for t in targets) else []))
+            n['target'] = self.b.target_text(names + (['Any resource'] if not names or any(t.split('|')[0] in ANY_RESOURCE for t in targets) else []))
         on = slice_on if binding.get('valueSet') else None
         extra_parts = []
         if not binding.get('valueSet') and not conditional and on_part:
@@ -4330,7 +4344,7 @@ def build_view(b, view, shared=None):
                 sec['ms'] = True
             if s.get('link'):
                 tps = [t for ty in e.get('type', []) for t in ty.get('targetProfile', [])]
-                sec['target'] = ' / '.join(dict.fromkeys(b.title_for(t) for t in tps)) or b.title_for(p.sd['url'])
+                sec['target'] = b.target_text(dict.fromkeys(b.title_for(t) for t in tps)) or b.title_for(p.sd['url'])
         else:
             sec = {'label': s['label'], 'type': 'group', 'card': s.get('card'), 'desc': s.get('desc', '')}
         if nodes:
