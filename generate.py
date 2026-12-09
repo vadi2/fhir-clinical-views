@@ -41,6 +41,9 @@ CONFORMANCE = {
     'StructureDefinition', 'ValueSet', 'CodeSystem', 'ConceptMap', 'NamingSystem', 'ImplementationGuide',
     'CapabilityStatement', 'SearchParameter', 'OperationDefinition', 'StructureMap', 'package', 'expansions', 'qa',
 }
+# datatypes of several parts with no field of their own, drawn as a group of their parts
+STRUCTURED = {'Dosage', 'ContactDetail', 'ExtendedContactDetail', 'RelatedArtifact', 'UsageContext', 'DataRequirement', 'TriggerDefinition',
+              'ParameterDefinition', 'Contributor'}
 PRIMITIVES = {'instant', 'markdown', 'canonical', 'uri', 'url', 'string', 'code', 'id', 'oid', 'uuid', 'base64Binary'}
 DESCRIBE_KEYS = ('code', 'vaccineCode', 'recommendation.vaccineCode', 'medication', 'suppliedItem.item', 'item.concept', 'itemCodeableConcept', 'substance.code',
                  'administrableDoseForm', 'event', 'description', 'relationship', 'type', 'class', 'category', 'diagnosis.condition', 'instantiatesCanonical',
@@ -1911,6 +1914,7 @@ class Profile:
         while anc:
             self.used.add(anc)
             anc = parent_id(anc)
+        self.datatype_parts(e)
         # a drawn element shows its mandatory slices too
         slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and (self.visible(c) or c.get('min', 0) >= 1 and not self.prohibited(c) and c['id'] not in self.hide)]
         rest = []
@@ -2169,6 +2173,40 @@ class Profile:
                     self.show.add(c['id'])
         return True
 
+    def datatype_parts(self, e, depth=0):
+        """Gives an element whose snapshot leaves out its datatype's parts a copy of them: those of the datatype profile its type
+        names, whose constraints and Must Support apply to it, or for a structured datatype such as Dosage, drawn as a group, those
+        of the datatype. The same for its parts that name a datatype profile, such as a link's identifier."""
+        eid, types = e['id'], self.types(e)
+        if len(types) != 1 or types[0] == 'Extension' or e.get('contentReference') or self.resource_types(types):
+            return
+        if eid in self.kids:
+            for c in list(self.kids[eid]) if depth < 2 else ():
+                self.datatype_parts(c, depth + 1)
+            return
+        if types[0] == 'Reference':
+            return
+        profs = list(dict.fromkeys(p.split('|')[0] for t in e.get('type', []) for p in t.get('profile', []) if not p.startswith('http://hl7.org/fhir/StructureDefinition/')))
+        own = len(profs) == 1 and self.b.sd_by_url(profs[0])
+        sd = own or (self.b.sd_by_url('http://hl7.org/fhir/StructureDefinition/' + types[0]) if types[0] in STRUCTURED and not profs else None)
+        els = (sd or {}).get('snapshot', {}).get('element') or []
+        if not els or (not own and depth):
+            return
+        root = els[0]['id']
+        copies = [dict({k: v for k, v in x.items() if own or k != 'mustSupport'}, id=eid + x['id'][len(root):], path=e['path'] + x['path'][len(root):], copied=True)
+                  for x in els[1:] if x['id'].startswith((root + '.', root + ':'))]
+        self.els = self.els + copies
+        for c in copies:
+            self.by_id[c['id']] = c
+            self.kids.setdefault(parent_id(c['id']), []).append(c)
+        if own:
+            # the profile's supported parts and their containers, below the element itself
+            for c in copies:
+                cur = parent_id(c['id'])
+                while c.get('mustSupport') and cur.startswith((eid + '.', eid + ':')):
+                    self.ms_under.add(cur)
+                    cur = parent_id(cur)
+
     def finish_labels(self, n, e):
         """Marks the type words a type slice's label ends in, and tidies the labels of its parts."""
         words = type_slice_words(e['id'].rpartition('.')[2], e)
@@ -2255,7 +2293,8 @@ class Profile:
                 return
             types = self.types(self.by_id[eid])
         parts = [c for c in self.kids.get(eid, []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
-        if any(c.get('mustSupport') for c in parts):
+        # (not from a datatype profile, which supports parts of the field only where the field is)
+        if any(c.get('mustSupport') and not c.get('copied') for c in parts):
             n['ms'] = True
         values = n.get('values', [])
         if any(v.startswith('Fixed: ') for v in values):
