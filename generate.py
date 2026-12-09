@@ -2145,9 +2145,10 @@ class Profile:
 
     def content_parts(self, e):
         """Gives an element that has the same structure as another (a contentReference) a copy of that element's parts
-        from the base definition, so it is drawn as the group it is; False for one that repeats an element it sits in."""
+        from the base definition, so it is drawn as the group it is. One that repeats an element it sits in, as a sub-section,
+        gets them once, not for the copy of itself among them, and in Key elements shows the parts that element shows."""
         url, _, target = e['contentReference'].partition('#')
-        if e.get('copied') or e['path'].startswith(target + '.') or e['path'] == target:
+        if e.get('copied') or e['path'] == target:
             return False
         base = self.b.sd_by_url(url or 'http://hl7.org/fhir/StructureDefinition/' + target.split('.')[0]) or self.sd
         parts = [x for x in base.get('snapshot', {}).get('element', []) if str(x.get('id', '')).startswith(target + '.')
@@ -2160,6 +2161,12 @@ class Profile:
         for c in copies:
             self.by_id[c['id']] = c
             self.kids.setdefault(parent_id(c['id']), []).append(c)
+        if e['path'].startswith(target + '.') and not self.everything:
+            outer = e['id'][:len(target)] if e['id'].startswith(target + '.') else None
+            for c in copies:
+                own = self.by_id.get(outer + c['id'][len(e['id']):]) if outer else None
+                if own is not None and not own.get('copied') and self.visible(own):
+                    self.show.add(c['id'])
         return True
 
     def finish_labels(self, n, e):
