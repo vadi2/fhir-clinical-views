@@ -597,6 +597,12 @@ def abbreviates(w, text):
     return any(sub(w, k) for k in keys if len(k) > len(w)) or any(''.join(k[:1] for k in keys[i:i + len(w)]) == w for i in range(len(keys)))
 
 
+def label_like(text):
+    """Whether an authored label or a code's display reads as a field's name: one short line, not a sentence or a note."""
+    text = (text or '').strip() if isinstance(text, str) else ''
+    return bool(text) and '\n' not in text and len(text) <= 60 and len(text.split()) <= 8 and not (text.endswith('.') and len(text.split()) > 3)
+
+
 def label_key(text):
     """A label's letters in lower case, in any script, so that Care team and Careteam compare equal."""
     return re.sub(r'[\W_]', '', text.lower())
@@ -1951,7 +1957,7 @@ class Profile:
             if e.get('mustSupport'):
                 n['ms'] = True
             # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
-            if one['id'] not in self.labels and not one.get('label') and type_slice_label(one['id'].rpartition('.')[2], one):
+            if one['id'] not in self.labels and not label_like(one.get('label')) and type_slice_label(one['id'].rpartition('.')[2], one):
                 n['label'] = self.label(e)
             if one.get('min', 0) < 1 and any(t not in taken for t in self.types(e)):
                 n['typeText'] = type_text(self.types(e))
@@ -2207,7 +2213,7 @@ class Profile:
             taken = {label_key(c['label']) for c in kids}
             for c in group[1:]:
                 x = self.by_id.get(c.get('path'))
-                if x is None or c['path'] in self.labels or x.get('label'):
+                if x is None or c['path'] in self.labels or label_like(x.get('label')):
                     continue
                 title = ext_title(x)
                 last = x['id'].rpartition('.')[2]
@@ -2374,8 +2380,8 @@ class Profile:
     def label(self, e):
         eid = e['id']
         last = eid.rpartition('.')[2]
-        if self.labels.get(eid) or e.get('label'):
-            return self.labels.get(eid) or e['label']
+        if self.labels.get(eid) or label_like(e.get('label')):
+            return self.labels.get(eid) or e['label'].strip()
         typed = type_slice_label(last, e)
         if typed or ':' not in last:
             return self.words(acronyms(typed or humanize(last), e.get('short', '')), e)
@@ -2430,7 +2436,7 @@ class Profile:
         fallback = acronyms(humanize(' '.join(words)), short, spelling=True)
         shown = [(c, c.get('display') or self.b.display(c.get('system'), c['code'])) for c in self.fixed_codings(e)]
         for c, d in shown:
-            if d and fold(c['code']) == fold(name):
+            if d and fold(c['code']) == fold(name) and label_like(d):
                 return sentence(re.sub(r' \([^()]*\)$', '', d) if c.get('system') == 'http://snomed.info/sct' else d, bool(GERMAN.search(d)))
         own_name = fold(e['path'].rpartition('.')[2])
         # a word that only abbreviates the element's own name, as Cat in category:VSCat, need not be in a code's display
@@ -3350,7 +3356,7 @@ class Profile:
         for u in a.get('usage', []):
             path = (u.get('code') or {}).get('code', '')
             el = next((x for x in self.els if x['id'] == path), None)
-            label = self.labels.get(path) or (el and el.get('label')) or humanize(path.rpartition('.')[2] or path)
+            label = self.labels.get(path) or (el and label_like(el.get('label')) and el['label'].strip()) or humanize(path.rpartition('.')[2] or path)
             value = choice(u, 'value')
             codes = {c['code']: c.get('display') or self.b.display(c.get('system'), c['code']) or c['code'] for c in all_codings(value) if 'code' in c}
             when.append(f"{label} is {fmt(value, codes)}")
