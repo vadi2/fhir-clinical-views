@@ -2544,6 +2544,10 @@ class Profile:
         short, definition = e.get('short') or '', e.get('definition') or ''
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
         skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name'), *said) if isinstance(x, str)}
+        # and a few words that end in the extension's name in its address, though its definition is not at hand, as 'MII EX Biobank
+        # Einstellung Blutversorgung' for .../EinstellungBlutversorgung
+        names = [fold(str(u).split('|')[0].rstrip('/').rpartition('/')[2], True) for t in e.get('type', []) if t.get('code') == 'Extension' for u in t.get('profile') or []]
+        named_ext = lambda x: len(x.split()) <= 6 and any(len(m) >= 8 and fold(x, True).endswith(m) for m in names)
         # a short that is a code list or in another script than the definition gives way to the definition
         order = [definition, short] if re.search(r' \| |｜', short) or foreign_script(short) and not foreign_script(definition) else [short, definition]
         core = self.core_element(e) if self.types(e) != ['Extension'] else {}
@@ -2560,7 +2564,7 @@ class Profile:
             x = x if CODE_LIST.match(x) else CODE_LIST_AROUND.sub('', x)
             # a cross-version extension's title is the other version's short text, so says more than a name
             xver = re.match(r'R\d[A-Z]?:', raw.strip())
-            if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) and not echoed_name(x) \
+            if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) and not echoed_name(x) and not named_ext(x) \
                     and (xver or text_key(raw) not in skip):
                 # text marked as in another language than the views', and an extension's 'Extension: Its Title' or title, come last
                 titled = named and all(w[0].isupper() for w in re.findall(r'[^\W\d_]{4,}', x)) or xver and text_key(raw) in skip
