@@ -1516,6 +1516,7 @@ class Build:
 
             for sd in self.sds.values():
                 profile(sd)
+            untagged = []
             for pkg in self._dep_pkgs:
                 idx = pkg / '.index.json'
                 files = [e for e in (load(idx).get('files', []) if idx.exists() else []) if e.get('resourceType') == 'StructureDefinition']
@@ -1530,8 +1531,11 @@ class Build:
                     except (ValueError, OSError):
                         continue
                     for c in all_codings(r):
-                        if own_display(c, r.get('language')):
+                        # an example that does not say its language may well be in its package's own: its displays come last
+                        if own_display(c, r.get('language')) and r.get('language'):
                             add(c, {})
+                        elif own_display(c, r.get('language')):
+                            untagged.append(c)
             # the value sets that list codes without displays, in the versions of their packages other than the one used
             self.vs_display('', '')
             used = {p.resolve() for p in self._dep_pkgs}
@@ -1577,6 +1581,8 @@ class Build:
                     for c in inc.get('concept', []):
                         if 'code' in c and isinstance(inc.get('system'), str):
                             add(dict(c, system=inc['system']), vs)
+            for c in untagged:
+                add(c, {})
         return self._more.get((system.split('|')[0], code))
 
     def vs_display(self, system, code):
