@@ -2733,6 +2733,8 @@ class Profile:
         for b2, on2 in extra_parts:
             t = {}
             codes = {**self.add_binding(t, b2, on2), **codes}
+            if t['vs']['url'] == n['vs'].get('url'):
+                continue  # a slice or part bound to the value set the field shows already
             n['values'] = n.get('values', []) + t.get('values', [])
             n['vs'].setdefault('also', []).append({k: t['vs'][k] for k in ('title', 'strength', 'page', 'href', 'on') if k in t['vs']})
         systems = self.b.vs_systems(binding['valueSet'].split('|')[0]) if binding.get('valueSet') else []
@@ -3230,7 +3232,9 @@ class Profile:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
         elif self.b.web_page(url, version) or re.match(r'https?://', url):
             n['vs']['href'] = self.b.web_page(url, version) or url
-        also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
+        # an additional binding to the main value set says nothing more, unless it comes with a condition or a note
+        also = [x for a in additional_bindings(binding) if a.get('valueSet') for x in [self.additional_binding(a)]
+                if a['valueSet'].partition('|')[0] != url or x.get('when') or x.get('note')]
         if also:
             n['vs']['also'] = also
         # a part's name, or a coding slice's label
