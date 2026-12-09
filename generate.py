@@ -29,7 +29,8 @@ TYPE_MAP = {
     'string': 'text', 'markdown': 'text', 'Annotation': 'text', 'uri': 'text', 'url': 'text', 'canonical': 'text',
     'Attachment': 'text', 'ContactPoint': 'text', 'HumanName': 'text', 'Address': 'text', 'base64Binary': 'text',
     'code': 'coded', 'Coding': 'coded', 'CodeableConcept': 'coded',
-    'Identifier': 'id', 'oid': 'id', 'uuid': 'id', 'id': 'id',
+    # the id primitives are plain text: the identifier field is for the Identifier datatype
+    'Identifier': 'id', 'oid': 'text', 'uuid': 'text', 'id': 'text',
     'Quantity': 'quantity', 'SimpleQuantity': 'quantity', 'Duration': 'quantity', 'Age': 'quantity',
     'Distance': 'quantity', 'Count': 'quantity', 'Money': 'quantity', 'Range': 'range',
     'integer': 'count', 'positiveInt': 'count', 'unsignedInt': 'count', 'integer64': 'count', 'decimal': 'decimal',
