@@ -2804,7 +2804,8 @@ class Profile:
                 shown = (self.b.title_for(fv) if self.b.sd_by_url(fv) else self.b.describe(self.b.canonical(fv)) if self.b.canonical(fv)
                          else res.get('title') or res.get('name') if isinstance(res.get('title') or res.get('name'), str) else shown)
             if codings and n['type'] == 'coded':
-                ex = self.example_value(eid, codes, systems)
+                # every repetition carries the fixed code, so one that reads the same is said once
+                ex = listing(list(dict.fromkeys(self.example_values(eid, codes, systems)))) or None
                 if ex and ',' not in ex and SEP not in ex and shown == codings[0].get('code'):
                     shown = ex
                 lines = [shown]
@@ -3342,7 +3343,8 @@ class Profile:
         under another name maps to that name there, so the form selects the listed option."""
         if not self.example:
             return []
-        vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0], first)
+        owners = []
+        vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0], first, owners)
         head, _, key = eid.rpartition('.')
         if vals and all(isinstance(v, str) for v in vals) and head and ':' not in key and not key.endswith('[x]'):
             parents = self.resolve([self.example], head.split('.')[1:], head.split('.')[0], first) if '.' in head else [self.example]
@@ -3389,7 +3391,7 @@ class Profile:
         literal = eid.rpartition('.')[2] == 'url' or bool(types) and set(types) <= {'uri', 'url'}
         # an identifier's value is the data itself, even when it reads like a link
         ident = 'Identifier' in types or 'Identifier' in self.types(self.by_id.get(eid.rpartition('.')[0]) or {})
-        for v in vals:
+        for v, owner in zip(vals, owners):
             if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict)):
                 v = choice(v, 'value')
             res = v if isinstance(v, dict) and isinstance(v.get('resourceType'), str) else (
@@ -3419,9 +3421,10 @@ class Profile:
                 # a reference that resolved to nothing leaves no empty item behind
                 s = re.sub(r'^(?:, )+|(?:, )+$', '', re.sub(r', (?:, )+', ', ', s))
             s = clip(s)
-            # different records that read the same stay apart, as a form holds one link for each; so do links to one record that read differently
+            # different records that read the same stay apart, as a form holds one link for each; so do links to one record that read differently,
+            # and the values of different repetitions of what holds them, so they line up with their siblings' values (ingredient and strength)
             ref = (v.get('reference') if isinstance(v.get('reference'), str) else (v.get('reference') or {}).get('reference')) if isinstance(v, dict) else None
-            key = (('record', id(res)) if res is not None else ('ref', ref) if isinstance(ref, str) else None, s)
+            key = (('record', id(res)) if res is not None else ('ref', ref) if isinstance(ref, str) else ('in', id(owner)), s)
             if s and key not in keys:
                 keys.add(key)
                 out.append(s)
@@ -3451,14 +3454,15 @@ class Profile:
                    for a in ('.'.join(parts[:i]) for i in range(2, len(parts)))):
                 n.pop('fx')
 
-    def resolve(self, objs, segs, prefix, first=False):
+    def resolve(self, objs, segs, prefix, first=False, owners=None):
+        """The values at segs below objs; with an owners list, also the object each value sits in."""
         for i, seg in enumerate(segs):
             if first:
                 objs = objs[:1]
             name, _, slc = seg.partition(':')
             ext_next = i + 1 < len(segs) and segs[i + 1].split(':')[0] in ('extension', 'modifierExtension')
             prefix = f'{prefix}.{seg}'
-            nxt = []
+            nxt, held = [], []
             for o in objs:
                 if not isinstance(o, dict):
                     continue
@@ -3481,7 +3485,10 @@ class Profile:
                              if is_slice(k['id']) and self.visible(k) and part is not None and self.visible(part)]
                     vals = [v for v in vals if not any(self.matches(v, k) for k in shown)]
                 nxt.extend(vals)
+                held.extend([o] * len(vals))
             objs = nxt
+        if owners is not None:
+            owners.extend(held if segs else [None] * len(objs))
         return objs
 
     def type_profile_element(self, slice_id, rel):
