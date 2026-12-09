@@ -4009,7 +4009,8 @@ def fmt(v, codes=None):
         if re.match(r'^\d\d:\d\d:\d\d$', v):
             return v[:5]
         if v.startswith('<div'):
-            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip()
+            # a table read out as text is its header words run into its cells
+            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<table\b.*?</table>', ' ', v)))).strip()
             return '' if text.startswith('Generated Narrative') else clip(text)
         return codes.get(v) or v
     if isinstance(v, list):
