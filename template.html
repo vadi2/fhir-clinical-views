@@ -1441,12 +1441,13 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
     const own = fill ? fill[n.path] : n.fill;
     const reps = state.example && Array.isArray(own) && own.length ? own : [fill];
     return reps.map((f, r) => {
+      // the group's star and cardinality are said once, on its first repetition
       const k = reps.length > 1 ? key + '~' + r : key, uid = n.uid + k;
       const sub = { req: ctx.req && (!n.card || occ(n.card).mand), ex: state.example && (f ? repHas(f, n.path) : hasData(n)) };
       const closed = formClosed[uid] ?? (d > 1 && !!n.collapsed);
       const lk = n.type === 'link';
       return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${bx(n.label)}${reps.length > 1 ? ' ' + (r + 1) : ''}${occ(n.each || n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${bx(n.label)}${reps.length > 1 ? ' ' + (r + 1) : ''}${!r && occ(n.each || n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${!r && n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note" dir="auto">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="note">${esc(choiceNote(n))}</div>` : ''}${n.values?.length ? `<div class="note">${n.values.map(x => bxs(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1, f, k, sub)).join('')}</div></div>`;
     }).join('');
   }
