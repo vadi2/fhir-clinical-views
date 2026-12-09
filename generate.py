@@ -1996,7 +1996,11 @@ class Profile:
         if sub:
             n = self.base(e, 'group')
             n['children'] = sub
-            if cslices and (e.get('binding') or {}).get('valueSet'):
+            whole = (e.get('binding') or {}).get('valueSet', '').split('|')[0]
+            # a value set a coding slice binds as firmly already says it
+            said = whole and any((b.get('valueSet') or '').split('|')[0] == whole and STRICT.index(b.get('strength', 'example')) <= STRICT.index(e['binding'].get('strength', 'example'))
+                       for c in cslices for b in [c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding') or {}])
+            if cslices and whole and not said:
                 # the codings are split out, but the concept as a whole keeps its own binding
                 t = {}
                 self.add_binding(t, e['binding'])
@@ -2584,12 +2588,17 @@ class Profile:
         coding_b = self.by_id.get(eid + '.coding', {}).get('binding') or self.by_id.get(eid + '.coding.code', {}).get('binding') or {}
         if coding_b.get('valueSet') and (not binding.get('valueSet') or STRICT.index(coding_b.get('strength', 'example'))
                                          <= STRICT.index(binding.get('strength', 'example'))):
+            # the concept's own value set, if another, binds it still, beside the one every coding is from
+            kept = [(binding, None)] if binding.get('strength', 'example') != 'example' and binding.get('valueSet', '').split('|')[0] not in (
+                '', coding_b['valueSet'].split('|')[0]) else []
             binding = coding_b
+        else:
+            kept = []
         cslices = [c for c in self.kids.get(eid + '.coding', []) if is_slice(c['id']) and c.get('max') != '0']
         slice_bs = [(c, b) for c in sorted(cslices, key=lambda c: c.get('min', 0) < 1)
                     for b in [c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding')] if b and b.get('valueSet')]
         # an optional coding slice's binding binds that coding only; a mandatory one's, or any next to an example binding, the concept
-        slice_on, slice_parts, replaced = None, [], False
+        slice_on, slice_parts, replaced = None, kept, False
         for c, b in slice_bs:
             mandatory = c.get('min', 0) >= 1
             if not replaced and (binding.get('strength', 'example') == 'example' or mandatory and STRICT.index(b.get('strength', 'example'))
@@ -2801,8 +2810,12 @@ class Profile:
         if not fixed:
             # an extension's value, the choice element of a type slice, the datatype profile
             fixed = next(((k, v) for els, b in self.frames(eid) for k, v in (els.get(b) or {}).items() if k.startswith(('fixed', 'pattern'))), None)
+        own_set = False
         if not fixed and self.inherited(eid) is not None:
             fixed = ('pattern', self.inherited(eid))
+            # a pattern the enclosing element sets leaves room for more codings, such as one from a value set the slice binds itself
+            up = (self.by_id.get(parent_id(eid)) or {}).get('binding') or {}
+            own_set = is_slice(eid) and binding.get('valueSet', '').split('|')[0] not in ('', up.get('valueSet', '').split('|')[0])
         whole = fixed[1] if fixed else None
         if (fixed and isinstance(fixed[1], dict) and not any('code' in c for c in fixed[1].get('coding', [fixed[1]]))
                 and not (isinstance(fixed[1].get('text'), str) and not fixed[1].get('coding'))
@@ -2883,7 +2896,7 @@ class Profile:
                 n.pop('exs', None)
             else:
                 n.setdefault('values', []).insert(0, 'Fixed: ' + shown)
-            if n['type'] == 'coded' and (codings or isinstance(fv, str) or fixed[0].startswith('fixed')):
+            if n['type'] == 'coded' and (codings or isinstance(fv, str) or fixed[0].startswith('fixed')) and not own_set:
                 # a value set offers a choice that a fixed code leaves no room for
                 n.pop('vs', None)
             elif n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
