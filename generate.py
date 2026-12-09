@@ -408,7 +408,7 @@ def first_sentence(text):
     return line
 
 
-PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use', 'targetFormat', 'sigFormat')
+PART_ORDER = ('type', 'system', 'version', 'code', 'value', 'contentType', 'currency', 'use', 'targetFormat', 'sigFormat')
 FIXED_PARTS = {'Identifier': ('type', 'use', 'assigner.display', 'assigner.reference', 'assigner.identifier.value'), 'ContactPoint': ('system', 'use'), 'Attachment': ('contentType',),
                'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type', 'identifier.type'),
                'HumanName': ('use',), 'Address': ('use', 'type'), 'Signature': ('type',)}
@@ -2784,6 +2784,9 @@ class Profile:
             (binding, on), extra_parts = on_part[0], on_part[1:]
         if binding.get('valueSet'):
             extra_parts += slice_parts
+            if types == ['Coding']:
+                # a coding's other bound parts, such as the code system version
+                extra_parts += [(b2, on2) for b2, on2 in self.part_binding(eid, 'Coding') if on2 != 'code']
         if bare and 'system' not in n:
             n['system'] = bare
         held = (self.by_id.get(eid.rpartition('.coding:')[0]) or {}).get('binding') or {} if '.coding:' in eid else {}
