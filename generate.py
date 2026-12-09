@@ -2816,17 +2816,24 @@ class Profile:
                     shown = ex
                 lines = [shown]
                 if len(codings) > 1:
-                    # one line per code the concept must carry, those with a display first, each meaning said once
-                    lines, seen = [], set()
+                    # the codes the concept must carry together, those with a display first, each meaning said once
+                    lines, tagged, seen = [], [], set()
+                    # each named by its code system, when they come from several
+                    several = len({c.get('system') for c in codings}) > 1
                     for c in sorted(codings, key=lambda c: not codes.get(c.get('code'))):
                         sy = c.get('system') if isinstance(c.get('system'), str) else ''
-                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy and not codes.get(c.get('code')) else ''
-                        x = codes.get(c.get('code')) or (f"{name} {c.get('code')}" if name and not re.match(r'(https?|urn):', name) else fmt(c, codes))
+                        name = SYSTEM_NAMES.get(sy) or self.b.system_title(sy) if sy else ''
+                        name = '' if re.match(r'(https?|urn):', name) else name
+                        x = codes.get(c.get('code')) or (f"{name} {c.get('code')}" if name else fmt(c, codes))
                         # a SNOMED CT display's semantic tag, as in "(observable entity)", does not make it another meaning
                         key = text_key(re.sub(r' \([^()]*\)$', '', x) if sy == 'http://snomed.info/sct' else x)
                         if key not in seen:
                             seen.add(key)
                             lines.append(x)
+                            tagged.append(f"{x} ({name})" if several and name and codes.get(c.get('code')) else x)
+                    # one value, so that codes required together do not read as alternatives; an example of one of them says no more
+                    ex = ' + '.join(tagged) if ex in lines else ex
+                    lines = [' + '.join(tagged)]
                     shown = lines[0]
                 n['values'] = ['Fixed: ' + x for x in lines]
                 n['options'] = [shown]
