@@ -3651,6 +3651,10 @@ class Profile:
                     continue
             if not wants:
                 vs = ((el or {}).get('binding') or {}).get('valueSet', '').split('|')[0]
+                if not vs and segs[-1:] == ['system'] and len(segs) == 1:
+                    # a coding slice told apart by its system, with no system of its own: the systems of the value set it binds
+                    vs = (e.get('binding') or {}).get('valueSet', '').split('|')[0]
+                    got = [v]
                 if el is not None and (not got and el.get('min', 0) == 0 or not vs):
                     # the slice leaves this path open
                     continue
