@@ -2972,7 +2972,7 @@ class Profile:
                 # a datatype profile's rule, e.g. a national Address profile's: kept unless it is about a part this field prohibits
                 typerule = c in x.get('constraint', []) and (src in profiled or c.get('key') in prof_keys or (base or {}).get('kind') in (
                     'complex-type', 'primitive-type') and base.get('type') != 'Extension')
-                if typerule and self.inapplicable(x, c):
+                if typerule and self.inapplicable(x, c) or self.untyped(x, c):
                     continue
                 seen.add((x['id'], c.get('key')))
                 out.append((x['id'], ' '.join(re.sub(r'`([^`]+)`', r'\1', c['human']).split()) + (' (recommended)' if c.get('severity') == 'warning' else ''),
@@ -3003,6 +3003,29 @@ class Profile:
                 return True
         return any(k.get('max') == '0' and ':' not in k['id'].rpartition('.')[2] and k['id'].rpartition('.')[2] not in ('id', 'extension', 'modifierExtension')
                    and re.search(r'\b' + re.escape(k['id'].rpartition('.')[2].replace('[x]', '')) + r'\b', expr) for k in self.kids.get(e['id'], []))
+
+    def untyped(self, e, c):
+        """Whether a rule is only about a choice's value of types the choice no longer allows, e.g. a UCUM rule on value.ofType(Quantity)
+        where value[x] is only a CodeableConcept: every path in it is a type test, X.ofType(T), X.as(T) or (X as T), and no type the
+        choice allows is or derives from a tested one."""
+        expr = re.sub(r"'(?:[^'\\]|\\.)*'", "''", str(c.get('expression') or ''))
+        test = re.compile(r'(?<![\w.$])(\w+)\.(?:ofType|as)\((\w+)\)((?:\.\w+(?:\([^()]*\))?)*)|\(\s*(\w+)\s+as\s+(\w+)\s*\)((?:\.\w+(?:\([^()]*\))?)*)')
+        tests = list(test.finditer(expr))
+        if not tests or set(re.findall(r'[A-Za-z_$][\w$]*', test.sub(' ', expr))) - {'or', 'and', 'xor', 'implies', 'not', 'true', 'false'}:
+            return False
+        for m in tests:
+            name, typ = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(5))
+            choice = self.by_id.get(e['id'] + '.' + name + '[x]') or (e if re.sub(r':[^.]*$', '', e['id']).rpartition('.')[2] == name + '[x]' else None)
+            allowed = self.types(choice) if choice else []
+            if not allowed:
+                return False
+            for t in allowed:
+                url = 'http://hl7.org/fhir/StructureDefinition/' + t
+                while url:
+                    if url.rpartition('/')[2] == typ:
+                        return False
+                    url = str((self.b.sd_by_url(url) or {}).get('baseDefinition') or '').split('|')[0]
+        return True
 
     def datatype_rules(self, e):
         """The core datatypes and the datatype profiles of an element, each with the keys of the invariants they define on themselves:
@@ -4404,6 +4427,12 @@ def build_view(b, view, shared=None):
                 hit, at = hits(sh, p, eid)
                 if not hit:
                     continue
+                # a slice's rule is not shown above it, on the element it slices, where it would read as a rule on every repeat, e.g. a
+                # Bundle's Observation entry rule on all its entries; a choice's type slices are the choice itself
+                fsegs, asegs = field.split('.'), at.split('.')
+                if len(asegs) <= len(fsegs) and any(':' in s and '[x]:' not in s for i, s in enumerate(fsegs[len(asegs) - 1:], len(asegs) - 1)
+                                                    if i >= len(asegs) or s != asegs[i]):
+                    continue
                 # a choice drawn as a group with a part per type shares its path: the rule goes on the group
                 inner = {id(c) for n in hit for c in n.get('children') or [] if c in hit}
                 hit = [n for n in hit if id(n) not in inner]
@@ -4411,12 +4440,10 @@ def build_view(b, view, shared=None):
                 note = 'Rule: ' + ('' if at == field or at.startswith((field + '.', field + ':')) else name + ': ') + text
                 for n in hit:
                     placed = True
-                    if note not in n.get('values', []):
-                        n.setdefault('values', []).append(note)
+                    add_rule(n.setdefault('values', []), note)
             if not placed:
                 at = '' if eid == root else name + ': '
-                if head + at + text not in rules:
-                    rules.append(head + at + text)
+                add_rule(rules, head + at + text)
     if rules:
         model['rules'] = rules
     uid = 0
@@ -4428,6 +4455,17 @@ def build_view(b, view, shared=None):
     for t in trees:
         walk(t, assign)
     return model
+
+
+def add_rule(out, note):
+    """Adds a rule to a list once: a rule stated both as a warning and as an error is listed once, as the error."""
+    weak = note + ' (recommended)'
+    if note in out or note.endswith(' (recommended)') and note[:-len(' (recommended)')] in out:
+        return
+    if weak in out:
+        out[out.index(weak)] = note
+    else:
+        out.append(note)
 
 
 def hits(shown, p, eid):
