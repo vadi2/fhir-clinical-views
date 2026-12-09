@@ -37,7 +37,7 @@ Options:
 
 - `--config FILE` adds curated views and wording (see below).
 - `--page` also makes a page listing every view: add `{% include clinical-views.html %}` to a page such as `input/pagecontent/clinical-views.md`.
-- `-o FILE` without `--ig` writes one standalone HTML page instead.
+- `-o FILE` without `--ig` writes one standalone HTML page instead. A value set with more codes than the page lists (500) gets its every code in a file in `<page name>-codes/` beside the page (in `codes/` with `--ig`), which the form loads only when that field is first used.
 - `--packages DIR` points to the dependency packages if they are not in `~/.fhir/packages`.
 - `--lang en,sv` sets the languages, the guide's own first. By default they come from the guide's `i18n-default-lang` and `i18n-lang` parameters.
 

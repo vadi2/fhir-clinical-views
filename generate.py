@@ -8,6 +8,7 @@ Usage: generate.py [--output-dir output] [--config views.json] [-o clinical-view
 """
 import argparse
 import base64
+import hashlib
 from html import escape, unescape
 import json
 import re
@@ -63,6 +64,8 @@ MAX_VALUES = 12
 # between example values of different repetitions, so that values holding commas stay apart
 SEP = ' · '
 MAX_OPTIONS = 500
+# every option of a value set too long to list in the page, by the name of the file the form loads them from
+CODE_LISTS = {}
 SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED CT', 'http://unitsofmeasure.org': 'UCUM',
                 'http://hl7.org/fhir/sid/icd-10': 'ICD-10', 'http://hl7.org/fhir/sid/icd-10-cm': 'ICD-10-CM', 'http://hl7.org/fhir/sid/icd-9-cm': 'ICD-9-CM',
                 'http://www.whocc.no/atc': 'ATC', 'http://www.nlm.nih.gov/research/umls/rxnorm': 'RxNorm', 'http://hl7.org/fhir/sid/ndc': 'NDC',
@@ -4210,6 +4213,8 @@ class Profile:
             n['options'] = shown[:MAX_OPTIONS]
             if total > len(n['options']):
                 n['more'] = total - len(n['options'])
+            if len(shown) > MAX_OPTIONS:
+                n['vs']['codes'] = code_list(url, shown)
         codes = {}
         for c in contains:
             if 'code' in c:
@@ -4828,6 +4833,15 @@ def semver_key(v):
             [(0, int(x), '') if x.isdigit() else (1, 0, x) for x in pre.replace('-', '.').split('.')] if pre else [])
 
 
+def code_list(url, shown):
+    """The name of the file holding a long value set's every option: the last part of its URL and a hash of the options, so that
+    fields, profiles and languages with the same options share one file."""
+    tail = re.sub(r'[^A-Za-z0-9]+', '-', url.rstrip('/').rpartition('/')[2]).strip('-')[:40]
+    ref = (tail + '-' if tail else '') + hashlib.sha256('\n'.join(shown).encode('utf-8')).hexdigest()[:8]
+    CODE_LISTS[ref] = shown
+    return ref
+
+
 def truncated(vs):
     """True when an expansion may not list every code (the publisher stops at its count limit)."""
     e = (vs or {}).get('expansion', {})
@@ -5439,6 +5453,10 @@ def build_view(b, view, shared=None):
                 add_rule(rules, head + at + text)
     if rules:
         model['rules'] = rules
+    for t in trees:
+        # only a coded field offers options, and one whose options were cut down to a few, or fixed, has no more of them to load
+        walk(t, lambda n: n.update(vs={k: v for k, v in n['vs'].items() if k != 'codes'})
+             if (n.get('vs') or {}).get('codes') and not (n.get('more') and n.get('type') == 'coded') else None)
     uid = 0
 
     def assign(n):
@@ -5580,9 +5598,40 @@ def main():
     if args.ig:
         write_ig(built, Path(args.ig), Path(args.includes), Path(args.pagecontent), args.page)
         return
+    # the options of long value sets, in files beside the page that its form loads when such a field is first used
+    codes = Path(args.out).with_name(Path(args.out).stem + '-codes')
+    refs = write_codes(codes, [m for _, ms, _ in built for m in ms])
     for lang, models, meta in built:
         out = Path(args.out) if lang == langs[0] else Path(args.out).with_name(f"{Path(args.out).stem}.{lang}{Path(args.out).suffix}")
-        write_page(models, meta, out, args)
+        write_page(models, dict(meta, codes=codes.name + '/') if refs else meta, out, args)
+
+
+def write_codes(folder, models):
+    """Writes a script per long value set the models' fields refer to, which adds its options to window.CV_CODES, and removes
+    the folder's other scripts. Returns the names written."""
+    refs = []
+    for m in models:
+        for t in ('root', 'all'):
+            if m.get(t):
+                walk(m[t], lambda n: refs.append(n['vs']['codes']) if (n.get('vs') or {}).get('codes') else None)
+    refs = sorted(set(refs))
+    if refs:
+        folder.mkdir(parents=True, exist_ok=True)
+    for ref in refs:
+        text = f"(window.CV_CODES = window.CV_CODES || {{}})[{json.dumps(ref)}] = {json.dumps(CODE_LISTS[ref], ensure_ascii=False, separators=(',', ':'))};\n"
+        f = folder / f'{ref}.js'
+        if not f.exists() or f.read_text(encoding='utf-8') != text:
+            f.write_text(text, encoding='utf-8')
+    if folder.is_dir():
+        for f in folder.glob('*.js'):
+            if f.stem not in refs:
+                f.unlink()
+        if not any(folder.iterdir()):
+            folder.rmdir()
+    if refs:
+        size = sum((folder / f'{r}.js').stat().st_size for r in refs)
+        print(f"wrote {folder}/: {len(refs)} code lists, {size // 1024} KB")
+    return refs
 
 
 def write_page(models, meta, out, args):
@@ -5693,11 +5742,16 @@ def write_ig(built, assets, includes, pagecontent, page=False):
     (assets / 'app.js').write_text(js, encoding='utf-8')
     langs = [lang for lang, _, _ in built]
     models = built[0][1]
+    rel = assets.name
+    # the options of long value sets, for every language, loaded by the form when such a field is first used
+    codes = write_codes(assets / 'codes', [m for _, ms, _ in built for m in ms])
     for lang, ms, meta in built:
         folder = assets if lang == langs[0] else assets / lang
         folder.mkdir(parents=True, exist_ok=True)
         # the build date would change the committed files on every rebuild
         meta = {k: v for k, v in meta.items() if k != 'built'}
+        if codes:
+            meta['codes'] = f'{rel}/codes/'
         data = lambda xs: 'window.CV_DATA = ' + json.dumps({'models': xs, 'meta': meta}, ensure_ascii=False).replace('<', '\\u003c') + ';\n'
         if page:
             (folder / 'all.js').write_text(data(ms), encoding='utf-8')
@@ -5708,7 +5762,6 @@ def write_ig(built, assets, includes, pagecontent, page=False):
             if f.name not in keep:
                 f.unlink()
                 print(f"removed {f}")
-    rel = assets.name
     others = ','.join(langs[1:])
     scripts = (lambda f: f'<script src="{rel}/app.js" data-cv-data="{escape(f)}" data-cv-langs="{escape(others)}"></script>\n') if others else (
         lambda f: f'<script src="{rel}/{escape(f)}"></script>\n<script src="{rel}/app.js"></script>\n')
