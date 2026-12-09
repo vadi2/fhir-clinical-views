@@ -2482,6 +2482,8 @@ class Profile:
         ws = [fold(w) for w in re.findall(f'[{LATIN}]+', humanize(' '.join(words)))]
         odd = [w for i, w in enumerate(ws) if w not in said | known and not w.isdigit() and len(w) <= 5
                and not (i + 1 < len(ws) and any(s.startswith(w + ws[i + 1][:3]) for s in said) and not any(s.startswith(w + ws[i + 1]) for s in said))]
+        # and so is an English abbreviation whose word the texts do not say, as proc in docProc for 'País de procedencia del documento'
+        odd += [fold(w) for w in words if fold(w) in ABBREVIATIONS and fold(ABBREVIATIONS[fold(w)]) not in said | {fold(w)}]
         if odd:
             others = [c for c in self.kids.get(parent_id(e['id']), []) if is_slice(c['id']) and c['id'] != e['id']]
             taken = {c.get('short') for c in others} | {(self.ext_sd(c) or {}).get('title') for c in others}
