@@ -1054,20 +1054,23 @@ function readHash() {
 function writeHash() { if (MODE === 'profile') return; const h = '#' + encodeURIComponent(state.model) + '-' + state.view; if (location.hash !== h) history.replaceState(null, '', h); }
 
 // ---------- render shell ----------
+// profiles that share a title are told apart by their id
+const DUP_TITLES = new Set(MODELS.map(x => x.title).filter((x, i, a) => a.indexOf(x) !== i));
+const modelTitle = x => DUP_TITLES.has(x.title) ? `${x.title} (${x.id})` : x.title;
 function render() {
   const m = MODELS.find(x => x.id === state.model);
   const tabs = MODELS.filter(x => x.featured), rest = MODELS.filter(x => !x.featured);
   const byType = {}; rest.forEach(x => (byType[x.sub] = byType[x.sub] || []).push(x));
   document.getElementById('models').innerHTML = tabs.map(x =>
-    `<button role="tab" id="tab-${esc(x.id)}" aria-selected="${x.id === m.id}" data-model="${esc(x.id)}">${esc(x.title)} <small>${esc(x.sub)}</small></button>`).join('') +
+    `<button role="tab" id="tab-${esc(x.id)}" aria-selected="${x.id === m.id}" data-model="${esc(x.id)}">${esc(modelTitle(x))} <small>${esc(x.sub)}</small></button>`).join('') +
     (rest.length ? `<label class="pick${m.featured ? '' : ' on'}"><span>${t(tabs.length ? 'otherProfiles' : 'profile')}</span><select id="pick" aria-label="${esc(t('profile'))}">
       ${m.featured ? `<option value="">${esc(t('chooseProfile'))}</option>` : ''}
       ${Object.keys(byType).sort().map(t => `<optgroup label="${esc(t)}">${byType[t].map(x =>
-        `<option value="${esc(x.id)}"${x.id === m.id ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}
+        `<option value="${esc(x.id)}"${x.id === m.id ? ' selected' : ''}>${esc(modelTitle(x))}</option>`).join('')}</optgroup>`).join('')}
     </select></label>` : '');
   const kind = esc(t(m.kind === 'use-case' ? 'useCase' : 'profile'));
   document.getElementById('titlebar').innerHTML =
-    `<h2><span class="ti group" style="width:26px;height:22px;font-size:12px">${esc(m.icon)}</span>${bx(m.title)}</h2>
+    `<h2><span class="ti group" style="width:26px;height:22px;font-size:12px">${esc(m.icon)}</span>${bx(modelTitle(m))}</h2>
      <span class="meta">${kind} · ${esc(m.resource)}</span>
      <span class="status ${esc(m.status)}">${esc(cap(STR['status.' + m.status] ?? m.status))}${m.experimental ? ' · ' + esc(t('experimental')) : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
