@@ -410,7 +410,7 @@ def first_sentence(text):
 
 PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use')
 FIXED_PARTS = {'Identifier': ('type', 'use', 'assigner.display', 'assigner.reference', 'assigner.identifier.value'), 'ContactPoint': ('system', 'use'), 'Attachment': ('contentType',),
-               'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type',),
+               'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type', 'identifier.type'),
                'HumanName': ('use',), 'Address': ('use', 'type')}
 # the part that is the field's value, shown as 'Fixed: ...' when the profile fixes it
 VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value')}
@@ -2951,7 +2951,8 @@ class Profile:
         if code in FIXED_PARTS:
             done = set()
             for part in FIXED_PARTS[code]:
-                key = part.split('.')[0]
+                # a link's identifier type is its own part, named so as not to read as the resource type
+                key = part.replace('.', '_') if part == 'identifier.type' else part.split('.')[0]
                 if key in done or key in main or fixed and isinstance(fixed[1], dict) and key in fixed[1]:
                     continue
                 fv = self.fixed_part(eid, part)
