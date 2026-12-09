@@ -2914,7 +2914,11 @@ class Profile:
             elif n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
                 # a suggested value set says nothing once the code is fixed
                 n.pop('vs')
-            if n.get('ex') == shown or n.get('ex') and set(exs) == {shown}:
+            # an example that carries the fixed code says nothing more, whatever its own wording; nor does the fixed canonical as written
+            held = [concept_of(v) for v in (self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0]) if self.example and codings else [])]
+            agrees = bool(held) and all(x is not None and any(isinstance(c, dict) and any(c.get('code') == f.get('code') and c.get('system', f.get('system')) == f.get('system')
+                                                                                          for f in codings) for c in x['coding']) for x in held)
+            if n.get('ex') == shown or n.get('ex') and set(exs or [n['ex']]) <= {shown, fv if isinstance(fv, str) else shown} or n.get('ex') and agrees:
                 for k in ('ex', 'exs', 'fx', 'exOpts'):
                     n.pop(k, None)
             said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
