@@ -2194,7 +2194,10 @@ class Profile:
         if not els or (not own and depth):
             return
         root = els[0]['id']
-        copies = [dict({k: v for k, v in x.items() if own or k != 'mustSupport'}, id=eid + x['id'][len(root):], path=e['path'] + x['path'][len(root):], copied=True)
+        # a value the element's own pattern gives a part stands over the datatype profile's
+        mine = lambda x: bool(dig(fixed_value(e), x['path'][len(els[0]['path']) + 1:].replace('[x]', '').split('.')))
+        copies = [dict({k: v for k, v in x.items() if (own or k != 'mustSupport') and not (k.startswith(('fixed', 'pattern')) and mine(x))},
+                       id=eid + x['id'][len(root):], path=e['path'] + x['path'][len(root):], copied=True)
                   for x in els[1:] if x['id'].startswith((root + '.', root + ':'))]
         self.els = self.els + copies
         for c in copies:
@@ -2309,7 +2312,7 @@ class Profile:
         filled = set(CARRIER_PARTS.get(code, ())) | {last(c) for c in parts if humanize(last(c)) not in bound and any(v.startswith(humanize(last(c)) + ': ') for v in values)}
         if code in QUANTITY_TYPES and any(v.startswith(('Unit: ', 'Currency: ')) for v in values):
             filled |= {'unit', 'code', 'system'}
-        parts = [c for c in parts if fixed_value(c) is None and last(c) not in filled]
+        parts = [c for c in parts if fixed_value(c) is None and self.fixed_part(eid, last(c)) is None and last(c) not in filled]
         coding = self.by_id.get(eid + '.coding')
         if code == 'CodeableConcept' and coding and not self.prohibited(coding):
             # the parts of a concept's codings, such as their display, past what picking a code fills in
