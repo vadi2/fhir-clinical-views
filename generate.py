@@ -2561,6 +2561,9 @@ class Profile:
              'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
             n['ms'] = True
+        if e.get('isModifier') and is_slice(eid) and e['path'].endswith('.modifierExtension'):
+            # a modifier extension can change what the record means, e.g. a stop that is only a plan
+            n['modifier'] = True
         if self.everything and is_technical(e):
             n['tech'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
