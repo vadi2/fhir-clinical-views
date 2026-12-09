@@ -2608,7 +2608,7 @@ class Profile:
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
                 # a sliced element: one value per slice
                 kids = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')] or kids
-                given = 0
+                given, named = 0, []
                 for c in kids:
                     first = (c.get('exs') or [c.get('ex')])[0]
                     fixed_code = [x[len('Fixed: '):] for x in c.get('values', []) if x.startswith('Fixed: ')]
@@ -2617,6 +2617,7 @@ class Profile:
                         # a code the profile fixes names what the values beside it are (systolic, 117 mmHg)
                         first = fixed_code[0]
                         given += 1
+                        named.append(first)
                     # the address of a record, such as a Bundle entry's full URL, says nothing about it
                     address = re.fullmatch(r'https?://\S+/([A-Z][A-Za-z]+)/[A-Za-z0-9.-]{1,64}', first or '')
                     ts = self.types(self.by_id.get(c.get('path', '')) or {})
@@ -2637,6 +2638,8 @@ class Profile:
                         seen.update(first.split(', '))
                 if len(parts) <= given:
                     parts = []  # fixed codes alone say nothing of the example
+                # nor does a code's name that a value beside it already says (Blood pressure cuff, adult size)
+                parts = [p for p in parts if p not in named or not any(q is not p and re.search(rf'(?<!\w){re.escape(p)}(?!\w)', q, re.I) for q in parts)]
                 listed = {t['code'] for s in slices for t in s.get('type', [])}
                 if not parts and (slices or any(is_slice(c.get('path', '')) for c in n['children'])) and not (
                         eid.endswith('[x]') and self.example_type(eid) not in listed):
