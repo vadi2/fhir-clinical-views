@@ -1455,7 +1455,8 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
   const o = occ(n.each || n.card);
   const ex = !state.example ? [] : fill ? fill[n.path] || [] : n.fx || n.exs || (n.ex ? [n.ex] : []);
   const notes = (n.values || []).filter(x => /^(Range|Minimum|Maximum|Rule|Requires|Must support): /.test(x));
-  const fixed = (n.values || []).find(x => x.startsWith('Fixed: ') || n.type === 'quantity' && x.startsWith('Unit: '));
+  // a quantity's one unit is fixed, a list of them is what it may take
+  const fixed = (n.values || []).find(x => x.startsWith('Fixed: ') || n.type === 'quantity' && x.startsWith('Unit: ') && !x.includes(', '));
   const vals = /\.\.1$/.test(n.card || '') ? [ex[0] || ''] : ex.length ? ex : [''];
   // a quantity fixed to a unit alone fills the unit box, also beside an example amount
   const unitOnly = fixed && n.type === 'quantity' && (fixed.startsWith('Unit: ') || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1]));

@@ -2224,10 +2224,17 @@ class Profile:
         return not any(k.startswith(('fixed', 'pattern', 'minValue', 'maxValue')) for x in [c] + under for k in x) and not any(
             x.get('mustSupport') or x['id'] in self.diff or x['id'] in self.show or is_slice(x['id']) and x.get('max') != '0' for x in under)
 
+    def fits(self, binding, types):
+        """True when a binding binds one of these types: a units value set a quantity, any other a coded or text type."""
+        units = self.b.units_only(binding)
+        return any(TYPE_MAP.get(t) == 'quantity' and t != 'Money' if units else bindable([t]) and TYPE_MAP.get(t) != 'quantity' for t in types)
+
     def type_binding(self, choice, ts):
         """The binding of a choice's type slice: the profile's own, on the slice or else on the choice, wins over one it inherits,
         and a type slice without one carries the choice's."""
         whole, mine = choice.get('binding') or {}, ts.get('binding') or {}
+        if whole.get('valueSet') and not self.fits(whole, [t['code'] for t in ts.get('type', [])]):
+            whole = {}
         if not whole.get('valueSet') or ts['id'] in self.diff_bound or mine.get('valueSet') and choice.get('id') not in self.diff_bound:
             return mine if mine.get('valueSet') else whole or None
         return whole
@@ -2238,7 +2245,7 @@ class Profile:
         held = self.example
         if self.example_type(e['id']) not in rest:
             self.example = None
-        n = self.leaf(dict(e, type=[t for t in e.get('type', []) if t.get('code') in rest], binding=e.get('binding') if bindable(rest) else None))
+        n = self.leaf(dict(e, type=[t for t in e.get('type', []) if t.get('code') in rest], binding=e.get('binding') if self.fits(e.get('binding'), rest) else None))
         self.example = held
         if not ms:
             n.pop('ms', None)
@@ -2622,10 +2629,12 @@ class Profile:
             code = binding['forType']
         if binding.get('forType') and code and code != binding['forType']:
             binding = {}
+        # a choice of a quantity and types that need other fields, whose units value set binds the quantity
+        mixed = len(types) > 1 and not ms_code and any(TYPE_MAP.get(t) == 'quantity' and t != 'Money' for t in types)
         if ('Quantity' in types or e.get('path', '').endswith('[x]')) and self.b.units_only(binding):
             # a units value set binds the Quantity choice only, not the other types or their type slices
             code = code or ('Quantity' if 'Quantity' in types else None)
-            if TYPE_MAP.get(code) != 'quantity' or code == 'Money':
+            if (TYPE_MAP.get(code) != 'quantity' or code == 'Money') and not mixed:
                 binding = {}
         if len(types) > 1 or types and eid.endswith('[x]'):
             # a choice whose binding sits on its (possibly hidden) type slice, the one of the type shown
@@ -2655,7 +2664,7 @@ class Profile:
         choice = len(types) > 1 and not held_resource and not ms_code
         if choice:
             typ = choice_kind(types, binding.get('valueSet')) or 'text'
-            if typ != 'quantity' and self.b.units_only(binding):
+            if typ != 'quantity' and self.b.units_only(binding) and not mixed:
                 binding = {}
         conditional = not binding.get('valueSet') and any(a.get('valueSet') for a in additional_bindings(binding))
         slice_systems, open_systems = [], []
@@ -2709,6 +2718,9 @@ class Profile:
         if names or typ == 'link' or targets:
             n['target'] = ' / '.join(names + (['Any resource'] if not names or any(t.split('|')[0] in ANY_RESOURCE for t in targets) else []))
         on = slice_on if binding.get('valueSet') else None
+        if not on and (typ == 'quantity' or mixed) and self.b.units_only(binding):
+            # units are the quantity's, not values of their own
+            on = 'Unit'
         extra_parts = []
         if not binding.get('valueSet') and not conditional and on_part:
             (binding, on), extra_parts = on_part[0], on_part[1:]
