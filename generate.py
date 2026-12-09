@@ -68,6 +68,8 @@ SYSTEM_NAMES = {'http://loinc.org': 'LOINC', 'http://snomed.info/sct': 'SNOMED C
 SLUG_WORDS = {'a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'not', 'per', 'via', 'cs', 'vs', 'cat', 'day', 'way', 'use', 'new', 'old', 'all',
               'end', 'key', 'age', 'sex', 'job', 'law', 'ear', 'eye', 'arm', 'leg', 'man', 'son', 'med', 'lab'}
 STRICT = ('required', 'extensible', 'preferred', 'example')
+# a code that is only an identifier, a UUID or an OID
+OPAQUE_CODE = re.compile(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|(?:urn:oid:)?[0-2](?:\.\d+){3,}')
 CYRILLIC = re.compile('[\u0400-\u04ff]')
 CYRILLIC_LANGS = {'ru', 'uk', 'be', 'bg', 'sr', 'mk', 'kk', 'ky', 'tg', 'mn'}
 TRANSLATION = 'http://hl7.org/fhir/StructureDefinition/translation'
@@ -1462,6 +1464,27 @@ class Build:
             return self.known[(system, code)]
         return (self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
                 or self.more_display(system, code))
+
+    def parent_code(self, system, code):
+        """The code of a concept's parent in its code system, nested or named by a parent or subsumedBy property; None when unknown."""
+        cache = self.__dict__.setdefault('_parents', {})
+        if system not in cache:
+            f = self.cs_file({'system': system}) if system else None
+            concepts = load(Path(f)).get('concept', []) if f else []
+            up = {}
+
+            def nest(cs, parent):
+                for c in cs:
+                    if parent and 'code' in c:
+                        up.setdefault(c['code'], parent)
+                    nest(c.get('concept', []), c.get('code'))
+            nest(concepts, None)
+            for c in flatten_concepts(concepts):
+                for pr in c.get('property', []):
+                    if pr.get('code') in ('parent', 'subsumedBy') and pr.get('valueCode') and 'code' in c:
+                        up.setdefault(c['code'], pr['valueCode'])
+            cache[system] = up
+        return cache[system].get(code)
 
     def more_display(self, system, code):
         """Display of a code that no code system or value set of the guide's packages gives, from other local sources: the codings
@@ -3282,9 +3305,12 @@ class Profile:
             cs = [usable[i] for i in group]
             if len(group) < 2 or len({(c.get('system'), c['code']) for c in cs}) < 2:
                 continue
-            # options that read the same are told apart by their code, or their code system when the codes match too
+            # options that read the same are told apart by their code, or their code system when the codes match too;
+            # codes that mean nothing to a reader, as UUIDs, by their parent concepts when those differ
+            ups = [self.b.display(c.get('system'), up) if up else None for c in cs for up in [self.b.parent_code(c.get('system'), c['code'])]]
+            ups = ups if all(OPAQUE_CODE.fullmatch(c['code']) for c in cs) and all(ups) and len(set(ups)) == len(ups) else None
             tags = []
-            for i, c in zip(group, cs):
+            for k, (i, c) in enumerate(zip(group, cs)):
                 if shown[i] == c['code'] or len({d['code'] for d in cs}) < len(cs):
                     sy = str(c.get('system') or '')
                     if sy not in names:
@@ -3292,7 +3318,7 @@ class Profile:
                         names[sy] = name.rstrip('/').rpartition('/')[2] if re.match(r'(https?|urn):', name) else name
                     tags.append(names[sy])
                 else:
-                    tags.append(c['code'])
+                    tags.append(ups[k] if ups else c['code'])
             if len(set(tags)) < 2:
                 continue  # codes that differ only by case already read apart
             for i, c, tag in zip(group, cs, tags):
