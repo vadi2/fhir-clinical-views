@@ -277,6 +277,14 @@ GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional
            'value of extension - must be one of a constrained set of the data types (see extensibility for a list)',
            'value of extension - may be a resource or one of a constrained set of the data types (see extensibility in the spec for list)'}
 
+
+def echoed_name(text):
+    """Whether a text of a few words is a word and a camelCase name that starts with it, as 'Interpretationsbeeinflussende
+    interpretationsbeeinflussendeEigenschaft', left by a search and replace."""
+    words = text.rstrip('.').split()
+    return len(words) <= 3 and any(re.fullmatch(r'[a-z]{2,}[A-Z]\w*', w) and any(j != i and fold(w).startswith(fold(v)) for j, v in enumerate(words))
+                                   for i, w in enumerate(words))
+
 # datatype parts whose base text only names the datatype they have
 DATATYPE_PARTS = {'Coding': ('CodeableConcept.coding',), 'CodeableConcept': ('CodeableReference.concept',), 'Reference': ('CodeableReference.reference',)}
 
@@ -2552,7 +2560,7 @@ class Profile:
             x = x if CODE_LIST.match(x) else CODE_LIST_AROUND.sub('', x)
             # a cross-version extension's title is the other version's short text, so says more than a name
             xver = re.match(r'R\d[A-Z]?:', raw.strip())
-            if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) \
+            if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) and not echoed_name(x) \
                     and (xver or text_key(raw) not in skip):
                 # text marked as in another language than the views', and an extension's 'Extension: Its Title' or title, come last
                 titled = named and all(w[0].isupper() for w in re.findall(r'[^\W\d_]{4,}', x)) or xver and text_key(raw) in skip
