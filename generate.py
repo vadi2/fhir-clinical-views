@@ -426,6 +426,8 @@ ABBREVIATIONS = {'auth': 'authorization', 'ref': 'reference', 'refs': 'reference
                  'img': 'imaging', 'enctr': 'encounter', 'doc': 'document', 'obs': 'observation', 'proc': 'procedure'}
 LATIN = '0-9A-Za-z\u00c0-\u024f'
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
+# text in another language than English: German, or function words and accents of Romance languages
+FOREIGN = re.compile(GERMAN.pattern + r'|\b(?:del|las|los|el|que|para|por|con|une|des|du|les|della|nel|una|uno|dos)\b|[áéíóúñãõçàèìò]', re.I)
 # words a slice name leaves out of the phrase it stands for, as in lieuDepart for 'Lieu de départ'
 LINKS = {'d', 'l', 'de', 'du', 'des', 'la', 'le', 'da', 'do', 'dos', 'das', 'di', 'del', 'van', 'der', 'den', 'von', 'zu', 'zur', 'zum'}
 # realms that profile ids start with, as us in us-core-patient
@@ -2433,7 +2435,7 @@ class Profile:
         # a German extension names what it holds in full, its owner being implied
         said = {fold(w, True) for w in re.findall(r'\w+', own)}
         german = GERMAN.search(own) and all(fold(w) in said or fold(w, True) in said for w in lw if len(w) > 3)
-        if owner.lower() in label.lower() or german:
+        if owner.lower() in label.lower() or german or self.native_name(x, ow, lw):
             return label
         overlap = next((k for k in range(min(len(ow), len(lw)), 0, -1) if ow[-k:] == lw[:k]), 0)
         if not overlap and any(len(w) > 3 and w in ow for w in lw):
@@ -2442,6 +2444,26 @@ class Profile:
         if not rest:
             return label
         return f"{owner} {rest[0].lower() + rest[1:] if rest[1:2].islower() else rest}"
+
+    def native_name(self, x, ow, lw):
+        """Whether an extension on an element is named in the guide's own language, not English, so the element's English name
+        is not put in front: its texts, or its profile's, are in that language and say its name but not the element's (Comunas on city),
+        or the profile is German and neither its texts nor its definition's name say it (Strasse on line, an iso21090-ADXP-streetName)."""
+        owner_id = parent_id(parent_id(x['id']))
+        if owner_id.rpartition('.')[2].split(':')[0] in ('value', 'value[x]'):
+            owner_id = owner_id.rpartition('.')[0]
+        if ':' in owner_id.rpartition('.')[2]:
+            return False
+        texts = ' '.join([x.get('short') or '', x.get('definition') or ''] + self.ext_texts(x))
+        said = {fold(w, umlauts) for w in re.findall(r'\w+', texts) for umlauts in (False, True)}
+        names = {fold(w) for t in x.get('type', []) for p in t.get('profile', []) for w in split_name(str(p).split('|')[0].rpartition('/')[2])}
+        long = [fold(w) for w in lw if len(w) > 3]
+        if not long:
+            return False
+        profile = ' '.join(self.sd.get(k) or '' for k in ('title', 'description'))
+        if (FOREIGN.search(texts) or FOREIGN.search(profile)) and all(w in said for w in long) and not any(fold(w) in said for w in ow if len(w) > 3):
+            return True
+        return bool(GERMAN.search(profile)) and not any(w in said | names for w in long)
 
     def ancestors(self, eid, stop):
         chain, cur = [], eid
