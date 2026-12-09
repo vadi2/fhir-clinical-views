@@ -229,9 +229,11 @@ def plain(md):
     md = re.sub(r'`([^`]+)`', r'\1', md)
     md = re.sub(r'(?m)^(\s*)[*+-]\s+', r'\1• ', md)
     md = re.sub(r'\\([\\`*_{}\[\]()#+.!|<>-])', r'\1', md)
-    md = re.sub(r'</?(?:br|p|li|div|tr|td|th|h\d|ul|ol|table|blockquote)\b[^<>]*>', ' ', md, flags=re.I)
-    md = re.sub(r'</?(?:a|abbr|b|code|em|i|mark|span|strong|sub|sup|u|small)\b[^<>]*>', '', md, flags=re.I)
-    return unescape(re.sub(r'(?m)^#+\s+', '', md))
+    md = re.sub(r'</?(?:br|p|li|div|tr|td|th|h\d|ul|ol|table|blockquote|hr|pre|center|figure|figcaption|caption|thead|tbody|tfoot|dl|dt|dd)\b[^<>]*>', ' ', md, flags=re.I)
+    md = re.sub(r'</?(?:a|abbr|b|code|em|i|mark|span|strong|sub|sup|u|small|img|font|s|del|ins|q|cite|kbd|var|tt|big|wbr)\b[^<>]*>', '', md, flags=re.I)
+    md = re.sub(r'(?m)^#+\s+', '', md)
+    # a character reference to a line break or tab, as in 'as &#xA; in FHIR XML', is written about, so stays as written
+    return ''.join(x if re.fullmatch(r'&#(?:x0*[9aAdD]|0*(?:9|10|13));', x) else unescape(x) for x in re.split(r'(&#(?:x0*[9aAdD]|0*(?:9|10|13));)', md))
 
 
 ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|[\s"\'(„“‘])\d{1,2}|\b(?:vs|cf|approx|incl|bzw|ca|nr|no|dr|ggf|evtl|bijv|bv|zgn|resp|eg|ie|abs|art|ziff|lit|bzgl|vgl|usw|inkl))$', re.I)
