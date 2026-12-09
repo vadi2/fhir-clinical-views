@@ -1100,7 +1100,7 @@ function tags(n, withRef = true) {
   // a count other than one or many, as in 3..3 or 1..6, is said in words
   const [lo, hi] = (n.each || n.card).split('..'), count = +lo > 1 ? (lo === hi ? t('cardExact', lo) : hi === '*' ? t('cardMin', lo) : t('cardRange', lo, hi)) : +hi > 1 ? t('cardMax', hi) : '';
   if (o.rep) h += count ? `<span class="chip rep" title="${esc(t('repeats'))}">${esc(count)}</span>` : `<span class="chip rep">${t('repeats')}</span>`;
-  if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
+  if (n.ms) h += `<span class="chip ms" title="${esc(n.obl ? n.obl.join('\n') : t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
   if (n.modifier) h += `<span class="chip mod" title="${esc(t('changesMeaningTitle'))}">${t('changesMeaning')}</span>`;
   if (withRef && n.type === 'link' && n.target) h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
   return h;
