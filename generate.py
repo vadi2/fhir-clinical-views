@@ -275,6 +275,9 @@ GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional
            'value of extension - must be one of a constrained set of the data types (see extensibility for a list)',
            'value of extension - may be a resource or one of a constrained set of the data types (see extensibility in the spec for list)'}
 
+# datatype parts whose base text only names the datatype they have
+DATATYPE_PARTS = {'Coding': ('CodeableConcept.coding',), 'CodeableConcept': ('CodeableReference.concept',), 'Reference': ('CodeableReference.reference',)}
+
 
 ANY_RESOURCE = {'http://hl7.org/fhir/StructureDefinition/Resource', 'http://hl7.org/fhir/StructureDefinition/DomainResource'}
 TYPE_TEXT = {'boolean': 'yes / no', 'string': 'text', 'markdown': 'text', 'code': 'code', 'Coding': 'code', 'CodeableConcept': 'code',
@@ -1081,6 +1084,11 @@ class Build:
                 sd = self.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}
                 root = (sd.get('snapshot', {}).get('element') or [{}])[0] if sd.get('kind') != 'resource' else {}
                 out |= {text_key(root.get('short')), text_key(root.get('definition'))} - {''}
+                # and the base text of the part of another datatype it is, as CodeableConcept.coding's 'Code defined by a terminology system'
+                for path in DATATYPE_PARTS.get(t, ()):
+                    owner = self.sd_by_url(f"http://hl7.org/fhir/StructureDefinition/{path.split('.')[0]}") or {}
+                    part = next((x for x in owner.get('snapshot', {}).get('element', []) if x.get('path') == path), {})
+                    out |= {text_key(part.get('short')), text_key(part.get('definition'))} - {''}
             self.cache[key] = out
         return self.cache[key]
 
