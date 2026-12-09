@@ -41,6 +41,9 @@ CONFORMANCE = {
     'StructureDefinition', 'ValueSet', 'CodeSystem', 'ConceptMap', 'NamingSystem', 'ImplementationGuide',
     'CapabilityStatement', 'SearchParameter', 'OperationDefinition', 'StructureMap', 'package', 'expansions', 'qa',
 }
+# datatypes of several parts with no field of their own, drawn as a group of their parts
+STRUCTURED = {'Dosage', 'ContactDetail', 'ExtendedContactDetail', 'RelatedArtifact', 'UsageContext', 'DataRequirement', 'TriggerDefinition',
+              'ParameterDefinition', 'Contributor'}
 PRIMITIVES = {'instant', 'markdown', 'canonical', 'uri', 'url', 'string', 'code', 'id', 'oid', 'uuid', 'base64Binary'}
 DESCRIBE_KEYS = ('code', 'vaccineCode', 'recommendation.vaccineCode', 'medication', 'suppliedItem.item', 'item.concept', 'itemCodeableConcept', 'substance.code',
                  'administrableDoseForm', 'event', 'description', 'relationship', 'type', 'class', 'category', 'diagnosis.condition', 'instantiatesCanonical',
@@ -440,12 +443,18 @@ def first_sentence(text):
     return line
 
 
-PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use')
+PART_ORDER = ('type', 'system', 'version', 'code', 'value', 'contentType', 'currency', 'use', 'targetFormat', 'sigFormat')
 FIXED_PARTS = {'Identifier': ('type', 'use', 'assigner.display', 'assigner.reference', 'assigner.identifier.value'), 'ContactPoint': ('system', 'use'), 'Attachment': ('contentType',),
-               'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type',),
-               'HumanName': ('use',), 'Address': ('use', 'type')}
+               'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type', 'identifier.type'),
+               'HumanName': ('use',), 'Address': ('use', 'type'), 'Signature': ('type',)}
 # the part that is the field's value, shown as 'Fixed: ...' when the profile fixes it
-VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value')}
+VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value'),
+               'HumanName': ('text',), 'Address': ('text',)}
+# the part a field drawn as one is entered in, which a note that the profile requires or supports it would only repeat
+CARRIER_PARTS = {'Reference': ('reference',), 'CodeableConcept': ('coding',), 'CodeableReference': ('concept', 'reference'), 'Coding': ('system', 'code'),
+                 'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Money': ('value',), 'Quantity': ('value',),
+                 'SimpleQuantity': ('value',), 'Duration': ('value',), 'Age': ('value',), 'Distance': ('value',), 'Count': ('value',)}
+QUANTITY_TYPES = {'Quantity', 'SimpleQuantity', 'Duration', 'Age', 'Distance', 'Count', 'Money'}
 CODE_SYSTEMS = {('Identifier', 'use'): 'http://hl7.org/fhir/identifier-use', ('ContactPoint', 'system'): 'http://hl7.org/fhir/contact-point-system',
                 ('ContactPoint', 'use'): 'http://hl7.org/fhir/contact-point-use', ('HumanName', 'use'): 'http://hl7.org/fhir/name-use',
                 ('Address', 'use'): 'http://hl7.org/fhir/address-use', ('Address', 'type'): 'http://hl7.org/fhir/address-type'}
@@ -2192,6 +2201,7 @@ class Profile:
         while anc:
             self.used.add(anc)
             anc = parent_id(anc)
+        self.datatype_parts(e)
         # a drawn element shows its mandatory slices too
         slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and (self.visible(c) or c.get('min', 0) >= 1 and not self.prohibited(c) and c['id'] not in self.hide)]
         rest = []
@@ -2354,7 +2364,7 @@ class Profile:
                 # the choice's types that no slice takes
                 n['children'].append(self.other_types(e, rest))
         elif types and (types[0] in LEAF_TYPES or types[0][0].islower() or self.resource_types(types)
-                        or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid)) and eid not in self.expand:
+                        or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid, own=True)) and eid not in self.expand:
             n = self.leaf(e)
             self.part_notes(n, e)
         else:
@@ -2478,9 +2488,10 @@ class Profile:
 
     def content_parts(self, e):
         """Gives an element that has the same structure as another (a contentReference) a copy of that element's parts
-        from the base definition, so it is drawn as the group it is; False for one that repeats an element it sits in."""
+        from the base definition, so it is drawn as the group it is. One that repeats an element it sits in, as a sub-section,
+        gets them once, not for the copy of itself among them, and in Key elements shows the parts that element shows."""
         url, _, target = e['contentReference'].partition('#')
-        if e.get('copied') or e['path'].startswith(target + '.') or e['path'] == target:
+        if e.get('copied') or e['path'] == target:
             return False
         base = self.b.sd_by_url(url or 'http://hl7.org/fhir/StructureDefinition/' + target.split('.')[0]) or self.sd
         parts = [x for x in base.get('snapshot', {}).get('element', []) if str(x.get('id', '')).startswith(target + '.')
@@ -2493,7 +2504,50 @@ class Profile:
         for c in copies:
             self.by_id[c['id']] = c
             self.kids.setdefault(parent_id(c['id']), []).append(c)
+        if e['path'].startswith(target + '.') and not self.everything:
+            outer = e['id'][:len(target)] if e['id'].startswith(target + '.') else None
+            for c in copies:
+                own = self.by_id.get(outer + c['id'][len(e['id']):]) if outer else None
+                if own is not None and not own.get('copied') and self.visible(own):
+                    self.show.add(c['id'])
         return True
+
+    def datatype_parts(self, e, depth=0):
+        """Gives an element whose snapshot leaves out its datatype's parts a copy of them: those of the datatype profile its type
+        names, whose constraints and Must Support apply to it, or for a structured datatype such as Dosage, drawn as a group, those
+        of the datatype. The same for its parts that name a datatype profile, such as a link's identifier."""
+        eid, types = e['id'], self.types(e)
+        if len(types) != 1 or types[0] == 'Extension' or e.get('contentReference') or self.resource_types(types):
+            return
+        if eid in self.kids:
+            for c in list(self.kids[eid]) if depth < 2 else ():
+                self.datatype_parts(c, depth + 1)
+            return
+        if types[0] == 'Reference':
+            return
+        profs = list(dict.fromkeys(p.split('|')[0] for t in e.get('type', []) for p in t.get('profile', []) if not p.startswith('http://hl7.org/fhir/StructureDefinition/')))
+        own = len(profs) == 1 and self.b.sd_by_url(profs[0])
+        sd = own or (self.b.sd_by_url('http://hl7.org/fhir/StructureDefinition/' + types[0]) if types[0] in STRUCTURED and not profs else None)
+        els = (sd or {}).get('snapshot', {}).get('element') or []
+        if not els or (not own and depth):
+            return
+        root = els[0]['id']
+        # a value the element's own pattern gives a part stands over the datatype profile's
+        mine = lambda x: bool(dig(fixed_value(e), x['path'][len(els[0]['path']) + 1:].replace('[x]', '').split('.')))
+        copies = [dict({k: v for k, v in x.items() if (own or k != 'mustSupport') and not (k.startswith(('fixed', 'pattern')) and mine(x))},
+                       id=eid + x['id'][len(root):], path=e['path'] + x['path'][len(root):], copied=True)
+                  for x in els[1:] if x['id'].startswith((root + '.', root + ':'))]
+        self.els = self.els + copies
+        for c in copies:
+            self.by_id[c['id']] = c
+            self.kids.setdefault(parent_id(c['id']), []).append(c)
+        if own:
+            # the profile's supported parts and their containers, below the element itself
+            for c in copies:
+                cur = parent_id(c['id'])
+                while c.get('mustSupport') and cur.startswith((eid + '.', eid + ':')):
+                    self.ms_under.add(cur)
+                    cur = parent_id(cur)
 
     def finish_labels(self, n, e):
         """Marks the type words a type slice's label ends in, and tidies the labels of its parts."""
@@ -2609,25 +2663,58 @@ class Profile:
     def part_notes(self, n, e):
         """The parts of an element drawn as one field that the profile makes mandatory or supports, e.g. 'Requires: Start, End' on a period.
         A field holding supported parts is itself supported."""
-        if self.types(e) in (['Extension'], ['Narrative']):
+        eid, types = e['id'], self.types(e)
+        if types == ['Narrative']:
             return
-        parts = [c for c in self.kids.get(e['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
-        if any(c.get('mustSupport') for c in parts):
+        if types == ['Extension']:
+            # an extension's value is the field: the parts of that value
+            eid = next((x for x in [eid + '.value[x]'] + [k['id'] for k in self.kids.get(eid + '.value[x]', []) if is_slice(k['id']) and k.get('max') != '0']
+                        if self.kids.get(x) and x in self.by_id), None)
+            if eid is None:
+                return
+            types = self.types(self.by_id[eid])
+        parts = [c for c in self.kids.get(eid, []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
+        # (not from a datatype profile, which supports parts of the field only where the field is)
+        if any(c.get('mustSupport') and not c.get('copied') for c in parts):
             n['ms'] = True
-        parts = [c for c in parts if fixed_value(c) is None]
+        values = n.get('values', [])
+        if any(v.startswith('Fixed: ') for v in values):
+            # nothing is left to enter in a field whose value is fixed
+            return
+        code = types[0] if len(types) == 1 else None
+        last = lambda c: c['path'].rpartition('.')[2]
+        # the part that is the field's value itself, as a link's reference, and the parts a value shown on the field fills, as its type or unit
+        # (a part's value set lists what it may hold, not that it is given)
+        bound = {v.get('on') for v in [n.get('vs') or {}] + (n.get('vs') or {}).get('also', [])}
+        filled = set(CARRIER_PARTS.get(code, ())) | {last(c) for c in parts if humanize(last(c)) not in bound and any(v.startswith(humanize(last(c)) + ': ') for v in values)}
+        if code in QUANTITY_TYPES and any(v.startswith(('Unit: ', 'Currency: ')) for v in values):
+            filled |= {'unit', 'code', 'system'}
+        parts = [c for c in parts if fixed_value(c) is None and self.fixed_part(eid, last(c)) is None and last(c) not in filled]
+        coding = self.by_id.get(eid + '.coding')
+        if code == 'CodeableConcept' and coding and not self.prohibited(coding):
+            # the parts of a concept's codings, such as their display, past what picking a code fills in
+            parts += [c for c in self.kids.get(coding['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c)
+                      and c['id'] not in self.hide and fixed_value(c) is None and last(c) not in CARRIER_PARTS['Coding']]
         need = [c for c in parts if c.get('min', 0) >= 1 and (c.get('base') or {}).get('min', 0) < 1]
         for word, cs in (('Requires', need), ('Must support', [c for c in parts if c.get('mustSupport') and c not in need])):
-            if cs:
-                n.setdefault('values', []).append(f"{word}: {', '.join(self.label(c) for c in cs)}")
+            # a quantity's unit is one part to a reader, its code and system included
+            names = list(dict.fromkeys('Unit' if code in QUANTITY_TYPES and last(c) in ('unit', 'code', 'system') else self.label(c) for c in cs))
+            if names:
+                n.setdefault('values', []).append(f"{word}: {', '.join(names)}")
 
     def resource_types(self, types):
         """True when an element holds a resource inline (Bundle entry, contained, parameter) rather than a datatype."""
         return bool(types) and all(t not in TYPE_MAP and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}).get('kind') == 'resource'
                                    for t in types)
 
-    def parts_supported(self, eid):
-        """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
-        return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.constrained)
+    def parts_supported(self, eid, own=False):
+        """True when the profile supports parts of an element, or constrains them in a profile without Must Support;
+        with own, not counting extensions, which are listed beside an element drawn as one field."""
+        if not own:
+            return eid in self.ms_under or self.no_ms and any(d.startswith((eid + '.', eid + ':')) for d in self.constrained)
+        under = [d['id'] for d in self.els if d['id'].startswith((eid + '.', eid + ':')) and (d.get('mustSupport') or d['id'] in self.show)] if eid in self.ms_under else []
+        under += [d for d in self.constrained if d.startswith((eid + '.', eid + ':'))] if self.no_ms else []
+        return any(not any(seg.split(':')[0] in ('extension', 'modifierExtension') for seg in d[len(eid) + 1:].split('.')) for d in under)
 
     def supported(self, c):
         """A part the profile marks itself: Must Support (or holding such parts), configured to show, or constrained by a profile without Must Support."""
@@ -2688,15 +2775,19 @@ class Profile:
                 if n.get('card'):
                     stop = eid if inside else parent_id(eid)
                     n['card'] = self.effective_card(x['id'], stop=stop)
-                    # under a repeating part it is also given per repetition, e.g. 1..1 per line
+                    # under a repeating part it is also given per repetition, e.g. 1..1 per line, and under an optional one per
+                    # occurrence, as a code required whenever a city is given
                     cur = x['id']
                     while parent_id(cur) and parent_id(cur) not in (stop, self.els[0]['id']):
                         par = parent_id(cur)
-                        if not is_slice(cur) and self.by_id.get(par, {}).get('max', '1') != '1':
+                        pe = self.by_id.get(par, {})
+                        if not is_slice(cur) and (pe.get('max', '1') != '1' or pe.get('min', 1) < 1 and x.get('min', 0) >= 1):
                             each = self.effective_card(x['id'], stop=par)
                             if each != n['card']:
-                                per = self.label(self.by_id[par])
-                                n['each'], n['per'] = each, per[0].lower() + per[1:] if per[1:2].islower() else per
+                                per = self.label(pe)
+                                # a slice named as a proper noun keeps its case, as per Hebrew
+                                keep = not per[1:2].islower() or is_slice(par) and pe.get('sliceName', '')[:1].isupper()
+                                n['each'], n['per'] = each, per if keep else per[0].lower() + per[1:]
                             break
                         cur = par
                 owner_id = parent_id(parent_id(x['id']))
@@ -3001,12 +3092,20 @@ class Profile:
         part_b = self.by_id.get(f'{eid}.{part}', {}).get('binding') if part else None
         if part_b and part_b.get('valueSet') and STRICT.index(part_b.get('strength', 'example')) <= STRICT.index(binding.get('strength', 'example')):
             binding = part_b
+        # a code or reference the profile limits to one of them: a code (reference 0..0) or a link (concept 0..0)
+        kind = None
+        if types == ['CodeableReference']:
+            kind = next((k for k, p in (('link', 'concept'), ('coded', 'reference')) if (self.by_id.get(f'{eid}.{p}') or {}).get('max') == '0'), None)
+        # the concept of a code or reference is where its codings are
+        cc = eid + '.concept' if types == ['CodeableReference'] else eid
         # a binding on CodeableConcept.coding binds every coding, so the concept as a whole
-        coding_b = self.by_id.get(eid + '.coding', {}).get('binding') or self.by_id.get(eid + '.coding.code', {}).get('binding') or {}
+        coding_b = self.by_id.get(cc + '.coding', {}).get('binding') or self.by_id.get(cc + '.coding.code', {}).get('binding') or {}
         if coding_b.get('valueSet') and (not binding.get('valueSet') or STRICT.index(coding_b.get('strength', 'example'))
                                          <= STRICT.index(binding.get('strength', 'example'))):
             binding = coding_b
-        cslices = [c for c in self.kids.get(eid + '.coding', []) if is_slice(c['id']) and c.get('max') != '0']
+        if kind == 'link':
+            binding = {}
+        cslices = [c for c in self.kids.get(cc + '.coding', []) if is_slice(c['id']) and c.get('max') != '0'] if kind != 'link' else []
         slice_bs = [(c, b) for c in sorted(cslices, key=lambda c: c.get('min', 0) < 1)
                     for b in [c.get('binding') or self.by_id.get(c['id'] + '.code', {}).get('binding')] if b and b.get('valueSet')]
         # an optional coding slice's binding binds that coding only; a mandatory one's, or any next to an example binding, the concept
@@ -3022,6 +3121,11 @@ class Profile:
         for t in e.get('type', []):
             if t['code'] in types:
                 targets += t.get('targetProfile', [])
+        if kind == 'coded':
+            targets = []
+        elif kind == 'link':
+            # the targets the profile narrows the reference part to
+            targets = [p for t in (self.by_id.get(eid + '.reference') or {}).get('type', []) for p in t.get('targetProfile', [])] or targets
         vid = eid
         if types == ['Extension']:
             types, xb, targets = self.extension_info(e)
@@ -3075,7 +3179,7 @@ class Profile:
             code = next(iter(coded), None) or next((t for t in types if TYPE_MAP.get(t, 'text') not in ('text', 'coded')), types[0])
         typ = 'link' if held_resource or code == 'canonical' and targets else TYPE_MAP.get(code, 'text')
         if code == 'CodeableReference':
-            typ = 'coded' if binding.get('valueSet') else 'link'
+            typ = kind or ('coded' if binding.get('valueSet') else 'link')
         if code == 'Timing' and binding.get('valueSet'):
             # a Timing is not bindable: its binding is on its code, the common schedules
             slice_on = 'code'
@@ -3121,15 +3225,16 @@ class Profile:
             coded_fixed = (bool(slice_systems) or conditional or bool(loose) or types == ['Coding'] and isinstance(self.fixed_part(eid, 'code'), str)
                            or isinstance(fw, dict) and any('code' in c for c in fw.get('coding', [fw]) if isinstance(c, dict)) or bool(self.child_fixed(vid)))
             free_concept = code == 'CodeableConcept' and not (binding.get('valueSet') or coded_fixed)
-            # a binding on a structured type such as Timing binds its code part, not the field
-            typ = 'coded' if (binding.get('valueSet') and (TYPE_MAP.get(code) == 'coded' or code in PRIMITIVES or code == 'CodeableReference') or coded_fixed or code == 'CodeableConcept') else 'text'
+            # a binding on a structured type such as Timing binds its code part, not the field; a concept or coding without one is still a code
+            typ = 'coded' if (binding.get('valueSet') and (TYPE_MAP.get(code) == 'coded' or code in PRIMITIVES or code == 'CodeableReference') or coded_fixed
+                              or code in ('CodeableConcept', 'Coding')) else 'text'
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
         if typ == 'coded' and code == 'code':
             n['option'] = True
         if len(types) > 1:
             n['typeText'] = type_text(types)
-        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference':
+        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference' and not kind:
             n['typeText'] = type_text([code])
         elif self.named_profiles(e):
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
@@ -3147,6 +3252,9 @@ class Profile:
             (binding, on), extra_parts = on_part[0], on_part[1:]
         if binding.get('valueSet'):
             extra_parts += slice_parts
+            if types == ['Coding']:
+                # a coding's other bound parts, such as the code system version
+                extra_parts += [(b2, on2) for b2, on2 in self.part_binding(eid, 'Coding') if on2 != 'code']
         if bare and 'system' not in n:
             n['system'] = bare
         held = (self.by_id.get(eid.rpartition('.coding:')[0]) or {}).get('binding') or {} if '.coding:' in eid else {}
@@ -3247,6 +3355,8 @@ class Profile:
             n['values'] = ['Unit: ' + unit_text(unit)]
             n['options'] = [unit_text(unit)]
             n.pop('more', None)
+            # a units value set offers a choice that a fixed unit leaves no room for
+            n.pop('vs', None)
         if fixed:
             fv = fixed[1]
             codings = fv.get('coding', []) if isinstance(fv, dict) else []
@@ -3344,7 +3454,8 @@ class Profile:
         if code in FIXED_PARTS:
             done = set()
             for part in FIXED_PARTS[code]:
-                key = part.split('.')[0]
+                # a link's identifier type is its own part, named so as not to read as the resource type
+                key = part.replace('.', '_') if part == 'identifier.type' else part.split('.')[0]
                 if key in done or key in main or fixed and isinstance(fixed[1], dict) and key in fixed[1]:
                     continue
                 fv = self.fixed_part(eid, part)
@@ -3354,13 +3465,18 @@ class Profile:
                     fv = {'coding': self.child_fixed(f'{vid}.{part}')}
                 if fv is None:
                     fv = self.fixed_tree(eid, part)
-                c = next(iter(fv.get('coding', [])), None) if isinstance(fv, dict) else None
+                # a signature's type is a coding
+                c = next(iter(fv.get('coding', [fv] if code == 'Signature' else [])), None) if isinstance(fv, dict) else None
                 shown = (c.get('display') or self.b.display(c.get('system'), c.get('code')) or c.get('code')) if c else ((self.b.display(CODE_SYSTEMS[(code, part)], fv) or humanize(fv)) if (code, part) in CODE_SYSTEMS else fv) if isinstance(fv, str) else fmt(no_system(fv)) if isinstance(fv, (dict, int, float)) else None
                 if shown and part == PART_BINDING.get(code) and 'vs' in n:
                     # the fixed part is the one the field's value set binds, e.g. Money.currency
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(n['vs']['title']) and x.split(' (')[0] not in n.get('options', [])]
                     n['options'] = [shown]
                     n.pop('more', None)
+                    # and its value set no choice; the value sets of other parts stay
+                    rest = n.pop('vs').get('also', [])
+                    if rest:
+                        n['vs'] = dict(rest[0], **({'also': rest[1:]} if rest[1:] else {}))
                 elif shown and 'vs' in n and humanize(key) in [v.get('on') for v in [n['vs']] + n['vs'].get('also', [])]:
                     # the value set of a part the profile fixes, e.g. an identifier's type, offers no choice
                     rest = [v for v in [n['vs']] + n['vs'].get('also', []) if v.get('on') != humanize(key)]
