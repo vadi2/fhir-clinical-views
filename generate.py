@@ -2022,11 +2022,24 @@ class Profile:
                 one = sn.get('children') or []
                 if (len(one) == 1 and not one[0].get('children') and any(v.startswith('Fixed: ') for v in one[0].get('values', []))
                         and self.types(s) in ([], ['BackboneElement'], ['Element'])):
-                    # a slice of parts whose one part shown is its fixed code is one row
-                    sn = dict({k: v for k, v in one[0].items() if k not in ('def', 'ms', 'collapsed')},
-                              **{k: sn[k] for k in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed') if k in sn})
-                    kids.append(sn)
-                    continue
+                    held = self.slice_content(s, one[0]['path'])
+                    if held:
+                        # a slice shown by its fixed code alone also shows what it holds, such as its value or person
+                        sn['children'] = []
+                        for c in self.children(s['id']):
+                            if c['id'] == one[0]['path']:
+                                sn['children'].append(one[0])
+                            elif c in held:
+                                cn = self.node(c['id'])
+                                sn['children'].append(cn)
+                                if not cn.get('children'):
+                                    sn['children'].extend(self.leaf_extensions(c['id']))
+                    else:
+                        # a slice of parts whose one part is its fixed code is one row
+                        sn = dict({k: v for k, v in one[0].items() if k not in ('def', 'ms', 'collapsed')},
+                                  **{k: sn[k] for k in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed') if k in sn})
+                        kids.append(sn)
+                        continue
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
@@ -2255,6 +2268,19 @@ class Profile:
     def supported(self, c):
         """A part the profile marks itself: Must Support (or holding such parts), configured to show, or constrained by a profile without Must Support."""
         return bool(c.get('mustSupport') or c['id'] in self.show or self.parts_supported(c['id']) or self.no_ms and c['id'] in self.constrained)
+
+    def slice_content(self, s, shown):
+        """The parts of slice s beside its fixed code (element shown): those the profile constrains, on this slice, on the
+        sliced element or on its other slices, or else the mandatory ones, or else all it can hold."""
+        plain = [c for c in self.children(s['id']) if c['id'] != shown and not is_slice(c['id']) and not self.prohibited(c)
+                 and not is_tech(c) and c['id'] not in self.hide and (self.everything or not is_technical(c))]
+        whole = parent_id(s['id'])
+        owners = [whole] + [k['id'] for k in self.kids.get(whole, []) if is_slice(k['id'])]
+
+        def constrained(c):
+            rel = c['id'][len(s['id']):]
+            return any(d == o + rel or d.startswith((o + rel + '.', o + rel + ':')) for o in owners for d in self.constrained)
+        return [c for c in plain if constrained(c)] or [c for c in plain if c.get('min', 0) >= 1] or plain
 
     def sliced_info(self, n, e):
         """What a sliced element drawn as a group says of the values no slice takes: its binding and reference targets."""
