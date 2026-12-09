@@ -2325,15 +2325,19 @@ class Profile:
                 if n.get('card'):
                     stop = eid if inside else parent_id(eid)
                     n['card'] = self.effective_card(x['id'], stop=stop)
-                    # under a repeating part it is also given per repetition, e.g. 1..1 per line
+                    # under a repeating part it is also given per repetition, e.g. 1..1 per line, and under an optional one per
+                    # occurrence, as a code required whenever a city is given
                     cur = x['id']
                     while parent_id(cur) and parent_id(cur) not in (stop, self.els[0]['id']):
                         par = parent_id(cur)
-                        if not is_slice(cur) and self.by_id.get(par, {}).get('max', '1') != '1':
+                        pe = self.by_id.get(par, {})
+                        if not is_slice(cur) and (pe.get('max', '1') != '1' or pe.get('min', 1) < 1 and x.get('min', 0) >= 1):
                             each = self.effective_card(x['id'], stop=par)
                             if each != n['card']:
-                                per = self.label(self.by_id[par])
-                                n['each'], n['per'] = each, per[0].lower() + per[1:] if per[1:2].islower() else per
+                                per = self.label(pe)
+                                # a slice named as a proper noun keeps its case, as per Hebrew
+                                keep = not per[1:2].islower() or is_slice(par) and pe.get('sliceName', '')[:1].isupper()
+                                n['each'], n['per'] = each, per if keep else per[0].lower() + per[1:]
                             break
                         cur = par
                 owner_id = parent_id(parent_id(x['id']))
