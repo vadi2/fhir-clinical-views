@@ -29,7 +29,8 @@ TYPE_MAP = {
     'string': 'text', 'markdown': 'text', 'Annotation': 'text', 'uri': 'text', 'url': 'text', 'canonical': 'text',
     'Attachment': 'text', 'ContactPoint': 'text', 'HumanName': 'text', 'Address': 'text', 'base64Binary': 'text',
     'code': 'coded', 'Coding': 'coded', 'CodeableConcept': 'coded',
-    'Identifier': 'id', 'oid': 'id', 'uuid': 'id', 'id': 'id',
+    # the id primitives are plain text: the identifier field is for the Identifier datatype
+    'Identifier': 'id', 'oid': 'text', 'uuid': 'text', 'id': 'text',
     'Quantity': 'quantity', 'SimpleQuantity': 'quantity', 'Duration': 'quantity', 'Age': 'quantity',
     'Distance': 'quantity', 'Count': 'quantity', 'Money': 'quantity', 'Range': 'range',
     'integer': 'count', 'positiveInt': 'count', 'unsignedInt': 'count', 'integer64': 'count', 'decimal': 'decimal',
@@ -2305,6 +2306,10 @@ class Profile:
                 n.setdefault('values', []).append(f"Requires: {self.label(coding)}")
         elif slices:
             n = self.base(e, 'group')
+            # the slices that must be given make the element itself required, whatever its own minimum says
+            need, most = sum(c.get('min', 0) for c in self.kids.get(eid, []) if is_slice(c['id']) and c.get('max') != '0'), e.get('max', '*')
+            if need > e.get('min', 0) and (most == '*' or need <= int(most)):
+                n['card'] = f"{need}..{most}"
             if not eid.endswith('[x]'):
                 self.sliced_info(n, e)
             datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower() or types[0] in ('HumanName', 'Address'))
@@ -2408,10 +2413,9 @@ class Profile:
         whole = None
         if n.get('children') and self.example and (types[:1] in (['Timing'], ['Dosage']) or eid.endswith('.repeat')):
             vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0])
-            whole = ', '.join(dict.fromkeys(filter(None, (fmt({'repeat': v} if eid.endswith('.repeat') else v) for v in vals[:1]))))
-        if whole:
-            n['ex'] = whole
-        elif n.get('children'):
+            # each repetition's summary, e.g. each dosage of a dose that changes over time
+            whole = SEP.join(dict.fromkeys(filter(None, (fmt({'repeat': v} if eid.endswith('.repeat') else v) for v in vals[:MAX_VALUES]))))
+        if n.get('children'):
             reps = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0]) if self.example and '.' in eid else []
             full, used, fill, parts, sep = self.example, self.used, [], [], SEP
             for r in reps[:MAX_VALUES] if not slices and len(reps) > 1 else ():
@@ -2435,6 +2439,8 @@ class Profile:
                 # the form fills the group once for each repetition
                 n['fill'] = fill
                 walk_leaves(n, lambda c: c.pop('fx', None))
+            elif whole:
+                parts = [whole]
             else:
                 parts, seen, sep = [], set(), ', '
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
@@ -3234,7 +3240,7 @@ class Profile:
             n['option'] = True
         if len(types) > 1:
             n['typeText'] = type_text(types)
-        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference' and not kind:
+        elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference' and not kind or code == 'Money':
             n['typeText'] = type_text([code])
         elif self.named_profiles(e):
             n['typeText'] = ' or '.join(dict.fromkeys(self.b.title_for(p) for p in self.named_profiles(e)))
@@ -3433,6 +3439,8 @@ class Profile:
             if n.get('ex') == shown or n.get('ex') and set(exs or [n['ex']]) <= {shown, fv if isinstance(fv, str) else shown} or n.get('ex') and agrees:
                 for k in ('ex', 'exs', 'fx', 'exOpts'):
                     n.pop(k, None)
+                # the example carries the fixed value: the form fills it in
+                n['exfix'] = True
             said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
             if eid not in self.descs and text_key(n['desc']) in {text_key(x) for x in said if isinstance(x, str)}:
                 # a description that only names the fixed value
@@ -4447,8 +4455,11 @@ def rep_values(n):
                     out.setdefault(x['path'], x['fill'])
                 else:
                     go(x)
-            elif x.get('path') and form_values(x):
-                out.setdefault(x['path'], form_values(x))
+            elif x.get('path') and (form_values(x) or x.get('exs') or x.get('ex')):
+                # a repetition holds one of the group's items, so its first values are empty when an earlier item lost its own
+                out.setdefault(x['path'], form_values(x) or x.get('exs') or [x['ex']])
+            elif x.get('path') and x.get('exfix'):
+                out.setdefault(x['path'], [v[7:] for v in x['values'] if v.startswith('Fixed: ')][:1])
     go(n)
     return out
 
