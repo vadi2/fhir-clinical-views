@@ -704,6 +704,32 @@ def part_values(els, base, rel):
     return []
 
 
+def unsliced_fixes(els, diff):
+    """The snapshot with each part of a slice given the fixed or pattern value the differential sets on the same part
+    of the unsliced element, which binds every repetition, unless the part has its own."""
+    by_id = {e['id']: e for e in els}
+    rules = []
+    for d in diff:
+        e = by_id.get(d.get('id'))
+        k = next((k for k in (e or {}) if k.startswith(('fixed', 'pattern'))), None)
+        if k:
+            rules.append((e['id'].split('.'), k, e[k]))
+    out = []
+    for e in els:
+        if rules and fixed_value(e) is None:
+            segs = e['id'].split('.')
+            codes = {t.get('code') for t in e.get('type', [])}
+            for ds, k, v in rules:
+                # e.g. patternCode on a part of type code
+                t = k[5:] if k.startswith('fixed') else k[7:]
+                if len(ds) == len(segs) and ds != segs and all(a == b or ':' not in b and a.split(':')[0] == b or a.startswith(b + '/')
+                                                              for a, b in zip(segs, ds)) and (not codes or {t, t[:1].lower() + t[1:]} & codes):
+                    e = dict(e, **{k: v})
+                    break
+        out.append(e)
+    return out
+
+
 def no_system(v):
     """A fixed part without its code or identifier system, which shows on its own line; the UCUM unity unit '1' says nothing."""
     if isinstance(v, dict):
@@ -1754,7 +1780,7 @@ class Profile:
         self.everything = everything
         sd = sd or build.sd(pid)
         self.sd = sd
-        self.els = sd['snapshot']['element']
+        self.els = unsliced_fixes(sd['snapshot']['element'], sd.get('differential', {}).get('element', []))
         self.by_id = {e['id']: e for e in self.els}
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
         self.kids = {}
