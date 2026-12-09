@@ -428,11 +428,22 @@ LATIN = '0-9A-Za-z\u00c0-\u024f'
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
 # words a slice name leaves out of the phrase it stands for, as in lieuDepart for 'Lieu de départ'
 LINKS = {'d', 'l', 'de', 'du', 'des', 'la', 'le', 'da', 'do', 'dos', 'das', 'di', 'del', 'van', 'der', 'den', 'von', 'zu', 'zur', 'zum'}
+# two consonants that can start a word, as in IClaim or hRDrzava
+ONSETS = {'bl', 'br', 'ch', 'cl', 'cr', 'dr', 'fl', 'fr', 'gl', 'gn', 'gr', 'kl', 'kn', 'kr', 'kv', 'ph', 'pf', 'pl', 'pr', 'ps', 'qu', 'sc', 'sh', 'sk', 'sl',
+          'sm', 'sn', 'sp', 'st', 'sv', 'sw', 'th', 'tr', 'tw', 'vl', 'wh', 'wr', 'zw'}
+
+
+def starts_word(m):
+    """Of two capitals before lower case, the second starts a word, as in KAdministration or IClaim, unless that leaves no word to start,
+    as in IDnumber or EPvisit, where the two are an acronym."""
+    a, b, c = m.group(1), m.group(2), m.group(3)
+    return f'{a} ' if (a + b).lower() not in ACRONYMS and (b in 'AEIOUY' or c in 'aeiouy' or (b + c).lower() in ONSETS) else a
 
 
 def split_name(name):
     """Words of an id such as VSCat, memberID, e-mail or ergaenzende_Angaben, in their original case."""
     name = re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z]{2})(?=[A-Z][a-z]{2})|(?<=[A-Za-z][a-z]{3})(?=[0-9]+(?:$|[^0-9A-Z]))|(?<=[0-9])(?=[a-z]{3})', ' ', name.replace('[x]', ''))
+    name = re.sub(r'\b([A-Z])(?=([A-Z])([a-z])[a-z])', starts_word, name)
     name = re.sub(r'\b([A-Z]{2,})(?=[a-z]{4,}\b)', r'\1 ', name)
     # a hyphen next to a single letter joins (E-mail, INS-C), any other one separates
     return re.sub(r'(?<=[^\W_]{2})-(?=[^\W_]{2})|(?<=[^\W_])-(?=[0-9])|(?<=[0-9])-(?=[^\W_])|_', ' ', name).split()
