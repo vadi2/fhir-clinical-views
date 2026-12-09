@@ -4075,8 +4075,12 @@ def fmt(v, codes=None):
         return ', '.join(filter(None, [f"{n} samples" if n else 'samples', f"every {step}" if step else '',
                                        f"{v['dimensions']} channels" if v.get('dimensions', 1) > 1 else '']))
     if isinstance(v.get('language'), str) and ('expression' in v or 'reference' in v) and set(v) <= {'id', 'extension', 'description', 'name', 'language', 'expression', 'reference'}:
-        # an Expression: what it is for, else the expression itself, not its language
-        return lang_text(v, 'description') or v.get('expression') or v.get('name') or v.get('reference') or ''
+        # an Expression: what it is for, else its name, else the expression when it names a definition ("Has CKD"),
+        # not code such as FHIRPath, queries or ELM, nor its language
+        name = humanize(v['name']) if isinstance(v.get('name'), str) else ''
+        expr = v['expression'].strip().strip('"') if isinstance(v.get('expression'), str) else ''
+        named = re.fullmatch(r'text/cql[-.]identifier', v['language']) or len(expr) <= 80 and not re.search(r'''[(){}\[\].:<>=,;'"%?\n]''', expr)
+        return lang_text(v, 'description') or name or (expr if named else '')
     if 'contentType' in v or 'data' in v or ('url' in v and ('title' in v or set(v) <= {'url', 'size', 'hash', 'creation', 'language', 'height', 'width', 'frames', 'duration', 'pages'})):
         return v.get('title') or attachment_text(v)
     if 'telecom' in v and ('name' in v or 'purpose' in v or 'organization' in v):
