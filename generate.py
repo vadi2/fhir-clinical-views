@@ -2041,7 +2041,7 @@ class Profile:
             n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
             if rest:
                 # the choice's types that no slice takes
-                n['children'].append(self.other_types(e, rest, rest_ms))
+                n['children'].append(self.other_types(e, rest, taken, rest_ms))
         elif types and (types[0] in LEAF_TYPES or types[0][0].islower() or self.resource_types(types)
                         or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid)) and eid not in self.expand:
             n = self.leaf(e)
@@ -2232,7 +2232,7 @@ class Profile:
             return mine if mine.get('valueSet') else whole or None
         return whole
 
-    def other_types(self, e, rest, ms=False):
+    def other_types(self, e, rest, taken=(), ms=False):
         """One field for the types of a choice that no type slice takes, e.g. Deceased (yes / no) beside a dateTime slice,
         supported only when the choice is supported for them."""
         held = self.example
@@ -2242,7 +2242,12 @@ class Profile:
         self.example = held
         if not ms:
             n.pop('ms', None)
-        words = list(dict.fromkeys(type_word(t) for t in rest))
+        # a type that reads as one a type slice takes, such as an instant beside a dateTime slice, is entered there
+        said = {type_word(t) for t in taken}
+        words = [w for w in dict.fromkeys(type_word(t) for t in rest) if w not in said] or list(dict.fromkeys(type_word(t) for t in rest))
+        if n.get('typeText') and n['typeText'] != 'any type':
+            said = set(type_text(list(taken)).split(' or ')) if taken else set()
+            n['typeText'] = ' or '.join([w for w in n['typeText'].split(' or ') if w not in said] or n['typeText'].split(' or '))
         n['labelType'] = words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'
         n['label'] = f"{n['label']} ({n['labelType']})"
         n['card'] = f"0..{e.get('max', '*')}"
