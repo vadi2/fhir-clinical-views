@@ -1564,6 +1564,16 @@ class Build:
                     for c in flatten_contains(vs.get('expansion', {}).get('contains', [])):
                         if c.get('code') and c.get('system'):
                             add(c, vs)
+            # the codes the base specification's own value sets list, such as device types from ISO/IEEE 11073
+            for f in sorted(core.glob('ValueSet-*.json')) if core else []:
+                try:
+                    vs = load(f)
+                except (ValueError, UnicodeDecodeError):
+                    continue
+                for inc in vs.get('compose', {}).get('include', []):
+                    for c in inc.get('concept', []):
+                        if 'code' in c and isinstance(inc.get('system'), str):
+                            add(dict(c, system=inc['system']), vs)
         return self._more.get((system.split('|')[0], code))
 
     def vs_display(self, system, code):
