@@ -259,7 +259,11 @@ def tidy(text):
     return '' if FHIR_PATH.fullmatch(t.rstrip('.')) or xver and FHIR_PATH.match(t) else t
 
 
-CODE_LIST = re.compile(r'^[\w.-]+(?:\s*\|\s*[\w.-]+)+\s*\+?\s*\.?$')
+# codes or displays between pipes, also full-width ones, as 'male ｜ female ｜ other ｜ unknown' or 'Hispanic or Latino|Not Hispanic or Latino'
+CODE_ITEM = r"[\w.'/()]+(?:-[\w.'/()]+)*(?: [\w.'/()]+(?:-[\w.'/()]+)*){0,5}"
+CODE_LIST = re.compile(rf'^{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM})+\s*\+?\s*\.?$')
+# and such a list before or after the words of a text, as in 'home ｜ work ｜ temp ｜ old ｜ billing － 此地址的用途'
+CODE_LIST_AROUND = re.compile(rf'^{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM})+(?:\s*[|｜])?\s*\+?\s*[-－–。.,，:：]?\s*(?=\S)|\s*[,，:：]\s*{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM})+\s*\+?$')
 IDENTIFIER = re.compile(r'^(?:[A-Za-z][a-z]+(?:[A-Z][a-z]+)+|\S*\[x\])\.?$')
 # base texts of every extension, also those SUSHI and Forge give a slice
 GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional extension element - found in all resources', 'value of extension',
@@ -2521,7 +2525,7 @@ class Profile:
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
         skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name'), *said) if isinstance(x, str)}
         # a short that is a code list or in another script than the definition gives way to the definition
-        order = [definition, short] if ' | ' in short or foreign_script(short) and not foreign_script(definition) else [short, definition]
+        order = [definition, short] if re.search(r' \| |｜', short) or foreign_script(short) and not foreign_script(definition) else [short, definition]
         core = self.core_element(e) if self.types(e) != ['Extension'] else {}
         # when the profile's own texts say nothing, its binding's description or the base resource's
         rest = [(e.get('binding') or {}).get('description'), core.get('short'), core.get('definition')]
@@ -2533,6 +2537,7 @@ class Profile:
             tag = LANG_TAG.match(x)
             named = re.match(r'(?:ext|extension)\s*:\s*', x[tag.end():] if tag else x, re.I)
             x = x[(tag.end() if tag else 0) + (named.end() if named else 0):]
+            x = x if CODE_LIST.match(x) else CODE_LIST_AROUND.sub('', x)
             # a cross-version extension's title is the other version's short text, so says more than a name
             xver = re.match(r'R\d[A-Z]?:', raw.strip())
             if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) \
@@ -2702,7 +2707,7 @@ class Profile:
             # a coding slice of the system the whole concept is bound to: that binding applies to it
             binding = held
         codes = self.add_binding(n, binding, on, pinned) if binding.get('valueSet') else {}
-        picked = [c.strip() for c in e.get('short', '').rstrip(' .').split('|')] if CODE_LIST.match(e.get('short', '')) and not e['short'].rstrip(' .').endswith('+') else []
+        picked = [c.strip() for c in re.split('[|｜]', e.get('short', '').rstrip(' .'))] if CODE_LIST.match(e.get('short', '')) and not e['short'].rstrip(' .').endswith('+') else []
         if typ == 'coded' and picked and binding.get('strength') == 'required' and not on and set(picked) < set(codes):
             core = self.b.sd_by_url('http://hl7.org/fhir/StructureDefinition/' + str(self.sd.get('type', ''))) or {}
             if e['short'] != next((x.get('short') for x in core.get('snapshot', {}).get('element', []) if x.get('path') == e.get('path')), None):
