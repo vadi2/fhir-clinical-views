@@ -2316,7 +2316,8 @@ class Profile:
             # a choice drawn as its one type slice carries that slice's extensions
             if (x['id'].startswith((eid + '.', eid + ':') if eid.endswith('[x]') else eid + '.') and is_slice(x['id']) and x['path'].endswith(('.extension', '.modifierExtension'))
                     and x['id'] not in self.used and self.visible(x)
-                    and all(self.by_id.get(a, {}).get('max') != '0' for a in self.ancestors(x['id'], eid))
+                    # not under a type slice of a type the choice no longer allows
+                    and all(self.by_id.get(a, {}).get('max') != '0' and not self.prohibited(self.by_id.get(a, {})) for a in self.ancestors(x['id'], eid))
                     and not any(is_slice(a) and a.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension')
                                 for a in self.ancestors(x['id'], eid)[1:])
                     # the same extension on a choice and on its type slice is one
