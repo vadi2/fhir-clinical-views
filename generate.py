@@ -2308,6 +2308,11 @@ class Profile:
         if code in QUANTITY_TYPES and any(v.startswith(('Unit: ', 'Currency: ')) for v in values):
             filled |= {'unit', 'code', 'system'}
         parts = [c for c in parts if fixed_value(c) is None and last(c) not in filled]
+        coding = self.by_id.get(eid + '.coding')
+        if code == 'CodeableConcept' and coding and not self.prohibited(coding):
+            # the parts of a concept's codings, such as their display, past what picking a code fills in
+            parts += [c for c in self.kids.get(coding['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c)
+                      and c['id'] not in self.hide and fixed_value(c) is None and last(c) not in CARRIER_PARTS['Coding']]
         need = [c for c in parts if c.get('min', 0) >= 1 and (c.get('base') or {}).get('min', 0) < 1]
         for word, cs in (('Requires', need), ('Must support', [c for c in parts if c.get('mustSupport') and c not in need])):
             # a quantity's unit is one part to a reader, its code and system included
