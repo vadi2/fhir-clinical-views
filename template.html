@@ -137,9 +137,9 @@ button { font: inherit; color: inherit; }
 .tbtn:hover { background: var(--bar); }
 .tbtn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; background: var(--panel); }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); container-type: inline-size; }
-table.data { width: 100%; border-collapse: collapse; min-width: 760px; }
-table.data th { text-align: left; font: 600 12px var(--font-cond); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bar); padding: 8px 12px; border-bottom: 1px solid var(--line); }
-table.data td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+table.data { width: 100%; border-collapse: collapse; min-width: 760px; border: none; }
+table.data th { text-align: left; font: 600 12px var(--font-cond); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bar); padding: 8px 12px; border: none; border-bottom: 1px solid var(--line); }
+table.data td { padding: 10px 12px; vertical-align: top; border: none; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 table.data tr.grp td { background: var(--bar); color: var(--bar-ink); padding: 8px 12px; }
 table.data tr.grp .gname { font-weight: 700; font-size: 14px; }
 table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--panel)); }
