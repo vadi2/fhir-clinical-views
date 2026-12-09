@@ -4148,10 +4148,14 @@ def fmt(v, codes=None):
         # a questionnaire item: its question, else the items in it, and any answer; not its link id, type or pictures
         return ', '.join(filter(None, [lang_text(v, 'text') if isinstance(v.get('text'), str) else fmt(v.get('item'), codes), fmt(v.get('answer'), codes)]))
     if 'coding' in v or (isinstance(v.get('text'), str) and len(v) <= 2 and not any(k.startswith('asNeeded') for k in v)):
+        c = next((c for c in v.get('coding', []) if isinstance(c, dict) and c.get('code') in codes), next((c for c in v.get('coding', []) if isinstance(c, dict)), {}))
+        name = codes.get(c.get('code')) or c.get('display')
         if v.get('text'):
-            return lang_text(v, 'text')
-        c = next((c for c in v.get('coding', []) if c.get('code') in codes), (v.get('coding') or [{}])[0])
-        return codes.get(c.get('code')) or c.get('display') or c.get('code', '')
+            # the coded meaning, as the form lists it, with the example's own wording beside it when that says more
+            text = lang_text(v, 'text')
+            return f"{name} ({text})" if isinstance(name, str) and name and name.casefold() not in text.casefold() and text.casefold() not in name.casefold() else (
+                name if isinstance(name, str) and name and text.casefold() in name.casefold() else text)
+        return name or c.get('code', '')
     if 'code' in v and 'system' in v and 'value' not in v:
         return codes.get(v['code']) or v.get('display') or v['code']
     if isinstance(v.get('system'), str) and v['system'] in CONTACT_SYSTEMS and 'code' not in v:
