@@ -2382,10 +2382,11 @@ class Profile:
                 n['ms'] = True
                 if self.obligations.get(eid) and not n.get('obl'):
                     n['obl'] = list(self.obligations[eid])
-            # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
+            # the field is the choice: its own name, and in All elements the other types it allows when the slice does not rule them out
+            # (Key elements shows only the supported type, so it names that type alone)
             if one['id'] not in self.labels and not label_like(one.get('label')) and type_slice_label(one['id'].rpartition('.')[2], one):
                 n['label'] = self.label(e)
-            if one.get('min', 0) < 1 and any(t not in taken for t in allowed):
+            if self.everything and one.get('min', 0) < 1 and any(t not in taken for t in allowed):
                 n['typeText'] = type_text(allowed)
             if eid in self.labels:
                 n['label'] = self.labels[eid]
@@ -2611,8 +2612,10 @@ class Profile:
             else:
                 parts, seen, sep = [], set(), ', '
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
-                # a sliced element: one value per slice
-                kids = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')] or kids
+                # a sliced element: one value per slice, and one of the repetitions no slice takes beside them; else the element's values as a whole
+                per_slice = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')]
+                others = [c for c in kids if c.get('path') == eid and c.get('labelType') == 'other']
+                kids = per_slice + [c for c in others if c.get('ex')] if per_slice else [c for c in kids if not any(c is o for o in others)]
                 given, named = 0, []
                 for c in kids:
                     first = (c.get('exs') or [c.get('ex')])[0]
@@ -2855,10 +2858,24 @@ class Profile:
         return n
 
     def other_part(self, e):
-        """One field for the repetitions of an open-sliced datatype that no slice takes, e.g. Identifier (other)."""
-        held, self.example = self.example, None
-        n = self.leaf(e)
-        self.example = held
+        """One field for the repetitions of an open-sliced datatype that no slice takes, e.g. Identifier (other), with the example's ones."""
+        held, eid = self.example, e['id']
+        if held:
+            # the example's repetitions a slice takes are that slice's: what is left in each object holding them is this field's
+            owners, key = [], eid.rpartition('.')[2].partition(':')[0]
+            self.resolve([held], eid.split('.')[1:], eid.split('.')[0], owners=owners)
+            taken = [v for s in self.kids.get(eid, []) if is_slice(s['id']) for v in self.resolve([held], s['id'].split('.')[1:], s['id'].split('.')[0])]
+            cut = {id(o): {k: [x for x in as_list(v) if not any(x is t for t in taken)] if k == key else v for k, v in o.items()}
+                   for o in owners if isinstance(o, dict) and any(x is t for x in as_list(o.get(key)) for t in taken)}
+            self.example = replace(held, cut) if cut else held
+            if self.example is not held:
+                self.b.copies[id(self.example)] = held
+        try:
+            n = self.leaf(e)
+        finally:
+            if self.example is not held:
+                self.b.copies.pop(id(self.example), None)
+            self.example = held
         self.part_notes(n, e)
         n['labelType'] = 'other'
         n['label'] = f"{n['label']} (other)"
@@ -2946,7 +2963,7 @@ class Profile:
         """The parts of slice s beside its fixed code (element shown): those the profile constrains, on this slice, on the
         sliced element or on its other slices, or else the mandatory ones, or else all it can hold."""
         plain = [c for c in self.children(s['id']) if c['id'] != shown and not is_slice(c['id']) and not self.prohibited(c)
-                 and not is_tech(c) and c['id'] not in self.hide and (self.everything or not is_technical(c))]
+                 and not is_tech(c) and c['id'] not in self.hide and (self.everything or not self.technical(c))]
         whole = parent_id(s['id'])
         owners = [whole] + [k['id'] for k in self.kids.get(whole, []) if is_slice(k['id'])]
 
@@ -4276,8 +4293,10 @@ class Profile:
             return d if isinstance(d, str) else c['code'] if c.get('code') in given and d is None else None
         for v in vals:
             for c in codings_in(v):
-                # the value set's display, as the form lists it, outranks the example's own
-                if given.get(c['code']):
+                # the value set's display, as the form lists it, outranks the example's own, but not that of a code of the same name
+                # from another system (NHI department 15 is not service type 15, Aromatherapy)
+                if given.get(c['code']) and not (systems and c.get('system') and c['system'] not in systems
+                                                 and any(self.b.display(s, c['code']) == given[c['code']] for s in systems)):
                     continue
                 if own_display(c, self.example.get('language')):
                     codes[c['code']] = own_display(c, self.example.get('language'))
@@ -4725,6 +4744,19 @@ def prune(o, drop):
     if isinstance(o, list):
         new = [prune(v, drop) for v in o if id(v) not in drop]
         return o if len(new) == len(o) and all(a is b for a, b in zip(new, o)) else new
+    return o
+
+
+def replace(o, by):
+    """o with the objects whose ids are keys of by put in their place, sharing what is left unchanged."""
+    if id(o) in by:
+        return by[id(o)]
+    if isinstance(o, dict):
+        new = {k: replace(v, by) for k, v in o.items()}
+        return o if all(new[k] is o[k] for k in o) else new
+    if isinstance(o, list):
+        new = [replace(v, by) for v in o]
+        return o if all(a is b for a, b in zip(new, o)) else new
     return o
 
 
