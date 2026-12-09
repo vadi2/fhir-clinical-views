@@ -2173,6 +2173,8 @@ class Profile:
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
         # elements the profile itself binds
         self.diff_bound = {e['id'] for e in sd.get('differential', {}).get('element', []) if (e.get('binding') or {}).get('valueSet')}
+        # and those it fixes itself, not by a pattern on the element they slice (unsliced_fixes)
+        self.diff_fixed = {e['id'] for e in sd.get('differential', {}).get('element', []) if any(k.startswith(('fixed', 'pattern')) for k in e)}
         btype = self.by_id.get('Bundle.type') or {}
         self.document = sd.get('type') == 'Bundle' and (btype.get('fixedCode') or btype.get('patternCode')) in ('document', 'collection')
         self.kids = {}
@@ -3570,8 +3572,8 @@ class Profile:
             # an extension's value, the choice element of a type slice, the datatype profile
             fixed = next(((k, v) for els, b in self.frames(eid) for k, v in (els.get(b) or {}).items() if k.startswith(('fixed', 'pattern'))), None)
         own_set = False
-        if not fixed and self.inherited(eid) is not None:
-            fixed = ('pattern', self.inherited(eid))
+        if self.inherited(eid) is not None and (not fixed or fixed[1] == self.inherited(eid) and eid not in self.diff_fixed):
+            fixed = fixed or ('pattern', self.inherited(eid))
             # a pattern the enclosing element sets leaves room for more codings, such as one from a value set the slice binds itself
             up = (self.by_id.get(parent_id(eid)) or {}).get('binding') or {}
             own_set = is_slice(eid) and binding.get('valueSet', '').split('|')[0] not in ('', up.get('valueSet', '').split('|')[0])
