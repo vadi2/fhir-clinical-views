@@ -1295,8 +1295,10 @@ class Build:
             ref = ref.get('reference') if isinstance(ref, dict) else ref
             if isinstance(ref, str):
                 inner = v['reference'] if isinstance(v.get('reference'), dict) else v
-                # a reference to nothing in the guide says nothing about this resource
-                return inner['display'] if isinstance(inner.get('display'), str) else self.summary_of(ref, container)[1] or ''
+                # a reference to nothing in the guide says nothing about this resource; nor does a display that is the record's id
+                own = inner.get('display') if isinstance(inner.get('display'), str) and inner['display'] not in (
+                    ref.rpartition('/')[2], (self.find_instance(ref, container) or {}).get('id')) else None
+                return own or self.summary_of(ref, container)[1] or ''
             # a code without a display or text says nothing to a reader
             cs = list(codings_in(v))
             if cs and not any(isinstance(x, dict) and isinstance(x.get('text'), str) for x in as_list(v)) and not any(
@@ -3476,7 +3478,9 @@ class Profile:
             elif isinstance(v, str) and re.fullmatch(r'https?://\S+/[A-Z][A-Za-z]+/[A-Za-z0-9.-]{1,64}', v) and self.b.find_instance(v, self.example) is not None:
                 # a link written as the record's address (an R4 canonical to an ObservationDefinition without a url)
                 s = self.b.describe(v, self.example)
-            elif isinstance(v, dict) and isinstance(v.get('reference'), str) and not v.get('display'):
+            elif isinstance(v, dict) and isinstance(v.get('reference'), str) and (not v.get('display') or v['display'] in (
+                    v['reference'].rpartition('/')[2], (self.b.find_instance(v['reference'], self.example) or {}).get('id'))):
+                # a display that only repeats the record's id says nothing about it
                 s = self.b.describe(v['reference'], self.example) or self.target_kind(eid, v)
             elif isinstance(v, dict) and isinstance(v.get('reference'), dict) and not v['reference'].get('display') and 'reference' in v['reference']:
                 s = self.b.describe(v['reference']['reference'], self.example) or self.target_kind(eid, v['reference'])
