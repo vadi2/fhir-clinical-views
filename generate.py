@@ -2968,7 +2968,10 @@ class Profile:
                     n.pop('vs')
                     if rest:
                         n['vs'] = dict({k: v for k, v in rest[0].items() if k != 'also'}, **({'also': rest[1:]} if rest[1:] else {}))
-                if shown:
+                if shown and key == 'text' and 'Fixed: ' + shown in n.get('values', []):
+                    # a fixed text that only repeats the fixed code's display
+                    done.add(key)
+                elif shown:
                     done.add(key)
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(humanize(key) + ':')] + [f'{humanize(key)}: {shown}']
         if eid in self.cfg.get('values', {}):
@@ -4142,7 +4145,8 @@ def fmt(v, codes=None):
         # not code such as FHIRPath, queries or ELM, nor its language
         name = humanize(v['name']) if isinstance(v.get('name'), str) else ''
         expr = v['expression'].strip().strip('"') if isinstance(v.get('expression'), str) else ''
-        named = re.fullmatch(r'text/cql[-.]identifier', v['language']) or len(expr) <= 80 and not re.search(r'''[(){}\[\].:<>=,;'"%?\n]''', expr)
+        named = re.fullmatch(r'text/cql[-.]identifier', v['language']) or len(expr) <= 80 and (
+            not re.search(r'''[(){}\[\].:<>=,;'"%?\n]''', expr) or re.fullmatch(r"'[^'\n]*'", v['expression'].strip()))
         return lang_text(v, 'description') or name or (expr if named else '')
     if 'contentType' in v or 'data' in v or ('url' in v and ('title' in v or set(v) <= {'url', 'size', 'hash', 'creation', 'language', 'height', 'width', 'frames', 'duration', 'pages'})):
         return v.get('title') or attachment_text(v)
