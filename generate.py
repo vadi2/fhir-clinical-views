@@ -4422,6 +4422,8 @@ def build_view(b, view, shared=None):
         'base': b.base_of(sd),
         'example': main.example_ref,
         'examplePage': b.example_page(main.example_ref, main.example),
+        # what the example is, for readers, in place of its Type/id
+        'exampleName': main.example and b.summarize(main.example) or None,
         'root': {'label': view.get('rootLabel', view['title']), 'type': 'group', 'card': '1..1', 'children': sections},
     })
     if view['kind'] != 'use-case':
@@ -4437,7 +4439,7 @@ def build_view(b, view, shared=None):
         model['uses'] = [[b.sd_title(profiles[pid].sd), f'StructureDefinition-{pid}.html'] for pid in profiles]
         refs = list(dict.fromkeys(r for r in [main.example_ref] + [p.example_ref for p in profiles.values()] if r))
         if len(refs) > 1:
-            model['examples'] = [[r, b.example_page(r, main.example)] for r in refs]
+            model['examples'] = [[r, b.example_page(r, main.example), b.summarize(x) if x else None] for r in refs for x in [b.find_instance(r, main.example)]]
     trees = [model['root']] + ([model['all']] if 'all' in model else [])
     for t in trees:
         undouble(t, owner)
