@@ -2304,7 +2304,9 @@ class Profile:
         code = types[0] if len(types) == 1 else None
         last = lambda c: c['path'].rpartition('.')[2]
         # the part that is the field's value itself, as a link's reference, and the parts a value shown on the field fills, as its type or unit
-        filled = set(CARRIER_PARTS.get(code, ())) | {last(c) for c in parts if any(v.startswith(humanize(last(c)) + ': ') for v in values)}
+        # (a part's value set lists what it may hold, not that it is given)
+        bound = {v.get('on') for v in [n.get('vs') or {}] + (n.get('vs') or {}).get('also', [])}
+        filled = set(CARRIER_PARTS.get(code, ())) | {last(c) for c in parts if humanize(last(c)) not in bound and any(v.startswith(humanize(last(c)) + ': ') for v in values)}
         if code in QUANTITY_TYPES and any(v.startswith(('Unit: ', 'Currency: ')) for v in values):
             filled |= {'unit', 'code', 'system'}
         parts = [c for c in parts if fixed_value(c) is None and last(c) not in filled]
