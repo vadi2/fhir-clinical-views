@@ -2832,7 +2832,8 @@ class Profile:
                          else res.get('title') or res.get('name') if isinstance(res.get('title') or res.get('name'), str) else shown)
             if codings and n['type'] == 'coded':
                 ex = self.example_value(eid, codes, systems)
-                if ex and ',' not in ex and SEP not in ex and shown == codings[0].get('code'):
+                # the example's own name for the code, commas and all; repetitions are set apart by SEP
+                if ex and SEP not in ex and shown == codings[0].get('code'):
                     shown = ex
                 lines = [shown]
                 if len(codings) > 1:
