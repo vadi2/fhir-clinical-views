@@ -2847,6 +2847,8 @@ class Profile:
             if n.get('ex') == shown:
                 for k in ('ex', 'exs', 'fx', 'exOpts'):
                     n.pop(k, None)
+                # the example carries the fixed value: the form fills it in
+                n['exfix'] = True
             said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
             if eid not in self.descs and text_key(n['desc']) in {text_key(x) for x in said if isinstance(x, str)}:
                 # a description that only names the fixed value
@@ -3784,6 +3786,8 @@ def rep_values(n):
                     go(x)
             elif x.get('path') and form_values(x):
                 out.setdefault(x['path'], form_values(x))
+            elif x.get('path') and x.get('exfix'):
+                out.setdefault(x['path'], [v[7:] for v in x['values'] if v.startswith('Fixed: ')][:1])
     go(n)
     return out
 

@@ -1456,8 +1456,9 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
   const vals = /\.\.1$/.test(n.card || '') ? [ex[0] || ''] : ex.length ? ex : [''];
   // a quantity fixed to a unit alone fills the unit box, also beside an example amount
   const unitOnly = fixed && n.type === 'quantity' && (fixed.startsWith('Unit: ') || !/^(?:[<>]=?)?[-+.\d]/.test(fixed.split(': ')[1]));
-  // any other fixed value fills only a row that is there: a mandatory one in a group that always is, or that the example has
-  const there = o.mand && (ctx.req || state.example && ctx.ex);
+  // any other fixed value fills only a row that is there: a mandatory one in a group that always is, or that the example has;
+  // a fixed code is also chosen on the empty form, and on fill when the example carries it
+  const there = o.mand && (ctx.req || state.example && ctx.ex) || (state.example ? !fill && n.exfix : n.type === 'coded');
   if (unitOnly) vals.forEach((v, i) => { if (!/\s/.test(v.trim())) vals[i] = `${v.trim()} ${fixed.split(': ')[1]}`; });
   else if (fixed && !vals[0] && n.type !== 'link' && there) vals[0] = fixed.slice(fixed.indexOf(': ') + 2);
   const base = 'f-' + n.uid + key;
@@ -1468,7 +1469,7 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
   };
   return `<div class="fr"><label class="fl" for="${esc(base)}">${icon(kind(n))}<span>${bx(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(cardText(n))}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note" dir="auto">${bxs(val(x))}</div>`).join('')}</div></div>`;
 }
-const hasData = n => { let r = false; walk(n, x => { if (!x.tech && (x.ex || x.exs?.length || x.fx?.length || x.fill?.length)) r = true; }); return r; };
+const hasData = n => { let r = false; walk(n, x => { if (!x.tech && (x.ex || x.exfix || x.exs?.length || x.fx?.length || x.fill?.length)) r = true; }); return r; };
 const repHas = (f, path) => Object.entries(f).some(([p, v]) => (p === path || p.startsWith(path + '.') || p.startsWith(path + ':')) && v?.length);
 function renderForm(pane, m) {
   const hasEx = hasData(tree(m));
