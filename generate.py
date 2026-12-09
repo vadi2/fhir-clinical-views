@@ -413,7 +413,8 @@ FIXED_PARTS = {'Identifier': ('type', 'use', 'assigner.display', 'assigner.refer
                'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type', 'identifier.type'),
                'HumanName': ('use',), 'Address': ('use', 'type'), 'Signature': ('type',)}
 # the part that is the field's value, shown as 'Fixed: ...' when the profile fixes it
-VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value')}
+VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value'),
+               'HumanName': ('text',), 'Address': ('text',)}
 # the part a field drawn as one is entered in, which a note that the profile requires or supports it would only repeat
 CARRIER_PARTS = {'Reference': ('reference',), 'CodeableConcept': ('coding',), 'CodeableReference': ('concept', 'reference'), 'Coding': ('system', 'code'),
                  'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Money': ('value',), 'Quantity': ('value',),
