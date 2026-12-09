@@ -793,6 +793,32 @@ def part_values(els, base, rel):
     return []
 
 
+def unsliced_fixes(els, diff):
+    """The snapshot with each part of a slice given the fixed or pattern value the differential sets on the same part
+    of the unsliced element, which binds every repetition, unless the part has its own."""
+    by_id = {e['id']: e for e in els}
+    rules = []
+    for d in diff:
+        e = by_id.get(d.get('id'))
+        k = next((k for k in (e or {}) if k.startswith(('fixed', 'pattern'))), None)
+        if k:
+            rules.append((e['id'].split('.'), k, e[k]))
+    out = []
+    for e in els:
+        if rules and fixed_value(e) is None:
+            segs = e['id'].split('.')
+            codes = {t.get('code') for t in e.get('type', [])}
+            for ds, k, v in rules:
+                # e.g. patternCode on a part of type code
+                t = k[5:] if k.startswith('fixed') else k[7:]
+                if len(ds) == len(segs) and ds != segs and all(a == b or ':' not in b and a.split(':')[0] == b or a.startswith(b + '/')
+                                                              for a, b in zip(segs, ds)) and (not codes or {t, t[:1].lower() + t[1:]} & codes):
+                    e = dict(e, **{k: v})
+                    break
+        out.append(e)
+    return out
+
+
 def no_system(v):
     """A fixed part without its code or identifier system, which shows on its own line; the UCUM unity unit '1' says nothing."""
     if isinstance(v, dict):
@@ -2008,7 +2034,7 @@ class Profile:
         self.everything = everything
         sd = sd or build.sd(pid)
         self.sd = sd
-        self.els = sd['snapshot']['element']
+        self.els = unsliced_fixes(sd['snapshot']['element'], sd.get('differential', {}).get('element', []))
         self.by_id = {e['id']: e for e in self.els}
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
         self.kids = {}
@@ -2048,18 +2074,24 @@ class Profile:
 
     # ---------- selection ----------
     def children(self, eid):
-        """Child elements, with the extension and modifierExtension elements replaced by their slices, the extensions after the element's own parts."""
-        later = []
+        """Child elements, with the extension and modifierExtension elements replaced by their slices, the extensions after the element's own
+        parts but before its first part of parts (a backbone), so that they stay next to the fields of the element they belong to."""
+        later, done = [], set()
         for c in self.kids.get(eid, []):
             if is_slice(c['id']):
                 continue
             if c['id'] in (eid + '.extension', eid + '.modifierExtension'):
                 found = [x for x in self.kids.get(c['id'], []) if is_slice(x['id'])]
                 if c['id'] == eid + '.extension':
-                    later = found
+                    # a snapshot may list the extension element twice: its slices once
+                    later += [x for x in found if x['id'] not in done]
+                    done.update(x['id'] for x in found)
                 else:
                     yield from found
             else:
+                if later and not is_tech(c) and self.types(c) in ([], ['BackboneElement'], ['Element']):
+                    yield from later
+                    later = []
                 yield c
         yield from later
 
@@ -2176,6 +2208,12 @@ class Profile:
                                                                       and x.get('valueBoolean') for x in t.get('extension', []))}
             rest = [t for t in self.types(e) if slices and t not in taken and (
                 self.everything or not any(c.get('mustSupport') for c in slices) or e.get('mustSupport') and (not flagged or t in supported))]
+            # a type listed with them that has a type slice of its own, such as one narrowing the targets, is that slice
+            own = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and c not in slices and not self.prohibited(c) and c['id'] not in self.hide
+                   and len(self.types(c)) == 1 and self.types(c)[0] in rest and not self.plain_type_slice(c, e)]
+            if own:
+                slices = [c for c in self.kids.get(eid, []) if c in slices or c in own]
+                rest = [t for t in rest if t not in {self.types(c)[0] for c in own}]
         if eid.endswith('[x]') and len(slices) == 1 and not rest:
             one = slices[0]
             n = self.node(one['id'])
@@ -2232,9 +2270,13 @@ class Profile:
         if not sub and types[:1] in (['CodeableConcept'], ['CodeableReference']) and len(cslices) > 1 and eid not in self.expand and (
                 len(bound) > 1 or len(required) > 1 and open_codes or optional_codes):
             sub = [self.node(c['id']) for c in cslices if self.visible(c) or c.get('min', 0) >= 1 and c['id'] not in self.hide]
-            # the concept's own supported parts, such as its text, stay beside the codings
+            coding = self.by_id[eid + '.coding']
+            if self.everything and (coding.get('slicing') or {}).get('rules') != 'closed':
+                # in All elements, the codings no slice takes are one field after the slices
+                sub.append(self.other_part(coding if (coding.get('binding') or {}).get('valueSet') else dict(coding, binding=e.get('binding'))))
+            # the concept's own supported parts, such as its text, stay beside the codings, and all of them in All elements
             for c in self.children(eid):
-                if c['id'] != eid + '.coding' and self.visible(c) and self.supported(c) and not self.ext_only_ms(c):
+                if c['id'] != eid + '.coding' and self.visible(c) and (self.everything or self.supported(c)) and not self.ext_only_ms(c):
                     cn = self.node(c['id'])
                     sub.append(cn)
                     if not cn.get('children'):
@@ -2247,6 +2289,10 @@ class Profile:
                 t = {}
                 self.add_binding(t, e['binding'])
                 n['vs'] = t['vs']
+            coding = self.by_id.get(eid + '.coding') if cslices else None
+            if coding and coding.get('min', 0) >= 1 and (coding.get('base') or {}).get('min', 0) < 1:
+                # the codings split out are each optional, but one must be given
+                n.setdefault('values', []).append(f"Requires: {self.label(coding)}")
         elif slices:
             n = self.base(e, 'group')
             if not eid.endswith('[x]'):
@@ -2268,6 +2314,12 @@ class Profile:
             parts = {k['label'] for k in kids}
             if not rest_parts:
                 kids = [k for k in kids if k.get('path') in self.show]
+            other = None
+            if rest_parts and datatype and not eid.endswith('[x]'):
+                # the repetitions no slice takes are one field of their own after the slices, not loose parts such as a lone assigner
+                kids, other = [], self.other_part(e)
+                n.pop('vs', None)
+                n.pop('target', None)
             for s in slices:
                 sn = self.node(s['id'])
                 # a slice named like one of the element's parts takes the element's name too, e.g. Query entity beside Query
@@ -2276,15 +2328,28 @@ class Profile:
                 one = sn.get('children') or []
                 if (len(one) == 1 and not one[0].get('children') and any(v.startswith('Fixed: ') for v in one[0].get('values', []))
                         and self.types(s) in ([], ['BackboneElement'], ['Element'])):
-                    # a slice of parts whose one part shown is its fixed code is one row
-                    sn = dict({k: v for k, v in one[0].items() if k not in ('def', 'ms', 'collapsed')},
-                              **{k: sn[k] for k in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed') if k in sn})
-                    kids.append(sn)
-                    continue
+                    held = self.slice_content(s, one[0]['path'])
+                    if held:
+                        # a slice shown by its fixed code alone also shows what it holds, such as its value or person
+                        sn['children'] = []
+                        for c in self.children(s['id']):
+                            if c['id'] == one[0]['path']:
+                                sn['children'].append(one[0])
+                            elif c in held:
+                                cn = self.node(c['id'])
+                                sn['children'].append(cn)
+                                if not cn.get('children'):
+                                    sn['children'].extend(self.leaf_extensions(c['id']))
+                    else:
+                        # a slice of parts whose one part is its fixed code is one row
+                        sn = dict({k: v for k, v in one[0].items() if k not in ('def', 'ms', 'collapsed')},
+                                  **{k: sn[k] for k in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed') if k in sn})
+                        kids.append(sn)
+                        continue
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
-            n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
+            n['children'] = kids + ([other] if other else []) + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
             if rest:
                 # the choice's types that no slice takes
                 n['children'].append(self.other_types(e, rest))
@@ -2530,6 +2595,17 @@ class Profile:
         n['card'] = f"0..{e.get('max', '*')}"
         return n
 
+    def other_part(self, e):
+        """One field for the repetitions of an open-sliced datatype that no slice takes, e.g. Identifier (other)."""
+        held, self.example = self.example, None
+        n = self.leaf(e)
+        self.example = held
+        self.part_notes(n, e)
+        n['labelType'] = 'other'
+        n['label'] = f"{n['label']} (other)"
+        n['card'] = f"0..{e.get('max', '*')}"
+        return n
+
     def part_notes(self, n, e):
         """The parts of an element drawn as one field that the profile makes mandatory or supports, e.g. 'Requires: Start, End' on a period.
         A field holding supported parts is itself supported."""
@@ -2557,6 +2633,19 @@ class Profile:
         """A part the profile marks itself: Must Support (or holding such parts), configured to show, or constrained by a profile without Must Support."""
         return bool(c.get('mustSupport') or c['id'] in self.show or self.parts_supported(c['id']) or self.no_ms and c['id'] in self.constrained)
 
+    def slice_content(self, s, shown):
+        """The parts of slice s beside its fixed code (element shown): those the profile constrains, on this slice, on the
+        sliced element or on its other slices, or else the mandatory ones, or else all it can hold."""
+        plain = [c for c in self.children(s['id']) if c['id'] != shown and not is_slice(c['id']) and not self.prohibited(c)
+                 and not is_tech(c) and c['id'] not in self.hide and (self.everything or not is_technical(c))]
+        whole = parent_id(s['id'])
+        owners = [whole] + [k['id'] for k in self.kids.get(whole, []) if is_slice(k['id'])]
+
+        def constrained(c):
+            rel = c['id'][len(s['id']):]
+            return any(d == o + rel or d.startswith((o + rel + '.', o + rel + ':')) for o in owners for d in self.constrained)
+        return [c for c in plain if constrained(c)] or [c for c in plain if c.get('min', 0) >= 1] or plain
+
     def sliced_info(self, n, e):
         """What a sliced element drawn as a group says of the values no slice takes: its binding and reference targets."""
         types = self.types(e)
@@ -2564,12 +2653,15 @@ class Profile:
             t = {}
             self.add_binding(t, e['binding'])
             n['vs'] = t['vs']
+        # under closed slicing no value is left to the element itself, so its slices give the targets
+        closed = (e.get('slicing') or {}).get('rules') == 'closed'
         targets = [p for t in e.get('type', []) if t.get('code') in types for p in t.get('targetProfile', [])]
-        if targets:
+        if targets and not closed:
             n['target'] = self.b.target_text(dict.fromkeys(self.b.title_for(t) for t in targets))
         if types and all(t == 'Reference' for t in types):
             n['type'] = 'link'
-            n.setdefault('target', 'Any resource')
+            if not closed:
+                n.setdefault('target', 'Any resource')
 
     def ext_only_ms(self, c):
         """True when a part is shown only for the supported extensions under it, which are listed on their own."""
@@ -2813,6 +2905,9 @@ class Profile:
              'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
             n['ms'] = True
+        if e.get('isModifier') and is_slice(eid) and e['path'].endswith('.modifierExtension'):
+            # a modifier extension can change what the record means, e.g. a stop that is only a plan
+            n['modifier'] = True
         if self.everything and is_technical(e):
             n['tech'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
@@ -3082,7 +3177,7 @@ class Profile:
             # codings of other systems the profile pins beside the value set
             vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
             n['values'] = n.get('values', []) + [any_code(self.b.system_title(sy)) for sy in dict.fromkeys(
-                ([bare] if bare and vs_systems else []) + open_systems) if sy not in vs_systems]
+                ([bare] if bare and vs_systems else []) + open_systems) if sy not in vs_systems or binding.get('strength') == 'example']
         if conditional:
             # no value set of its own: one per condition, from R5 additional bindings
             also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]

@@ -102,6 +102,7 @@ button { font: inherit; color: inherit; }
 .chip.mand { background: var(--mand-soft); color: var(--mand); }
 .chip.opt { background: var(--bar); color: var(--muted); }
 .chip.ms { background: var(--ms-soft); color: var(--ms); }
+.chip.mod { color: var(--mand); box-shadow: inset 0 0 0 1px var(--mand); }
 .chip.rep { background: var(--accent-soft); color: var(--accent); }
 .chip.ref { background: var(--link-soft); color: var(--link); white-space: normal; overflow-wrap: anywhere; }
 
@@ -183,6 +184,7 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .mm-node .ico rect { fill: none; stroke: currentColor; }
 .mm-node .ico text { fill: currentColor; font: 600 10px var(--font-cond); }
 .mm-node .mand-dot { fill: var(--mand); }
+.mm-node text tspan.per { fill: var(--muted); font-weight: 400; }
 .mm-tog circle { fill: var(--panel); stroke: var(--edge); }
 .mm-tog text { fill: var(--muted); font: 600 12px var(--font); }
 .mm-edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
@@ -310,6 +312,7 @@ const TGT = MODE === 'standalone' ? ' target="_blank" rel="noopener"' : '';
 // {0}, {1} are filled in by t(); a guide can override or add languages with "strings" in its configuration
 const I18N = {
   en: {
+    changesMeaning: 'Changes meaning', changesMeaningTitle: 'Can change the meaning of the record it belongs to',
     'type.text': 'Text', 'type.coded': 'Coded text (chosen from a list)', 'type.option': 'One of a fixed set of options', 'type.quantity': 'Quantity with unit', 'type.count': 'Whole number', 'type.decimal': 'Number', 'type.ratio': 'Ratio', 'type.range': 'Range (low - high)', low: 'low', high: 'high', choiceOne: 'Give one of these', choiceUpToOne: 'Give at most one of these',
     'type.date': 'Date', 'type.datetime': 'Date and time', 'type.time': 'Time', 'type.period': 'Period (from - to)', 'type.id': 'Identifier', 'type.bool': 'Yes / no',
     'type.link': 'Link to another record', 'type.group': 'Group of elements', 'type.sliced': 'Split into named kinds',
@@ -342,6 +345,7 @@ const I18N = {
     noExampleValues: 'The example has no values for these elements'
   },
   sv: {
+    changesMeaning: 'Ändrar betydelse', changesMeaningTitle: 'Kan ändra betydelsen av posten den hör till',
     'type.text': 'Text', 'type.coded': 'Kodad text (väljs från en lista)', 'type.option': 'Ett av ett fast antal alternativ', 'type.quantity': 'Mängd med enhet', 'type.count': 'Heltal', 'type.decimal': 'Tal', 'type.ratio': 'Kvot', 'type.range': 'Intervall (lägst - högst)', low: 'lägsta', high: 'högsta', choiceOne: 'Ange ett av dessa', choiceUpToOne: 'Ange högst ett av dessa',
     'type.date': 'Datum', 'type.datetime': 'Datum och tid', 'type.time': 'Tid', 'type.period': 'Period (från - till)', 'type.id': 'Identifierare', 'type.bool': 'Ja / nej',
     'type.link': 'Länk till en annan post', 'type.group': 'Grupp av element', 'type.sliced': 'Uppdelad i namngivna sorter',
@@ -374,6 +378,7 @@ const I18N = {
     noExampleValues: 'Exemplet har inga värden för de här elementen'
   },
   ru: {
+    changesMeaning: 'Меняет смысл', changesMeaningTitle: 'Может изменить смысл записи, к которой относится',
     'type.text': 'Текст', 'type.coded': 'Кодированный текст (выбор из списка)', 'type.option': 'Один из фиксированного набора вариантов', 'type.quantity': 'Количество с единицей', 'type.count': 'Целое число', 'type.decimal': 'Число', 'type.ratio': 'Отношение', 'type.range': 'Диапазон (нижняя - верхняя граница)', low: 'нижняя граница', high: 'верхняя граница', choiceOne: 'Укажите одно из этих значений', choiceUpToOne: 'Укажите не более одного из этих значений',
     'type.date': 'Дата', 'type.datetime': 'Дата и время', 'type.time': 'Время', 'type.period': 'Период (с - по)', 'type.id': 'Идентификатор', 'type.bool': 'Да / нет',
     'type.link': 'Ссылка на другую запись', 'type.group': 'Группа элементов', 'type.sliced': 'Разделено на именованные виды',
@@ -407,6 +412,7 @@ const I18N = {
     noExampleValues: 'В примере нет значений для этих элементов'
   },
   uz: {
+    changesMeaning: 'Ma’noni o‘zgartiradi', changesMeaningTitle: 'U tegishli yozuvning ma’nosini o‘zgartirishi mumkin',
     'type.text': 'Matn', 'type.coded': 'Kodlangan matn (ro‘yxatdan tanlanadi)', 'type.option': 'Belgilangan variantlardan biri', 'type.quantity': 'Birlikli miqdor', 'type.count': 'Butun son', 'type.decimal': 'Raqam', 'type.ratio': 'Nisbat', 'type.range': 'Oraliq (quyi - yuqori chegara)', low: 'quyi chegara', high: 'yuqori chegara', choiceOne: 'Ulardan birini kiriting', choiceUpToOne: 'Ulardan ko‘pi bilan birini kiriting',
     'type.date': 'Sana', 'type.datetime': 'Sana va vaqt', 'type.time': 'Vaqt', 'type.period': 'Davr (dan - gacha)', 'type.id': 'Identifikator', 'type.bool': 'Ha / yo‘q',
     'type.link': 'Boshqa yozuvga havola', 'type.group': 'Elementlar guruhi', 'type.sliced': 'Nomlangan turlarga boʻlingan',
@@ -440,6 +446,7 @@ const I18N = {
     noExampleValues: 'Misolda bu elementlar uchun qiymatlar yo‘q'
   },
   cs: {
+    changesMeaning: 'Mění význam', changesMeaningTitle: 'Může změnit význam záznamu, ke kterému patří',
     'type.text': 'Text', 'type.coded': 'Kódovaný text (výběr ze seznamu)', 'type.option': 'Jedna z pevně daných možností', 'type.quantity': 'Množství s jednotkou', 'type.count': 'Celé číslo', 'type.decimal': 'Číslo',
     'type.ratio': 'Poměr', 'type.range': 'Rozsah (dolní - horní mez)', low: 'dolní mez', high: 'horní mez', choiceOne: 'Uveďte jednu z těchto možností', choiceUpToOne: 'Uveďte nejvýše jednu z těchto možností', 'type.date': 'Datum', 'type.datetime': 'Datum a čas', 'type.time': 'Čas', 'type.period': 'Období (od - do)', 'type.id': 'Identifikátor',
     'type.bool': 'Ano / ne', 'type.link': 'Odkaz na jiný záznam', 'type.group': 'Skupina prvků', 'type.sliced': 'Rozděleno na pojmenované druhy', 'bind.required': 'Musí být z číselníku',
@@ -471,6 +478,7 @@ const I18N = {
     noExampleValues: 'Příklad neobsahuje hodnoty pro tyto prvky'
   },
   de: {
+    changesMeaning: 'Ändert die Bedeutung', changesMeaningTitle: 'Kann die Bedeutung des Datensatzes ändern, zu dem es gehört',
     'type.text': 'Text', 'type.coded': 'Codierter Text (aus einer Liste gewählt)', 'type.option': 'Eine aus festen Auswahlmöglichkeiten', 'type.quantity': 'Menge mit Einheit', 'type.count': 'Ganzzahl', 'type.decimal': 'Zahl',
     'type.ratio': 'Verhältnis', 'type.range': 'Bereich (Untergrenze - Obergrenze)', low: 'Untergrenze', high: 'Obergrenze', choiceOne: 'Eines davon angeben', choiceUpToOne: 'Höchstens eines davon angeben', 'type.date': 'Datum', 'type.datetime': 'Datum und Uhrzeit', 'type.time': 'Uhrzeit', 'type.period': 'Zeitraum (von - bis)',
     'type.id': 'Identifikator', 'type.bool': 'Ja / Nein', 'type.link': 'Verweis auf einen anderen Datensatz', 'type.group': 'Gruppe von Elementen', 'type.sliced': 'In benannte Arten unterteilt', 'bind.required': 'Zwingend aus',
@@ -503,6 +511,7 @@ const I18N = {
     noExampleValues: 'Das Beispiel enthält keine Werte für diese Elemente'
   },
   es: {
+    changesMeaning: 'Cambia el significado', changesMeaningTitle: 'Puede cambiar el significado del registro al que pertenece',
     'type.text': 'Texto', 'type.coded': 'Texto codificado (elegido de una lista)', 'type.option': 'Una de un conjunto fijo de opciones', 'type.quantity': 'Cantidad con unidad', 'type.count': 'Número entero', 'type.decimal': 'Número',
     'type.ratio': 'Razón', 'type.range': 'Intervalo (mínimo - máximo)', low: 'mínimo', high: 'máximo', choiceOne: 'Indique uno de estos', choiceUpToOne: 'Indique como máximo uno de estos', 'type.date': 'Fecha', 'type.datetime': 'Fecha y hora', 'type.time': 'Hora', 'type.period': 'Período (desde - hasta)', 'type.id': 'Identificador',
     'type.bool': 'Sí / no', 'type.link': 'Enlace a otro registro', 'type.group': 'Grupo de elementos', 'type.sliced': 'Dividido en tipos con nombre', 'bind.required': 'Debe proceder de',
@@ -534,6 +543,7 @@ const I18N = {
     noExampleValues: 'El ejemplo no tiene valores para estos elementos'
   },
   fi: {
+    changesMeaning: 'Muuttaa merkitystä', changesMeaningTitle: 'Voi muuttaa sen tietueen merkitystä, johon se kuuluu',
     'type.text': 'Teksti', 'type.coded': 'Koodattu teksti (valitaan luettelosta)', 'type.option': 'Yksi kiinteistä vaihtoehdoista', 'type.quantity': 'Määrä ja yksikkö', 'type.count': 'Kokonaisluku', 'type.decimal': 'Luku',
     'type.ratio': 'Suhde', 'type.range': 'Vaihteluväli (alaraja - yläraja)', low: 'alaraja', high: 'yläraja', choiceOne: 'Anna yksi näistä', choiceUpToOne: 'Anna enintään yksi näistä', 'type.date': 'Päivämäärä', 'type.datetime': 'Päivämäärä ja kellonaika', 'type.time': 'Kellonaika', 'type.period': 'Ajanjakso (alku - loppu)',
     'type.id': 'Tunniste', 'type.bool': 'Kyllä / ei', 'type.link': 'Linkki toiseen tietueeseen', 'type.group': 'Elementtiryhmä', 'type.sliced': 'Jaettu nimettyihin lajeihin', 'bind.required': 'Oltava koodistosta',
@@ -566,6 +576,7 @@ const I18N = {
     noExampleValues: 'Esimerkissä ei ole arvoja näille elementeille'
   },
   fr: {
+    changesMeaning: 'Change le sens', changesMeaningTitle: 'Peut changer le sens de l’enregistrement auquel il appartient',
     'type.text': 'Texte', 'type.coded': 'Texte codé (choisi dans une liste)', 'type.option': 'Une option parmi une liste fixe', 'type.quantity': 'Quantité avec unité', 'type.count': 'Nombre entier', 'type.decimal': 'Nombre',
     'type.ratio': 'Rapport', 'type.range': 'Plage (minimum - maximum)', low: 'minimum', high: 'maximum', choiceOne: 'Indiquer l’un de ces éléments', choiceUpToOne: 'Indiquer au plus l’un de ces éléments', 'type.date': 'Date', 'type.datetime': 'Date et heure', 'type.time': 'Heure', 'type.period': 'Période (du - au)', 'type.id': 'Identifiant',
     'type.bool': 'Oui / non', 'type.link': 'Lien vers un autre enregistrement', 'type.group': 'Groupe d\'éléments', 'type.sliced': 'Divisé en types nommés', 'bind.required': 'Doit être issu de',
@@ -599,6 +610,7 @@ const I18N = {
     noExampleValues: 'L\'exemple ne contient aucune valeur pour ces éléments'
   },
   it: {
+    changesMeaning: 'Cambia il significato', changesMeaningTitle: 'Può cambiare il significato del record a cui appartiene',
     'type.text': 'Testo', 'type.coded': 'Testo codificato (scelto da un elenco)', 'type.option': 'Una tra opzioni fisse', 'type.quantity': 'Quantità con unità', 'type.count': 'Numero intero', 'type.decimal': 'Numero',
     'type.ratio': 'Rapporto', 'type.range': 'Intervallo (minimo - massimo)', low: 'minimo', high: 'massimo', choiceOne: 'Indicare uno di questi', choiceUpToOne: 'Indicare al massimo uno di questi', 'type.date': 'Data', 'type.datetime': 'Data e ora', 'type.time': 'Ora', 'type.period': 'Periodo (da - a)', 'type.id': 'Identificativo',
     'type.bool': 'Sì / no', 'type.link': 'Collegamento a un altro record', 'type.group': 'Gruppo di elementi', 'type.sliced': 'Suddiviso in tipi con nome', 'bind.required': 'Deve provenire da',
@@ -632,6 +644,7 @@ const I18N = {
     noExampleValues: 'L\'esempio non contiene valori per questi elementi'
   },
   ko: {
+    changesMeaning: '의미 변경', changesMeaningTitle: '속한 기록의 의미를 바꿀 수 있습니다',
     'type.text': '텍스트', 'type.coded': '코드화된 텍스트 (목록에서 선택)', 'type.option': '정해진 선택지 중 하나', 'type.quantity': '단위가 있는 수량', 'type.count': '정수', 'type.decimal': '숫자', 'type.ratio': '비율', 'type.range': '범위 (하한 - 상한)', low: '하한', high: '상한', choiceOne: '이 중 하나를 입력', choiceUpToOne: '이 중 최대 하나를 입력', 'type.date': '날짜',
     'type.datetime': '날짜 및 시간', 'type.time': '시간', 'type.period': '기간 (시작 - 종료)', 'type.id': '식별자', 'type.bool': '예 / 아니요', 'type.link': '다른 기록으로의 링크', 'type.group': '요소 그룹', 'type.sliced': '이름 있는 종류로 나뉨',
     'bind.required': '반드시 다음에서', 'bind.extensible': '알맞은 코드가 있으면 이 목록에서', 'bind.preferred': '가급적 다음에서', 'bind.example': '예를 들어 다음에서', 'bind.maximum': '다음 목록의 코드만',
@@ -655,6 +668,7 @@ const I18N = {
     noExampleValues: '예시에 이 요소들의 값이 없습니다'
   },
   nb: {
+    changesMeaning: 'Endrer betydning', changesMeaningTitle: 'Kan endre betydningen av posten den hører til',
     'type.text': 'Tekst', 'type.coded': 'Kodet tekst (velges fra en liste)', 'type.option': 'Ett av et fast sett med alternativer', 'type.quantity': 'Mengde med enhet', 'type.count': 'Heltall', 'type.decimal': 'Tall',
     'type.ratio': 'Forhold', 'type.range': 'Intervall (nedre - øvre grense)', low: 'nedre grense', high: 'øvre grense', choiceOne: 'Oppgi ett av disse', choiceUpToOne: 'Oppgi høyst ett av disse', 'type.date': 'Dato', 'type.datetime': 'Dato og tid', 'type.time': 'Tid', 'type.period': 'Periode (fra - til)', 'type.id': 'Identifikator',
     'type.bool': 'Ja / nei', 'type.link': 'Lenke til en annen post', 'type.group': 'Gruppe av elementer', 'type.sliced': 'Delt inn i navngitte typer', 'bind.required': 'Må være fra',
@@ -685,6 +699,7 @@ const I18N = {
     noExampleValues: 'Eksempelet har ingen verdier for disse elementene'
   },
   nl: {
+    changesMeaning: 'Verandert betekenis', changesMeaningTitle: 'Kan de betekenis veranderen van het record waartoe het behoort',
     'type.text': 'Tekst', 'type.coded': 'Gecodeerde tekst (gekozen uit een lijst)', 'type.option': 'Een van een vaste set opties', 'type.quantity': 'Hoeveelheid met eenheid', 'type.count': 'Geheel getal', 'type.decimal': 'Getal',
     'type.ratio': 'Verhouding', 'type.range': 'Bereik (ondergrens - bovengrens)', low: 'ondergrens', high: 'bovengrens', choiceOne: 'Geef een van deze op', choiceUpToOne: 'Geef hoogstens een van deze op', 'type.date': 'Datum', 'type.datetime': 'Datum en tijd', 'type.time': 'Tijd', 'type.period': 'Periode (van - tot)', 'type.id': 'Identificatie',
     'type.bool': 'Ja / nee', 'type.link': 'Verwijzing naar een ander record', 'type.group': 'Groep elementen', 'type.sliced': 'Opgesplitst in benoemde soorten', 'bind.required': 'Moet komen uit',
@@ -717,6 +732,7 @@ const I18N = {
     noExampleValues: 'Het voorbeeld bevat geen waarden voor deze elementen'
   },
   pt: {
+    changesMeaning: 'Altera o significado', changesMeaningTitle: 'Pode alterar o significado do registo a que pertence',
     'type.text': 'Texto', 'type.coded': 'Texto codificado (escolhido de uma lista)', 'type.option': 'Uma de um conjunto fixo de opções', 'type.quantity': 'Quantidade com unidade', 'type.count': 'Número inteiro', 'type.decimal': 'Número',
     'type.ratio': 'Razão', 'type.range': 'Intervalo (mínimo - máximo)', low: 'mínimo', high: 'máximo', choiceOne: 'Indique um destes', choiceUpToOne: 'Indique no máximo um destes', 'type.date': 'Data', 'type.datetime': 'Data e hora', 'type.time': 'Hora', 'type.period': 'Período (de - até)', 'type.id': 'Identificador',
     'type.bool': 'Sim / não', 'type.link': 'Link para outro registro', 'type.group': 'Grupo de elementos', 'type.sliced': 'Dividido em tipos nomeados', 'bind.required': 'Deve ser da lista',
@@ -750,6 +766,7 @@ const I18N = {
     noExampleValues: 'O exemplo não tem valores para estes elementos'
   },
   zh: {
+    changesMeaning: '改变含义', changesMeaningTitle: '可能改变其所属记录的含义',
     'type.text': '文本', 'type.coded': '编码文本（从列表中选择）', 'type.option': '固定选项之一', 'type.quantity': '带单位的数量', 'type.count': '整数', 'type.decimal': '数值', 'type.ratio': '比率', 'type.range': '范围（下限 - 上限）', low: '下限', high: '上限', choiceOne: '填写其中一项', choiceUpToOne: '最多填写其中一项', 'type.date': '日期',
     'type.datetime': '日期和时间', 'type.time': '时间', 'type.period': '时间段（起 - 止）', 'type.id': '标识符', 'type.bool': '是 / 否', 'type.link': '链接到另一条记录', 'type.group': '元素组', 'type.sliced': '分为若干命名类别',
     'bind.required': '必须来自', 'bind.extensible': '有合适代码时须来自此列表', 'bind.preferred': '首选来自', 'bind.example': '例如来自', 'bind.maximum': '仅限来自', 'bind.minimum': '至少须支持',
@@ -772,6 +789,7 @@ const I18N = {
     noExampleValues: '示例中没有这些元素的值'
   },
   'zh-TW': {
+    changesMeaning: '改變含義', changesMeaningTitle: '可能改變其所屬紀錄的含義',
     'type.text': '文字', 'type.coded': '編碼文字（從清單中選擇）', 'type.option': '固定選項之一', 'type.quantity': '含單位的數量', 'type.count': '整數', 'type.decimal': '數值', 'type.ratio': '比率', 'type.range': '範圍（下限 - 上限）', low: '下限', high: '上限', choiceOne: '填寫其中一項', choiceUpToOne: '最多填寫其中一項', 'type.date': '日期',
     'type.datetime': '日期與時間', 'type.time': '時間', 'type.period': '期間（起 - 迄）', 'type.id': '識別碼', 'type.bool': '是 / 否', 'type.link': '連結至另一筆紀錄', 'type.group': '元素群組', 'type.sliced': '分為若干命名類別',
     'bind.required': '必須來自', 'bind.extensible': '有適用代碼時須來自此清單', 'bind.preferred': '優先來自', 'bind.example': '例如來自', 'bind.maximum': '僅限來自', 'bind.minimum': '至少須支援',
@@ -798,6 +816,7 @@ const I18N = {
 const PHRASES = {
   en: { anyCodeFrom: 'Any code from {0}', anyCode: 'Any code', valueSet: 'Value set', sameAs: 'Same structure as {0}', or: 'or', 'value.When': 'When {0}: {1}', 'bool.true': 'Yes', 'bool.false': 'No', 'value.Requires': 'Requires', perPart: 'per {0}' },
   sv: {
+    'tt.other': 'övrig',
     anyCodeFrom: 'Valfri kod från {0}', anyCode: 'Valfri kod', valueSet: 'Värdemängd', sameAs: 'Samma struktur som {0}', or: 'eller', 'value.When': 'När {0}: {1}', 'value.Requires': 'Kräver', perPart: 'per {0}',
     'value.Type': 'Typ', 'value.System': 'System', 'value.Code': 'Kod', 'value.Value': 'Värde', 'value.Content type': 'Innehållstyp', 'value.Currency': 'Valuta', 'value.Use': 'Användning',
     'tt.yes / no': 'ja / nej', 'tt.text': 'text', 'tt.code': 'kod', 'tt.number': 'tal', 'tt.date': 'datum', 'tt.date and time': 'datum och tid', 'tt.time': 'tid', 'tt.period': 'period',
@@ -806,6 +825,7 @@ const PHRASES = {
     'tt.contact details': 'kontaktuppgifter', 'tt.money': 'belopp', 'tt.measurement series': 'mätserie', 'tt.dosage': 'dosering', 'tt.any type': 'valfri typ', 'tt.other types': 'andra typer', 'tt.expression': 'uttryck', 'tt.coded': 'kodad', 'tt.quantity': 'kvantitet', 'bool.true': 'Ja', 'bool.false': 'Nej'
   },
   ru: {
+    'tt.other': 'другой',
     anyCodeFrom: 'Любой код из {0}', anyCode: 'Любой код', valueSet: 'Набор значений', sameAs: 'Та же структура, что и {0}', or: 'или', 'value.When': 'Когда {0}: {1}', 'value.Requires': 'Обязательно', perPart: 'на каждый элемент «{0}»',
     'value.Type': 'Тип', 'value.System': 'Система', 'value.Code': 'Код', 'value.Value': 'Значение', 'value.Content type': 'Тип содержимого', 'value.Currency': 'Валюта', 'value.Use': 'Использование',
     'tt.yes / no': 'да / нет', 'tt.text': 'текст', 'tt.code': 'код', 'tt.number': 'число', 'tt.date': 'дата', 'tt.date and time': 'дата и время', 'tt.time': 'время', 'tt.period': 'период',
@@ -814,6 +834,7 @@ const PHRASES = {
     'tt.contact details': 'контактные данные', 'tt.money': 'денежная сумма', 'tt.measurement series': 'серия измерений', 'tt.dosage': 'дозировка', 'tt.any type': 'любой тип', 'tt.other types': 'другие типы', 'tt.expression': 'выражение', 'tt.coded': 'кодированное', 'tt.quantity': 'количество', 'bool.true': 'Да', 'bool.false': 'Нет'
   },
   uz: {
+    'tt.other': 'boshqa',
     anyCodeFrom: '{0} dan istalgan kod', anyCode: 'Istalgan kod', valueSet: 'Qiymatlar to‘plami', sameAs: '{0} bilan bir xil tuzilma', or: 'yoki', 'value.When': '{0} bo‘lsa: {1}', 'value.Requires': 'Majburiy', perPart: 'har bir «{0}» uchun',
     'value.Type': 'Turi', 'value.System': 'Tizim', 'value.Code': 'Kod', 'value.Value': 'Qiymat', 'value.Content type': 'Kontent turi', 'value.Currency': 'Valyuta', 'value.Use': 'Foydalanish',
     'tt.yes / no': 'ha / yo‘q', 'tt.text': 'matn', 'tt.code': 'kod', 'tt.number': 'raqam', 'tt.date': 'sana', 'tt.date and time': 'sana va vaqt', 'tt.time': 'vaqt', 'tt.period': 'davr',
@@ -822,6 +843,7 @@ const PHRASES = {
     'tt.contact details': 'aloqa ma’lumotlari', 'tt.money': 'pul miqdori', 'tt.measurement series': 'o‘lchovlar seriyasi', 'tt.dosage': 'dozalash', 'tt.any type': 'istalgan tur', 'tt.other types': 'boshqa turlar', 'tt.expression': 'ifoda', 'tt.coded': 'kodlangan', 'tt.quantity': 'miqdor', 'bool.true': 'Ha', 'bool.false': 'Yo‘q'
   },
   cs: {
+    'tt.other': 'jiný',
     anyCodeFrom: 'Libovolný kód ze systému {0}', anyCode: 'Libovolný kód', valueSet: 'Sada hodnot', sameAs: 'Stejná struktura jako {0}', or: 'nebo', 'value.When': 'Pokud {0}: {1}', 'value.Type': 'Typ', 'value.System': 'Systém', 'value.Requires': 'Vyžaduje', perPart: 'pro každé: {0}',
     'value.Code': 'Kód', 'value.Value': 'Hodnota', 'value.Content type': 'Typ obsahu', 'value.Currency': 'Měna', 'value.Use': 'Použití', 'tt.yes / no': 'ano / ne',
     'tt.text': 'text', 'tt.code': 'kód', 'tt.number': 'číslo', 'tt.date': 'datum', 'tt.date and time': 'datum a čas', 'tt.time': 'čas', 'tt.period': 'období',
@@ -831,6 +853,7 @@ const PHRASES = {
     'tt.any type': 'libovolný typ', 'tt.other types': 'jiné typy', 'tt.expression': 'výraz', 'tt.coded': 'kódované', 'tt.quantity': 'množství', 'bool.true': 'Ano', 'bool.false': 'Ne'
   },
   de: {
+    'tt.other': 'weitere',
     anyCodeFrom: 'Beliebiger Code aus {0}', anyCode: 'Beliebiger Code', valueSet: 'Werteliste', sameAs: 'Gleiche Struktur wie {0}', or: 'oder', 'value.When': 'Wenn {0}: {1}', 'value.Type': 'Typ', 'value.System': 'System', 'value.Requires': 'Erfordert', perPart: 'je {0}',
     'value.Code': 'Code', 'value.Value': 'Wert', 'value.Content type': 'Inhaltstyp', 'value.Currency': 'Währung', 'value.Use': 'Verwendung', 'tt.yes / no': 'ja / nein',
     'tt.text': 'Text', 'tt.code': 'Code', 'tt.number': 'Zahl', 'tt.date': 'Datum', 'tt.date and time': 'Datum und Uhrzeit', 'tt.time': 'Uhrzeit', 'tt.period': 'Zeitraum',
@@ -840,6 +863,7 @@ const PHRASES = {
     'tt.any type': 'beliebiger Typ', 'tt.other types': 'andere Typen', 'tt.expression': 'Ausdruck', 'tt.coded': 'codiert', 'tt.quantity': 'Menge', 'bool.true': 'Ja', 'bool.false': 'Nein'
   },
   es: {
+    'tt.other': 'otro',
     anyCodeFrom: 'Cualquier código de {0}', anyCode: 'Cualquier código', valueSet: 'Conjunto de valores', sameAs: 'Misma estructura que {0}', or: 'o', 'value.When': 'Cuando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema', 'value.Requires': 'Requiere', perPart: 'por cada {0}',
     'value.Code': 'Código', 'value.Value': 'Valor', 'value.Content type': 'Tipo de contenido', 'value.Currency': 'Moneda', 'value.Use': 'Uso', 'tt.yes / no': 'sí / no',
     'tt.text': 'texto', 'tt.code': 'código', 'tt.number': 'número', 'tt.date': 'fecha', 'tt.date and time': 'fecha y hora', 'tt.time': 'hora', 'tt.period': 'período',
@@ -849,6 +873,7 @@ const PHRASES = {
     'tt.dosage': 'posología', 'tt.any type': 'cualquier tipo', 'tt.other types': 'otros tipos', 'tt.expression': 'expresión', 'tt.coded': 'codificado', 'tt.quantity': 'cantidad', 'bool.true': 'Sí', 'bool.false': 'No'
   },
   fi: {
+    'tt.other': 'muu',
     anyCodeFrom: 'Mikä tahansa koodi koodistosta {0}', anyCode: 'Mikä tahansa koodi', valueSet: 'Arvojoukko', sameAs: 'Sama rakenne kuin {0}', or: 'tai', 'value.When': 'Kun {0}: {1}', 'value.Type': 'Tyyppi', 'value.Requires': 'Vaatii', perPart: 'kutakin kohdetta kohden: {0}',
     'value.System': 'Järjestelmä', 'value.Code': 'Koodi', 'value.Value': 'Arvo', 'value.Content type': 'Sisältötyyppi', 'value.Currency': 'Valuutta', 'value.Use': 'Käyttö',
     'tt.yes / no': 'kyllä / ei', 'tt.text': 'teksti', 'tt.code': 'koodi', 'tt.number': 'luku', 'tt.date': 'päivämäärä', 'tt.date and time': 'päivämäärä ja kellonaika',
@@ -858,6 +883,7 @@ const PHRASES = {
     'tt.measurement series': 'mittaussarja', 'tt.dosage': 'annostus', 'tt.any type': 'mikä tahansa tyyppi', 'tt.other types': 'muut tyypit', 'tt.expression': 'lauseke', 'tt.coded': 'koodattu', 'tt.quantity': 'määrä', 'bool.true': 'Kyllä', 'bool.false': 'Ei'
   },
   fr: {
+    'tt.other': 'autre',
     anyCodeFrom: 'N\'importe quel code de {0}', anyCode: 'N\'importe quel code', valueSet: 'Jeu de valeurs', sameAs: 'Même structure que {0}', or: 'ou', 'value.When': 'Si {0} : {1}', 'value.Type': 'Type', 'value.System': 'Système', 'value.Requires': 'Requiert', perPart: 'par {0}',
     'value.Code': 'Code', 'value.Value': 'Valeur', 'value.Content type': 'Type de contenu', 'value.Currency': 'Devise', 'value.Use': 'Usage', 'tt.yes / no': 'oui / non',
     'tt.text': 'texte', 'tt.code': 'code', 'tt.number': 'nombre', 'tt.date': 'date', 'tt.date and time': 'date et heure', 'tt.time': 'heure', 'tt.period': 'période',
@@ -867,6 +893,7 @@ const PHRASES = {
     'tt.any type': 'tout type', 'tt.other types': 'autres types', 'tt.expression': 'expression', 'tt.coded': 'codé', 'tt.quantity': 'quantité', 'bool.true': 'Oui', 'bool.false': 'Non'
   },
   it: {
+    'tt.other': 'altro',
     anyCodeFrom: 'Qualsiasi codice da {0}', anyCode: 'Qualsiasi codice', valueSet: 'Insieme di valori', sameAs: 'Stessa struttura di {0}', or: 'o', 'value.When': 'Se {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema', 'value.Requires': 'Richiede', perPart: 'per ogni {0}',
     'value.Code': 'Codice', 'value.Value': 'Valore', 'value.Content type': 'Tipo di contenuto', 'value.Currency': 'Valuta', 'value.Use': 'Uso', 'tt.yes / no': 'sì / no',
     'tt.text': 'testo', 'tt.code': 'codice', 'tt.number': 'numero', 'tt.date': 'data', 'tt.date and time': 'data e ora', 'tt.time': 'ora', 'tt.period': 'periodo',
@@ -876,6 +903,7 @@ const PHRASES = {
     'tt.dosage': 'posologia', 'tt.any type': 'qualsiasi tipo', 'tt.other types': 'altri tipi', 'tt.expression': 'espressione', 'tt.coded': 'codificato', 'tt.quantity': 'quantità', 'bool.true': 'Sì', 'bool.false': 'No'
   },
   ko: {
+    'tt.other': '기타',
     anyCodeFrom: '{0}의 모든 코드', anyCode: '모든 코드', valueSet: '값 집합', sameAs: '{0}와(과) 같은 구조', or: '또는', 'value.When': '{0}인 경우: {1}', 'value.Type': '유형', 'value.System': '시스템', 'value.Code': '코드', 'value.Value': '값', 'value.Requires': '필수', perPart: '{0}마다',
     'value.Content type': '콘텐츠 유형', 'value.Currency': '통화', 'value.Use': '용도', 'tt.yes / no': '예 / 아니요', 'tt.text': '텍스트', 'tt.code': '코드', 'tt.number': '숫자', 'tt.date': '날짜',
     'tt.date and time': '날짜 및 시간', 'tt.time': '시간', 'tt.period': '기간', 'tt.amount': '수량', 'tt.age': '나이', 'tt.duration': '지속 시간', 'tt.range': '범위', 'tt.ratio': '비율',
@@ -883,6 +911,7 @@ const PHRASES = {
     'tt.address': '주소', 'tt.contact details': '연락처', 'tt.money': '금액', 'tt.measurement series': '연속 측정값', 'tt.dosage': '용법·용량', 'tt.any type': '모든 유형', 'tt.other types': '기타 유형', 'tt.expression': '표현식', 'tt.coded': '코드화', 'tt.quantity': '수량', 'bool.true': '예', 'bool.false': '아니요'
   },
   nb: {
+    'tt.other': 'annen',
     anyCodeFrom: 'Hvilken som helst kode fra {0}', anyCode: 'Hvilken som helst kode', valueSet: 'Verdisett', sameAs: 'Samme struktur som {0}', or: 'eller', 'value.When': 'Når {0}: {1}', 'value.Type': 'Type', 'value.System': 'System', 'value.Requires': 'Krever', perPart: 'per {0}',
     'value.Code': 'Kode', 'value.Value': 'Verdi', 'value.Content type': 'Innholdstype', 'value.Currency': 'Valuta', 'value.Use': 'Bruk', 'tt.yes / no': 'ja / nei',
     'tt.text': 'tekst', 'tt.code': 'kode', 'tt.number': 'tall', 'tt.date': 'dato', 'tt.date and time': 'dato og tid', 'tt.time': 'tid', 'tt.period': 'periode',
@@ -892,6 +921,7 @@ const PHRASES = {
     'tt.any type': 'hvilken som helst type', 'tt.other types': 'andre typer', 'tt.expression': 'uttrykk', 'tt.coded': 'kodet', 'tt.quantity': 'mengde', 'bool.true': 'Ja', 'bool.false': 'Nei'
   },
   nl: {
+    'tt.other': 'overig',
     anyCodeFrom: 'Elke code uit {0}', anyCode: 'Elke code', valueSet: 'Waardelijst', sameAs: 'Dezelfde structuur als {0}', or: 'of', 'value.When': 'Als {0}: {1}', 'value.Type': 'Type', 'value.System': 'Systeem', 'value.Requires': 'Vereist', perPart: 'per {0}',
     'value.Code': 'Code', 'value.Value': 'Waarde', 'value.Content type': 'Inhoudstype', 'value.Currency': 'Valuta', 'value.Use': 'Gebruik', 'tt.yes / no': 'ja / nee',
     'tt.text': 'tekst', 'tt.code': 'code', 'tt.number': 'getal', 'tt.date': 'datum', 'tt.date and time': 'datum en tijd', 'tt.time': 'tijd', 'tt.period': 'periode',
@@ -901,6 +931,7 @@ const PHRASES = {
     'tt.any type': 'willekeurig type', 'tt.other types': 'andere typen', 'tt.expression': 'expressie', 'tt.coded': 'gecodeerd', 'tt.quantity': 'hoeveelheid', 'bool.true': 'Ja', 'bool.false': 'Nee'
   },
   pt: {
+    'tt.other': 'outro',
     anyCodeFrom: 'Qualquer código de {0}', anyCode: 'Qualquer código', valueSet: 'Conjunto de valores', sameAs: 'Mesma estrutura que {0}', or: 'ou', 'value.When': 'Quando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema', 'value.Requires': 'Requer', perPart: 'por cada {0}',
     'value.Code': 'Código', 'value.Value': 'Valor', 'value.Content type': 'Tipo de conteúdo', 'value.Currency': 'Moeda', 'value.Use': 'Uso', 'tt.yes / no': 'sim / não',
     'tt.text': 'texto', 'tt.code': 'código', 'tt.number': 'número', 'tt.date': 'data', 'tt.date and time': 'data e hora', 'tt.time': 'hora', 'tt.period': 'período',
@@ -910,6 +941,7 @@ const PHRASES = {
     'tt.measurement series': 'série de medições', 'tt.dosage': 'posologia', 'tt.any type': 'qualquer tipo', 'tt.other types': 'outros tipos', 'tt.expression': 'expressão', 'tt.coded': 'codificado', 'tt.quantity': 'quantidade', 'bool.true': 'Sim', 'bool.false': 'Não'
   },
   zh: {
+    'tt.other': '其他',
     anyCodeFrom: '{0}中的任意代码', anyCode: '任意代码', valueSet: '值集', sameAs: '与{0}结构相同', or: '或', 'value.When': '当{0}时：{1}', 'value.Type': '类型', 'value.System': '系统', 'value.Code': '代码', 'value.Value': '值', 'value.Requires': '必填', perPart: '每个{0}',
     'value.Content type': '内容类型', 'value.Currency': '货币', 'value.Use': '用途', 'tt.yes / no': '是 / 否', 'tt.text': '文本', 'tt.code': '代码', 'tt.number': '数值', 'tt.date': '日期',
     'tt.date and time': '日期和时间', 'tt.time': '时间', 'tt.period': '时间段', 'tt.amount': '数量', 'tt.age': '年龄', 'tt.duration': '持续时间', 'tt.range': '范围', 'tt.ratio': '比率',
@@ -917,6 +949,7 @@ const PHRASES = {
     'tt.address': '地址', 'tt.contact details': '联系方式', 'tt.money': '金额', 'tt.measurement series': '测量序列', 'tt.dosage': '用法用量', 'tt.any type': '任意类型', 'tt.other types': '其他类型', 'tt.expression': '表达式', 'tt.coded': '编码', 'tt.quantity': '数量', 'bool.true': '是', 'bool.false': '否'
   },
   'zh-TW': {
+    'tt.other': '其他',
     anyCodeFrom: '{0}中的任一代碼', anyCode: '任一代碼', valueSet: '值集', sameAs: '與{0}結構相同', or: '或', 'value.When': '當{0}時：{1}', 'value.Type': '類型', 'value.System': '系統', 'value.Code': '代碼', 'value.Value': '值', 'value.Requires': '必填', perPart: '每個{0}',
     'value.Content type': '內容類型', 'value.Currency': '幣別', 'value.Use': '用途', 'tt.yes / no': '是 / 否', 'tt.text': '文字', 'tt.code': '代碼', 'tt.number': '數值', 'tt.date': '日期',
     'tt.date and time': '日期與時間', 'tt.time': '時間', 'tt.period': '期間', 'tt.amount': '數量', 'tt.age': '年齡', 'tt.duration': '持續時間', 'tt.range': '範圍', 'tt.ratio': '比率',
@@ -1023,7 +1056,8 @@ function tags(n, withRef = true) {
   if (n.each) h += `<span class="chip rep">${t('perPart', n.per)}</span>`;
   if (o.rep) h += `<span class="chip rep">${t('repeats')}</span>`;
   if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
-  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
+  if (n.modifier) h += `<span class="chip mod" title="${esc(t('changesMeaningTitle'))}">${t('changesMeaning')}</span>`;
+  if (withRef && n.type === 'link' && n.target) h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
   return h;
 }
 function walk(n, fn, depth = 0, parent = null) { fn(n, depth, parent); (n.children || []).forEach(c => walk(c, fn, depth + 1, n)); }
@@ -1244,7 +1278,9 @@ function drawMindmap(box, m, detail) {
   const FONT = '500 13px "IBM Plex Sans", system-ui, sans-serif', FONTB = '600 13px "IBM Plex Sans", system-ui, sans-serif';
   const vis = n => n.children && n.children.length && !mmCollapsed[n.uid] ? n.children : [];
   const leaves = n => { const c = vis(n); return c.length ? c.reduce((a, x) => a + leaves(x), 0) : 1; };
-  const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT)) + 24 + (kind(n) === 'group' ? 0 : 26) + (n.children ? 0 : 0);
+  // a part given per repetition of another says so after its label, e.g. 'per address'
+  const perText = n => n.each ? ` · ${t('perPart', n.per)}` : '';
+  const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT) + (n.each ? textW(perText(n), FONT) : 0)) + 24 + (kind(n) === 'group' ? 0 : 26) + (n.children ? 0 : 0);
 
   const tops = top.children;
   const rootW = Math.ceil(textW(top.label, '600 17px "IBM Plex Sans", system-ui, sans-serif')) + 48, rootH = 44;
@@ -1337,7 +1373,7 @@ function drawMindmap(box, m, detail) {
         : `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3"/>${GLYPHS[k] ? glyph(k, 12, ` x="${p.x + 12}" y="${p.y + 7}"`) : `<text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[k][0])}</text>`}</g>`;
       tx = p.x + 34;
     }
-    g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}</text>`;
+    g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}${n.each ? `<tspan class="per">${esc(perText(n))}</tspan>` : ''}</text>`;
     if (occ(n.each || n.card).mand) g += `<circle class="mand-dot" cx="${p.x + p.w - 6}" cy="${p.y + 6}" r="3"><title>${esc(t('mandatory'))}</title></circle>`;
     g += `</g>`;
     if (n.children && n.children.length) {
@@ -1450,7 +1486,7 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
       const closed = formClosed[uid] ?? (d > 1 && !!n.collapsed);
       const lk = n.type === 'link';
       return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${bx(n.label)}${reps.length > 1 ? ' ' + (r + 1) : ''}${occ(n.each || n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${bx(n.label)}${reps.length > 1 ? ' ' + (r + 1) : ''}${occ(n.each || n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk && n.target ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note" dir="auto">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="note">${esc(choiceNote(n))}</div>` : ''}${n.values?.length ? `<div class="note">${n.values.map(x => bxs(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1, f, k, sub)).join('')}</div></div>`;
     }).join('');
   }
