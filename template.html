@@ -1366,7 +1366,8 @@ function drawMindmap(box, m, detail) {
   return { W, Ht, outline };
 }
 // what a definition says beyond the description: nothing when it has the same words or the description starts with all of it, the
-// sentences after an ellipsis when it starts with the description's sentence, else all of it
+// sentences after an ellipsis when it starts with the description's sentence, the rest of the sentence after an ellipsis when it
+// starts with the description's words, else all of it
 const plainWords = s => (s || '').toLowerCase().replace(/[\p{P}\p{S}\s]+/gu, ' ').trim();
 function defBeyond(def, desc) {
   const a = plainWords(def), b = plainWords(desc);
@@ -1375,7 +1376,7 @@ function defBeyond(def, desc) {
   if (!a.startsWith(b + ' ')) return def;
   const last = [...def.matchAll(/[^\p{P}\p{S}\s]+/gu)][b.split(' ').length - 1], rest = def.slice(last.index + last[0].length);
   const end = rest.match(/^[\s'"’”)\]]*[.!?]\s+/u);
-  return end ? '… ' + rest.slice(end[0].length) : def;
+  return '… ' + (end ? rest.slice(end[0].length) : rest.replace(/^[\s,;:'"’”)\]]+/u, ''));
 }
 function showDetail(el, n) {
   if (!n) return;
