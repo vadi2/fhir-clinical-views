@@ -2668,7 +2668,7 @@ class Profile:
             targets = [p for t in e.get('type', []) if t.get('code') in types for p in t.get('profile') or (
                 [] if t['code'] in ('Resource', 'DomainResource') else [f"http://hl7.org/fhir/StructureDefinition/{t['code']}"])]
         on_part = None
-        if types != ['Extension'] and not binding.get('valueSet') and len(types) == 1 and types[0][0].isupper() and types[0] not in ('Reference', 'CodeableConcept'):
+        if types != ['Extension'] and not binding.get('valueSet') and len(types) == 1 and types[0][0].isupper() and types[0] not in ('Reference', 'CodeableConcept') and not held_resource:
             on_part = self.part_binding(eid, types[0])
         code = types[0] if types else 'string'
         # the one type the profile marks Must Support is the one to show
