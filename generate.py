@@ -1729,12 +1729,13 @@ class Build:
 
     def package_expansion(self, url, within=()):
         """Expand an HL7 value set that the publisher did not, when it only lists whole code systems, codes, filters
-        this can work out, or other such value sets."""
+        this can work out, or other such value sets. An include this cannot work out leaves the expansion partial
+        (marked unclosed) with the codes of the others; one with none of them has no expansion."""
         f = self.packages().get(url)
         if not f or url in within:
             return None
         vs = load(f)
-        contains, excluded = [], set()
+        contains, excluded, partial = [], set(), False
         for exc in vs.get('compose', {}).get('exclude', []):
             codes = self.filter_codes(exc, f) if exc.get('filter') and not exc.get('concept') else [c['code'] for c in exc.get('concept', [])]
             if codes is None or exc.get('valueSet') or 'system' not in exc or not codes:
@@ -1745,18 +1746,22 @@ class Build:
                 # the codes all the named value sets share
                 parts = [self.package_expansion(v, within + (url,)) for v in inc['valueSet']]
                 if not all(x and 'expansion' in x for x in parts):
-                    return {'title': vs.get('title'), 'name': vs.get('name')}
+                    partial = True
+                    continue
+                partial = partial or any(truncated(x) for x in parts)
                 shared = set.intersection(*({(c['system'], c['code']) for c in x['expansion']['contains']} for x in parts))
                 contains += [c for c in parts[0]['expansion']['contains'] if (c['system'], c['code']) in shared]
                 continue
             picked = self.filter_codes(inc, f) if inc.get('filter') and not inc.get('concept') else None
             if (inc.get('filter') and picked is None) or inc.get('valueSet') or 'system' not in inc:
-                return {'title': vs.get('title'), 'name': vs.get('name')}
+                partial = True
+                continue
             cs_file = self.cs_file(inc, f)
             cs = load(cs_file) if cs_file else {}
             if not inc.get('concept') and not inc.get('filter') and (not cs or cs.get('content') == 'not-present'):
                 # the whole of a code system the packages do not hold
-                return {'title': vs.get('title'), 'name': vs.get('name')}
+                partial = True
+                continue
             concepts = {c['code']: c for c in flatten_concepts(cs.get('concept', []))}
             for c in inc.get('concept') or ([concepts[x] for x in picked if x in concepts] if picked is not None else concepts.values()):
                 full, key = concepts.get(c['code'], c), (inc['system'], c['code'])
@@ -1766,6 +1771,11 @@ class Build:
                                  or lang_display(full, cs) or self.known.get(key)})
         seen = set(excluded)
         contains = [c for c in contains if (c['system'], c['code']) not in seen and not seen.add((c['system'], c['code']))]
+        if partial and not contains:
+            return {'title': vs.get('title'), 'name': vs.get('name')}
+        if partial:
+            return {'title': vs.get('title'), 'name': vs.get('name'), 'expansion': {
+                'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/valueset-unclosed', 'valueBoolean': True}], 'contains': contains}}
         return {'title': vs.get('title'), 'name': vs.get('name'), 'expansion': {'total': len(contains), 'contains': contains}}
 
 
