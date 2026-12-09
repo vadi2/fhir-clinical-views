@@ -930,7 +930,9 @@ const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Ob
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
 // generated values start with an English word the app also reads, so they are translated only for display
 const yn = x => x === 'true' ? t('yes') : x === 'false' ? t('no') : x;
-const val = x => String(x).replace(/^((?:[^:]+: )?)(true|false)$/, (_, a, b) => a + yn(b)).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use|Requires|Must support): /, (_, w) => (w === 'Must support' ? t('mustSupport') : STR['value.' + w] ?? w) + ': ')
+// a note on the parts of a field the profile requires or supports, kept apart from the values to choose from
+const partNote = x => /^(Requires|Must support): /.test(x);
+const val = x => String(x).replace(/^(Requires|Must support): (.+)$/, (_, w, ps) => `${w}: ${ps.split(', ').map(p => STR['value.' + p] ?? p).join(', ')}`).replace(/^((?:[^:]+: )?)(true|false)$/, (_, a, b) => a + yn(b)).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use|Requires|Must support): /, (_, w) => (w === 'Must support' ? t('mustSupport') : STR['value.' + w] ?? w) + ': ')
   .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^Any code$/, () => t('anyCode')).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b))
   .replace(/^(.+?: )(true|false)$/, (_, a, b) => a + t('bool.' + b));
 const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
@@ -1133,7 +1135,9 @@ function renderOverview(pane, m) {
 // ---------- data table ----------
 function consHtml(n) {
   let h = '';
-  if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${bxs(val(v))}</li>`).join('')}</ul>`;
+  const vals = (n.values || []).filter(v => !partNote(v));
+  if (vals.length) h += `<ul>${vals.map(v => `<li>${bxs(val(v))}</li>`).join('')}</ul>`;
+  (n.values || []).filter(partNote).forEach(v => { h += `<div>${bxs(val(v))}</div>`; });
   if (n.target && n.type !== 'link') h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
   if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
   if (n.ex) h += `<div class="ex">${t('example')}: <b>${bx(clip(yn(exText(n))))}</b></div>`;
@@ -1383,7 +1387,8 @@ function showDetail(el, n) {
   const kids = n.children ? `<p class="muted">${esc(t(n.children.length > 1 ? 'elementN' : 'element1', n.children.length))}: ${n.children.map(c => esc(c.label)).join(', ')}</p>` : '';
   el.innerHTML = `<div class="hd">${icon(kind(n))} ${bx(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p dir="auto">${esc(n.desc)}</p>` : ''}
-    ${n.values?.length ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => bxs(val(x))).join(' · ')}</p>` : ''}
+    ${n.values?.some(x => !partNote(x)) ? `<p class="muted">${t('allowedValues')}: ${n.values.filter(x => !partNote(x)).map(x => bxs(val(x))).join(' · ')}</p>` : ''}
+    ${(n.values || []).filter(partNote).map(x => `<p class="muted">${bxs(val(x))}</p>`).join('')}
     ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
     ${n.target && n.type !== 'link' ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${defBeyond(n.def, n.desc) ? `<p class="muted">${t('fhirDefinition')}: ${esc(defBeyond(n.def, n.desc))}</p>` : ''}

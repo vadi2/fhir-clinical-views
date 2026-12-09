@@ -411,6 +411,11 @@ FIXED_PARTS = {'Identifier': ('type', 'use', 'assigner.display', 'assigner.refer
                'HumanName': ('use',), 'Address': ('use', 'type')}
 # the part that is the field's value, shown as 'Fixed: ...' when the profile fixes it
 VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value')}
+# the part a field drawn as one is entered in, which a note that the profile requires or supports it would only repeat
+CARRIER_PARTS = {'Reference': ('reference',), 'CodeableConcept': ('coding',), 'CodeableReference': ('concept', 'reference'), 'Coding': ('system', 'code'),
+                 'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Money': ('value',), 'Quantity': ('value',),
+                 'SimpleQuantity': ('value',), 'Duration': ('value',), 'Age': ('value',), 'Distance': ('value',), 'Count': ('value',)}
+QUANTITY_TYPES = {'Quantity', 'SimpleQuantity', 'Duration', 'Age', 'Distance', 'Count', 'Money'}
 CODE_SYSTEMS = {('Identifier', 'use'): 'http://hl7.org/fhir/identifier-use', ('ContactPoint', 'system'): 'http://hl7.org/fhir/contact-point-system',
                 ('ContactPoint', 'use'): 'http://hl7.org/fhir/contact-point-use', ('HumanName', 'use'): 'http://hl7.org/fhir/name-use',
                 ('Address', 'use'): 'http://hl7.org/fhir/address-use', ('Address', 'type'): 'http://hl7.org/fhir/address-type'}
@@ -2232,16 +2237,36 @@ class Profile:
     def part_notes(self, n, e):
         """The parts of an element drawn as one field that the profile makes mandatory or supports, e.g. 'Requires: Start, End' on a period.
         A field holding supported parts is itself supported."""
-        if self.types(e) in (['Extension'], ['Narrative']):
+        eid, types = e['id'], self.types(e)
+        if types == ['Narrative']:
             return
-        parts = [c for c in self.kids.get(e['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
+        if types == ['Extension']:
+            # an extension's value is the field: the parts of that value
+            eid = next((x for x in [eid + '.value[x]'] + [k['id'] for k in self.kids.get(eid + '.value[x]', []) if is_slice(k['id']) and k.get('max') != '0']
+                        if self.kids.get(x)), None)
+            if eid is None:
+                return
+            types = self.types(self.by_id[eid])
+        parts = [c for c in self.kids.get(eid, []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
         if any(c.get('mustSupport') for c in parts):
             n['ms'] = True
-        parts = [c for c in parts if fixed_value(c) is None]
+        values = n.get('values', [])
+        if any(v.startswith('Fixed: ') for v in values):
+            # nothing is left to enter in a field whose value is fixed
+            return
+        code = types[0] if len(types) == 1 else None
+        last = lambda c: c['path'].rpartition('.')[2]
+        # the part that is the field's value itself, as a link's reference, and the parts a value shown on the field fills, as its type or unit
+        filled = set(CARRIER_PARTS.get(code, ())) | {last(c) for c in parts if any(v.startswith(humanize(last(c)) + ': ') for v in values)}
+        if code in QUANTITY_TYPES and any(v.startswith(('Unit: ', 'Currency: ')) for v in values):
+            filled |= {'unit', 'code', 'system'}
+        parts = [c for c in parts if fixed_value(c) is None and last(c) not in filled]
         need = [c for c in parts if c.get('min', 0) >= 1 and (c.get('base') or {}).get('min', 0) < 1]
         for word, cs in (('Requires', need), ('Must support', [c for c in parts if c.get('mustSupport') and c not in need])):
-            if cs:
-                n.setdefault('values', []).append(f"{word}: {', '.join(self.label(c) for c in cs)}")
+            # a quantity's unit is one part to a reader, its code and system included
+            names = list(dict.fromkeys('Unit' if code in QUANTITY_TYPES and last(c) in ('unit', 'code', 'system') else self.label(c) for c in cs))
+            if names:
+                n.setdefault('values', []).append(f"{word}: {', '.join(names)}")
 
     def resource_types(self, types):
         """True when an element holds a resource inline (Bundle entry, contained, parameter) rather than a datatype."""
