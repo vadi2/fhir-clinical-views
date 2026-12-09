@@ -1820,7 +1820,8 @@ class Profile:
 
     # ---------- selection ----------
     def children(self, eid):
-        """Child elements, with the extension and modifierExtension elements replaced by their slices, the extensions after the element's own parts."""
+        """Child elements, with the extension and modifierExtension elements replaced by their slices, the extensions after the element's own
+        parts but before its first part of parts (a backbone), so that they stay next to the fields of the element they belong to."""
         later = []
         for c in self.kids.get(eid, []):
             if is_slice(c['id']):
@@ -1832,6 +1833,9 @@ class Profile:
                 else:
                     yield from found
             else:
+                if later and not is_tech(c) and self.types(c) in ([], ['BackboneElement'], ['Element']):
+                    yield from later
+                    later = []
                 yield c
         yield from later
 
