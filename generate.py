@@ -2084,10 +2084,9 @@ class Profile:
         whole = None
         if n.get('children') and self.example and (types[:1] in (['Timing'], ['Dosage']) or eid.endswith('.repeat')):
             vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0])
-            whole = ', '.join(dict.fromkeys(filter(None, (fmt({'repeat': v} if eid.endswith('.repeat') else v) for v in vals[:1]))))
-        if whole:
-            n['ex'] = whole
-        elif n.get('children'):
+            # each repetition's summary, e.g. each dosage of a dose that changes over time
+            whole = SEP.join(dict.fromkeys(filter(None, (fmt({'repeat': v} if eid.endswith('.repeat') else v) for v in vals[:MAX_VALUES]))))
+        if n.get('children'):
             reps = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0]) if self.example and '.' in eid else []
             full, used, fill, parts, sep = self.example, self.used, [], [], SEP
             for r in reps[:MAX_VALUES] if not slices and len(reps) > 1 else ():
@@ -2111,6 +2110,8 @@ class Profile:
                 # the form fills the group once for each repetition
                 n['fill'] = fill
                 walk_leaves(n, lambda c: c.pop('fx', None))
+            elif whole:
+                parts = [whole]
             else:
                 parts, seen, sep = [], set(), ', '
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
@@ -3789,8 +3790,9 @@ def rep_values(n):
                     out.setdefault(x['path'], x['fill'])
                 else:
                     go(x)
-            elif x.get('path') and form_values(x):
-                out.setdefault(x['path'], form_values(x))
+            elif x.get('path') and (form_values(x) or x.get('exs') or x.get('ex')):
+                # a repetition holds one of the group's items, so its first values are empty when an earlier item lost its own
+                out.setdefault(x['path'], form_values(x) or x.get('exs') or [x['ex']])
             elif x.get('path') and x.get('exfix'):
                 out.setdefault(x['path'], [v[7:] for v in x['values'] if v.startswith('Fixed: ')][:1])
     go(n)

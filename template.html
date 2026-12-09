@@ -1496,7 +1496,8 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
   if (n.tech) return '';
   if (n.children) {
     const own = fill ? fill[n.path] : n.fill;
-    const reps = state.example && Array.isArray(own) && own.length ? own : [fill];
+    // a choice's group and the field for its other types share a path: the field's values are not the group's repetitions
+    const reps = state.example && Array.isArray(own) && own.length && typeof own[0] === 'object' ? own : [fill];
     return reps.map((f, r) => {
       // the group's star and cardinality are said once, on its first repetition
       const k = reps.length > 1 ? key + '~' + r : key, uid = n.uid + k;
