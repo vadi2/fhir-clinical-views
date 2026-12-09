@@ -4407,12 +4407,10 @@ def build_view(b, view, shared=None):
                 note = 'Rule: ' + ('' if at == field or at.startswith((field + '.', field + ':')) else name + ': ') + text
                 for n in hit:
                     placed = True
-                    if note not in n.get('values', []):
-                        n.setdefault('values', []).append(note)
+                    add_rule(n.setdefault('values', []), note)
             if not placed:
                 at = '' if eid == root else name + ': '
-                if head + at + text not in rules:
-                    rules.append(head + at + text)
+                add_rule(rules, head + at + text)
     if rules:
         model['rules'] = rules
     uid = 0
@@ -4424,6 +4422,17 @@ def build_view(b, view, shared=None):
     for t in trees:
         walk(t, assign)
     return model
+
+
+def add_rule(out, note):
+    """Adds a rule to a list once: a rule stated both as a warning and as an error is listed once, as the error."""
+    weak = note + ' (recommended)'
+    if note in out or note.endswith(' (recommended)') and note[:-len(' (recommended)')] in out:
+        return
+    if weak in out:
+        out[out.index(weak)] = note
+    else:
+        out.append(note)
 
 
 def hits(shown, p, eid):
