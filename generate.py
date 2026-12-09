@@ -2194,6 +2194,11 @@ class Profile:
                 if not parts and (slices or any(is_slice(c.get('path', '')) for c in n['children'])) and not (
                         eid.endswith('[x]') and self.example_type(eid) not in listed):
                     parts, sep = self.example_values(eid), SEP
+            texts = [lang_text(r, 'text') for r in reps if isinstance(r, dict) and isinstance(r.get('text'), str)]
+            if types[:1] == ['CodeableConcept'] and len(parts) == len(texts) == 1 and texts[0].casefold() not in parts[0].casefold() and not any(
+                    c.get('path') == eid + '.text' for c in n['children']):
+                # a concept's own wording, when no part of the group shows it
+                parts = [f"{parts[0]} ({texts[0]})"]
             if parts:
                 n['ex'] = listing(parts, sep=sep)
             else:
