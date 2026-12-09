@@ -4394,6 +4394,12 @@ def build_view(b, view, shared=None):
                 hit, at = hits(sh, p, eid)
                 if not hit:
                     continue
+                # a slice's rule is not shown above it, on the element it slices, where it would read as a rule on every repeat, e.g. a
+                # Bundle's Observation entry rule on all its entries; a choice's type slices are the choice itself
+                fsegs, asegs = field.split('.'), at.split('.')
+                if len(asegs) <= len(fsegs) and any(':' in s and '[x]:' not in s for i, s in enumerate(fsegs[len(asegs) - 1:], len(asegs) - 1)
+                                                    if i >= len(asegs) or s != asegs[i]):
+                    continue
                 # a choice drawn as a group with a part per type shares its path: the rule goes on the group
                 inner = {id(c) for n in hit for c in n.get('children') or [] if c in hit}
                 hit = [n for n in hit if id(n) not in inner]
