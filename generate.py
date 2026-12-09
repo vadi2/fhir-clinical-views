@@ -1794,6 +1794,8 @@ class Profile:
                     for i, e in enumerate(sd['snapshot']['element'])]
         self.by_id = {e['id']: e for e in self.els}
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
+        btype = self.by_id.get('Bundle.type') or {}
+        self.document = sd.get('type') == 'Bundle' and (btype.get('fixedCode') or btype.get('patternCode')) in ('document', 'collection')
         self.kids = {}
         # in a profile without Must Support, what it constrains: not an element whose only change is its documentation
         self.constrained = {e['id'] for e in sd.get('differential', {}).get('element', [])
@@ -1851,6 +1853,10 @@ class Profile:
             self._visible[e['id']] = self._is_visible(e)
         return self._visible[e['id']]
 
+    def technical(self, e):
+        """An element only systems use (is_technical), and in a document or collection Bundle an entry's link, search, request and response."""
+        return is_technical(e) or self.document and e['path'].split('.')[:2] == ['Bundle', 'entry'] and e['path'].split('.')[2:3] in (['link'], ['search'], ['request'], ['response'])
+
     def _is_visible(self, e):
         eid = e['id']
         if self.prohibited(e):
@@ -1860,10 +1866,13 @@ class Profile:
         if eid in self.show:
             return True
         # Key elements leave out what only systems use, even when supported or mandatory
-        if not self.everything and is_technical(e) and not any(x == eid or x.startswith((eid + '.', eid + ':')) for x in self.show):
+        if not self.everything and self.technical(e) and not any(x == eid or x.startswith((eid + '.', eid + ':')) for x in self.show):
             return False
         if (e.get('mustSupport') or eid in self.ms_under) and eid.rpartition('.')[2] not in ('extension', 'modifierExtension'):
             return True
+        # and All elements leave it out unless mandatory, as a Bundle entry's optional full URL
+        if self.everything and self.technical(e) and not is_tech(e) and e.get('min', 0) < 1 and eid not in self.show:
+            return False
         if is_tech(e) and not (e.get('min', 0) >= 1 and e['path'].count('.') == 1 and e['path'].split('.')[-1] in ROOT_TECH):
             return False
         # the parts of a technical element (meta, text) shown for being mandatory are shown as in the key view
@@ -2080,11 +2089,11 @@ class Profile:
         else:
             kids = [c for c in self.children(eid) if self.visible(c)]
             plain_kids = [c for c in self.children(eid) if not self.prohibited(c) and not is_tech(c) and not is_slice(c['id'])
-                          and c['id'] not in self.hide and (self.everything or not is_technical(c))]
+                          and c['id'] not in self.hide and (self.everything or not self.technical(c))]
             if not kids:
                 # an element shown without visible parts: show what it must contain, or else everything it can;
                 # a Bundle entry shown for its technical full URL alone shows the resource it holds
-                tech = not self.everything and any(is_technical(c) and (c.get('mustSupport') or c['id'] in self.ms_under or c.get('min', 0) >= 1) for c in self.children(eid))
+                tech = not self.everything and any(self.technical(c) and (c.get('mustSupport') or c['id'] in self.ms_under or c.get('min', 0) >= 1) for c in self.children(eid))
                 kids = [c for c in plain_kids if c.get('min', 0) >= 1] or [c for c in plain_kids if not tech or c['path'] == 'Bundle.entry.resource']
             built = []
             for c in kids:
@@ -2513,7 +2522,7 @@ class Profile:
             # what its obligations ask of systems, which the Must Support mark then explains
             if self.obligations.get(eid):
                 n['obl'] = [obligation_text(c) for c in self.obligations[eid]]
-        if self.everything and is_technical(e):
+        if self.everything and self.technical(e):
             n['tech'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
         if not isinstance(system, str) and isinstance(fixed_value(e), dict):
@@ -4408,7 +4417,7 @@ def build_view(b, view, shared=None):
             placed = False
             for sh in shown if eid != root else []:
                 # Key elements leave out technical elements, and their rules with them
-                if sh is shown[0] and eid in p.by_id and is_technical(p.by_id[eid]):
+                if sh is shown[0] and eid in p.by_id and p.technical(p.by_id[eid]):
                     continue
                 hit, at = hits(sh, p, eid)
                 if not hit:
