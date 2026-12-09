@@ -1948,6 +1948,12 @@ class Profile:
                                                                       and x.get('valueBoolean') for x in t.get('extension', []))}
             rest = [t for t in self.types(e) if slices and t not in taken and (
                 self.everything or not any(c.get('mustSupport') for c in slices) or e.get('mustSupport') and (not flagged or t in supported))]
+            # a type listed with them that has a type slice of its own, such as one narrowing the targets, is that slice
+            own = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and c not in slices and not self.prohibited(c) and c['id'] not in self.hide
+                   and len(self.types(c)) == 1 and self.types(c)[0] in rest and not self.plain_type_slice(c, e)]
+            if own:
+                slices = [c for c in self.kids.get(eid, []) if c in slices or c in own]
+                rest = [t for t in rest if t not in {self.types(c)[0] for c in own}]
         if eid.endswith('[x]') and len(slices) == 1 and not rest:
             one = slices[0]
             n = self.node(one['id'])
@@ -2315,12 +2321,15 @@ class Profile:
             t = {}
             self.add_binding(t, e['binding'])
             n['vs'] = t['vs']
+        # under closed slicing no value is left to the element itself, so its slices give the targets
+        closed = (e.get('slicing') or {}).get('rules') == 'closed'
         targets = [p for t in e.get('type', []) if t.get('code') in types for p in t.get('targetProfile', [])]
-        if targets:
+        if targets and not closed:
             n['target'] = ' / '.join(dict.fromkeys(self.b.title_for(t) for t in targets))
         if types and all(t == 'Reference' for t in types):
             n['type'] = 'link'
-            n.setdefault('target', 'Any resource')
+            if not closed:
+                n.setdefault('target', 'Any resource')
 
     def ext_only_ms(self, c):
         """True when a part is shown only for the supported extensions under it, which are listed on their own."""

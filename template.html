@@ -1023,7 +1023,7 @@ function tags(n, withRef = true) {
   if (n.each) h += `<span class="chip rep">${t('perPart', n.per)}</span>`;
   if (o.rep) h += `<span class="chip rep">${t('repeats')}</span>`;
   if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
-  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
+  if (withRef && n.type === 'link' && n.target) h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
   return h;
 }
 function walk(n, fn, depth = 0, parent = null) { fn(n, depth, parent); (n.children || []).forEach(c => walk(c, fn, depth + 1, n)); }
@@ -1445,7 +1445,7 @@ function formNode(n, d, fill, key = '', ctx = { req: true, ex: true }) {
       const closed = formClosed[uid] ?? (d > 1 && !!n.collapsed);
       const lk = n.type === 'link';
       return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${bx(n.label)}${reps.length > 1 ? ' ' + (r + 1) : ''}${occ(n.each || n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${bx(n.label)}${reps.length > 1 ? ' ' + (r + 1) : ''}${occ(n.each || n.card).mand ? `<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk && n.target ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note" dir="auto">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="note">${esc(choiceNote(n))}</div>` : ''}${n.values?.length ? `<div class="note">${n.values.map(x => bxs(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1, f, k, sub)).join('')}</div></div>`;
     }).join('');
   }
