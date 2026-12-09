@@ -2812,7 +2812,7 @@ class Profile:
             # codings of other systems the profile pins beside the value set
             vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
             n['values'] = n.get('values', []) + [any_code(self.b.system_title(sy)) for sy in dict.fromkeys(
-                ([bare] if bare and vs_systems else []) + open_systems) if sy not in vs_systems]
+                ([bare] if bare and vs_systems else []) + open_systems) if sy not in vs_systems or binding.get('strength') == 'example']
         if conditional:
             # no value set of its own: one per condition, from R5 additional bindings
             also = [self.additional_binding(a) for a in additional_bindings(binding) if a.get('valueSet')]
