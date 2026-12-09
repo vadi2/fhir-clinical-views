@@ -3743,6 +3743,10 @@ class Profile:
         rel = self.disc_rel(slice_id, [x for x in segs if x != 'resolve()'])
         el = self.by_id.get(slice_id) if not rel else (self.by_id.get(f"{slice_id}.{rel}") or self.by_id.get(f"{slice_id}.{rel}[x]"))
         kinds = (el or {}).get('type', [])
+        if d['type'] == 'profile' and rel and not any(t.get('profile') for t in kinds) and 'resolve()' not in segs and any(
+                t.get('profile') for t in (self.by_id.get(slice_id) or {}).get('type', [])):
+            # a profile asked of a primitive part (identifier.system) is the datatype profile of the slice itself
+            kinds = self.by_id[slice_id]['type']
         if kinds and 'resolve()' not in segs and all(t.get('code') == 'Reference' for t in kinds):
             # a type or profile asked of a Reference is asked of what it points to
             segs = segs + ['resolve()']
@@ -3811,7 +3815,9 @@ class Profile:
             return bool(named & types) and not any(named & self.slice_kinds(c['id'], d)[0] for c in others)
         res = [g for g in got if isinstance(g, dict) and 'resourceType' in g]
         if not res and d['type'] == 'profile':
-            return any(isinstance(g, dict) and any(self.conforms(g, u) for u in profiles) for g in got)
+            # a profile discriminator on a primitive part (identifier.system) means the datatype profile of the whole value
+            pool = [g for g in got if isinstance(g, dict)] or ([v] if got else [])
+            return any(any(self.conforms(g, u) for u in profiles) for g in pool)
         if not res:
             return bool(segs) and any(
                 isinstance(p, dict) and segs[-1] + c[:1].upper() + c[1:] in p for p in parents for c in types if c)
