@@ -1886,6 +1886,10 @@ class Profile:
         par = self.by_id.get(parent_id(eid))
         if is_slice(eid) and par is not None and par is not self.els[0] and self.visible(par):
             return True
+        # an extension slice's parent is the hidden extension element: what counts is the element it extends
+        owner = self.by_id.get(parent_id(par['id'])) if par is not None and is_tech(par) and par['path'].endswith(('.extension', '.modifierExtension')) else None
+        if is_slice(eid) and owner is not None and owner is not self.els[0] and self.visible(owner):
+            return True
         if not is_slice(eid) and par is not None and par is not self.els[0] and self.types(par) in ([], ['BackboneElement'], ['Element']):
             return self.visible(par)
         # a datatype's mandatory parts show once the datatype itself is drawn as a group
