@@ -2656,6 +2656,11 @@ class Profile:
             if vs_systems and bare not in vs_systems:
                 # a value set of another code system than the one the profile pins has no code that fits
                 binding = {}
+        elif slice_systems and binding.get('valueSet') and binding.get('strength') == 'example':
+            vs_systems = self.b.vs_systems(binding['valueSet'].split('|')[0])
+            if vs_systems and not set(slice_systems) & set(vs_systems):
+                # codings the profile slices by other code systems than an example value set's
+                binding = {}
         # a concept with neither codes nor a value set to choose from: its text is its value
         free_concept = False
         if typ in ('text', 'coded') and not choice:
@@ -3252,7 +3257,8 @@ class Profile:
             total -= dropped
         count = (f'up to {total}' if upto else (f'{total}+' if total else '') if trunc and total <= len(contains) and not complete
                  else total)
-        listable = isinstance(count, int) and total <= MAX_VALUES
+        # an example value set's codes are suggestions, not allowed values
+        listable = isinstance(count, int) and total <= MAX_VALUES and strength != 'example'
         n['vs']['total'] = count
         usable = [c for c in contains if not unusable(c)]
         shown = [c.get('display') or c['code'] for c in usable]
