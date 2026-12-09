@@ -606,6 +606,24 @@ def abbreviates(w, text):
     return any(sub(w, k) for k in keys if len(k) > len(w)) or any(''.join(k[:1] for k in keys[i:i + len(w)]) == w for i in range(len(keys)))
 
 
+def package_words(name, text):
+    """A guide's name from its package id, for a package without a title: the last part of the id that is not a FHIR version or a country or
+    region code, as the package's description spells it (PS-AB for psab, OLIS for Ontario Laboratory Information System) or in words (Colonoscopy report)."""
+    parts = [x for x in str(name or '').split('.') if not re.fullmatch(r'r\d+b?|stu\d|fhir', x)]
+    name = next((x for x in reversed(parts) if len(x) > 2), parts[-1] if parts else '')
+    found = spelled([name], text) if name else None
+    if found:
+        return found[:1].upper() + found[1:]
+    words = re.findall(f'[{LATIN}]+(?:-[{LATIN}]+)*', text or '')
+    for i in range(len(words) - len(name) + 1):
+        if len(name) > 1 and fold(''.join(w[0] for w in words[i:i + len(name)])) == fold(name) and all(w[0].isupper() for w in words[i:i + len(name)]):
+            return name.upper()
+    # a name run together from a word of the description and another, as colonoscopyreport
+    said = {fold(w) for w in words}
+    k = next((k for k in range(len(name) - 3, 3, -1) if name[:k].isalpha() and name[:k].islower() and fold(name[:k]) in said), None)
+    return humanize(f'{name[:k]} {name[k:]}' if k else name) if name else ''
+
+
 def label_like(text):
     """Whether an authored label or a code's display reads as a field's name: one short line, not a sentence or a note."""
     text = (text or '').strip() if isinstance(text, str) else ''
@@ -4503,9 +4521,7 @@ def views_for(b, cfg, args):
     models = [build_view(b, v, cfg.get('profiles')) for v in views]
 
     pkg = b.pkg
-    # a package without a title: the last part of its id that is not a FHIR version, as words
-    name = next((x for x in reversed(str(pkg.get('name') or '').split('.')) if not re.fullmatch(r'r\d+b?|stu\d|fhir', x)), '')
-    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or (humanize(name) if name else 'this guide')
+    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or package_words(pkg.get('name'), pkg.get('description')) or 'this guide'
     meta = {
         'title': cfg.get('title') or (f'{guide} clinical views' if same_lang(LANG, 'en') else ''),
         'intro': cfg.get('intro', ''),
