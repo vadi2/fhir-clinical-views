@@ -1410,8 +1410,9 @@ function control(n, v, id) {
       const hasV = v && !opts.includes(v);
       return `<select id="${id}" dir="auto"><option value="">${esc(t('choose'))}</option>${hasV ? `<option dir="auto" selected>${esc(v)}</option>` : ''}${opts.map(o => `<option dir="auto" ${o === v ? 'selected' : ''}${label(o) !== o ? ` value="${esc(o)}"` : ''}>${esc(label(o))}</option>`).join('')}</select>`;
     }
-    case 'date': return dateInput(id, /^\d{4}-\d\d-\d\d/.test(v) ? v.slice(0, 10) : v);
-    case 'datetime': return dateInput(id, v, '', true, n.label);
+    // an example that gives a period, of a choice whose shown type is a date, keeps its end
+    case 'date': case 'datetime': if (/^(?:since|until) \d{4}|^\d{4}[^,]* to \d{4}/.test(v)) return control({ ...n, type: 'period' }, v, id);
+      return n.type === 'date' ? dateInput(id, /^\d{4}-\d\d-\d\d/.test(v) ? v.slice(0, 10) : v) : dateInput(id, v, '', true, n.label);
     case 'time': return `<input id="${id}" type="text" class="unit" placeholder="hh:mm" value="${esc(v.slice(0, 5))}">`;
     case 'bool': return `<input id="${id}" type="checkbox" ${v === 'true' ? 'checked' : ''}>`;
     case 'count': return `<input id="${id}" type="number" class="num" min="${n.range?.[0] ?? 0}"${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
