@@ -239,7 +239,9 @@ ABBREVIATION = re.compile(r'(?:\b[A-Za-z]|(?:^|[\s"\'(„“‘])\d{1,2}|\b(?:vs
 LIST_ITEM = re.compile(r'^(?:[*+•-]|\d+[.)])\s+')
 
 
-PLACEHOLDER_TEXTS = {'todo', 'tbd', 'tba', 'to do', 'to be done', 'to be defined'}
+# and authoring tools' defaults, as 'Short description' or 'No description'
+PLACEHOLDER_TEXTS = {'todo', 'tbd', 'tba', 'tbc', 'to do', 'to be done', 'to be defined', 'no description', 'no description available',
+                     'short description', 'no definition', 'description', 'definition', 'none'}
 LANG_TAG = re.compile(r'^\[([a-z]{2,3}(?:-[a-z]{2,4})?)\]\s*', re.I)
 FHIR_PATH = re.compile(r'[A-Z][A-Za-z]+(?:\.[a-z][A-Za-z]*(?:\[x\])?)+')
 
@@ -2486,7 +2488,7 @@ class Profile:
             n['system'] = system
         definition = next((d for d in [e.get('definition')] + self.ext_texts(e)[1:3] if d and text_key(d) not in self.b.generic(self.types(e))), None)
         definition = re.sub(r'^(?:ext|extension)\s*:\s*', '', tidy(definition), flags=re.I)
-        if definition and definition != short and not CODE_LIST.match(definition):
+        if definition and definition != short and not CODE_LIST.match(definition) and text_key(definition) not in PLACEHOLDER_TEXTS:
             n['def'] = definition
         if typ == 'group':
             ex = self.example_value(eid)
