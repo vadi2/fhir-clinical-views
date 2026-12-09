@@ -914,10 +914,42 @@ class Build:
         hit = home.get(ref) or next((x for u, x in home.items() if u.endswith('/' + ref)), None)
         if hit is not None:
             return hit
+        # an absolute RESTful URL names the record by its last Type/id, on whatever server
+        rest = re.fullmatch(r'https?://\S+/([A-Z][A-Za-z]+/[A-Za-z0-9.-]{1,64})', ref)
+        if rest and self.is_resource(rest[1].partition('/')[0]):
+            ref = rest[1]
+            hit = home.get(ref) or next((x for u, x in home.items() if u.endswith('/' + ref)), None)
+            if hit is not None:
+                return hit
         f = self.out / f'{ref.replace("/", "-")}.json'
         if re.fullmatch(r'[A-Za-z]+/[A-Za-z0-9.-]{1,64}', ref) and f.exists():
             return load(f)
         return self._bundled.get(ref) or self.dep_example(ref)
+
+    def find_identified(self, ident, rtype=None, within=None):
+        """The example instance with an identifier, of rtype when given: in the Bundle holding `within`, else anywhere in the guide."""
+        value, system = ident.get('value'), ident.get('system')
+        if not isinstance(value, str):
+            return None
+        if 'identified' not in self.cache:
+            index = self.cache['identified'] = {}
+            self.example_for('')
+            for f in sorted(self.out.glob('*-*.json')):
+                if f.name.split('-')[0] in CONFORMANCE:
+                    continue
+                try:
+                    r = load(f)
+                except (ValueError, UnicodeDecodeError):
+                    continue
+                for x in [r] + [e['resource'] for e in as_list(r.get('entry')) if isinstance(r, dict) and r.get('resourceType') == 'Bundle'
+                                and isinstance(e, dict) and isinstance(e.get('resource'), dict)] if isinstance(r, dict) else []:
+                    for i in as_list(x.get('identifier')):
+                        if isinstance(i, dict) and isinstance(i.get('value'), str):
+                            index.setdefault(i['value'], []).append((i.get('system'), x))
+        hits = [x for sy, x in self.cache['identified'].get(value, []) if (not system or not sy or sy == system)
+                and (not rtype or x.get('resourceType') == rtype)]
+        home = list(self.bundle_for(within).values()) if within is not None else []
+        return next((x for x in hits if any(x == y for y in home)), None) or (hits[0] if hits else None)
 
     def dep_example(self, ref):
         """An example instance by Type/id from a dependency package's example folder."""
@@ -1313,8 +1345,10 @@ class Build:
             ref = ref.get('reference') if isinstance(ref, dict) else ref
             if isinstance(ref, str):
                 inner = v['reference'] if isinstance(v.get('reference'), dict) else v
-                # a reference to nothing in the guide says nothing about this resource
-                return inner['display'] if isinstance(inner.get('display'), str) else self.summary_of(ref, container)[1] or ''
+                # a reference to nothing in the guide says nothing about this resource; nor does a display that is the record's id
+                own = inner.get('display') if isinstance(inner.get('display'), str) and inner['display'] not in (
+                    ref.rpartition('/')[2], (self.find_instance(ref, container) or {}).get('id')) else None
+                return own or self.summary_of(ref, container)[1] or ''
             # a code without a display or text says nothing to a reader
             cs = list(codings_in(v))
             if cs and not any(isinstance(x, dict) and isinstance(x.get('text'), str) for x in as_list(v)) and not any(
@@ -1343,9 +1377,19 @@ class Build:
         if r.get('resourceType') == 'Binary':
             return attachment_text(r) or None
         keys = (('device',) if r.get('resourceType') in ('DeviceUseStatement', 'DeviceUsage', 'DeviceDispense', 'DeviceAssociation') else ()) + DESCRIBE_KEYS[:WHAT_KEYS]
-        if what(keys):
-            return what(keys)
         kind = humanize(r['resourceType']) if isinstance(r.get('resourceType'), str) else ''
+        bare = None
+        for k in keys:
+            v = first(k)
+            if not (isinstance(v, (dict, list)) or k == 'description' and isinstance(v, str)):
+                continue
+            if bare and k in ('type', 'class', 'category'):
+                # a code without a display tells records apart better than a category they all share: named by the profile that pins it, else as is
+                return self.code_profile(r, bare[0], bare[1]) or f"{kind} {bare[1]['code']}".strip()
+            if part(v):
+                return part(v)
+            if not bare and k in keys[:keys.index('description')]:
+                bare = next(((k, c) for c in codings_in(v)), None)
         ident = next((x['value'] for x in as_list(r.get('identifier')) if isinstance(x, dict) and isinstance(x.get('value'), str)
                       and not re.match(r'urn:|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-|[0-9a-fA-F]{32,}$', x['value'])), None)
         if ident:
@@ -1353,6 +1397,21 @@ class Build:
         # described by who it is about or who holds it, so say what it is too
         if what(DESCRIBE_KEYS[WHAT_KEYS:]):
             return f"{kind} ({what(DESCRIBE_KEYS[WHAT_KEYS:])})" if kind else what(DESCRIBE_KEYS[WHAT_KEYS:])
+        return None
+
+    def code_profile(self, r, key, c):
+        """The title of a profile the resource claims, or the guide lists it as an example of, that pins its code at key to c,
+        as one made for that code names it."""
+        self.example_for('')
+        ref = self.ref_of(r)
+        listed = [p for p, cs in self._claims.items() if any(x[1] == ref for x in cs)]
+        for url in as_list((r.get('meta') or {}).get('profile')) + listed:
+            sd = self.sd_by_url(url.split('|')[0]) if isinstance(url, str) else None
+            at = f"{(sd or {}).get('type')}.{key}"
+            for e in (sd or {}).get('snapshot', {}).get('element', []):
+                fv = fixed_value(e) if e['path'] == at or e['path'].startswith(at + '.') else None
+                if fv == c['code'] and e['path'].endswith('.code') or any(x['code'] == c['code'] and x['system'] == c['system'] for x in codings_in(fv)):
+                    return self.sd_title(sd)
         return None
 
     def canonical(self, url):
@@ -2195,13 +2254,25 @@ class Profile:
                 kids = [c for c in n['children'] if not c.get('path', '').endswith('extension:translation')]
                 # a sliced element: one value per slice
                 kids = [c for c in kids if c.get('path', '').startswith(eid + ':') and c.get('ex')] or kids
+                given = 0
                 for c in kids:
                     first = (c.get('exs') or [c.get('ex')])[0]
+                    fixed_code = [x[len('Fixed: '):] for x in c.get('values', []) if x.startswith('Fixed: ')]
+                    if not first and c.get('type') == 'coded' and len(fixed_code) == 1 and c.get('path', '').endswith(('.code', '.type')) and (
+                            re.fullmatch(r'[A-Z][a-z]+|\S+\s.*', fixed_code[0]) and not re.fullmatch(r'[\d\s]+', fixed_code[0])):
+                        # a code the profile fixes names what the values beside it are (systolic, 117 mmHg)
+                        first = fixed_code[0]
+                        given += 1
                     # the address of a record, such as a Bundle entry's full URL, says nothing about it
                     address = re.fullmatch(r'https?://\S+/([A-Z][A-Za-z]+)/[A-Za-z0-9.-]{1,64}', first or '')
                     ts = self.types(self.by_id.get(c.get('path', '')) or {})
                     if first and ts and set(ts) <= {'uri', 'url'} and (
                             first.startswith(('urn:uuid:', 'urn:oid:')) or address and self.b.is_resource(address[1])):
+                        continue
+                    # nor does where a picture is, a generated identifier (urn:uuid), or a questionnaire item's link id and kind of answer
+                    if first and (('Attachment' in ts or c.get('typeText') == 'attachment') and re.fullmatch(r'https?://\S+', first)
+                                  or re.fullmatch(r'urn:(?:uuid|oid):\S+', first)
+                                  or eid + '.linkId' in self.by_id and c.get('path') in (eid + '.linkId', eid + '.type')):
                         continue
                     base = c.get('path', '').rpartition('.')[2].split(':')[0]
                     # a yes / no, also as the value of a choice that holds other types
@@ -2210,10 +2281,17 @@ class Profile:
                     if first and not all(x in seen for x in first.split(', ')):
                         parts.append(first)
                         seen.update(first.split(', '))
+                if len(parts) <= given:
+                    parts = []  # fixed codes alone say nothing of the example
                 listed = {t['code'] for s in slices for t in s.get('type', [])}
                 if not parts and (slices or any(is_slice(c.get('path', '')) for c in n['children'])) and not (
                         eid.endswith('[x]') and self.example_type(eid) not in listed):
                     parts, sep = self.example_values(eid), SEP
+            texts = [lang_text(r, 'text') for r in reps if isinstance(r, dict) and isinstance(r.get('text'), str)]
+            if types[:1] == ['CodeableConcept'] and len(parts) == len(texts) == 1 and texts[0].casefold() not in parts[0].casefold() and not any(
+                    c.get('path') == eid + '.text' for c in n['children']):
+                # a concept's own wording, when no part of the group shows it
+                parts = [f"{parts[0]} ({texts[0]})"]
             if parts:
                 n['ex'] = listing(parts, sep=sep)
             else:
@@ -2894,8 +2972,13 @@ class Profile:
                 res = load(found) if found and not self.b.sd_by_url(fv) else {}
                 shown = (self.b.title_for(fv) if self.b.sd_by_url(fv) else self.b.describe(self.b.canonical(fv)) if self.b.canonical(fv)
                          else res.get('title') or res.get('name') if isinstance(res.get('title') or res.get('name'), str) else shown)
+            ref = fv if isinstance(fv, str) else fv.get('reference') if isinstance(fv, dict) and len(fv) == 1 else None
+            if code == 'Reference' and isinstance(ref, str) and self.b.find_instance(ref, self.example) is not None:
+                # a fixed link names the guide's record it points to
+                shown = self.b.describe(ref, self.example) or shown
             if codings and n['type'] == 'coded':
-                ex = self.example_value(eid, codes, systems)
+                # every repetition carries the fixed code, so one that reads the same is said once
+                ex = listing(list(dict.fromkeys(self.example_values(eid, codes, systems)))) or None
                 if ex and ',' not in ex and SEP not in ex and shown == codings[0].get('code'):
                     shown = ex
                 lines = [shown]
@@ -2942,7 +3025,11 @@ class Profile:
             elif n.get('vs', {}).get('strength') in ('preferred', 'example') and not n['vs'].get('also'):
                 # a suggested value set says nothing once the code is fixed
                 n.pop('vs')
-            if n.get('ex') == shown:
+            # an example that carries the fixed code says nothing more, whatever its own wording; nor does the fixed canonical as written
+            held = [concept_of(v) for v in (self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0]) if self.example and codings else [])]
+            agrees = bool(held) and all(x is not None and any(isinstance(c, dict) and any(c.get('code') == f.get('code') and c.get('system', f.get('system')) == f.get('system')
+                                                                                          for f in codings) for c in x['coding']) for x in held)
+            if n.get('ex') == shown or n.get('ex') and set(exs or [n['ex']]) <= {shown, fv if isinstance(fv, str) else shown} or n.get('ex') and agrees:
                 for k in ('ex', 'exs', 'fx', 'exOpts'):
                     n.pop(k, None)
             said = [shown, fv if isinstance(fv, str) else None] + [c.get(k) for c in codings for k in ('code', 'display')] + [codes.get(c.get('code')) for c in codings]
@@ -2992,7 +3079,10 @@ class Profile:
                     n.pop('vs')
                     if rest:
                         n['vs'] = dict({k: v for k, v in rest[0].items() if k != 'also'}, **({'also': rest[1:]} if rest[1:] else {}))
-                if shown:
+                if shown and key == 'text' and 'Fixed: ' + shown in n.get('values', []):
+                    # a fixed text that only repeats the fixed code's display
+                    done.add(key)
+                elif shown:
                     done.add(key)
                     n['values'] = [x for x in n.get('values', []) if not x.startswith(humanize(key) + ':')] + [f'{humanize(key)}: {shown}']
         if eid in self.cfg.get('values', {}):
@@ -3468,7 +3558,8 @@ class Profile:
         under another name maps to that name there, so the form selects the listed option."""
         if not self.example:
             return []
-        vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0], first)
+        owners = []
+        vals = self.resolve([self.example], eid.split('.')[1:], eid.split('.')[0], first, owners)
         head, _, key = eid.rpartition('.')
         if vals and all(isinstance(v, str) for v in vals) and head and ':' not in key and not key.endswith('[x]'):
             parents = self.resolve([self.example], head.split('.')[1:], head.split('.')[0], first) if '.' in head else [self.example]
@@ -3482,7 +3573,8 @@ class Profile:
             if not isinstance(c, dict) or systems and c.get('system') and c['system'] not in systems:
                 return None
             d = given.get(c.get('code'))
-            return d if isinstance(d, str) else None
+            # a listed code without a display is listed as the code itself
+            return d if isinstance(d, str) else c['code'] if c.get('code') in given and d is None else None
         for v in vals:
             for c in codings_in(v):
                 # the value set's display, as the form lists it, outranks the example's own
@@ -3515,9 +3607,14 @@ class Profile:
         literal = eid.rpartition('.')[2] == 'url' or bool(types) and set(types) <= {'uri', 'url'}
         # an identifier's value is the data itself, even when it reads like a link
         ident = 'Identifier' in types or 'Identifier' in self.types(self.by_id.get(eid.rpartition('.')[0]) or {})
-        for v in vals:
-            if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict)):
+        for v, owner in zip(vals, owners):
+            # an extension holding an identifier gives its value as is, like an identifier element (urn:uuid:...)
+            held_ident = isinstance(v, dict) and 'url' in v and isinstance(v.get('valueIdentifier'), dict)
+            if isinstance(v, dict) and 'url' in v and (isinstance(choice(v, 'value'), str) or isinstance(v.get('valueReference'), dict) or held_ident):
                 v = choice(v, 'value')
+            if isinstance(v, str) and 'markdown' in types:
+                # markdown as the plain text it stands for
+                v = ' '.join(plain(v).split())
             res = v if isinstance(v, dict) and isinstance(v.get('resourceType'), str) else (
                 v.get('resource') if isinstance(v, dict) and isinstance(v.get('resource'), dict) and isinstance(v['resource'].get('resourceType'), str) else None)
             if res is not None:
@@ -3530,13 +3627,22 @@ class Profile:
                 s = v
             elif eid.rpartition('.')[2] != 'url' and self.b.canonical(v):
                 s = self.b.describe(self.b.canonical(v))
-            elif isinstance(v, dict) and isinstance(v.get('reference'), str) and not v.get('display'):
+            elif isinstance(v, str) and re.fullmatch(r'https?://\S+/[A-Z][A-Za-z]+/[A-Za-z0-9.-]{1,64}', v) and self.b.find_instance(v, self.example) is not None:
+                # a link written as the record's address (an R4 canonical to an ObservationDefinition without a url)
+                s = self.b.describe(v, self.example)
+            elif isinstance(v, dict) and isinstance(v.get('reference'), str) and 'expression' not in v and (not v.get('display') or v['display'] in (
+                    v['reference'].rpartition('/')[2], (self.b.find_instance(v['reference'], self.example) or {}).get('id'))):
+                # a display that only repeats the record's id says nothing about it
                 s = self.b.describe(v['reference'], self.example) or self.target_kind(eid, v)
             elif isinstance(v, dict) and isinstance(v.get('reference'), dict) and not v['reference'].get('display') and 'reference' in v['reference']:
                 s = self.b.describe(v['reference']['reference'], self.example) or self.target_kind(eid, v['reference'])
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})" if s else fmt(v['concept'], codes)
-            elif ident:
+            elif isinstance(v, dict) and isinstance(v.get('identifier'), dict) and not v.get('reference') and not v.get('display'):
+                # a reference by identifier: the record in the guide that has it, else what kind of record with which identifier
+                found = self.b.find_identified(v['identifier'], v.get('type'), self.example)
+                s = (self.b.summarize(found) if found else None) or f"{self.target_kind(eid, v)} {fmt(v['identifier'], codes)}".strip()
+            elif ident or held_ident:
                 s = fmt(v, codes)
             else:
                 # references inside a value, but not the ones a search query names (author=Practitioner/1)
@@ -3545,9 +3651,10 @@ class Profile:
                 # a reference that resolved to nothing leaves no empty item behind
                 s = re.sub(r'^(?:, )+|(?:, )+$', '', re.sub(r', (?:, )+', ', ', s))
             s = clip(s)
-            # different records that read the same stay apart, as a form holds one link for each; so do links to one record that read differently
+            # different records that read the same stay apart, as a form holds one link for each; so do links to one record that read differently,
+            # and the values of different repetitions of what holds them, so they line up with their siblings' values (ingredient and strength)
             ref = (v.get('reference') if isinstance(v.get('reference'), str) else (v.get('reference') or {}).get('reference')) if isinstance(v, dict) else None
-            key = (('record', id(res)) if res is not None else ('ref', ref) if isinstance(ref, str) else None, s)
+            key = (('record', id(res)) if res is not None else ('ref', ref) if isinstance(ref, str) else ('in', id(owner)), s)
             if s and key not in keys:
                 keys.add(key)
                 out.append(s)
@@ -3577,14 +3684,15 @@ class Profile:
                    for a in ('.'.join(parts[:i]) for i in range(2, len(parts)))):
                 n.pop('fx')
 
-    def resolve(self, objs, segs, prefix, first=False):
+    def resolve(self, objs, segs, prefix, first=False, owners=None):
+        """The values at segs below objs; with an owners list, also the object each value sits in."""
         for i, seg in enumerate(segs):
             if first:
                 objs = objs[:1]
             name, _, slc = seg.partition(':')
             ext_next = i + 1 < len(segs) and segs[i + 1].split(':')[0] in ('extension', 'modifierExtension')
             prefix = f'{prefix}.{seg}'
-            nxt = []
+            nxt, held = [], []
             for o in objs:
                 if not isinstance(o, dict):
                     continue
@@ -3600,14 +3708,25 @@ class Profile:
                         v = o['_' + name]
                     vals = v if isinstance(v, list) else ([v] if v is not None else [])
                 if slc and not name.endswith('[x]'):
-                    vals = [v for v in vals if self.matches(v, prefix)]
+                    matched = [v for v in vals if self.matches(v, prefix)]
+                    disc = (self.by_id.get(parent_id(prefix)) or {}).get('slicing', {}).get('discriminator', [])
+                    if not matched and vals and disc and all(d.get('path', '').startswith('extension') for d in disc) and not any(
+                            isinstance(x, dict) for x in vals) and not any(self.matches(x, k['id']) for x in vals for k in self.kids.get(parent_id(prefix), []) if is_slice(k['id'])):
+                        # plain values without the extensions that tell the slices apart (first and middle given names): the slices take them in order
+                        order = [k['id'] for k in self.kids.get(parent_id(prefix), []) if is_slice(k['id'])]
+                        at = order.index(prefix) if prefix in order else -1
+                        matched = [vals[at]] if 0 <= at < len(vals) else []
+                    vals = matched
                 elif i + 1 < len(segs) and name not in ('extension', 'modifierExtension') and vals:
                     # the parts of a sliced element's own entry show the repetitions no shown slice holds and shows this part of
                     shown = [k['id'] for k in self.kids.get(prefix, []) for part in [self.by_id.get(f"{k['id']}.{segs[i + 1]}")]
                              if is_slice(k['id']) and self.visible(k) and part is not None and self.visible(part)]
                     vals = [v for v in vals if not any(self.matches(v, k) for k in shown)]
                 nxt.extend(vals)
+                held.extend([o] * len(vals))
             objs = nxt
+        if owners is not None:
+            owners.extend(held if segs else [None] * len(objs))
         return objs
 
     def type_profile_element(self, slice_id, rel):
@@ -3675,6 +3794,10 @@ class Profile:
                     continue
             if not wants:
                 vs = ((el or {}).get('binding') or {}).get('valueSet', '').split('|')[0]
+                if not vs and segs[-1:] == ['system'] and len(segs) == 1:
+                    # a coding slice told apart by its system, with no system of its own: the systems of the value set it binds
+                    vs = (e.get('binding') or {}).get('valueSet', '').split('|')[0]
+                    got = [v]
                 if el is not None and (not got and el.get('min', 0) == 0 or not vs):
                     # the slice leaves this path open
                     continue
@@ -3763,6 +3886,10 @@ class Profile:
         rel = self.disc_rel(slice_id, [x for x in segs if x != 'resolve()'])
         el = self.by_id.get(slice_id) if not rel else (self.by_id.get(f"{slice_id}.{rel}") or self.by_id.get(f"{slice_id}.{rel}[x]"))
         kinds = (el or {}).get('type', [])
+        if d['type'] == 'profile' and rel and not any(t.get('profile') for t in kinds) and 'resolve()' not in segs and any(
+                t.get('profile') for t in (self.by_id.get(slice_id) or {}).get('type', [])):
+            # a profile asked of a primitive part (identifier.system) is the datatype profile of the slice itself
+            kinds = self.by_id[slice_id]['type']
         if kinds and 'resolve()' not in segs and all(t.get('code') == 'Reference' for t in kinds):
             # a type or profile asked of a Reference is asked of what it points to
             segs = segs + ['resolve()']
@@ -3772,6 +3899,9 @@ class Profile:
         else:
             urls = [u.split('|')[0] for t in kinds for u in t.get('profile', [])]
             types = {t.get('code') for t in kinds}
+            if types & {'Resource', 'DomainResource'}:
+                # any resource, as its profiles constrain it (a Bundle entry's resource)
+                types |= {(self.b.sd_by_url(u) or {}).get('type') for u in urls} - {None}
         profiles = {u for u in urls if (self.b.sd_by_url(u) or {}).get('derivation') == 'constraint'}
         return types, profiles, segs, set(urls) if urls and not any(map(self.b.sd_by_url, urls)) else set()
 
@@ -3831,7 +3961,9 @@ class Profile:
             return bool(named & types) and not any(named & self.slice_kinds(c['id'], d)[0] for c in others)
         res = [g for g in got if isinstance(g, dict) and 'resourceType' in g]
         if not res and d['type'] == 'profile':
-            return any(isinstance(g, dict) and any(self.conforms(g, u) for u in profiles) for g in got)
+            # a profile discriminator on a primitive part (identifier.system) means the datatype profile of the whole value
+            pool = [g for g in got if isinstance(g, dict)] or ([v] if got else [])
+            return any(any(self.conforms(g, u) for u in profiles) for g in pool)
         if not res:
             return bool(segs) and any(
                 isinstance(p, dict) and segs[-1] + c[:1].upper() + c[1:] in p for p in parents for c in types if c)
@@ -4103,11 +4235,12 @@ def fmt(v, codes=None):
         if re.match(r'^\d\d:\d\d:\d\d$', v):
             return v[:5]
         if v.startswith('<div'):
-            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', v))).strip()
+            # a table read out as text is its header words run into its cells
+            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<table\b.*?</table>', ' ', v)))).strip()
             return '' if text.startswith('Generated Narrative') else clip(text)
         return codes.get(v) or v
     if isinstance(v, list):
-        return ', '.join(filter(None, (fmt(x, codes) for x in v)))
+        return ', '.join(dict.fromkeys(filter(None, (fmt(x, codes) for x in v))))
     if 'url' in v and ('extension' in v or any(k.startswith('value') for k in v)):
         val = next((v[k] for k in v if k.startswith('value')), None)
         if val is not None:
@@ -4168,8 +4301,13 @@ def fmt(v, codes=None):
         return ', '.join(filter(None, [f"{n} samples" if n else 'samples', f"every {step}" if step else '',
                                        f"{v['dimensions']} channels" if v.get('dimensions', 1) > 1 else '']))
     if isinstance(v.get('language'), str) and ('expression' in v or 'reference' in v) and set(v) <= {'id', 'extension', 'description', 'name', 'language', 'expression', 'reference'}:
-        # an Expression: what it is for, else the expression itself, not its language
-        return lang_text(v, 'description') or v.get('expression') or v.get('name') or v.get('reference') or ''
+        # an Expression: what it is for, else its name, else the expression when it names a definition ("Has CKD"),
+        # not code such as FHIRPath, queries or ELM, nor its language
+        name = humanize(v['name']) if isinstance(v.get('name'), str) else ''
+        expr = v['expression'].strip().strip('"') if isinstance(v.get('expression'), str) else ''
+        named = re.fullmatch(r'text/cql[-.]identifier', v['language']) or len(expr) <= 80 and (
+            not re.search(r'''[(){}\[\].:<>=,;'"%?\n]''', expr) or re.fullmatch(r"'[^'\n]*'", v['expression'].strip()))
+        return lang_text(v, 'description') or name or (expr if named else '')
     if 'contentType' in v or 'data' in v or ('url' in v and ('title' in v or set(v) <= {'url', 'size', 'hash', 'creation', 'language', 'height', 'width', 'frames', 'duration', 'pages'})):
         return v.get('title') or attachment_text(v)
     if 'telecom' in v and ('name' in v or 'purpose' in v or 'organization' in v):
@@ -4177,13 +4315,20 @@ def fmt(v, codes=None):
     if 'concept' in v or 'reference' in v and isinstance(v.get('reference'), dict):
         return fmt(v.get('concept'), codes) or fmt(v.get('reference'), codes)
     if isinstance(v.get('text'), str) and {k for k in v if k[:1] != '_'} - {'id', 'extension'} <= {'text', 'time', 'authorReference', 'authorString'} and len(v) > 1:
-        # an Annotation: the note alone, as who wrote it and when are not part of what was written
-        return lang_text(v, 'text')
+        # an Annotation: the note alone, as who wrote it and when are not part of what was written; its markdown as plain text
+        return ' '.join(plain(lang_text(v, 'text')).split())
+    if isinstance(v.get('linkId'), str):
+        # a questionnaire item: its question, else the items in it, and any answer; not its link id, type or pictures
+        return ', '.join(filter(None, [lang_text(v, 'text') if isinstance(v.get('text'), str) else fmt(v.get('item'), codes), fmt(v.get('answer'), codes)]))
     if 'coding' in v or (isinstance(v.get('text'), str) and len(v) <= 2 and not any(k.startswith('asNeeded') for k in v)):
+        c = next((c for c in v.get('coding', []) if isinstance(c, dict) and c.get('code') in codes), next((c for c in v.get('coding', []) if isinstance(c, dict)), {}))
+        name = codes.get(c.get('code')) or c.get('display')
         if v.get('text'):
-            return lang_text(v, 'text')
-        c = next((c for c in v.get('coding', []) if c.get('code') in codes), (v.get('coding') or [{}])[0])
-        return codes.get(c.get('code')) or c.get('display') or c.get('code', '')
+            # the coded meaning, as the form lists it, with the example's own wording beside it when that says more
+            text = lang_text(v, 'text')
+            return f"{name} ({text})" if isinstance(name, str) and name and name.casefold() not in text.casefold() and text.casefold() not in name.casefold() else (
+                name if isinstance(name, str) and name and text.casefold() in name.casefold() else text)
+        return name or c.get('code', '')
     if 'code' in v and 'system' in v and 'value' not in v:
         return codes.get(v['code']) or v.get('display') or v['code']
     if isinstance(v.get('system'), str) and v['system'] in CONTACT_SYSTEMS and 'code' not in v:
@@ -4209,11 +4354,20 @@ def fmt(v, codes=None):
         return (v['comparator'] if isinstance(v.get('comparator'), str) else '') + fmt(v['value'])
     if 'display' in v or 'reference' in v:
         return v.get('display') or v.get('reference', '')
+    if isinstance(v.get('identifier'), dict) and {k for k in v if k[:1] != '_'} - {'id', 'extension'} <= {'type', 'identifier'}:
+        # a reference by identifier alone: the kind of record and its identifier
+        return f"{humanize(v['type']) if isinstance(v.get('type'), str) else ''} {fmt(v['identifier'], codes)}".strip()
     if 'family' in v or 'given' in v:
         return v.get('text') or ' '.join(filter(None, v.get('prefix', []) + v.get('given', []) + [v.get('family', '')] + v.get('suffix', [])))
-    if any(k in v for k in ('line', 'city', 'district', 'postalCode')) or set(v) <= ADDRESS_KEYS and (isinstance(v.get('text'), str) or 'country' in v or 'state' in v):
-        return v.get('text') or ', '.join(filter(None, v.get('line', []) + [(codes or {}).get(v.get(k)) or v.get(k) for k in ('city', 'district', 'state', 'postalCode', 'country')
-                                                                        if isinstance(v.get(k), str)]))
+    keys = {k.lstrip('_') for k in v}
+    if any(k in keys for k in ('line', 'city', 'district', 'postalCode')) or keys <= ADDRESS_KEYS and (isinstance(v.get('text'), str) or keys & {'country', 'state'}):
+        # an Address; a part may be given only by an extension on it (_state: a region code), and its use alone is no address
+        def part(k):
+            if isinstance(v.get(k), str):
+                return (codes or {}).get(v[k]) or v[k]
+            return fmt((v.get('_' + k) or {}).get('extension'), codes) if isinstance(v.get('_' + k), dict) else ''
+        return v.get('text') or ', '.join(filter(None, [x for x in v.get('line', []) if isinstance(x, str)] + [
+            part(k) for k in ('city', 'district', 'state', 'postalCode', 'country')]))
     if 'div' in v:
         # a narrative the publisher generated only repeats the record's own data (fmt drops it); an authored one, as in a section, is content
         return '' if v.get('status') == 'empty' else fmt(v['div'])
@@ -4236,18 +4390,21 @@ def fmt(v, codes=None):
                 for k in d if k.startswith(('dose', 'rate'))))) for d in v['doseAndRate']]
     parts = [f"{humanize(re.sub('Boolean$', '', k))}: {fmt(x)}" if isinstance(x, bool) else fmt(x, codes)
              for k, x in v.items() if k not in ('id', 'extension', 'modifierExtension', 'url', 'resourceType')]
-    return clip(', '.join(filter(None, parts)))
+    # parts of one value that read the same, as a section's narrative and its empty reason, are said once
+    return clip(', '.join(dict.fromkeys(filter(None, parts))))
 
 
 def attachment_text(v):
-    """The text of an attachment holding text, else where it is, else its content type and size."""
+    """The text of an attachment holding plain text, else where it is, else its content type and size."""
     data = v.get('data') if isinstance(v.get('data'), str) else ''
     kind = v.get('contentType') if isinstance(v.get('contentType'), str) else ''
-    if data and re.match(r'text/|application/(?:[\w.+-]*[+/])?(?:json|xml|markdown)\b', kind):
+    # text to read, not a document's markup (a CDA document is XML) or structured data
+    if data and re.match(r'text/(?:plain|markdown)\b|application/markdown\b', kind):
         try:
             text = base64.b64decode(data, validate=False).decode('utf-8')
         except (ValueError, UnicodeDecodeError):
             text = ''
+        text = plain(text) if 'markdown' in kind else text
         if text.strip():
             return clip(re.sub(r'\s+', ' ', text).strip())
     if isinstance(v.get('url'), str) and not v['url'].startswith('urn:'):
@@ -4447,6 +4604,8 @@ def build_view(b, view, shared=None):
         'base': b.base_of(sd),
         'example': main.example_ref,
         'examplePage': b.example_page(main.example_ref, main.example),
+        # what the example is, for readers, in place of its Type/id
+        'exampleName': main.example and clip(b.summarize(main.example) or '', 80) or None,
         'root': {'label': view.get('rootLabel', view['title']), 'type': 'group', 'card': '1..1', 'children': sections},
     })
     if view['kind'] != 'use-case':
@@ -4462,7 +4621,7 @@ def build_view(b, view, shared=None):
         model['uses'] = [[b.sd_title(profiles[pid].sd), f'StructureDefinition-{pid}.html'] for pid in profiles]
         refs = list(dict.fromkeys(r for r in [main.example_ref] + [p.example_ref for p in profiles.values()] if r))
         if len(refs) > 1:
-            model['examples'] = [[r, b.example_page(r, main.example)] for r in refs]
+            model['examples'] = [[r, b.example_page(r, main.example), clip(b.summarize(x) or '', 80) if x else None] for r in refs for x in [b.find_instance(r, main.example)]]
     trees = [model['root']] + ([model['all']] if 'all' in model else [])
     for t in trees:
         undouble(t, owner)

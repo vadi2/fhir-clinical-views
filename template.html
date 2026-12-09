@@ -1121,7 +1121,7 @@ function renderOverview(pane, m) {
       ${m.base ? `<div><h3>${t('basedOn')}</h3><div class="v">${m.base.href ? `<a href="${href(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
       <div><h3>${esc(t('profileVersion', m.version))}</h3><div class="v"><code>${esc(m.profile)}</code></div></div>
       <div><h3>${t('specification')}</h3><div class="v"><a href="${href(IG + m.igPage)}"${TGT}>${esc(t('openIn', DATA.meta.guideName))}</a></div></div>
-      ${m.example ? `<div><h3>${t('examplesFrom')}</h3><div class="v">${(m.examples || [[m.example, m.examplePage]]).map(([r, pg]) => pg ? `<a href="${href(IG + pg + '.html')}"${TGT}>${esc(r)}</a>` : esc(r)).join('<br>')}</div></div>` : ''}
+      ${m.example ? `<div><h3>${t('examplesFrom')}</h3><div class="v">${(m.examples || [[m.example, m.examplePage, m.exampleName]]).map(([r, pg, nm]) => pg ? `<a href="${href(IG + pg + '.html')}"${TGT}>${esc(nm || r)}</a>` : esc(nm || r)).join('<br>')}</div></div>` : ''}
       ${m.publisher ? `<div><h3>${t('publisher')}</h3><div class="v">${esc(m.publisher)}</div></div>` : ''}
       ${DATA.meta.languages.length ? `<div><h3>${t('languages')}</h3><div class="v">${esc(DATA.meta.languages.join(', '))}</div></div>` : ''}
       ${usesBlock}
