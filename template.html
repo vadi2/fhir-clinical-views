@@ -993,14 +993,41 @@ const PHRASES = {
   }
 };
 Object.entries(PHRASES).forEach(([l, x]) => { I18N[l] = Object.assign({}, x, I18N[l]); });
+// the generator's English for periods and warning rules, and the legend's sample record kind
+const WORDS = {
+  en: { periodRange: '{0} to {1}', periodUntil: 'until {0}', periodSince: 'since {0}', recommended: 'recommended', lgRefSample: 'Patient' },
+  sv: { periodRange: '{0} till {1}', periodUntil: 'till {0}', periodSince: 'från {0}', recommended: 'rekommenderas', lgRefSample: 'Patient' },
+  ru: { periodRange: 'с {0} по {1}', periodUntil: 'до {0}', periodSince: 'с {0}', recommended: 'рекомендуется', lgRefSample: 'Пациент' },
+  uz: { periodRange: '{0} dan {1} gacha', periodUntil: '{0} gacha', periodSince: '{0} dan', recommended: 'tavsiya etiladi', lgRefSample: 'Bemor' },
+  cs: { periodRange: 'od {0} do {1}', periodUntil: 'do {0}', periodSince: 'od {0}', recommended: 'doporučeno', lgRefSample: 'Pacient' },
+  de: { periodRange: '{0} bis {1}', periodUntil: 'bis {0}', periodSince: 'seit {0}', recommended: 'empfohlen', lgRefSample: 'Patient' },
+  es: { periodRange: 'del {0} al {1}', periodUntil: 'hasta {0}', periodSince: 'desde {0}', recommended: 'recomendado', lgRefSample: 'Paciente' },
+  fi: { periodRange: '{0}–{1}', periodUntil: '{0} asti', periodSince: '{0} alkaen', recommended: 'suositus', lgRefSample: 'Potilas' },
+  fr: { periodRange: 'du {0} au {1}', periodUntil: 'jusqu’au {0}', periodSince: 'depuis le {0}', recommended: 'recommandé', lgRefSample: 'Patient' },
+  it: { periodRange: 'dal {0} al {1}', periodUntil: 'fino al {0}', periodSince: 'dal {0}', recommended: 'raccomandato', lgRefSample: 'Paziente' },
+  ko: { periodRange: '{0} ~ {1}', periodUntil: '{0}까지', periodSince: '{0}부터', recommended: '권장', lgRefSample: '환자' },
+  nb: { periodRange: '{0} til {1}', periodUntil: 'til {0}', periodSince: 'fra {0}', recommended: 'anbefalt', lgRefSample: 'Pasient' },
+  nl: { periodRange: '{0} tot {1}', periodUntil: 'tot {0}', periodSince: 'sinds {0}', recommended: 'aanbevolen', lgRefSample: 'Patiënt' },
+  pt: { periodRange: 'de {0} até {1}', periodUntil: 'até {0}', periodSince: 'desde {0}', recommended: 'recomendado', lgRefSample: 'Paciente' },
+  zh: { periodRange: '{0}至{1}', periodUntil: '至{0}', periodSince: '自{0}起', recommended: '推荐', lgRefSample: '患者' },
+  'zh-TW': { periodRange: '{0}至{1}', periodUntil: '至{0}', periodSince: '自{0}起', recommended: '建議', lgRefSample: '病人' }
+};
+Object.entries(WORDS).forEach(([l, x]) => { I18N[l] = Object.assign({}, x, I18N[l]); });
 const LANG = String(DATA.meta.lang || document.documentElement.lang || 'en');
 const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Object.assign({}, I18N[l], (DATA.meta.strings || {})[l])));
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
+// UCUM time units the generator writes as English words, e.g. 'week' or '42 weeks', in the page's language; the amount as written
+const timeUnit = (u, x) => { const m = /^(second|minute|hour|day|week|month|year)s?$/.exec(u); if (!m || /^en\b/.test(LANG)) return null; try { return new Intl.NumberFormat(LANG, { style: 'unit', unit: m[1], unitDisplay: 'long' }).formatToParts(x); } catch (e) { return null; } };
+const unitName = u => { const p = timeUnit(u, 1); return p ? p.filter(q => q.type === 'unit').map(q => q.value).join('').trim() || u : u; };
+const amountText = s => String(s).replace(/^([<>]=?)?(-?\d+(?:\.\d+)?) ([a-z]+)$/, (all, c, x, u) => { const p = timeUnit(u, Number(x)); let put = false; return p ? (c || '') + p.map(q => /^(integer|group|decimal|fraction|minusSign)$/.test(q.type) ? (put ? '' : (put = true, x)) : q.value).join('') : all; });
+const periodText = s => String(s).split(' · ').map(p => /^until /.test(p) ? t('periodUntil', p.slice(6)) : /^since /.test(p) ? t('periodSince', p.slice(6))
+  : / to /.test(p) ? t('periodRange', p.slice(0, p.indexOf(' to ')), p.slice(p.indexOf(' to ') + 4)) : p).join(' · ');
 // generated values start with an English word the app also reads, so they are translated only for display
 const yn = x => x === 'true' ? t('yes') : x === 'false' ? t('no') : x;
 // a note on the parts of a field the profile requires or supports, kept apart from the values to choose from
 const partNote = x => /^(Requires|Must support): /.test(x);
-const val = x => String(x).replace(/^(Requires|Must support): (.+)$/, (_, w, ps) => `${w}: ${ps.split(', ').map(p => STR['value.' + p] ?? p).join(', ')}`).replace(/^((?:[^:]+: )?)(true|false)$/, (_, a, b) => a + yn(b)).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Identifier type|Currency|Use|Requires|Must support): /, (_, w) => (w === 'Must support' ? t('mustSupport') : STR['value.' + w] ?? w) + ': ')
+const val = x => String(x).replace(/^(Rule: .*) \(recommended\)$/, (_, a) => `${a} (${t('recommended')})`).replace(/^(Unit|Fixed|Minimum|Maximum): (.+)$/, (_, w, v) => `${w}: ${w === 'Unit' ? unitName(v) : amountText(v)}`)
+  .replace(/^(Requires|Must support): (.+)$/, (_, w, ps) => `${w}: ${ps.split(', ').map(p => STR['value.' + p] ?? p).join(', ')}`).replace(/^((?:[^:]+: )?)(true|false)$/, (_, a, b) => a + yn(b)).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Identifier type|Currency|Use|Requires|Must support): /, (_, w) => (w === 'Must support' ? t('mustSupport') : STR['value.' + w] ?? w) + ': ')
   .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^Any code$/, () => t('anyCode')).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b))
   .replace(/^(.+?: )(true|false)$/, (_, a, b) => a + t('bool.' + b));
 const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
@@ -1034,7 +1061,8 @@ MODELS.forEach(m => [m.root, m.all].forEach(r => r && walk(r, n => {
   if (n.labelType && n.label.endsWith(` (${n.labelType})`)) n.label = `${n.label.slice(0, -n.labelType.length - 3)} (${typeText(n.labelType)})`;
 })));
 const exText = n => n.type === 'bool' ? String(n.ex).replace(/\b(true|false)\b/g, b => t('bool.' + b))
-  : n.type === 'group' ? String(n.ex).replace(/(: )(true|false)(?=, | · |$)/g, (_, a, b) => a + t('bool.' + b)) : n.ex;
+  : n.type === 'group' ? String(n.ex).replace(/(: )(true|false)(?=, | · |$)/g, (_, a, b) => a + t('bool.' + b))
+  : n.type === 'period' ? periodText(n.ex) : n.type === 'quantity' ? String(n.ex).split(' · ').map(amountText).join(' · ') : n.ex;
 const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
 const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'option': '◉', 'coded': '↕', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'range': '|-|', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤', 'sliced': '⋔', 'choice': ''}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
@@ -1195,7 +1223,7 @@ function renderOverview(pane, m) {
       ${m.purpose ? `<dt>${t('purpose')}</dt><dd><p dir="auto">${esc(m.purpose)}</p></dd>` : ''}
       ${m.use && m.use.length ? `<dt>${t('use')}</dt><dd>${m.use.map(p => `<p dir="auto">${esc(p)}</p>`).join('')}</dd>` : ''}
       ${m.misuse && m.misuse.length ? `<dt>${t('misuse')}</dt><dd>${m.misuse.map(p => `<p dir="auto">${esc(p)}</p>`).join('')}</dd>` : ''}
-      ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p dir="auto">${esc(r)}</p>`).join('')}</dd>` : ''}
+      ${m.rules && m.rules.length ? `<dt>${t('rules')}</dt><dd>${m.rules.map(r => `<p dir="auto">${esc(r.replace(/ \(recommended\)$/, () => ` (${t('recommended')})`))}</p>`).join('')}</dd>` : ''}
       ${m.keywords && m.keywords.length ? `<dt>${t('keywords')}</dt><dd><div class="kw">${m.keywords.map(k => `<span>${bx(k)}</span>`).join('')}</div></dd>` : ''}`.trim();
   pane.innerHTML = `<div class="ov${facts ? '' : ' bare'}">
     ${facts ? `<dl>${facts}</dl>` : ''}
@@ -1231,8 +1259,8 @@ function consHtml(n) {
 }
 const LEGEND = {
   mindmap: [['<svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="var(--mand)"/></svg>', 'mandatory'], ['<span class="lgs link"></span>', 'lgLink'], ['<span class="lgs grp"></span>', 'lgGroup'], [icon('choice'), 'type.choice']],
-  data: [['<span class="lgs bar"></span>', 'lgGroup'], ['<span class="chip ref">Patient</span>', 'lgRef'], [icon('choice'), 'type.choice']],
-  form: [['<span style="color:var(--mand);font-weight:700">*</span>', 'mandatory'], ['<span>[0..1]</span>', 'lgCard'], ['<span class="chip ref">Patient</span>', 'lgRef'], [icon('choice'), 'type.choice']],
+  data: [['<span class="lgs bar"></span>', 'lgGroup'], [`<span class="chip ref">${esc(t('lgRefSample'))}</span>`, 'lgRef'], [icon('choice'), 'type.choice']],
+  form: [['<span style="color:var(--mand);font-weight:700">*</span>', 'mandatory'], ['<span>[0..1]</span>', 'lgCard'], [`<span class="chip ref">${esc(t('lgRefSample'))}</span>`, 'lgRef'], [icon('choice'), 'type.choice']],
 };
 const legend = v => `<details class="lgd"><summary>${t('legend')}</summary><span class="lg">${LEGEND[v].map(([s, k]) => `<span>${s}${t(k)}</span>`).join('')}</span></details>`;
 document.addEventListener('click', e => document.querySelectorAll('details.lgd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
@@ -1517,7 +1545,7 @@ function control(n, v, id) {
     case 'bool': return `<input id="${id}" type="checkbox" ${v === 'true' ? 'checked' : ''}>`;
     case 'count': return `<input id="${id}" type="number" class="num" min="${n.range?.[0] ?? 0}"${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'decimal': return `<input id="${id}" type="number" class="num" step="any"${n.range?.[0] != null ? ` min="${n.range[0]}"` : ''}${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
-    case 'quantity': { const [, cmp, rest] = v.match(/^(?:\s*(<=|>=|<|>)\s*)?(.*)$/s), [a, ...b] = rest.split(' '), u = n.typeText === 'money' ? STR['value.Currency'] ?? 'Currency' : t('unit'); return `${cmp ? `<span class="sep">${esc({ '<=': '≤', '>=': '≥' }[cmp] || cmp)}</span>` : ''}<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(u)}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(u)}">`; }
+    case 'quantity': { const [, cmp, rest] = v.match(/^(?:\s*(<=|>=|<|>)\s*)?(.*)$/s), [a, ...b] = rest.split(' '), u = n.typeText === 'money' ? STR['value.Currency'] ?? 'Currency' : t('unit'); return `${cmp ? `<span class="sep">${esc({ '<=': '≤', '>=': '≥' }[cmp] || cmp)}</span>` : ''}<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(u)}" value="${esc(unitName(b.join(' ')))}" aria-label="${esc(n.label)} ${esc(u)}">`; }
     case 'ratio': {
       const halves = x => { const cut = x.lastIndexOf(' / '); return (cut >= 0 ? [x.slice(0, cut), x.slice(cut + 3)] : [x.split('/')[0], x.split('/').slice(1).join('/')]).map(h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []); };
       // a part the profile fixes is shown as it is; a ratio whose example and fixed parts have no units, such as a titer 1:160, takes none

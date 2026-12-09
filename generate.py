@@ -815,6 +815,26 @@ def ordinal(c):
     return None
 
 
+def example_files(pkg):
+    """(resourceType, id, file) of the examples in a package's example folders, such as example/ or examples/,
+    from a folder's .index.json or, without one, from its files."""
+    out = []
+    for d in sorted(x for x in pkg.glob('example*') if x.is_dir()):
+        idx = d / '.index.json'
+        if idx.exists():
+            out += [(e['resourceType'], e['id'], d / e['filename']) for e in load(idx).get('files', [])
+                    if e.get('resourceType') and e.get('id') and e.get('filename')]
+            continue
+        for f in sorted(d.glob('*.json')):
+            try:
+                r = load(f)
+            except (ValueError, UnicodeDecodeError, OSError):
+                continue
+            if isinstance(r, dict) and isinstance(r.get('resourceType'), str) and isinstance(r.get('id'), str):
+                out.append((r['resourceType'], r['id'], f))
+    return out
+
+
 def fixed_value(e):
     return next((v for k, v in (e or {}).items() if k.startswith(('fixed', 'pattern'))), None)
 
@@ -1058,7 +1078,7 @@ class Build:
             else:
                 self._lost_vs.add(f.name)
         self._local_cs, self._vs_concepts, self._more = None, None, None
-        self.expansions, self.known, self.known_rank, self.seen = {}, {}, {}, {}
+        self.expansions, self.known, self.known_rank, self.seen, self.seen_other = {}, {}, {}, {}, {}
         known_rank = self.known_rank
         exp = self.out / 'expansions.json'
         if exp.exists():
@@ -1157,10 +1177,8 @@ class Build:
             self.packages()
             self._dep_examples = {}
             for pkg in self._dep_pkgs:
-                idx = pkg / 'example' / '.index.json'
-                for e in (load(idx).get('files', []) if idx.exists() else []):
-                    if e.get('resourceType') and e.get('id') and e.get('filename'):
-                        self._dep_examples.setdefault(f"{e['resourceType']}/{e['id']}", pkg / 'example' / e['filename'])
+                for rtype, rid, f in example_files(pkg):
+                    self._dep_examples.setdefault(f'{rtype}/{rid}', f)
         f = self._dep_examples.get(ref)
         return load(f) if f else None
 
@@ -1477,9 +1495,12 @@ class Build:
                 if not isinstance(r, dict) or 'id' not in r:
                     continue
                 # conformance resources only claim profiles; their codings are not example data
-                for c in all_codings(r) if kind not in CONFORMANCE else ():
+                for c, lang in lang_codings(r) if kind not in CONFORMANCE else ():
                     if c.get('display'):
-                        self.seen.setdefault((c['system'], c['code']), c['display'])
+                        # a display in another language than the views' only names a code that nothing else names, unless translated
+                        d = translation(c.get('_display'))
+                        mine = d or same_lang(lang or DEFAULT_LANG, LANG)
+                        (self.seen if mine else self.seen_other).setdefault((c['system'], c['code']), d or c['display'])
                 found = [(r, f.stat().st_size, f"{r.get('resourceType')}/{r['id']}")]
                 entries = [e for e in r.get('entry', []) if r.get('resourceType') == 'Bundle' and isinstance(e, dict)
                            and isinstance(e.get('resource'), dict) and ('id' in e['resource'] or isinstance(e.get('fullUrl'), str))]
@@ -1803,7 +1824,7 @@ class Build:
         if self.known_rank.get((system, code), 3) <= 1 and not self.has_lang(system, code):
             return self.known[(system, code)]
         return (self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
-                or self.more_display(system, code))
+                or self.more_display(system, code) or self.seen_other.get((system, code)))
 
     def parent_code(self, system, code):
         """The code of a concept's parent in its code system, nested or named by a parent or subsumedBy property; None when unknown."""
@@ -1858,6 +1879,7 @@ class Build:
 
             for sd in self.sds.values():
                 profile(sd)
+            untagged = []
             for pkg in self._dep_pkgs:
                 idx = pkg / '.index.json'
                 files = [e for e in (load(idx).get('files', []) if idx.exists() else []) if e.get('resourceType') == 'StructureDefinition']
@@ -1866,15 +1888,17 @@ class Build:
                         profile(load(pkg / e['filename']))
                     except (ValueError, OSError):
                         continue
-                ex = pkg / 'example' / '.index.json'
-                for e in load(ex).get('files', []) if ex.exists() else []:
+                for _, _, f in example_files(pkg):
                     try:
-                        r = load(pkg / 'example' / e['filename'])
+                        r = load(f)
                     except (ValueError, OSError):
                         continue
                     for c in all_codings(r):
-                        if own_display(c, r.get('language')):
+                        # an example that does not say its language may well be in its package's own: its displays come last
+                        if own_display(c, r.get('language')) and r.get('language'):
                             add(c, {})
+                        elif own_display(c, r.get('language')):
+                            untagged.append(c)
             # the value sets that list codes without displays, in the versions of their packages other than the one used
             self.vs_display('', '')
             used = {p.resolve() for p in self._dep_pkgs}
@@ -1910,6 +1934,18 @@ class Build:
                     for c in flatten_contains(vs.get('expansion', {}).get('contains', [])):
                         if c.get('code') and c.get('system'):
                             add(c, vs)
+            # the codes the base specification's own value sets list, such as device types from ISO/IEEE 11073
+            for f in sorted(core.glob('ValueSet-*.json')) if core else []:
+                try:
+                    vs = load(f)
+                except (ValueError, UnicodeDecodeError):
+                    continue
+                for inc in vs.get('compose', {}).get('include', []):
+                    for c in inc.get('concept', []):
+                        if 'code' in c and isinstance(inc.get('system'), str):
+                            add(dict(c, system=inc['system']), vs)
+            for c in untagged:
+                add(c, {})
         return self._more.get((system.split('|')[0], code))
 
     def vs_display(self, system, code):
@@ -3517,7 +3553,7 @@ class Profile:
         suggested = self.child_fixed(eid, optional=True) if typ == 'coded' and code == 'CodeableConcept' and binding.get('valueSet') else []
         if suggested and not self.child_fixed(eid):
             for c in suggested:
-                c['display'] = c.get('display') or self.b.display(c.get('system'), c['code']) or c['code']
+                c['display'] = c.get('display') or self.b.display(c.get('system'), c['code']) or self.slice_short(eid, c['code']) or c['code']
                 codes.setdefault(c['code'], c['display'])
             names = list(dict.fromkeys(c['display'] for c in suggested))
             n['values'] = names + [x for x in n.get('values', []) if x not in names]
@@ -3569,7 +3605,7 @@ class Profile:
             if isinstance(fv, dict) and 'code' in fv and 'system' in fv:
                 codings = [fv]
             for c in codings:
-                disp = 'code' in c and (c.get('display') or self.b.display(c.get('system'), c['code']))
+                disp = 'code' in c and (c.get('display') or self.b.display(c.get('system'), c['code']) or self.slice_short(vid, c['code']))
                 if disp:
                     codes[c['code']] = disp
             shown = ', '.join(fmt(c, codes) for c in codings) if len(codings) > 1 else fmt(fv, codes)
@@ -3586,7 +3622,8 @@ class Profile:
             if codings and n['type'] == 'coded':
                 # every repetition carries the fixed code, so one that reads the same is said once
                 ex = listing(list(dict.fromkeys(self.example_values(eid, codes, systems)))) or None
-                if ex and ',' not in ex and SEP not in ex and shown == codings[0].get('code'):
+                # the example's own name for the code, commas and all; repetitions are set apart by SEP
+                if ex and SEP not in ex and shown == codings[0].get('code'):
                     shown = ex
                 lines = [shown]
                 if len(codings) > 1:
@@ -3834,6 +3871,22 @@ class Profile:
                 display = (fv.get('display') if isinstance(fv, dict) else None) or fixed_value(self.by_id.get(cid + '.display'))
                 out.append({'system': system, 'code': code, **({'display': display} if isinstance(display, str) and display else {})})
         return out
+
+    def slice_short(self, eid, code):
+        """The short of the coding slice that fixes a code, as the code's name when nothing else gives one; not a short that only
+        repeats the coding's own, the slice name or the code."""
+        for base in (eid, eid + '.concept'):
+            plain = (self.by_id.get(base + '.coding') or {}).get('short')
+            for ce in self.kids.get(base + '.coding', []):
+                if not is_slice(ce['id']) or ce.get('max') == '0':
+                    continue
+                fv = fixed_value(ce)
+                if (fv.get('code') if isinstance(fv, dict) else fixed_value(self.by_id.get(ce['id'] + '.code'))) != code:
+                    continue
+                short = ce.get('short')
+                if isinstance(short, str) and short.strip() and short not in (plain, code, ce.get('sliceName'), 'Code defined by a terminology system'):
+                    return short.strip()
+        return None
 
     def type_profiles(self, e):
         """Datatype profiles the element's type names, e.g. an Identifier profile; core ones such as SimpleQuantity add nothing."""
@@ -4728,6 +4781,21 @@ def own_display(c, lang):
     """An instance's own display of a coding when the instance is in the views' language; it outranks displays from elsewhere."""
     d = c.get('display')
     return d if isinstance(d, str) and same_lang(lang or 'en', LANG) and not foreign_script(d) else None
+
+
+def lang_codings(v, lang=None):
+    """all_codings, each with the language of the resource holding it: a Bundle entry or contained resource's own, else its container's."""
+    if isinstance(v, list):
+        for x in v:
+            yield from lang_codings(x, lang)
+    elif isinstance(v, dict):
+        if isinstance(v.get('resourceType'), str) and isinstance(v.get('language'), str):
+            lang = v['language']
+        if isinstance(v.get('code'), str) and isinstance(v.get('system'), str):
+            yield v, lang
+        for x in v.values():
+            if isinstance(x, (dict, list)):
+                yield from lang_codings(x, lang)
 
 
 def all_codings(v):
