@@ -1293,9 +1293,19 @@ class Build:
         if r.get('resourceType') == 'Binary':
             return attachment_text(r) or None
         keys = (('device',) if r.get('resourceType') in ('DeviceUseStatement', 'DeviceUsage', 'DeviceDispense', 'DeviceAssociation') else ()) + DESCRIBE_KEYS[:WHAT_KEYS]
-        if what(keys):
-            return what(keys)
         kind = humanize(r['resourceType']) if isinstance(r.get('resourceType'), str) else ''
+        bare = None
+        for k in keys:
+            v = first(k)
+            if not (isinstance(v, (dict, list)) or k == 'description' and isinstance(v, str)):
+                continue
+            if bare and k in ('type', 'class', 'category'):
+                # a code without a display tells records apart better than a category they all share: named by the profile that pins it, else as is
+                return self.code_profile(r, bare[0], bare[1]) or f"{kind} {bare[1]['code']}".strip()
+            if part(v):
+                return part(v)
+            if not bare and k in keys[:keys.index('description')]:
+                bare = next(((k, c) for c in codings_in(v)), None)
         ident = next((x['value'] for x in as_list(r.get('identifier')) if isinstance(x, dict) and isinstance(x.get('value'), str)
                       and not re.match(r'urn:|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-|[0-9a-fA-F]{32,}$', x['value'])), None)
         if ident:
@@ -1303,6 +1313,21 @@ class Build:
         # described by who it is about or who holds it, so say what it is too
         if what(DESCRIBE_KEYS[WHAT_KEYS:]):
             return f"{kind} ({what(DESCRIBE_KEYS[WHAT_KEYS:])})" if kind else what(DESCRIBE_KEYS[WHAT_KEYS:])
+        return None
+
+    def code_profile(self, r, key, c):
+        """The title of a profile the resource claims, or the guide lists it as an example of, that pins its code at key to c,
+        as one made for that code names it."""
+        self.example_for('')
+        ref = self.ref_of(r)
+        listed = [p for p, cs in self._claims.items() if any(x[1] == ref for x in cs)]
+        for url in as_list((r.get('meta') or {}).get('profile')) + listed:
+            sd = self.sd_by_url(url.split('|')[0]) if isinstance(url, str) else None
+            at = f"{(sd or {}).get('type')}.{key}"
+            for e in (sd or {}).get('snapshot', {}).get('element', []):
+                fv = fixed_value(e) if e['path'] == at or e['path'].startswith(at + '.') else None
+                if fv == c['code'] and e['path'].endswith('.code') or any(x['code'] == c['code'] and x['system'] == c['system'] for x in codings_in(fv)):
+                    return self.sd_title(sd)
         return None
 
     def canonical(self, url):
