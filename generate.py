@@ -2387,8 +2387,12 @@ class Profile:
         types, case = self.b.type_names(), self.b.acronym_case()
         texts = ' '.join(x for x in (e.get('short'), e.get('definition'), e.get('comment')) if isinstance(x, str))
         case = {k: v for k, v in case.items() if k not in {fold(w) for w in re.findall(r'[A-Za-z]+', texts) if w.islower() or w[1:].islower()}}
-        out = []
-        for i, w in enumerate(label.split(' ')):
+        out, brands, ws = [], self.b.brands(), label.split(' ')
+        # a name the guide writes run together after a letter, split by its capitals (IClaim as I claim), as it writes it (iClaim)
+        for k in range(len(ws) - 1):
+            if len(ws[k]) == 1 and fold(ws[k] + ws[k + 1]) in brands and ws[k].isalpha() and ws[k + 1].isalpha():
+                ws[k:k + 2] = [brands[fold(ws[k] + ws[k + 1])], '']
+        for i, w in enumerate(w for w in ws if w):
             k = fold(w)
             if w.isalpha() and sum(ch.isupper() for ch in w) <= 1:
                 if k in types:
