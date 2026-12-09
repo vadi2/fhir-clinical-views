@@ -677,13 +677,6 @@ def supporting(code):
     return verb in ('SHALL', 'SHOULD') and act not in NOT_SUPPORTING
 
 
-def obligation_text(code):
-    """An obligation code in words, e.g. SHALL:able-to-populate -> Shall be able to populate."""
-    verb, _, act = code.partition(':')
-    act = {'able-to-populate': 'be able to populate', 'in-narrative': 'show in the narrative', 'no-error': 'accept without error'}.get(act, act.replace('-', ' '))
-    return f"{verb.capitalize()} {act}".strip()
-
-
 def is_type_marker(by_id, eid):
     """The cross-version _datatype sub-extension, which only names the datatype the extension stands for."""
     return fixed_value(by_id.get(eid + '.url')) == 'http://hl7.org/fhir/StructureDefinition/_datatype'
@@ -2031,7 +2024,7 @@ class Profile:
             if e.get('mustSupport'):
                 n['ms'] = True
                 if self.obligations.get(eid) and not n.get('obl'):
-                    n['obl'] = [obligation_text(c) for c in self.obligations[eid]]
+                    n['obl'] = list(self.obligations[eid])
             # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
             if one['id'] not in self.labels and not one.get('label') and type_slice_label(one['id'].rpartition('.')[2], one):
                 n['label'] = self.label(e)
@@ -2609,7 +2602,7 @@ class Profile:
             n['ms'] = True
             # what its obligations ask of systems, which the Must Support mark then explains
             if self.obligations.get(eid):
-                n['obl'] = [obligation_text(c) for c in self.obligations[eid]]
+                n['obl'] = list(self.obligations[eid])
         if self.everything and self.technical(e):
             n['tech'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))
