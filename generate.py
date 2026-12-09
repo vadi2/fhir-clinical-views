@@ -4252,6 +4252,14 @@ def undouble(tree, owner):
             if text_key(c.get('desc')):
                 sibs.setdefault(text_key(c.get('desc')), set()).add(element)
     visit(tree, set())
+    # a part of a slice that shows only its base text, as each component slice's code 'Describes what was observed', shows it once:
+    # not when the element's own part shows it, else on the first slice's part only
+    cousins = {}
+    walk(tree, lambda n: text_key(n.get('desc')) and cousins.setdefault((re.sub(r':[^.]+', '', n.get('path') or ''), text_key(n['desc'])), []).append(n))
+    for (path, key), ns in cousins.items():
+        parts = [n for n in ns if ':' in (n.get('path') or '').rpartition('.')[0] and key in base(n)]
+        for n in parts[len(parts) == len(ns):]:
+            n['desc'] = ''
 
 
 def build_view(b, view, shared=None):
