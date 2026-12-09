@@ -408,10 +408,10 @@ def first_sentence(text):
     return line
 
 
-PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use')
+PART_ORDER = ('type', 'system', 'code', 'value', 'contentType', 'currency', 'use', 'targetFormat', 'sigFormat')
 FIXED_PARTS = {'Identifier': ('type', 'use', 'assigner.display', 'assigner.reference', 'assigner.identifier.value'), 'ContactPoint': ('system', 'use'), 'Attachment': ('contentType',),
                'CodeableConcept': ('text',), 'Money': ('currency',), 'Ratio': ('numerator', 'denominator'), 'Reference': ('type', 'identifier.type'),
-               'HumanName': ('use',), 'Address': ('use', 'type')}
+               'HumanName': ('use',), 'Address': ('use', 'type'), 'Signature': ('type',)}
 # the part that is the field's value, shown as 'Fixed: ...' when the profile fixes it
 VALUE_PARTS = {'Identifier': ('value',), 'ContactPoint': ('value',), 'Annotation': ('text',), 'Reference': ('display', 'reference', 'identifier.value')}
 # the part a field drawn as one is entered in, which a note that the profile requires or supports it would only repeat
@@ -2975,7 +2975,8 @@ class Profile:
                     fv = {'coding': self.child_fixed(f'{vid}.{part}')}
                 if fv is None:
                     fv = self.fixed_tree(eid, part)
-                c = next(iter(fv.get('coding', [])), None) if isinstance(fv, dict) else None
+                # a signature's type is a coding
+                c = next(iter(fv.get('coding', [fv] if code == 'Signature' else [])), None) if isinstance(fv, dict) else None
                 shown = (c.get('display') or self.b.display(c.get('system'), c.get('code')) or c.get('code')) if c else ((self.b.display(CODE_SYSTEMS[(code, part)], fv) or humanize(fv)) if (code, part) in CODE_SYSTEMS else fv) if isinstance(fv, str) else fmt(no_system(fv)) if isinstance(fv, (dict, int, float)) else None
                 if shown and part == PART_BINDING.get(code) and 'vs' in n:
                     # the fixed part is the one the field's value set binds, e.g. Money.currency
