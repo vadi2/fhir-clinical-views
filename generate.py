@@ -3573,7 +3573,15 @@ class Profile:
                         v = o['_' + name]
                     vals = v if isinstance(v, list) else ([v] if v is not None else [])
                 if slc and not name.endswith('[x]'):
-                    vals = [v for v in vals if self.matches(v, prefix)]
+                    matched = [v for v in vals if self.matches(v, prefix)]
+                    disc = (self.by_id.get(parent_id(prefix)) or {}).get('slicing', {}).get('discriminator', [])
+                    if not matched and vals and disc and all(d.get('path', '').startswith('extension') for d in disc) and not any(
+                            isinstance(x, dict) for x in vals) and not any(self.matches(x, k['id']) for x in vals for k in self.kids.get(parent_id(prefix), []) if is_slice(k['id'])):
+                        # plain values without the extensions that tell the slices apart (first and middle given names): the slices take them in order
+                        order = [k['id'] for k in self.kids.get(parent_id(prefix), []) if is_slice(k['id'])]
+                        at = order.index(prefix) if prefix in order else -1
+                        matched = [vals[at]] if 0 <= at < len(vals) else []
+                    vals = matched
                 elif i + 1 < len(segs) and name not in ('extension', 'modifierExtension') and vals:
                     # the parts of a sliced element's own entry show the repetitions no shown slice holds and shows this part of
                     shown = [k['id'] for k in self.kids.get(prefix, []) for part in [self.by_id.get(f"{k['id']}.{segs[i + 1]}")]
