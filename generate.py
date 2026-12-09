@@ -655,7 +655,11 @@ def is_technical(e):
 
 def is_type_marker(by_id, eid):
     """The cross-version _datatype sub-extension, which only names the datatype the extension stands for."""
-    return fixed_value(by_id.get(eid + '.url')) == 'http://hl7.org/fhir/StructureDefinition/_datatype'
+    marker = 'http://hl7.org/fhir/StructureDefinition/_datatype'
+    e = by_id.get(eid) or {}
+    # named by its fixed url, or by its slice name and the profile it is typed with when the url is left open
+    return fixed_value(by_id.get(eid + '.url')) == marker or e.get('sliceName') == '_datatype' and any(
+        p.split('|')[0] == marker for t in e.get('type', []) for p in t.get('profile') or [])
 
 
 def combine(inner, outer):
