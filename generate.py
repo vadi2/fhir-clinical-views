@@ -2958,7 +2958,7 @@ class Profile:
         """The parts of slice s beside its fixed code (element shown): those the profile constrains, on this slice, on the
         sliced element or on its other slices, or else the mandatory ones, or else all it can hold."""
         plain = [c for c in self.children(s['id']) if c['id'] != shown and not is_slice(c['id']) and not self.prohibited(c)
-                 and not is_tech(c) and c['id'] not in self.hide and (self.everything or not is_technical(c))]
+                 and not is_tech(c) and c['id'] not in self.hide and (self.everything or not self.technical(c))]
         whole = parent_id(s['id'])
         owners = [whole] + [k['id'] for k in self.kids.get(whole, []) if is_slice(k['id'])]
 
