@@ -2688,8 +2688,9 @@ class Profile:
             coded_fixed = (bool(slice_systems) or conditional or bool(loose) or types == ['Coding'] and isinstance(self.fixed_part(eid, 'code'), str)
                            or isinstance(fw, dict) and any('code' in c for c in fw.get('coding', [fw]) if isinstance(c, dict)) or bool(self.child_fixed(vid)))
             free_concept = code == 'CodeableConcept' and not (binding.get('valueSet') or coded_fixed)
-            # a binding on a structured type such as Timing binds its code part, not the field
-            typ = 'coded' if (binding.get('valueSet') and (TYPE_MAP.get(code) == 'coded' or code in PRIMITIVES or code == 'CodeableReference') or coded_fixed or code == 'CodeableConcept') else 'text'
+            # a binding on a structured type such as Timing binds its code part, not the field; a concept or coding without one is still a code
+            typ = 'coded' if (binding.get('valueSet') and (TYPE_MAP.get(code) == 'coded' or code in PRIMITIVES or code == 'CodeableReference') or coded_fixed
+                              or code in ('CodeableConcept', 'Coding')) else 'text'
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
         if typ == 'coded' and code == 'code':
