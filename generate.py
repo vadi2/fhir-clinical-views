@@ -763,8 +763,41 @@ def normalize(sd):
             ref = (b.get('valueSetReference') or {}).get('reference') or b.get('valueSetUri')
             if ref:
                 b['valueSet'] = ref
+    slice_profiled_extensions(sd)
     fold_orphan_slices(sd)
     return sd
+
+
+def slice_profiled_extensions(sd):
+    """An extension element typed with one extension profile but not sliced (Condition.note.extension as hr-annotation-type) holds that
+    extension as a slice would: read it as a slice named after the profile, under a bare extension element, so it shows as one."""
+    els = sd.get('snapshot', {}).get('element', [])
+    ids = {e.get('id') for e in els}
+    named = {}
+    for e in els:
+        eid = e.get('id')
+        profs = [p for t in e.get('type', []) for p in t.get('profile') or []]
+        if (isinstance(eid, str) and '.' in eid and eid.rpartition('.')[2] in ('extension', 'modifierExtension') and e.get('max') != '0'
+                and [t.get('code') for t in e.get('type', [])] == ['Extension'] and len(profs) == 1 and not any(str(i).startswith(eid + ':') for i in ids)):
+            named[eid] = re.split('[/#]', profs[0].split('|')[0])[-1]
+    if not named:
+        return
+    for key in ('snapshot', 'differential'):
+        out = []
+        for e in sd.get(key, {}).get('element', []):
+            eid = str(e.get('id', ''))
+            base = next((b for b in named if eid == b or eid.startswith(b + '.')), None)
+            if base is None:
+                out.append(e)
+                continue
+            new = base + ':' + named[base] + eid[len(base):]
+            if eid == base:
+                if key == 'snapshot':
+                    out.append({k: v for k, v in dict(e, min=0, max='*', type=[{'code': 'Extension'}]).items() if k not in ('mustSupport', 'sliceName')})
+                e = {k: v for k, v in dict(e, sliceName=named[base]).items() if k != 'slicing'}
+            out.append(dict(e, id=new))
+        if out:
+            sd[key]['element'] = out
 
 
 def fold_orphan_slices(sd):
