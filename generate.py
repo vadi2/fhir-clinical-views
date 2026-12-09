@@ -874,6 +874,13 @@ class Build:
         hit = home.get(ref) or next((x for u, x in home.items() if u.endswith('/' + ref)), None)
         if hit is not None:
             return hit
+        # an absolute RESTful URL names the record by its last Type/id, on whatever server
+        rest = re.fullmatch(r'https?://\S+/([A-Z][A-Za-z]+/[A-Za-z0-9.-]{1,64})', ref)
+        if rest and self.is_resource(rest[1].partition('/')[0]):
+            ref = rest[1]
+            hit = home.get(ref) or next((x for u, x in home.items() if u.endswith('/' + ref)), None)
+            if hit is not None:
+                return hit
         f = self.out / f'{ref.replace("/", "-")}.json'
         if re.fullmatch(r'[A-Za-z]+/[A-Za-z0-9.-]{1,64}', ref) and f.exists():
             return load(f)
@@ -3465,6 +3472,9 @@ class Profile:
                 s = v
             elif eid.rpartition('.')[2] != 'url' and self.b.canonical(v):
                 s = self.b.describe(self.b.canonical(v))
+            elif isinstance(v, str) and re.fullmatch(r'https?://\S+/[A-Z][A-Za-z]+/[A-Za-z0-9.-]{1,64}', v) and self.b.find_instance(v, self.example) is not None:
+                # a link written as the record's address (an R4 canonical to an ObservationDefinition without a url)
+                s = self.b.describe(v, self.example)
             elif isinstance(v, dict) and isinstance(v.get('reference'), str) and not v.get('display'):
                 s = self.b.describe(v['reference'], self.example) or self.target_kind(eid, v)
             elif isinstance(v, dict) and isinstance(v.get('reference'), dict) and not v['reference'].get('display') and 'reference' in v['reference']:
