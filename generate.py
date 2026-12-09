@@ -3756,6 +3756,9 @@ class Profile:
         else:
             urls = [u.split('|')[0] for t in kinds for u in t.get('profile', [])]
             types = {t.get('code') for t in kinds}
+            if types & {'Resource', 'DomainResource'}:
+                # any resource, as its profiles constrain it (a Bundle entry's resource)
+                types |= {(self.b.sd_by_url(u) or {}).get('type') for u in urls} - {None}
         profiles = {u for u in urls if (self.b.sd_by_url(u) or {}).get('derivation') == 'constraint'}
         return types, profiles, segs, set(urls) if urls and not any(map(self.b.sd_by_url, urls)) else set()
 
