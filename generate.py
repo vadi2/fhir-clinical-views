@@ -763,9 +763,27 @@ def normalize(sd):
             ref = (b.get('valueSetReference') or {}).get('reference') or b.get('valueSetUri')
             if ref:
                 b['valueSet'] = ref
+    dedupe_elements(sd)
     slice_profiled_extensions(sd)
     fold_orphan_slices(sd)
     return sd
+
+
+def dedupe_elements(sd):
+    """A malformed snapshot can repeat an element id (the base Bundle.identifier, then the profile's own constraint on it without a
+    type): read one element, in the first one's place, with what the later copies say over what the earlier one says."""
+    els = sd.get('snapshot', {}).get('element', [])
+    first, out = {}, []
+    for e in els:
+        eid = e.get('id')
+        if not isinstance(eid, str) or eid not in first:
+            first.setdefault(eid, e)
+            out.append(e)
+            continue
+        first[eid].update(e)
+    if len(out) < len(els):
+        warn(f"{sd.get('id')}: its snapshot repeats {len(els) - len(out)} element ids; merged each into one")
+        sd['snapshot']['element'] = out
 
 
 def slice_profiled_extensions(sd):
