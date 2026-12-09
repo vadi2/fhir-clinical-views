@@ -4288,8 +4288,8 @@ class Profile:
             return d if isinstance(d, str) else c['code'] if c.get('code') in given and d is None else None
         for v in vals:
             for c in codings_in(v):
-                # the value set's display, as the form lists it, outranks the example's own
-                if given.get(c['code']):
+                # the value set's display, as the form lists it, outranks the example's own, for a code from that value set's systems
+                if given.get(c['code']) and not (systems and c.get('system') and c['system'] not in systems):
                     continue
                 if own_display(c, self.example.get('language')):
                     codes[c['code']] = own_display(c, self.example.get('language'))
