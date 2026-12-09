@@ -324,13 +324,21 @@ def vs_name(url, binding):
     answers = re.fullmatch(r'https?://loinc\.org/vs/(LL\d+-\d)', url)
     if answers:
         return f"LOINC answer list {answers.group(1)}"
-    # a web page or an OID says nothing about the codes; the binding may
-    page = re.search(r'[.](?:html?|aspx?|php)\b|[?#]', tail) or re.fullmatch(r'(?:urn:oid:)?[0-9.]+(?:--\d+)?', tail)
+    # a web page, an OID or a bare 'vs' says nothing about the codes; the binding may
+    page = (re.search(r'[.](?:html?|aspx?|php)\b|[?#]', tail) or re.fullmatch(r'(?:urn:oid:)?[0-9.]+(?:--\d+)?', tail)
+            or tail.lower() in ('vs', 'valueset', 'value-set'))
     words = '' if page else address_words(url, version=True)
     named = next((x.get('valueString') for x in binding.get('extension', []) if isinstance(x, dict)
                   and x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName' and isinstance(x.get('valueString'), str)), None)
     about = plain(first_sentence(binding.get('description') or binding.get('documentation') or '')).rstrip('.')
     return words or (humanize(named) if named else about if 0 < len(about) <= 120 else 'Value set')
+
+
+def implicit_system(url):
+    """The code system an implicit value set holds every code of: http://loinc.org for http://loinc.org/vs,
+    http://snomed.info/sct for http://snomed.info/sct?fhir_vs; None for any other value set."""
+    m = re.fullmatch(r'(.+?)(?:/vs|\?(?:fhir_)?vs)', url)
+    return m.group(1) if m else None
 
 
 def tidy_title(title):
@@ -975,6 +983,16 @@ class Build:
         cs = load(self.packages()[url]) if url in self.packages() else {}
         return (cs.get('title') or cs.get('name') or SYSTEM_NAMES.get(url) or SYSTEM_NAMES.get(url.rstrip('/').replace('https:', 'http:'))
                 or self.naming_title(url) or address_words(url) or self.slice_title(url))
+
+    def implicit_title(self, url):
+        """'Any code from' the code system of an implicit value set, named by its title or, for a .../vs with none,
+        by its web address's host, as NZMT for http://nzmt.org.nz/vs; '' for any other value set."""
+        system = implicit_system(url)
+        name = self.system_title(system) if system else ''
+        if system and not name and url.endswith('/vs'):
+            host = re.sub(r'^(?:www|fhir|terminology|tx)\.', '', re.sub(r'^\w+://', '', system).split('/')[0]).split('.')[0]
+            name = (host.upper() if len(host) <= 5 else host.capitalize()) if host.isalpha() else ''
+        return any_code(name) if name else ''
 
     def naming_title(self, url):
         """The title of a NamingSystem of the guide or its packages that has the URI or OID as an identifier."""
@@ -3266,7 +3284,7 @@ class Profile:
         url, _, version = binding['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(binding['valueSet'] if binding['valueSet'] in self.b.packages() else url)
         strength = binding.get('strength', '')
-        title = tidy_title((vs or {}).get('title') or (vs or {}).get('name') or vs_name(url, binding))
+        title = tidy_title((vs or {}).get('title') or (vs or {}).get('name') or self.b.implicit_title(url) or vs_name(url, binding))
         n['vs'] = {'title': title, 'strength': strength, 'url': url}
         if url in self.b.local_vs:
             n['vs']['page'] = f"ValueSet-{self.b.local_vs[url]}.html"
@@ -3363,9 +3381,8 @@ class Profile:
         """An R5 binding.additional entry: its value set, purpose and the condition (usage) under which it applies."""
         url, _, version = a['valueSet'].partition('|')
         vs = self.b.expansions.get(url) or self.b.package_expansion(a['valueSet'] if a['valueSet'] in self.b.packages() else url) or {}
-        implicit = url[:-3] if url.endswith('/vs') else None
-        title = tidy_title(vs.get('title') or vs.get('name') or (any_code(self.b.system_title(implicit))
-                                                                 if implicit else vs_name(url, a)))
+        implicit = implicit_system(url)
+        title = tidy_title(vs.get('title') or vs.get('name') or self.b.implicit_title(url) or vs_name(url, a))
         out = {'title': title, 'strength': a.get('purpose', '')}
         note = a.get('shortDoco') or (a.get('documentation') if len(a.get('documentation') or '') <= 120 else '')
         if note:
