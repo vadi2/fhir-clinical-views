@@ -1171,7 +1171,9 @@ class Build:
             for sd in self.sds.values():
                 texts = [sd.get('title'), sd.get('description')] + [e.get(k) for e in sd.get('snapshot', {}).get('element', [])
                                                                      for k in ('short', 'definition', 'comment')]
-                for w in re.findall(r'[A-Za-z][A-Za-z0-9]*', ' '.join(t for t in texts if isinstance(t, str))):
+                # codes listed in a short, as GET | POST | PATCH, are no acronyms
+                text = re.sub(r'\w+(?: \| \w+)+', ' ', ' '.join(t for t in texts if isinstance(t, str)))
+                for w in re.findall(r'[A-Za-z][A-Za-z0-9]*', text):
                     if len(w) <= 6 and sum(ch.isupper() for ch in w) > 1 and not w[1:].isdigit():
                         acr.setdefault(fold(w), {}).setdefault(w, 0)
                         acr[fold(w)][w] += 1
