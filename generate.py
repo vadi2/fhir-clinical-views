@@ -4147,14 +4147,16 @@ def fmt(v, codes=None):
 
 
 def attachment_text(v):
-    """The text of an attachment holding text, else where it is, else its content type and size."""
+    """The text of an attachment holding plain text, else where it is, else its content type and size."""
     data = v.get('data') if isinstance(v.get('data'), str) else ''
     kind = v.get('contentType') if isinstance(v.get('contentType'), str) else ''
-    if data and re.match(r'text/|application/(?:[\w.+-]*[+/])?(?:json|xml|markdown)\b', kind):
+    # text to read, not a document's markup (a CDA document is XML) or structured data
+    if data and re.match(r'text/(?:plain|markdown)\b|application/markdown\b', kind):
         try:
             text = base64.b64decode(data, validate=False).decode('utf-8')
         except (ValueError, UnicodeDecodeError):
             text = ''
+        text = plain(text) if 'markdown' in kind else text
         if text.strip():
             return clip(re.sub(r'\s+', ' ', text).strip())
     if isinstance(v.get('url'), str) and not v['url'].startswith('urn:'):
