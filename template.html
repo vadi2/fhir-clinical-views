@@ -216,6 +216,7 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .fc textarea { width: min(100%, 540px); resize: vertical; }
 .fc input.num { width: 90px; }
 .fc input.unit { width: 110px; }
+.fc input[readonly] { background: none; border-color: transparent; width: auto; field-sizing: content; }
 .fc .sep { color: var(--muted); font-size: 12px; }
 .fc .fv { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; min-width: 0; }
 .fc .refbox { overflow-wrap: anywhere; border: 1px dashed var(--link); color: var(--link); background: var(--link-soft); padding: 3px 8px; border-radius: 3px; font-size: 13px; }
@@ -1418,7 +1419,16 @@ function control(n, v, id) {
     case 'count': return `<input id="${id}" type="number" class="num" min="${n.range?.[0] ?? 0}"${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'decimal': return `<input id="${id}" type="number" class="num" step="any"${n.range?.[0] != null ? ` min="${n.range[0]}"` : ''}${n.range?.[1] != null ? ` max="${n.range[1]}"` : ''} value="${esc(v)}">`;
     case 'quantity': { const [, cmp, rest] = v.match(/^(?:\s*(<=|>=|<|>)\s*)?(.*)$/s), [a, ...b] = rest.split(' '); return `${cmp ? `<span class="sep">${esc({ '<=': '≤', '>=': '≥' }[cmp] || cmp)}</span>` : ''}<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
-    case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} ${esc(t('numerator'))}"><input id="${id}-a" class="unit" placeholder="${esc(t('unit'))}" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} ${esc(t('numeratorUnit'))}"><span class="sep">${esc(t('per'))}</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} ${esc(t('denominator'))}"><input id="${id}-c" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} ${esc(t('denominatorUnit'))}">`; }
+    case 'ratio': {
+      const halves = x => { const cut = x.lastIndexOf(' / '); return (cut >= 0 ? [x.slice(0, cut), x.slice(cut + 3)] : [x.split('/')[0], x.split('/').slice(1).join('/')]).map(h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []); };
+      // a part the profile fixes is shown as it is; a ratio whose example and fixed parts have no units, such as a titer 1:160, takes none
+      const fixed = ['Numerator', 'Denominator'].map(w => (n.values || []).find(x => x.startsWith(w + ': ') && /^[-+.\d]/.test(x.slice(w.length + 2))));
+      const [a, b] = halves(v).map((h, i) => fixed[i] ? halves(fixed[i].slice(fixed[i].indexOf(': ') + 2))[0] : h);
+      const units = !n.ex || [...halves(n.ex), a, b].some(h => h[2]);
+      const num = (i, x, f, w) => `<input id="${i}" class="num" value="${esc(x || '')}"${f ? ' readonly' : ''} aria-label="${esc(n.label)} ${esc(t(w))}">`;
+      const unit = (i, x, w) => units ? `<input id="${i}" class="unit" placeholder="${esc(t('unit'))}" value="${esc(x || '')}" aria-label="${esc(n.label)} ${esc(t(w))}">` : '';
+      return `${num(id, a[1], fixed[0], 'numerator')}${unit(id + '-a', a[2], 'numeratorUnit')}<span class="sep">${esc(t('per'))}</span>${num(id + '-b', b[1], fixed[1], 'denominator')}${unit(id + '-c', b[2], 'denominatorUnit')}`;
+    }
     case 'range': {
       const [lo, hi] = /^from /.test(v) ? [v.slice(5), ''] : /^up to /.test(v) ? ['', v.slice(6)] : v.includes(' - ') ? [v.slice(0, v.indexOf(' - ')), v.slice(v.indexOf(' - ') + 3)] : [v, ''];
       const side = h => (h === '...' ? '' : h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || [], [a, b] = [side(lo), side(hi)];
