@@ -184,6 +184,7 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .mm-node .ico rect { fill: none; stroke: currentColor; }
 .mm-node .ico text { fill: currentColor; font: 600 10px var(--font-cond); }
 .mm-node .mand-dot { fill: var(--mand); }
+.mm-node text tspan.per { fill: var(--muted); font-weight: 400; }
 .mm-tog circle { fill: var(--panel); stroke: var(--edge); }
 .mm-tog text { fill: var(--muted); font: 600 12px var(--font); }
 .mm-edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
@@ -1277,7 +1278,9 @@ function drawMindmap(box, m, detail) {
   const FONT = '500 13px "IBM Plex Sans", system-ui, sans-serif', FONTB = '600 13px "IBM Plex Sans", system-ui, sans-serif';
   const vis = n => n.children && n.children.length && !mmCollapsed[n.uid] ? n.children : [];
   const leaves = n => { const c = vis(n); return c.length ? c.reduce((a, x) => a + leaves(x), 0) : 1; };
-  const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT)) + 24 + (kind(n) === 'group' ? 0 : 26) + (n.children ? 0 : 0);
+  // a part given per repetition of another says so after its label, e.g. 'per address'
+  const perText = n => n.each ? ` · ${t('perPart', n.per)}` : '';
+  const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT) + (n.each ? textW(perText(n), FONT) : 0)) + 24 + (kind(n) === 'group' ? 0 : 26) + (n.children ? 0 : 0);
 
   const tops = top.children;
   const rootW = Math.ceil(textW(top.label, '600 17px "IBM Plex Sans", system-ui, sans-serif')) + 48, rootH = 44;
@@ -1370,7 +1373,7 @@ function drawMindmap(box, m, detail) {
         : `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3"/>${GLYPHS[k] ? glyph(k, 12, ` x="${p.x + 12}" y="${p.y + 7}"`) : `<text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[k][0])}</text>`}</g>`;
       tx = p.x + 34;
     }
-    g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}</text>`;
+    g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}${n.each ? `<tspan class="per">${esc(perText(n))}</tspan>` : ''}</text>`;
     if (occ(n.each || n.card).mand) g += `<circle class="mand-dot" cx="${p.x + p.w - 6}" cy="${p.y + 6}" r="3"><title>${esc(t('mandatory'))}</title></circle>`;
     g += `</g>`;
     if (n.children && n.children.length) {
