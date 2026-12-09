@@ -1760,6 +1760,8 @@ class Profile:
         self.els = sd['snapshot']['element']
         self.by_id = {e['id']: e for e in self.els}
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
+        # elements the profile itself binds
+        self.diff_bound = {e['id'] for e in sd.get('differential', {}).get('element', []) if (e.get('binding') or {}).get('valueSet')}
         self.kids = {}
         # in a profile without Must Support, what it constrains: not an element whose only change is its documentation
         self.constrained = {e['id'] for e in sd.get('differential', {}).get('element', [])
@@ -1958,11 +1960,10 @@ class Profile:
         types = self.types(e)
         if eid.endswith('[x]') or is_slice(eid) and parent_id(eid).endswith('[x]'):
             # a choice or type slice whose types hold no code has no binding, and a type slice carries the choice's binding when it has none
-            whole = self.by_id.get(parent_id(eid), {}).get('binding') if is_slice(eid) else None
             if not bindable(types):
                 e = dict(e, binding=None)
-            elif whole and not (e.get('binding') or {}).get('valueSet'):
-                e = dict(e, binding=whole)
+            elif is_slice(eid):
+                e = dict(e, binding=self.type_binding(self.by_id.get(parent_id(eid), {}), e))
         sub = self.complex_extension(e) if types == ['Extension'] and not slices else None
         inline = [x for x in self.kids.get(eid + '.extension', []) if is_slice(x['id']) and x.get('max') != '0']
         vx = self.by_id.get(eid + '.value[x]')
@@ -2218,6 +2219,14 @@ class Profile:
         under = [x for x in self.els if x['id'].startswith(c['id'] + '.')]
         return not any(k.startswith(('fixed', 'pattern', 'minValue', 'maxValue')) for x in [c] + under for k in x) and not any(
             x.get('mustSupport') or x['id'] in self.diff or x['id'] in self.show or is_slice(x['id']) and x.get('max') != '0' for x in under)
+
+    def type_binding(self, choice, ts):
+        """The binding of a choice's type slice: the profile's own, on the slice or else on the choice, wins over one it inherits,
+        and a type slice without one carries the choice's."""
+        whole, mine = choice.get('binding') or {}, ts.get('binding') or {}
+        if not whole.get('valueSet') or ts['id'] in self.diff_bound or mine.get('valueSet') and choice.get('id') not in self.diff_bound:
+            return mine if mine.get('valueSet') else whole or None
+        return whole
 
     def other_types(self, e, rest):
         """One field for the types of a choice that no type slice takes, e.g. Deceased (yes / no) beside a dateTime slice."""
@@ -2606,16 +2615,17 @@ class Profile:
             code = code or ('Quantity' if 'Quantity' in types else None)
             if TYPE_MAP.get(code) != 'quantity' or code == 'Money':
                 binding = {}
-        if (len(types) > 1 or types and eid.endswith('[x]')) and not binding.get('valueSet'):
-            # a choice whose binding sits on its (possibly hidden) type slice
+        if len(types) > 1 or types and eid.endswith('[x]'):
+            # a choice whose binding sits on its (possibly hidden) type slice, the one of the type shown
             typed = [x for x in self.els if x['id'].startswith(eid + ':') and '.' not in x['id'][len(eid):]
                      and x.get('max') != '0' and (x.get('binding') or {}).get('valueSet') and len(x.get('type', [])) == 1
                      and x['type'][0]['code'] in types and bindable([x['type'][0]['code']])
                      and not (TYPE_MAP.get(x['type'][0]['code']) != 'quantity' and self.b.units_only(x['binding']))]
-            code = code or (typed[0]['type'][0]['code'] if typed else None)
+            if not binding.get('valueSet'):
+                code = code or (typed[0]['type'][0]['code'] if typed else None)
             pick = next((x for x in typed if x['type'][0]['code'] == code), None)
             if pick:
-                binding = pick['binding']
+                binding = self.type_binding(dict(e, binding=binding), pick) or {}
         if ms_code and not (TYPE_MAP.get(ms_code) == 'coded' or TYPE_MAP.get(ms_code) == 'quantity' and self.b.units_only(binding)):
             binding = {}
         if not code:
