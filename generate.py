@@ -2289,7 +2289,7 @@ class Profile:
         if types == ['Extension']:
             # an extension's value is the field: the parts of that value
             eid = next((x for x in [eid + '.value[x]'] + [k['id'] for k in self.kids.get(eid + '.value[x]', []) if is_slice(k['id']) and k.get('max') != '0']
-                        if self.kids.get(x)), None)
+                        if self.kids.get(x) and x in self.by_id), None)
             if eid is None:
                 return
             types = self.types(self.by_id[eid])
