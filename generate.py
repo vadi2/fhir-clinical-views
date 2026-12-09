@@ -879,6 +879,31 @@ class Build:
             return load(f)
         return self._bundled.get(ref) or self.dep_example(ref)
 
+    def find_identified(self, ident, rtype=None, within=None):
+        """The example instance with an identifier, of rtype when given: in the Bundle holding `within`, else anywhere in the guide."""
+        value, system = ident.get('value'), ident.get('system')
+        if not isinstance(value, str):
+            return None
+        if 'identified' not in self.cache:
+            index = self.cache['identified'] = {}
+            self.example_for('')
+            for f in sorted(self.out.glob('*-*.json')):
+                if f.name.split('-')[0] in CONFORMANCE:
+                    continue
+                try:
+                    r = load(f)
+                except (ValueError, UnicodeDecodeError):
+                    continue
+                for x in [r] + [e['resource'] for e in as_list(r.get('entry')) if isinstance(r, dict) and r.get('resourceType') == 'Bundle'
+                                and isinstance(e, dict) and isinstance(e.get('resource'), dict)] if isinstance(r, dict) else []:
+                    for i in as_list(x.get('identifier')):
+                        if isinstance(i, dict) and isinstance(i.get('value'), str):
+                            index.setdefault(i['value'], []).append((i.get('system'), x))
+        hits = [x for sy, x in self.cache['identified'].get(value, []) if (not system or not sy or sy == system)
+                and (not rtype or x.get('resourceType') == rtype)]
+        home = list(self.bundle_for(within).values()) if within is not None else []
+        return next((x for x in hits if any(x == y for y in home)), None) or (hits[0] if hits else None)
+
     def dep_example(self, ref):
         """An example instance by Type/id from a dependency package's example folder."""
         if self._dep_examples is None:
@@ -3446,6 +3471,10 @@ class Profile:
                 s = self.b.describe(v['reference']['reference'], self.example) or self.target_kind(eid, v['reference'])
                 if v.get('concept'):
                     s = f"{fmt(v['concept'], codes)} ({s})" if s else fmt(v['concept'], codes)
+            elif isinstance(v, dict) and isinstance(v.get('identifier'), dict) and not v.get('reference') and not v.get('display'):
+                # a reference by identifier: the record in the guide that has it, else what kind of record with which identifier
+                found = self.b.find_identified(v['identifier'], v.get('type'), self.example)
+                s = (self.b.summarize(found) if found else None) or f"{self.target_kind(eid, v)} {fmt(v['identifier'], codes)}".strip()
             elif ident or held_ident:
                 s = fmt(v, codes)
             else:
@@ -4132,6 +4161,9 @@ def fmt(v, codes=None):
         return (v['comparator'] if isinstance(v.get('comparator'), str) else '') + fmt(v['value'])
     if 'display' in v or 'reference' in v:
         return v.get('display') or v.get('reference', '')
+    if isinstance(v.get('identifier'), dict) and {k for k in v if k[:1] != '_'} - {'id', 'extension'} <= {'type', 'identifier'}:
+        # a reference by identifier alone: the kind of record and its identifier
+        return f"{humanize(v['type']) if isinstance(v.get('type'), str) else ''} {fmt(v['identifier'], codes)}".strip()
     if 'family' in v or 'given' in v:
         return v.get('text') or ' '.join(filter(None, v.get('prefix', []) + v.get('given', []) + [v.get('family', '')] + v.get('suffix', [])))
     keys = {k.lstrip('_') for k in v}
