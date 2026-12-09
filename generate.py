@@ -4052,7 +4052,7 @@ def fmt(v, codes=None):
             return '' if text.startswith('Generated Narrative') else clip(text)
         return codes.get(v) or v
     if isinstance(v, list):
-        return ', '.join(filter(None, (fmt(x, codes) for x in v)))
+        return ', '.join(dict.fromkeys(filter(None, (fmt(x, codes) for x in v))))
     if 'url' in v and ('extension' in v or any(k.startswith('value') for k in v)):
         val = next((v[k] for k in v if k.startswith('value')), None)
         if val is not None:
