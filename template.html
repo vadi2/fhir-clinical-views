@@ -1118,7 +1118,7 @@ function renderOverview(pane, m) {
     <aside class="side" lang="${esc(LANG)}">
       <div class="counts"><div><b>${total}</b><span>${t('dataElements')}</span></div><div><b>${mand}</b><span>${t('mandatoryCount')}</span></div><div><b>${ms}</b><span>${t('mustSupportCount')}</span></div></div>
       <div><h3>${t('resource')}</h3><div class="v">${esc(m.resource)}</div></div>
-      ${m.base ? `<div><h3>${t('basedOn')}</h3><div class="v">${m.base.href ? `<a href="${href(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
+      ${m.base ? `<div><h3>${t('basedOn')}</h3><div class="v">${m.base.page ? `<a href="${href(IG + m.base.page)}"${TGT}>${esc(m.base.title)}</a>` : m.base.href ? `<a href="${href(m.base.href)}" target="_blank" rel="noopener">${esc(m.base.title)}</a>` : esc(m.base.title)}</div></div>` : ''}
       <div><h3>${esc(t('profileVersion', m.version))}</h3><div class="v"><code>${esc(m.profile)}</code></div></div>
       <div><h3>${t('specification')}</h3><div class="v"><a href="${href(IG + m.igPage)}"${TGT}>${esc(t('openIn', DATA.meta.guideName))}</a></div></div>
       ${m.example ? `<div><h3>${t('examplesFrom')}</h3><div class="v">${(m.examples || [[m.example, m.examplePage]]).map(([r, pg]) => pg ? `<a href="${href(IG + pg + '.html')}"${TGT}>${esc(r)}</a>` : esc(r)).join('<br>')}</div></div>` : ''}

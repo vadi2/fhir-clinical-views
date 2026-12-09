@@ -972,10 +972,14 @@ class Build:
         return self.cache.get(('sd', url))
 
     def base_of(self, sd):
-        """The profile a profile derives from, with its page in the package that defines it; None for a base resource."""
+        """The profile a profile derives from, with its page in the guide or the package that defines it; None for a base resource."""
         url = sd.get('baseDefinition') or ''
         if not url or url == f"http://hl7.org/fhir/StructureDefinition/{sd.get('type')}":
             return None
+        own = self.by_url.get(url.split('|')[0])
+        if own:
+            # one of the guide's own profiles: its page in the guide
+            return {'title': self.title_for(url), 'page': f"StructureDefinition-{own['id']}.html"}
         base = self.sd_by_url(url) or {}
         return {'title': self.title_for(url), 'href': self.web_page(url, base.get('version'))}
 
