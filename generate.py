@@ -1919,14 +1919,18 @@ class Profile:
             slices = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and (c in slices or not self.prohibited(c) and c['id'] not in self.hide
                       and any(d == c['id'] or d.startswith((c['id'] + '.', c['id'] + ':')) for d in self.diff)) and not self.plain_type_slice(c, e)]
             taken = {k['code'] for c in slices for k in c.get('type', [])}
-            # the types no slice takes; a profile that supports some type slices lists the others in All elements only,
-            # unless the choice itself is supported with no type singled out, or the type is
+            # the types no slice takes, in All elements only unless the choice itself is supported with no type singled out, or the type is;
+            # none when the slicing is closed (but those of hidden type slices) or a required type slice fills a choice of one
+            own = [c for c in self.kids.get(eid, []) if is_slice(c['id']) and not self.prohibited(c)]
+            closed = (e.get('slicing') or {}).get('rules') == 'closed'
+            full = e.get('max') == '1' and any(c.get('min', 0) >= 1 for c in own)
             flagged = {t['code'] for t in e.get('type', []) if any(x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support'
                                                                     for x in t.get('extension', []))}
             supported = {t['code'] for t in e.get('type', []) if any(x.get('url') == 'http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support'
                                                                       and x.get('valueBoolean') for x in t.get('extension', []))}
-            rest = [t for t in self.types(e) if slices and t not in taken and (
-                self.everything or not any(c.get('mustSupport') for c in slices) or e.get('mustSupport') and (not flagged or t in supported))]
+            allowed = [t for t in self.types(e) if not closed or any(t == k.get('code') for c in own for k in c.get('type', []))]
+            rest = [t for t in allowed if slices and t not in taken and not full and (self.everything or e.get('mustSupport') and (not flagged or t in supported))]
+            rest_ms = bool(e.get('mustSupport')) and (not flagged or bool(set(rest) & supported))
         if eid.endswith('[x]') and len(slices) == 1 and not rest:
             one = slices[0]
             n = self.node(one['id'])
@@ -1937,8 +1941,8 @@ class Profile:
             # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
             if one['id'] not in self.labels and not one.get('label') and type_slice_label(one['id'].rpartition('.')[2], one):
                 n['label'] = self.label(e)
-            if one.get('min', 0) < 1 and any(t not in taken for t in self.types(e)):
-                n['typeText'] = type_text(self.types(e))
+            if one.get('min', 0) < 1 and any(t not in taken for t in allowed):
+                n['typeText'] = type_text(allowed)
             if eid in self.labels:
                 n['label'] = self.labels[eid]
             return n
@@ -2037,7 +2041,7 @@ class Profile:
             n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
             if rest:
                 # the choice's types that no slice takes
-                n['children'].append(self.other_types(e, rest))
+                n['children'].append(self.other_types(e, rest, rest_ms))
         elif types and (types[0] in LEAF_TYPES or types[0][0].islower() or self.resource_types(types)
                         or types[0] in ('HumanName', 'Address') and not self.parts_supported(eid)) and eid not in self.expand:
             n = self.leaf(e)
@@ -2228,13 +2232,16 @@ class Profile:
             return mine if mine.get('valueSet') else whole or None
         return whole
 
-    def other_types(self, e, rest):
-        """One field for the types of a choice that no type slice takes, e.g. Deceased (yes / no) beside a dateTime slice."""
+    def other_types(self, e, rest, ms=False):
+        """One field for the types of a choice that no type slice takes, e.g. Deceased (yes / no) beside a dateTime slice,
+        supported only when the choice is supported for them."""
         held = self.example
         if self.example_type(e['id']) not in rest:
             self.example = None
         n = self.leaf(dict(e, type=[t for t in e.get('type', []) if t.get('code') in rest], binding=e.get('binding') if bindable(rest) else None))
         self.example = held
+        if not ms:
+            n.pop('ms', None)
         words = list(dict.fromkeys(type_word(t) for t in rest))
         n['labelType'] = words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'
         n['label'] = f"{n['label']} ({n['labelType']})"
