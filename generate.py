@@ -604,10 +604,13 @@ def spelled_in(pieces, keys, text, abbrev, initials):
 
 
 def abbreviates(w, text):
-    """Whether a folded word of an id shortens a word of the text (img for imaging, il for Israeli) or gives the initials of some (mrn)."""
+    """Whether a folded word of an id shortens a word of the text (img for imaging, il for Israeli), gives the initials of some (mrn)
+    or shortens a run of words, each giving a letter, as ppn for Passport Number."""
     keys = [fold(x) for x in re.findall(f'[{LATIN}]+', text)]
     sub = lambda a, b: a[:1] == b[:1] and re.fullmatch('.*?'.join(map(re.escape, a)) + '.*', b) is not None
-    return any(sub(w, k) for k in keys if len(k) > len(w)) or any(''.join(k[:1] for k in keys[i:i + len(w)]) == w for i in range(len(keys)))
+    run = lambda ks: len(ks) > 1 and sub(w, ''.join(ks)) and all(k[:1] in w for k in ks)
+    return (any(sub(w, k) for k in keys if len(k) > len(w)) or any(''.join(k[:1] for k in keys[i:i + len(w)]) == w for i in range(len(keys)))
+            or any(run(keys[i:j]) for i in range(len(keys)) for j in range(i + 2, min(i + len(w), len(keys)) + 1)))
 
 
 def package_words(name, text):
@@ -2516,6 +2519,8 @@ class Profile:
     def slice_label(self, e, name):
         """A slice's label from its name, spelled the way its short text, extension or datatype profile title, or fixed code's display spells it."""
         words = split_name(name)
+        # a slice named for the guide's id prefix, as us-core, says nothing of its own
+        bare = fold(name) in self.b.id_prefixes()
         if len(words) > 1 and fold(words[-1]) in ('extension', 'ext') and e['path'].endswith(('.extension', '.modifierExtension')):
             words = words[:-1]
         if len(words) > 1 and fold(words[0]) in ('ext', fold(e['path'].rpartition('.')[2])):
@@ -2572,10 +2577,23 @@ class Profile:
                and not (i + 1 < len(ws) and any(s.startswith(w + ws[i + 1][:3]) for s in said) and not any(s.startswith(w + ws[i + 1]) for s in said))]
         # and so is an English abbreviation whose word the texts do not say, as proc in docProc for 'País de procedencia del documento'
         odd += [fold(w) for w in words if fold(w) in ABBREVIATIONS and fold(ABBREVIATIONS[fold(w)]) not in said | {fold(w)}]
+        # such a slice, or one named for the guide's prefix, takes the display of the one code it fixes (Survey for EscCat)
+        # in the slice name's script, its own among its siblings, and saying the name's longer words but the element's and resource's
+        lone = [(c, d) for c, d in shown if d]
+        if (odd or bare) and len(lone) == 1 and label_like(lone[0][1]) and re.search('[A-Za-z\u00c0-\u024f]', lone[0][1]) and all(
+                w in {fold(x) for x in re.findall(f'[{LATIN}]+', lone[0][1])} for w in ws if len(w) > 5 and w not in (own_name, fold(self.sd.get('type', '')))) and not any(
+                (x.get('system'), x['code']) == (lone[0][0].get('system'), lone[0][0]['code']) for c in self.kids.get(parent_id(e['id']), [])
+                if is_slice(c['id']) and c['id'] != e['id'] for x in self.fixed_codings(c)):
+            (c, d), = lone
+            return sentence(re.sub(r' \([^()]*\)$', '', d) if c.get('system') == 'http://snomed.info/sct' else d, bool(GERMAN.search(d)))
         if odd:
             others = [c for c in self.kids.get(parent_id(e['id']), []) if is_slice(c['id']) and c['id'] != e['id']]
             taken = {c.get('short') for c in others} | {(self.ext_sd(c) or {}).get('title') for c in others}
-            for text in (title, short):
+            # or the resource type a slice by type holds, as Operation outcome for entry-oo
+            disc = [d.get('path') for d in (sliced or {}).get('slicing', {}).get('discriminator', []) if d.get('type') in ('type', 'profile')]
+            held = {t.get('code') for p in disc if isinstance(p, str) for t in (self.by_id.get(f"{e['id']}.{p}") or {}).get('type', [])}
+            typed = humanize(held.pop()) if len(held) == 1 and None not in held else None
+            for text in (typed, title, short):
                 if self.name_like(text, e) and text not in taken and all(abbreviates(w, text) for w in odd):
                     return name_text(text)
         return fallback
