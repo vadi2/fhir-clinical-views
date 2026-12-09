@@ -4117,7 +4117,8 @@ def fmt(v, codes=None):
                 for k in d if k.startswith(('dose', 'rate'))))) for d in v['doseAndRate']]
     parts = [f"{humanize(re.sub('Boolean$', '', k))}: {fmt(x)}" if isinstance(x, bool) else fmt(x, codes)
              for k, x in v.items() if k not in ('id', 'extension', 'modifierExtension', 'url', 'resourceType')]
-    return clip(', '.join(filter(None, parts)))
+    # parts of one value that read the same, as a section's narrative and its empty reason, are said once
+    return clip(', '.join(dict.fromkeys(filter(None, parts))))
 
 
 def attachment_text(v):
