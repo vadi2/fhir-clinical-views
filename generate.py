@@ -2075,6 +2075,19 @@ class Profile:
                               **{k: sn[k] for k in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed') if k in sn})
                     kids.append(sn)
                     continue
+                if len(one) == 1 and not one[0].get('children') and one[0].get('path') == s['id'] + '.resource' and self.types(s) in ([], ['BackboneElement'], ['Element']):
+                    # a slice whose one part shown is the resource it holds, as a Bundle entry's, is one row: a link to that resource,
+                    # described by the slice's own text, not the base text of every entry
+                    core = self.core_element(s)
+                    entry = {text_key(core.get('short')), text_key(core.get('definition'))}
+                    own = {k: sn[k] for k in ('desc', 'def') if sn.get(k) and text_key(sn[k]) not in entry}
+                    held = one[0]
+                    sn = dict({k: v for k, v in held.items() if k not in ('label', 'card', 'path', 'desc', 'def', 'ms', 'collapsed')},
+                              **{k: sn[k] for k in ('label', 'card', 'path', 'ms', 'collapsed') if k in sn})
+                    texts = own if own.get('desc') else {'desc': held.get('desc', ''), 'def': held.get('def') or own.get('def')}
+                    sn.update({k: v for k, v in texts.items() if v or k == 'desc'})
+                    if held.get('ms'):
+                        sn['ms'] = True
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
@@ -2280,8 +2293,8 @@ class Profile:
 
     def part_notes(self, n, e):
         """The parts of an element drawn as one field that the profile makes mandatory or supports, e.g. 'Requires: Start, End' on a period.
-        A field holding supported parts is itself supported."""
-        if self.types(e) in (['Extension'], ['Narrative']):
+        A field holding supported parts is itself supported. Not the parts of a resource held inline, as a Bundle entry's, which are its profile's."""
+        if self.types(e) in (['Extension'], ['Narrative']) or self.resource_types(self.types(e)):
             return
         parts = [c for c in self.kids.get(e['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
         if any(c.get('mustSupport') for c in parts):
@@ -2296,6 +2309,20 @@ class Profile:
         """True when an element holds a resource inline (Bundle entry, contained, parameter) rather than a datatype."""
         return bool(types) and all(t not in TYPE_MAP and (self.b.sd_by_url(f'http://hl7.org/fhir/StructureDefinition/{t}') or {}).get('kind') == 'resource'
                                    for t in types)
+
+    def held_texts(self, e):
+        """The texts of the resources and profiles an element holding a resource inline may hold: they say what that resource is, not what the element is for."""
+        types = self.types(e)
+        if not self.resource_types(types):
+            return set()
+        out = set()
+        for t in e.get('type', []):
+            for url in ([f"http://hl7.org/fhir/StructureDefinition/{t['code']}"] + list(t.get('profile') or [])) if t.get('code') in types else []:
+                sd = self.b.sd_by_url(url) or {}
+                root = (sd.get('snapshot', {}).get('element') or [{}])[0]
+                out |= {text_key(x) for x in (sd.get('title'), sd.get('name'), sd.get('description'), root.get('short'), root.get('definition'), self.b.title_for(url))
+                        if isinstance(x, str)}
+        return out - {''}
 
     def parts_supported(self, eid):
         """True when the profile supports parts of an element, or constrains them in a profile without Must Support."""
@@ -2335,6 +2362,8 @@ class Profile:
             if (x['id'].startswith((eid + '.', eid + ':') if eid.endswith('[x]') else eid + '.') and is_slice(x['id']) and x['path'].endswith(('.extension', '.modifierExtension'))
                     and x['id'] not in self.used and self.visible(x)
                     and all(self.by_id.get(a, {}).get('max') != '0' for a in self.ancestors(x['id'], eid))
+                    # an extension inside a resource held inline, as a Bundle entry's, is that resource's own
+                    and not any(self.resource_types(self.types(self.by_id.get(a) or {})) for a in [eid] + self.ancestors(x['id'], eid)[1:])
                     and not any(is_slice(a) and a.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension')
                                 for a in self.ancestors(x['id'], eid)[1:])
                     # the same extension on a choice and on its type slice is one
@@ -2532,7 +2561,7 @@ class Profile:
             system = ', '.join(self.fixed_systems(e)) or system
         if isinstance(system, str) and system:
             n['system'] = system
-        definition = next((d for d in [e.get('definition')] + self.ext_texts(e)[1:3] if d and text_key(d) not in self.b.generic(self.types(e))), None)
+        definition = next((d for d in [e.get('definition')] + self.ext_texts(e)[1:3] if text_key(d) and text_key(d) not in self.b.generic(self.types(e)) | self.held_texts(e)), None)
         definition = re.sub(r'^(?:ext|extension)\s*:\s*', '', tidy(definition), flags=re.I)
         if definition and definition != short and not CODE_LIST.match(definition):
             n['def'] = definition
@@ -2565,12 +2594,14 @@ class Profile:
         the extension's name, nor text in another language; each with whether it is the element's own rather than its binding's or base's."""
         short, definition = e.get('short') or '', e.get('definition') or ''
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
-        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name'), *said) if isinstance(x, str)}
+        held = self.held_texts(e)
+        skip = self.b.generic(self.types(e)) | held | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name'), *said) if isinstance(x, str)}
         # a short that is a code list or in another script than the definition gives way to the definition
         order = [definition, short] if ' | ' in short or foreign_script(short) and not foreign_script(definition) else [short, definition]
         core = self.core_element(e) if self.types(e) != ['Extension'] else {}
         # when the profile's own texts say nothing, its binding's description or the base resource's
-        rest = [(e.get('binding') or {}).get('description'), core.get('short'), core.get('definition')]
+        # (not for a resource held inline, as a Bundle entry's: its base texts say only that it is a resource)
+        rest = [(e.get('binding') or {}).get('description')] + ([] if held else [core.get('short'), core.get('definition')])
         own = order + self.ext_texts(e)
         out = []
         for k, raw in enumerate(own + rest):
@@ -2581,7 +2612,7 @@ class Profile:
             x = x[(tag.end() if tag else 0) + (named.end() if named else 0):]
             # a cross-version extension's title is the other version's short text, so says more than a name
             xver = re.match(r'R\d[A-Z]?:', raw.strip())
-            if x and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) \
+            if text_key(x) and not {text_key(x), re.sub(r'^(?:ext|extension) | extension$', '', text_key(x))} & (skip | PLACEHOLDER_TEXTS) and not CODE_LIST.match(x) and not IDENTIFIER.match(x) \
                     and (xver or text_key(raw) not in skip):
                 # text marked as in another language than the views', and an extension's 'Extension: Its Title' or title, come last
                 titled = named and all(w[0].isupper() for w in re.findall(r'[^\W\d_]{4,}', x)) or xver and text_key(raw) in skip
@@ -2721,7 +2752,7 @@ class Profile:
         n = self.base(e, typ)
         if typ == 'coded' and code == 'code':
             n['option'] = True
-        if len(types) > 1:
+        if len(types) > 1 and not (held_resource and targets):
             n['typeText'] = type_text(types)
         elif typ == 'text' and code in ('Timing', 'Attachment', 'Signature', 'Expression') or code == 'CodeableReference':
             n['typeText'] = type_text([code])
@@ -2971,6 +3002,10 @@ class Profile:
                     & set(self.types(self.by_id.get('.'.join(parts[:i] + [seg.split(':')[0]])) or {})) for i, seg in enumerate(parts)):
                 continue
             cons = list(x.get('constraint', []))
+            if self.resource_types(self.types(x)):
+                # a resource held inline, as a Bundle entry's, keeps only the rules a profile of this one's type adds, not those of the resource's own profile
+                cons = [c for c in cons for src in [self.b.sd_by_url(str(c.get('source') or '').split('|')[0]) or {}]
+                        if src.get('type') == self.sd.get('type') and src.get('derivation') == 'constraint']
             typed, dt_keys, profiled, prof_keys = self.datatype_rules(x)
             if [t.get('code') for t in x.get('type', [])] == ['Extension'] and x['type'][0].get('profile'):
                 xels = (self.ext_sd(x) or {}).get('snapshot', {}).get('element') or [{'id': ''}]
