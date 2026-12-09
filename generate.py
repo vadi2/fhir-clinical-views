@@ -2545,10 +2545,11 @@ class Profile:
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
         titles = {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name')) if isinstance(x, str)}
         skip = self.b.generic(self.types(e)) | titles | {text_key(x) for x in said if isinstance(x, str)}
-        # and a few words that end in the extension's name in its address, though its definition is not at hand, as 'MII EX Biobank
-        # Einstellung Blutversorgung' for .../EinstellungBlutversorgung
+        # and the extension's name in its address, alone or after a prefix in capitals, as 'MII EX Biobank Einstellung Blutversorgung' for
+        # .../EinstellungBlutversorgung (not 'Birth date accuracy indicator' for .../date-accuracy-indicator)
         names = [fold(str(u).split('|')[0].rstrip('/').rpartition('/')[2], True) for t in e.get('type', []) if t.get('code') == 'Extension' for u in t.get('profile') or []]
-        named_ext = lambda x: len(x.split()) <= 6 and any(len(m) >= 8 and fold(x, True).endswith(m) for m in names)
+        named_ext = lambda x: len(x.split()) <= 6 and any(m and (fold(x, True) == m or len(m) >= 8 and fold(x, True).endswith(m) and re.search(r'\b[A-Z]{2,}\b', x))
+                                                          for m in names)
         # a short that is a code list or in another script than the definition gives way to the definition
         order = [definition, short] if re.search(r' \| |｜', short) or foreign_script(short) and not foreign_script(definition) else [short, definition]
         core = self.core_element(e) if self.types(e) != ['Extension'] else {}
