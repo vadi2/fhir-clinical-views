@@ -857,7 +857,7 @@ class Build:
             vs = load(f)
             self.local_vs[vs.get('url')] = vs['id']
         self._local_cs, self._vs_concepts, self._more = None, None, None
-        self.expansions, self.known, self.known_rank, self.seen = {}, {}, {}, {}
+        self.expansions, self.known, self.known_rank, self.seen, self.seen_other = {}, {}, {}, {}, {}
         known_rank = self.known_rank
         exp = self.out / 'expansions.json'
         if exp.exists():
@@ -1181,9 +1181,12 @@ class Build:
                 if not isinstance(r, dict) or 'id' not in r:
                     continue
                 # conformance resources only claim profiles; their codings are not example data
-                for c in all_codings(r) if kind not in CONFORMANCE else ():
+                for c, lang in lang_codings(r) if kind not in CONFORMANCE else ():
                     if c.get('display'):
-                        self.seen.setdefault((c['system'], c['code']), c['display'])
+                        # a display in another language than the views' only names a code that nothing else names, unless translated
+                        d = translation(c.get('_display'))
+                        mine = d or same_lang(lang or DEFAULT_LANG, LANG)
+                        (self.seen if mine else self.seen_other).setdefault((c['system'], c['code']), d or c['display'])
                 found = [(r, f.stat().st_size, f"{r.get('resourceType')}/{r['id']}")]
                 entries = [e for e in r.get('entry', []) if r.get('resourceType') == 'Bundle' and isinstance(e, dict)
                            and isinstance(e.get('resource'), dict) and ('id' in e['resource'] or isinstance(e.get('fullUrl'), str))]
@@ -1479,7 +1482,7 @@ class Build:
         if self.known_rank.get((system, code), 3) <= 1 and not self.has_lang(system, code):
             return self.known[(system, code)]
         return (self.cache[key].get(code) or self.known.get((system, code)) or self.seen.get((system, code)) or self.vs_display(system, code)
-                or self.more_display(system, code))
+                or self.more_display(system, code) or self.seen_other.get((system, code)))
 
     def more_display(self, system, code):
         """Display of a code that no code system or value set of the guide's packages gives, from other local sources: the codings
@@ -3881,6 +3884,21 @@ def own_display(c, lang):
     """An instance's own display of a coding when the instance is in the views' language; it outranks displays from elsewhere."""
     d = c.get('display')
     return d if isinstance(d, str) and same_lang(lang or 'en', LANG) and not foreign_script(d) else None
+
+
+def lang_codings(v, lang=None):
+    """all_codings, each with the language of the resource holding it: a Bundle entry or contained resource's own, else its container's."""
+    if isinstance(v, list):
+        for x in v:
+            yield from lang_codings(x, lang)
+    elif isinstance(v, dict):
+        if isinstance(v.get('resourceType'), str) and isinstance(v.get('language'), str):
+            lang = v['language']
+        if isinstance(v.get('code'), str) and isinstance(v.get('system'), str):
+            yield v, lang
+        for x in v.values():
+            if isinstance(x, (dict, list)):
+                yield from lang_codings(x, lang)
 
 
 def all_codings(v):
