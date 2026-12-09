@@ -3212,6 +3212,10 @@ class Profile:
             return None
         slices = [x for x in els if x['id'].startswith(base + '.value[x]:') and '.' not in x['id'][len(base) + 9:] and x.get('type')]
         parts = [x for x in slices if x.get('max') != '0']
+        if len(vx.get('type', [])) > 10 and not parts and any(
+                x['id'].startswith(base + '.extension:') and '.' not in x['id'][len(base) + 11:] and x.get('max') != '0' for x in els):
+            # a value left open beside sub-extensions, as a cross-version extension's is: the parts carry the value
+            return None
         barred = {x['type'][0]['code'] for x in slices if x.get('max') == '0'}
         # an unconstrained value[x] lists every datatype; its type slices then say which ones are used
         used = [vx] if vx.get('type') and (len(vx['type']) <= 10 or not parts) else parts
