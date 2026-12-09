@@ -2872,6 +2872,10 @@ class Profile:
                 res = load(found) if found and not self.b.sd_by_url(fv) else {}
                 shown = (self.b.title_for(fv) if self.b.sd_by_url(fv) else self.b.describe(self.b.canonical(fv)) if self.b.canonical(fv)
                          else res.get('title') or res.get('name') if isinstance(res.get('title') or res.get('name'), str) else shown)
+            ref = fv if isinstance(fv, str) else fv.get('reference') if isinstance(fv, dict) and len(fv) == 1 else None
+            if code == 'Reference' and isinstance(ref, str) and self.b.find_instance(ref, self.example) is not None:
+                # a fixed link names the guide's record it points to
+                shown = self.b.describe(ref, self.example) or shown
             if codings and n['type'] == 'coded':
                 # every repetition carries the fixed code, so one that reads the same is said once
                 ex = listing(list(dict.fromkeys(self.example_values(eid, codes, systems)))) or None
