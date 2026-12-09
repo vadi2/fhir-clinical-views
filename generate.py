@@ -245,13 +245,15 @@ FHIR_PATH = re.compile(r'[A-Z][A-Za-z]+(?:\.[a-z][A-Za-z]*(?:\[x\])?)+')
 
 
 def tidy(text):
-    """An element's text as read: plain, without the US Core USCDI marker or a closing pointer to a web page; nothing for a bare element path, or a cross-version
+    """An element's text as read: plain, without the US Core USCDI marker or a closing pointer to a web page or the comment; nothing for a bare element path, or a cross-version
     extension's text about one, such as 'R5: Immunization.basedOn (new:Reference(...))'."""
     t = re.sub(r'^(?:\(USCDI\)|ADDITIONAL USCDI:)\s*', '', plain(text or '').strip())
     xver = re.match(r'R\d[A-Z]?:\s*', t)
     t = re.sub(r'\s*\(new\)$', '', t[xver.end():]) if xver else t
     # a pointer to a web page, as Bundle.link.relation's '... - see http://www.iana.org/assignments/link-relations/...', goes
     t = re.sub(r'(?:^|[\s,;(–-]+)\bsee:?\s+<?\w+://[^\s<>]+>?\)?\.?$', '', t, flags=re.I)
+    # and so does one to the element's comment, which the views do not show
+    t = re.sub(r'(?:^|[\s,;(–-]+)\bsee\s+(?:the\s+)?comments?\)?\.?$', '', t, flags=re.I)
     return '' if FHIR_PATH.fullmatch(t.rstrip('.')) or xver and FHIR_PATH.match(t) else t
 
 
