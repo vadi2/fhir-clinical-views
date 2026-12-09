@@ -2626,8 +2626,10 @@ class Profile:
                     if first and ts and set(ts) <= {'uri', 'url'} and (
                             first.startswith(('urn:uuid:', 'urn:oid:')) or address and self.b.is_resource(address[1])):
                         continue
-                    # nor does where a picture is, a generated identifier (urn:uuid), or a questionnaire item's link id and kind of answer
+                    # nor does where a picture is, a generated identifier (urn:uuid), or a questionnaire item's link id and kind of answer;
+                    # a related artifact's document is what it points to, so its address stays (Device described in GUDID:, https://...)
                     if first and (('Attachment' in ts or c.get('typeText') == 'attachment') and re.fullmatch(r'https?://\S+', first)
+                                  and not c.get('path', '').endswith('.relatedArtifact.document')
                                   or re.fullmatch(r'urn:(?:uuid|oid):\S+', first)
                                   or eid + '.linkId' in self.by_id and c.get('path') in (eid + '.linkId', eid + '.type')):
                         continue
