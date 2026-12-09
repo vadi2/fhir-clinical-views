@@ -2543,7 +2543,8 @@ class Profile:
         the extension's name, nor text in another language; each with whether it is the element's own rather than its binding's or base's."""
         short, definition = e.get('short') or '', e.get('definition') or ''
         ext = self.ext_sd(e) if [t.get('code') for t in e.get('type', [])] == ['Extension'] else None
-        skip = self.b.generic(self.types(e)) | {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name'), *said) if isinstance(x, str)}
+        titles = {text_key(x) for x in (label, (ext or {}).get('title'), (ext or {}).get('name')) if isinstance(x, str)}
+        skip = self.b.generic(self.types(e)) | titles | {text_key(x) for x in said if isinstance(x, str)}
         # and a few words that end in the extension's name in its address, though its definition is not at hand, as 'MII EX Biobank
         # Einstellung Blutversorgung' for .../EinstellungBlutversorgung
         names = [fold(str(u).split('|')[0].rstrip('/').rpartition('/')[2], True) for t in e.get('type', []) if t.get('code') == 'Extension' for u in t.get('profile') or []]
@@ -2556,7 +2557,7 @@ class Profile:
         own = order + self.ext_texts(e)
         out = []
         for k, raw in enumerate(own + rest):
-            raw = raw if raw is short else self.lead_sentence(raw, skip) if isinstance(raw, str) else ''
+            raw = raw if raw is short else self.lead_sentence(raw, titles) if isinstance(raw, str) else ''
             x = tidy(raw)
             tag = LANG_TAG.match(x)
             named = re.match(r'(?:ext|extension)\s*:\s*', x[tag.end():] if tag else x, re.I)
@@ -2571,12 +2572,12 @@ class Profile:
                 out.append((bool(foreign_script(x) or tag and not same_lang(tag.group(1), LANG)), bool(titled), k >= len(own), x))
         return [(x, not fallback) for _, _, fallback, x in sorted(out, key=lambda c: (c[2], c[0], c[1]))]
 
-    def lead_sentence(self, text, skip):
-        """A text's first sentence, or its second when the first only repeats the label or title, as in 'Long Term Condition Indicator.
-        A long term condition can be defined as ...'."""
+    def lead_sentence(self, text, titles):
+        """A text's first sentence, or its second when the first only repeats the label or title (`titles`, text_keys), as in 'Long Term
+        Condition Indicator. A long term condition can be defined as ...'; not when it is base boilerplate, whose second sentence is too."""
         head = first_sentence(text)
         flat = ' '.join(text.split())
-        if text_key(tidy(head)) in skip and flat.startswith(head) and flat[len(head):].strip():
+        if text_key(tidy(head)) in titles and flat.startswith(head) and flat[len(head):].strip():
             return first_sentence(flat[len(head):].strip()) or head
         return head
 
