@@ -650,6 +650,40 @@ def is_technical(e):
     return len(segs) > 1 and (segs[1] in ROOT_TECH or segs[1:] == ['id']) or e['path'] == 'Bundle.entry.fullUrl'
 
 
+OBLIGATION = 'http://hl7.org/fhir/StructureDefinition/obligation'
+# obligations that do not make a system use the element: only not failing on it, ignoring it, keeping it out of the narrative, or validating it
+NOT_SUPPORTING = {'no-error', 'ignore', 'exclude-narrative', 'reject-invalid', 'accept-invalid'}
+
+
+def obligations(sd):
+    """Element id -> the obligation codes (SHALL:populate ...) on it, from the element and from the profile's ones that name it with elementId."""
+    out = {}
+    for e in sd.get('snapshot', {}).get('element', []):
+        for x in e.get('extension', []):
+            if isinstance(x, dict) and x.get('url') == OBLIGATION:
+                out.setdefault(e.get('id'), []).extend(s.get('valueCode') for s in x.get('extension', []) if s.get('url') == 'code')
+    for x in sd.get('extension', []):
+        if isinstance(x, dict) and x.get('url') == OBLIGATION:
+            codes = [s.get('valueCode') for s in x.get('extension', []) if s.get('url') == 'code']
+            for s in x.get('extension', []):
+                if s.get('url') == 'elementId' and isinstance(s.get('valueString'), str):
+                    out.setdefault(s['valueString'], []).extend(codes)
+    return {k: list(dict.fromkeys(c for c in v if isinstance(c, str))) for k, v in out.items()}
+
+
+def supporting(code):
+    """True for an obligation that makes the element supported, as Must Support does: SHALL or SHOULD do something with it."""
+    verb, _, act = code.partition(':')
+    return verb in ('SHALL', 'SHOULD') and act not in NOT_SUPPORTING
+
+
+def obligation_text(code):
+    """An obligation code in words, e.g. SHALL:able-to-populate -> Shall be able to populate."""
+    verb, _, act = code.partition(':')
+    act = {'able-to-populate': 'be able to populate', 'in-narrative': 'show in the narrative', 'no-error': 'accept without error'}.get(act, act.replace('-', ' '))
+    return f"{verb.capitalize()} {act}".strip()
+
+
 def is_type_marker(by_id, eid):
     """The cross-version _datatype sub-extension, which only names the datatype the extension stands for."""
     return fixed_value(by_id.get(eid + '.url')) == 'http://hl7.org/fhir/StructureDefinition/_datatype'
@@ -1754,7 +1788,10 @@ class Profile:
         self.everything = everything
         sd = sd or build.sd(pid)
         self.sd = sd
-        self.els = sd['snapshot']['element']
+        # an element with a SHALL or SHOULD obligation is supported as a Must Support one is
+        self.obligations = obligations(sd)
+        self.els = [dict(e, mustSupport=True) if i and not e.get('mustSupport') and any(supporting(c) for c in self.obligations.get(e.get('id'), [])) else e
+                    for i, e in enumerate(sd['snapshot']['element'])]
         self.by_id = {e['id']: e for e in self.els}
         self.diff = {e['id'] for e in sd.get('differential', {}).get('element', [])}
         self.kids = {}
@@ -1929,6 +1966,8 @@ class Profile:
             n['card'] = f"{max(e['min'], one.get('min', 0))}..{e['max']}"
             if e.get('mustSupport'):
                 n['ms'] = True
+                if self.obligations.get(eid) and not n.get('obl'):
+                    n['obl'] = [obligation_text(c) for c in self.obligations[eid]]
             # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
             if one['id'] not in self.labels and not one.get('label') and type_slice_label(one['id'].rpartition('.')[2], one):
                 n['label'] = self.label(e)
@@ -2471,6 +2510,9 @@ class Profile:
              'path': eid, 'desc': self.descs.get(eid) or self.description(e, label)}
         if e.get('mustSupport'):
             n['ms'] = True
+            # what its obligations ask of systems, which the Must Support mark then explains
+            if self.obligations.get(eid):
+                n['obl'] = [obligation_text(c) for c in self.obligations[eid]]
         if self.everything and is_technical(e):
             n['tech'] = True
         system = fixed_value(self.by_id.get(eid + '.system'))

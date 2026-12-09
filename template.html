@@ -1022,7 +1022,7 @@ function tags(n, withRef = true) {
   let h = o.mand ? `<span class="chip mand">${t('mandatory')}</span>` : `<span class="chip opt">${t('optional')}</span>`;
   if (n.each) h += `<span class="chip rep">${t('perPart', n.per)}</span>`;
   if (o.rep) h += `<span class="chip rep">${t('repeats')}</span>`;
-  if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
+  if (n.ms) h += `<span class="chip ms" title="${esc(n.obl ? n.obl.join('\n') : t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
   if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
   return h;
 }
