@@ -151,6 +151,7 @@ table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--p
 .desc { max-width: 60ch; }
 .cons { font-size: 13px; color: var(--muted); max-width: 40ch; }
 .cons ul { margin: 2px 0 0; padding-left: 16px; }
+.cons details.codes summary { cursor: pointer; }
 .cons .ex { color: var(--ink); }
 .cons .ex b { font-weight: 500; }
 
@@ -1177,7 +1178,10 @@ function consHtml(n) {
   let h = '';
   if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${bxs(val(v))}</li>`).join('')}</ul>`;
   if (n.target && n.type !== 'link') h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
-  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
+  // codes too many to list in the table, but that the form offers to choose from, are listed folded
+  const folded = v => v === n.vs && typeof v.total === 'number' && v.total > 12 && v.total <= SELECT_MAX && n.options?.length === v.total && !n.more
+    ? `<details class="codes"><summary>${esc(t('codes', v.total))}</summary><ul>${n.options.map(o => `<li>${bx(n.scores?.[o] != null ? `${o} (${n.scores[o]})` : o)}</li>`).join('')}</ul></details>` : '';
+  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${folded(v) ? '' : vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}${folded(v)}</div>`; });
   if (n.ex) h += `<div class="ex">${t('example')}: <b>${bx(clip(yn(exText(n))))}</b></div>`;
   return h;
 }
