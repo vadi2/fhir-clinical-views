@@ -2379,10 +2379,11 @@ class Profile:
                 n['ms'] = True
                 if self.obligations.get(eid) and not n.get('obl'):
                     n['obl'] = list(self.obligations[eid])
-            # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
+            # the field is the choice: its own name, and in All elements the other types it allows when the slice does not rule them out
+            # (Key elements shows only the supported type, so it names that type alone)
             if one['id'] not in self.labels and not label_like(one.get('label')) and type_slice_label(one['id'].rpartition('.')[2], one):
                 n['label'] = self.label(e)
-            if one.get('min', 0) < 1 and any(t not in taken for t in allowed):
+            if self.everything and one.get('min', 0) < 1 and any(t not in taken for t in allowed):
                 n['typeText'] = type_text(allowed)
             if eid in self.labels:
                 n['label'] = self.labels[eid]
