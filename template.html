@@ -940,9 +940,11 @@ const TT_KIND = { 'text': 'text', 'code': 'coded option', 'amount': 'quantity', 
   'yes / no': 'bool', 'web address': '', 'attachment': '', 'note': '', 'schedule': '', 'signature': '', 'expression': '', 'name': '', 'address': '',
   'contact details': '', 'measurement series': '', 'dosage': '', 'any type': '' };
 // 'Date and time, or period': the field's own kind, then what else it takes; a text field for a choice is named by its types alone
-// a choice split into its types holds one value at most
-const choiceNote = n => n.path && /\[x\]$/.test(n.path) && (n.children || []).length > 1
-  && n.children.every(c => c.path === n.path || (c.path || '').startsWith(n.path + ':')) ? t(occ(n.card).mand ? 'choiceOne' : 'choiceUpToOne') : '';
+// a choice split into its types holds one value at most; an extension of one of them is not one of them
+const choiceNote = n => {
+  const alt = n.path && /\[x\]$/.test(n.path) ? (n.children || []).filter(c => c.path === n.path || /^:[^.]*$/.test((c.path || '').slice(n.path.length)) && (c.path || '').startsWith(n.path)) : [];
+  return alt.length > 1 && n.children.every(c => alt.includes(c) || alt.some(a => (c.path || '').startsWith(a.path + '.'))) ? t(occ(n.card).mand ? 'choiceOne' : 'choiceUpToOne') : '';
+};
 function typeLine(n) {
   const head = TYPES[kind(n)][1], x = n.typeText, words = x && !/^Same structure as /.test(x) ? x.split(' or ') : null;
   if (!x) return esc(head);
