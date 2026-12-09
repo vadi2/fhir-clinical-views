@@ -2046,6 +2046,12 @@ class Profile:
             parts = {k['label'] for k in kids}
             if not rest_parts:
                 kids = [k for k in kids if k.get('path') in self.show]
+            other = None
+            if rest_parts and datatype and not eid.endswith('[x]'):
+                # the repetitions no slice takes are one field of their own after the slices, not loose parts such as a lone assigner
+                kids, other = [], self.other_part(e)
+                n.pop('vs', None)
+                n.pop('target', None)
             for s in slices:
                 sn = self.node(s['id'])
                 # a slice named like one of the element's parts takes the element's name too, e.g. Query entity beside Query
@@ -2075,7 +2081,7 @@ class Profile:
                 kids.append(sn)
                 if not sn.get('children'):
                     kids.extend(self.leaf_extensions(s['id']))
-            n['children'] = kids + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
+            n['children'] = kids + ([other] if other else []) + (self.leaf_extensions(eid, inside=True) if datatype and rest_parts else [])
             if rest:
                 # the choice's types that no slice takes
                 n['children'].append(self.other_types(e, rest))
@@ -2271,6 +2277,17 @@ class Profile:
         words = list(dict.fromkeys(type_word(t) for t in rest))
         n['labelType'] = words[0] if len(words) == 1 else ' or '.join(words) if len(words) <= 3 else 'other types'
         n['label'] = f"{n['label']} ({n['labelType']})"
+        n['card'] = f"0..{e.get('max', '*')}"
+        return n
+
+    def other_part(self, e):
+        """One field for the repetitions of an open-sliced datatype that no slice takes, e.g. Identifier (other)."""
+        held, self.example = self.example, None
+        n = self.leaf(e)
+        self.example = held
+        self.part_notes(n, e)
+        n['labelType'] = 'other'
+        n['label'] = f"{n['label']} (other)"
         n['card'] = f"0..{e.get('max', '*')}"
         return n
 
