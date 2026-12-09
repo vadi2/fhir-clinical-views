@@ -2699,7 +2699,10 @@ class Profile:
                            or isinstance(fw, dict) and any('code' in c for c in fw.get('coding', [fw]) if isinstance(c, dict)) or bool(self.child_fixed(vid)))
             free_concept = code == 'CodeableConcept' and not (binding.get('valueSet') or coded_fixed)
             # a binding on a structured type such as Timing binds its code part, not the field
-            typ = 'coded' if (binding.get('valueSet') and (TYPE_MAP.get(code) == 'coded' or code in PRIMITIVES or code == 'CodeableReference') or coded_fixed or code == 'CodeableConcept') else 'text'
+            # free text such as a string is chosen from a list only when the binding is firm or the profile's own, not after a suggestion it inherits
+            firm = binding.get('strength') in ('required', 'extensible') or eid in self.diff_bound or is_slice(eid) and parent_id(eid) in self.diff_bound
+            typ = 'coded' if (binding.get('valueSet') and (TYPE_MAP.get(code) == 'coded' or code in PRIMITIVES and firm or code == 'CodeableReference')
+                              or coded_fixed or code == 'CodeableConcept') else 'text'
         typ = next((t for t in [self.cfg.get('types', {}).get(eid)] if t in TYPE_MAP.values()), typ)
         n = self.base(e, typ)
         if typ == 'coded' and code == 'code':
