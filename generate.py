@@ -1996,6 +1996,10 @@ class Profile:
                 n['vs'] = t['vs']
         elif slices:
             n = self.base(e, 'group')
+            # the slices that must be given make the element itself required, whatever its own minimum says
+            need, most = sum(c.get('min', 0) for c in self.kids.get(eid, []) if is_slice(c['id']) and c.get('max') != '0'), e.get('max', '*')
+            if need > e.get('min', 0) and (most == '*' or need <= int(most)):
+                n['card'] = f"{need}..{most}"
             if not eid.endswith('[x]'):
                 self.sliced_info(n, e)
             datatype = types and (types[0] in LEAF_TYPES or types[0][0].islower() or types[0] in ('HumanName', 'Address'))
