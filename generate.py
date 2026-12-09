@@ -436,13 +436,31 @@ ABBREVIATIONS = {'auth': 'authorization', 'ref': 'reference', 'refs': 'reference
                  'img': 'imaging', 'enctr': 'encounter', 'doc': 'document', 'obs': 'observation', 'proc': 'procedure'}
 LATIN = '0-9A-Za-z\u00c0-\u024f'
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(?:der|das|dem|und|oder|für|eines?|einer|nicht|wird|zur|zum|bei|mit|von|ist|im|auf|aller?)\b|\w{3,}(?:ung|ungen|keit|heit|schaft)\b')
+# text in another language than English: German, or function words and accents of Romance languages
+ROMANCE = re.compile(r'\b(?:del|las|los|el|que|para|por|con|une|des|du|les|della|nel|una|uno|dos)\b', re.I)
+FOREIGN = re.compile(GERMAN.pattern + '|' + ROMANCE.pattern + r'|[áéíóúñãõçàèìò]', re.I)
 # words a slice name leaves out of the phrase it stands for, as in lieuDepart for 'Lieu de départ'
 LINKS = {'d', 'l', 'de', 'du', 'des', 'la', 'le', 'da', 'do', 'dos', 'das', 'di', 'del', 'van', 'der', 'den', 'von', 'zu', 'zur', 'zum'}
+# realms that profile ids start with, as us in us-core-patient
+REALMS = {'us', 'uv', 'au', 'ca', 'ch', 'eu', 'uk', 'nz', 'dk', 'se', 'no', 'fi', 'nl', 'de', 'fr', 'be', 'at', 'il', 'ips'}
+# short words that join others into a phrase rather than a name
+LINK_WORDS = {'of', 'to', 'as', 'at', 'in', 'on', 'by', 'or', 'and', 'for', 'is'}
+# two consonants that can start a word, as in IClaim or hRDrzava
+ONSETS = {'bl', 'br', 'ch', 'cl', 'cr', 'dr', 'fl', 'fr', 'gl', 'gn', 'gr', 'kl', 'kn', 'kr', 'kv', 'ph', 'pf', 'pl', 'pr', 'ps', 'qu', 'sc', 'sh', 'sk', 'sl',
+          'sm', 'sn', 'sp', 'st', 'sv', 'sw', 'th', 'tr', 'tw', 'vl', 'wh', 'wr', 'zw'}
+
+
+def starts_word(m):
+    """Of two capitals before lower case, the second starts a word, as in KAdministration or IClaim, unless that leaves no word to start,
+    as in IDnumber or EPvisit, where the two are an acronym."""
+    a, b, c = m.group(1), m.group(2), m.group(3)
+    return f'{a} ' if (a + b).lower() not in ACRONYMS and (b in 'AEIOUY' or c in 'aeiouy' or (b + c).lower() in ONSETS) else a
 
 
 def split_name(name):
     """Words of an id such as VSCat, memberID, e-mail or ergaenzende_Angaben, in their original case."""
     name = re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z]{2})(?=[A-Z][a-z]{2})|(?<=[A-Za-z][a-z]{3})(?=[0-9]+(?:$|[^0-9A-Z]))|(?<=[0-9])(?=[a-z]{3})', ' ', name.replace('[x]', ''))
+    name = re.sub(r'\b([A-Z])(?=([A-Z])([a-z])[a-z])', starts_word, name)
     name = re.sub(r'\b([A-Z]{2,})(?=[a-z]{4,}\b)', r'\1 ', name)
     # a hyphen next to a single letter joins (E-mail, INS-C), any other one separates
     return re.sub(r'(?<=[^\W_]{2})-(?=[^\W_]{2})|(?<=[^\W_])-(?=[0-9])|(?<=[0-9])-(?=[^\W_])|_', ' ', name).split()
@@ -477,7 +495,7 @@ def cased(words):
 # the template translates these words where they end a label, as it does TYPE_TEXT
 TYPE_WORDS = {'dateTime': 'date and time', 'boolean': 'yes / no', 'CodeableConcept': 'coded', 'Coding': 'coded',
               'string': 'text', 'markdown': 'text', 'Timing': 'schedule', 'integer': 'number', 'positiveInt': 'number', 'unsignedInt': 'number',
-              'integer64': 'number', 'decimal': 'number', 'Reference': 'reference', 'instant': 'date and time', 'canonical': 'web address',
+              'integer64': 'number', 'decimal': 'number', 'Reference': 'reference', 'instant': 'date and time', 'canonical': 'reference',
               'uri': 'web address', 'url': 'web address', 'Quantity': 'quantity', 'SimpleQuantity': 'quantity'}
 
 
@@ -491,6 +509,15 @@ def type_slice_words(last, e):
     codes = [t.get('code') for t in e.get('type', [])]
     if head.endswith('[x]') and len(codes) == 1 and name == head[:-3] + codes[0][:1].upper() + codes[0][1:]:
         return type_word(codes[0])
+    return None
+
+
+def typed_choice(last, e):
+    """'value' for a choice an STU3 snapshot names by its one type, as valueQuantity for value[x]; None for any other element."""
+    base = ((e.get('base') or {}).get('path') or '').rpartition('.')[2]
+    codes = [t.get('code') or '' for t in e.get('type', [])]
+    if base.endswith('[x]') and len(codes) == 1 and last == base[:-3] + codes[0][:1].upper() + codes[0][1:]:
+        return base[:-3]
     return None
 
 
@@ -588,10 +615,37 @@ def spelled_in(pieces, keys, text, abbrev, initials):
 
 
 def abbreviates(w, text):
-    """Whether a folded word of an id shortens a word of the text (img for imaging, il for Israeli) or gives the initials of some (mrn)."""
+    """Whether a folded word of an id shortens a word of the text (img for imaging, il for Israeli), gives the initials of some (mrn)
+    or shortens a run of words, each giving a letter, as ppn for Passport Number."""
     keys = [fold(x) for x in re.findall(f'[{LATIN}]+', text)]
     sub = lambda a, b: a[:1] == b[:1] and re.fullmatch('.*?'.join(map(re.escape, a)) + '.*', b) is not None
-    return any(sub(w, k) for k in keys if len(k) > len(w)) or any(''.join(k[:1] for k in keys[i:i + len(w)]) == w for i in range(len(keys)))
+    run = lambda ks: len(ks) > 1 and sub(w, ''.join(ks)) and all(k[:1] in w for k in ks)
+    return (any(sub(w, k) for k in keys if len(k) > len(w)) or any(''.join(k[:1] for k in keys[i:i + len(w)]) == w for i in range(len(keys)))
+            or any(run(keys[i:j]) for i in range(len(keys)) for j in range(i + 2, min(i + len(w), len(keys)) + 1)))
+
+
+def package_words(name, text):
+    """A guide's name from its package id, for a package without a title: the last part of the id that is not a FHIR version or a country or
+    region code, as the package's description spells it (PS-AB for psab, OLIS for Ontario Laboratory Information System) or in words (Colonoscopy report)."""
+    parts = [x for x in str(name or '').split('.') if not re.fullmatch(r'r\d+b?|stu\d|fhir', x)]
+    name = next((x for x in reversed(parts) if len(x) > 2), parts[-1] if parts else '')
+    found = spelled([name], text) if name else None
+    if found:
+        return found[:1].upper() + found[1:]
+    words = re.findall(f'[{LATIN}]+(?:-[{LATIN}]+)*', text or '')
+    for i in range(len(words) - len(name) + 1):
+        if len(name) > 1 and fold(''.join(w[0] for w in words[i:i + len(name)])) == fold(name) and all(w[0].isupper() for w in words[i:i + len(name)]):
+            return name.upper()
+    # a name run together from a word of the description and another, as colonoscopyreport
+    said = {fold(w) for w in words}
+    k = next((k for k in range(len(name) - 3, 3, -1) if name[:k].isalpha() and name[:k].islower() and fold(name[:k]) in said), None)
+    return humanize(f'{name[:k]} {name[k:]}' if k else name) if name else ''
+
+
+def label_like(text):
+    """Whether an authored label or a code's display reads as a field's name: one short line, not a sentence or a note."""
+    text = (text or '').strip() if isinstance(text, str) else ''
+    return bool(text) and '\n' not in text and len(text) <= 60 and len(text.split()) <= 8 and not (text.endswith('.') and len(text.split()) > 3)
 
 
 def label_key(text):
@@ -998,10 +1052,14 @@ class Build:
         return self.cache.get(('sd', url))
 
     def base_of(self, sd):
-        """The profile a profile derives from, with its page in the package that defines it; None for a base resource."""
+        """The profile a profile derives from, with its page in the guide or the package that defines it; None for a base resource."""
         url = sd.get('baseDefinition') or ''
         if not url or url == f"http://hl7.org/fhir/StructureDefinition/{sd.get('type')}":
             return None
+        own = self.by_url.get(url.split('|')[0])
+        if own:
+            # one of the guide's own profiles: its page in the guide
+            return {'title': self.title_for(url), 'page': f"StructureDefinition-{own['id']}.html"}
         base = self.sd_by_url(url) or {}
         return {'title': self.title_for(url), 'href': self.web_page(url, base.get('version'))}
 
@@ -1099,6 +1157,15 @@ class Build:
         # a profile outside the packages: its id in words
         return self.name_words(url.split('|')[0].rstrip('/').split('/')[-1])
 
+    def target_text(self, names):
+        """Reference target names joined, a FHIR type's name in words when the titles beside it write type names so
+        (NutritionOrder / Care Plan as Nutrition Order / Care Plan), not when they run them together (PractitionerRole (EU core))."""
+        names, types = list(names), self.type_names()
+        titles = [x for x in names if types.get(fold(x)) != x]
+        spaced = any(re.search(rf"\b{' '.join(split_name(t))}\b", x, re.I) for x in titles for t in types.values()) and not any(
+            re.search(rf'\b{t}\b', x) for x in titles for t in types.values())
+        return ' / '.join(' '.join(split_name(x)) if spaced and types.get(fold(x)) == x else x for x in names)
+
     def short(self, title):
         """A title without the guide's titlePrefix, unless that leaves a single word, as WEST-A Patient would read as Patient."""
         rest = title[len(self.prefix):] if self.prefix and title.startswith(self.prefix) else title
@@ -1114,6 +1181,9 @@ class Build:
                 # a name of two parts, one of them short, rather than an id such as MedComCorePatient or QuestionnaireLinkage
                 if len(w) > 8 or len(split_name(w)) != 2 or min(len(x) for x in split_name(w)) > 3:
                     continue
+                # nor a phrase run together, as partOf or MotherOf
+                if any(x.lower() in LINK_WORDS for x in split_name(w)):
+                    continue
                 found.setdefault(fold(w), {}).setdefault(w, 0)
                 found[fold(w)][w] += 1
             # but not FHIR's own names, as MedicationRequest
@@ -1125,6 +1195,9 @@ class Build:
         """An id or code name in words (KT2_Patient as KT2 Patient), keeping names the guide writes run together (MedCom)
         and acronyms it writes in capitals (PHD)."""
         words, brands, case = split_name(name), self.brands(), self.acronym_case()
+        # a realm an id starts with, as us in us-core-patient
+        if len(words) > 1 and words[0].lower() in REALMS:
+            words[0] = words[0].upper()
         out, i = [], 0
         while i < len(words):
             j = next((j for j in range(len(words), i, -1) if fold(''.join(words[i:j])) in brands), None)
@@ -1185,6 +1258,9 @@ class Build:
                 texts = [sd.get('title'), sd.get('description')] + [e.get(k) for e in sd.get('snapshot', {}).get('element', [])
                                                                      for k in ('short', 'definition', 'comment')]
                 for w in re.findall(r'[A-Za-z][A-Za-z0-9]*', ' '.join(t for t in texts if isinstance(t, str))):
+                    # HTTP methods, listed in every Bundle's request.method short, are no acronyms (Injection patch site)
+                    if w in ('GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'PATCH'):
+                        continue
                     if len(w) <= 6 and sum(ch.isupper() for ch in w) > 1 and not w[1:].isdigit():
                         acr.setdefault(fold(w), {}).setdefault(w, 0)
                         acr[fold(w)][w] += 1
@@ -1198,6 +1274,11 @@ class Build:
         # a title that is an id or code name, such as KT2_Patient, ehealth-patient, or a profile with only a name, such as MedComCorePatient
         if re.fullmatch('[A-Za-z0-9]+(?:[_.-][A-Za-z0-9]+)+', title) or (
                 sd.get('derivation') == 'constraint' and re.fullmatch('[A-Za-z0-9]+', title) and re.search('[a-z][A-Z]', title)):
+            # a prefix most of the guide's ids share, as bc- in bc-VitaminKAdministration, in capitals when short, as slice labels have it, else dropped
+            head = re.match(r'([a-z]+)[_.-](?=[A-Za-z0-9])', title)
+            if head and head.group(1) in self.id_prefixes():
+                rest = title[head.end():]
+                title = head.group(1).upper() + ' ' + rest if len(head.group(1)) <= 3 else rest if len(split_name(rest)) > 1 else title
             title = self.name_words(title)
         return self.short(title)
 
@@ -2073,7 +2154,7 @@ class Profile:
             if e.get('mustSupport'):
                 n['ms'] = True
             # the field is the choice: its own name, and the other types it allows when the slice does not rule them out
-            if one['id'] not in self.labels and not one.get('label') and type_slice_label(one['id'].rpartition('.')[2], one):
+            if one['id'] not in self.labels and not label_like(one.get('label')) and type_slice_label(one['id'].rpartition('.')[2], one):
                 n['label'] = self.label(e)
             if one.get('min', 0) < 1 and any(t not in taken for t in self.types(e)):
                 n['typeText'] = type_text(self.types(e))
@@ -2348,7 +2429,7 @@ class Profile:
             taken = {label_key(c['label']) for c in kids}
             for c in group[1:]:
                 x = self.by_id.get(c.get('path'))
-                if x is None or c['path'] in self.labels or x.get('label'):
+                if x is None or c['path'] in self.labels or label_like(x.get('label')):
                     continue
                 title = ext_title(x)
                 last = x['id'].rpartition('.')[2]
@@ -2360,6 +2441,34 @@ class Profile:
                         c['label'] = self.words(name_text(cand), x)
                         taken.add(label_key(c['label']))
                         break
+            # those no text of their own tells apart are told apart by where they hang
+            still = [c for c in group if label_key(c['label']) == label_key(group[0]['label'])]
+            for c in still if len(still) > 1 else []:
+                tail = self.hung_on(c, still)
+                if tail and c.get('path') not in self.labels and label_key(f"{c['label']} ({tail})") not in taken:
+                    c['label'] = f"{c['label']} ({tail})"
+                    taken.add(label_key(c['label']))
+
+    def hung_on(self, c, group):
+        """What tells a node apart from others of its name by where it hangs: the slice or element it is drawn from (view type in
+        orderDetail:viewType.extension:orderDetailType), or being an extension beside an element of the name; None when nothing does."""
+        own = (c.get('path') or '').split('.')
+        others = [o['path'].split('.') for o in group if o is not c and o.get('path')]
+        if not others or len(own) < 2:
+            return None
+        k = next((k for k in range(len(own)) if any(len(p) <= k or p[k] != own[k] for p in others)), len(own))
+        if k >= len(own):
+            return None
+        seg = own[k]
+        if k == len(own) - 1:
+            ext = lambda segs: segs[-1].split(':')[0] in ('extension', 'modifierExtension')
+            return 'extension' if ext(own) and not all(ext(p) for p in others) else None
+        # a remainder of the slices beside it is the element itself
+        if ':' not in seg and any(len(p) > k and p[k].split(':')[0] == seg for p in others):
+            return None
+        e = self.by_id.get('.'.join(own[:k + 1]))
+        label = self.label(e) if e else humanize(seg.partition(':')[2] or seg)
+        return label[:1].lower() + label[1:] if label[1:2].islower() else label
 
     def plain_type_slice(self, c, e):
         """A type slice of a choice that only restates one of its types, as snapshot generators add one per type."""
@@ -2427,7 +2536,7 @@ class Profile:
             n['vs'] = t['vs']
         targets = [p for t in e.get('type', []) if t.get('code') in types for p in t.get('targetProfile', [])]
         if targets:
-            n['target'] = ' / '.join(dict.fromkeys(self.b.title_for(t) for t in targets))
+            n['target'] = self.b.target_text(dict.fromkeys(self.b.title_for(t) for t in targets))
         if types and all(t == 'Reference' for t in types):
             n['type'] = 'link'
             n.setdefault('target', 'Any resource')
@@ -2495,7 +2604,7 @@ class Profile:
         # a German extension names what it holds in full, its owner being implied
         said = {fold(w, True) for w in re.findall(r'\w+', own)}
         german = GERMAN.search(own) and all(fold(w) in said or fold(w, True) in said for w in lw if len(w) > 3)
-        if owner.lower() in label.lower() or german:
+        if owner.lower() in label.lower() or german or self.native_name(x, ow, lw):
             return label
         overlap = next((k for k in range(min(len(ow), len(lw)), 0, -1) if ow[-k:] == lw[:k]), 0)
         if not overlap and any(len(w) > 3 and w in ow for w in lw):
@@ -2504,6 +2613,26 @@ class Profile:
         if not rest:
             return label
         return f"{owner} {rest[0].lower() + rest[1:] if rest[1:2].islower() else rest}"
+
+    def native_name(self, x, ow, lw):
+        """Whether an extension on an element is named in the guide's own language, not English, so the element's English name
+        is not put in front: its texts are in that language, or its profile's in a Romance one, and say its name but not the element's (Comunas on city),
+        or the profile is German and neither its texts nor its definition's name say it (Strasse on line, an iso21090-ADXP-streetName)."""
+        owner_id = parent_id(parent_id(x['id']))
+        if owner_id.rpartition('.')[2].split(':')[0] in ('value', 'value[x]'):
+            owner_id = owner_id.rpartition('.')[0]
+        if ':' in owner_id.rpartition('.')[2]:
+            return False
+        texts = ' '.join([x.get('short') or '', x.get('definition') or ''] + self.ext_texts(x))
+        said = {fold(w, umlauts) for w in re.findall(r'\w+', texts) for umlauts in (False, True)}
+        names = {fold(w) for t in x.get('type', []) for p in t.get('profile', []) for w in split_name(str(p).split('|')[0].rpartition('/')[2])}
+        long = [fold(w) for w in lw if len(w) > 3]
+        if not long:
+            return False
+        profile = ' '.join(self.sd.get(k) or '' for k in ('title', 'description'))
+        if (FOREIGN.search(texts) or ROMANCE.search(profile)) and all(w in said for w in long) and not any(fold(w) in said for w in ow if len(w) > 3):
+            return True
+        return bool(GERMAN.search(profile)) and not any(w in said | names for w in long)
 
     def ancestors(self, eid, stop):
         chain, cur = [], eid
@@ -2515,11 +2644,11 @@ class Profile:
     def label(self, e):
         eid = e['id']
         last = eid.rpartition('.')[2]
-        if self.labels.get(eid) or e.get('label'):
-            return self.labels.get(eid) or e['label']
+        if self.labels.get(eid) or label_like(e.get('label')):
+            return self.labels.get(eid) or e['label'].strip()
         typed = type_slice_label(last, e)
         if typed or ':' not in last:
-            return self.words(acronyms(typed or humanize(last), e.get('short', '')), e)
+            return self.words(acronyms(typed or humanize(typed_choice(last, e) or last), e.get('short', '')), e)
         return self.words(self.slice_label(e, last.split(':')[1]), e)
 
     def words(self, label, e):
@@ -2528,8 +2657,12 @@ class Profile:
         types, case = self.b.type_names(), self.b.acronym_case()
         texts = ' '.join(x for x in (e.get('short'), e.get('definition'), e.get('comment')) if isinstance(x, str))
         case = {k: v for k, v in case.items() if k not in {fold(w) for w in re.findall(r'[A-Za-z]+', texts) if w.islower() or w[1:].islower()}}
-        out = []
-        for i, w in enumerate(label.split(' ')):
+        out, brands, ws = [], self.b.brands(), label.split(' ')
+        # a name the guide writes run together after a letter, split by its capitals (IClaim as I claim), as it writes it (iClaim)
+        for k in range(len(ws) - 1):
+            if len(ws[k]) == 1 and fold(ws[k] + ws[k + 1]) in brands and ws[k].isalpha() and ws[k + 1].isalpha():
+                ws[k:k + 2] = [brands[fold(ws[k] + ws[k + 1])], '']
+        for i, w in enumerate(w for w in ws if w):
             k = fold(w)
             if w.isalpha() and sum(ch.isupper() for ch in w) <= 1:
                 if k in types:
@@ -2550,6 +2683,8 @@ class Profile:
     def slice_label(self, e, name):
         """A slice's label from its name, spelled the way its short text, extension or datatype profile title, or fixed code's display spells it."""
         words = split_name(name)
+        # a slice named for the guide's id prefix, as us-core, says nothing of its own
+        bare = fold(name) in self.b.id_prefixes()
         if len(words) > 1 and fold(words[-1]) in ('extension', 'ext') and e['path'].endswith(('.extension', '.modifierExtension')):
             words = words[:-1]
         if len(words) > 1 and fold(words[0]) in ('ext', fold(e['path'].rpartition('.')[2])):
@@ -2567,7 +2702,7 @@ class Profile:
         fallback = acronyms(humanize(' '.join(words)), short, spelling=True)
         shown = [(c, c.get('display') or self.b.display(c.get('system'), c['code'])) for c in self.fixed_codings(e)]
         for c, d in shown:
-            if d and fold(c['code']) == fold(name):
+            if d and fold(c['code']) == fold(name) and label_like(d):
                 return sentence(re.sub(r' \([^()]*\)$', '', d) if c.get('system') == 'http://snomed.info/sct' else d, bool(GERMAN.search(d)))
         own_name = fold(e['path'].rpartition('.')[2])
         # a word that only abbreviates the element's own name, as Cat in category:VSCat, need not be in a code's display
@@ -2604,10 +2739,25 @@ class Profile:
         ws = [fold(w) for w in re.findall(f'[{LATIN}]+', humanize(' '.join(words)))]
         odd = [w for i, w in enumerate(ws) if w not in said | known and not w.isdigit() and len(w) <= 5
                and not (i + 1 < len(ws) and any(s.startswith(w + ws[i + 1][:3]) for s in said) and not any(s.startswith(w + ws[i + 1]) for s in said))]
+        # and so is an English abbreviation whose word the texts do not say, as proc in docProc for 'País de procedencia del documento'
+        odd += [fold(w) for w in words if fold(w) in ABBREVIATIONS and fold(ABBREVIATIONS[fold(w)]) not in said | {fold(w)}]
+        # such a slice, or one named for the guide's prefix, takes the display of the one code it fixes (Survey for EscCat)
+        # in the slice name's script, its own among its siblings, and saying the name's longer words but the element's and resource's
+        lone = [(c, d) for c, d in shown if d]
+        if (odd or bare) and len(lone) == 1 and label_like(lone[0][1]) and re.search('[A-Za-z\u00c0-\u024f]', lone[0][1]) and all(
+                w in {fold(x) for x in re.findall(f'[{LATIN}]+', lone[0][1])} for w in ws if len(w) > 5 and w not in (own_name, fold(self.sd.get('type', '')))) and not any(
+                (x.get('system'), x['code']) == (lone[0][0].get('system'), lone[0][0]['code']) for c in self.kids.get(parent_id(e['id']), [])
+                if is_slice(c['id']) and c['id'] != e['id'] for x in self.fixed_codings(c)):
+            (c, d), = lone
+            return sentence(re.sub(r' \([^()]*\)$', '', d) if c.get('system') == 'http://snomed.info/sct' else d, bool(GERMAN.search(d)))
         if odd:
             others = [c for c in self.kids.get(parent_id(e['id']), []) if is_slice(c['id']) and c['id'] != e['id']]
             taken = {c.get('short') for c in others} | {(self.ext_sd(c) or {}).get('title') for c in others}
-            for text in (title, short):
+            # or the resource type a slice by type holds, as Operation outcome for entry-oo
+            disc = [d.get('path') for d in (sliced or {}).get('slicing', {}).get('discriminator', []) if d.get('type') in ('type', 'profile')]
+            held = {t.get('code') for p in disc if isinstance(p, str) for t in (self.by_id.get(f"{e['id']}.{p}") or {}).get('type', [])}
+            typed = humanize(held.pop()) if len(held) == 1 and None not in held else None
+            for text in (typed, title, short):
                 if self.name_like(text, e) and text not in taken and all(abbreviates(w, text) for w in odd):
                     return name_text(text)
         return fallback
@@ -2849,7 +2999,7 @@ class Profile:
             if name and name not in names:
                 names.append(name)
         if names or typ == 'link' or targets:
-            n['target'] = ' / '.join(names + (['Any resource'] if not names or any(t.split('|')[0] in ANY_RESOURCE for t in targets) else []))
+            n['target'] = self.b.target_text(names + (['Any resource'] if not names or any(t.split('|')[0] in ANY_RESOURCE for t in targets) else []))
         on = slice_on if binding.get('valueSet') else None
         extra_parts = []
         if not binding.get('valueSet') and not conditional and on_part:
@@ -3541,7 +3691,7 @@ class Profile:
         for u in a.get('usage', []):
             path = (u.get('code') or {}).get('code', '')
             el = next((x for x in self.els if x['id'] == path), None)
-            label = self.labels.get(path) or (el and el.get('label')) or humanize(path.rpartition('.')[2] or path)
+            label = self.labels.get(path) or (el and label_like(el.get('label')) and el['label'].strip()) or humanize(path.rpartition('.')[2] or path)
             value = choice(u, 'value')
             codes = {c['code']: c.get('display') or self.b.display(c.get('system'), c['code']) or c['code'] for c in all_codings(value) if 'code' in c}
             when.append(f"{label} is {fmt(value, codes)}")
@@ -4549,7 +4699,7 @@ def build_view(b, view, shared=None):
                 sec['ms'] = True
             if s.get('link'):
                 tps = [t for ty in e.get('type', []) for t in ty.get('targetProfile', [])]
-                sec['target'] = ' / '.join(dict.fromkeys(b.title_for(t) for t in tps)) or b.title_for(p.sd['url'])
+                sec['target'] = b.target_text(dict.fromkeys(b.title_for(t) for t in tps)) or b.title_for(p.sd['url'])
         else:
             sec = {'label': s['label'], 'type': 'group', 'card': s.get('card'), 'desc': s.get('desc', '')}
         if nodes:
@@ -4761,9 +4911,7 @@ def views_for(b, cfg, args):
     models = [build_view(b, v, cfg.get('profiles')) for v in views]
 
     pkg = b.pkg
-    # a package without a title: the last part of its id that is not a FHIR version, as words
-    name = next((x for x in reversed(str(pkg.get('name') or '').split('.')) if not re.fullmatch(r'r\d+b?|stu\d|fhir', x)), '')
-    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or (humanize(name) if name else 'this guide')
+    guide = cfg.get('guideName') or b.ig.get('title') or b.ig.get('name') or pkg.get('title') or package_words(pkg.get('name'), pkg.get('description')) or 'this guide'
     meta = {
         'title': cfg.get('title') or (f'{guide} clinical views' if same_lang(LANG, 'en') else ''),
         'intro': cfg.get('intro', ''),
