@@ -2642,8 +2642,8 @@ class Profile:
                         seen.update(first.split(', '))
                 if len(parts) <= given:
                     parts = []  # fixed codes alone say nothing of the example
-                # nor does a code's name that a value beside it already says (Blood pressure cuff, adult size)
-                parts = [p for p in parts if p not in named or not any(q is not p and re.search(rf'(?<!\w){re.escape(p)}(?!\w)', q, re.I) for q in parts)]
+                # nor does a code's name that a value beside it starts with (Blood pressure cuff, adult size)
+                parts = [p for p in parts if p not in named or not any(q is not p and re.match(rf'{re.escape(p)}(?!\w)', q, re.I) for q in parts)]
                 listed = {t['code'] for s in slices for t in s.get('type', [])}
                 if not parts and (slices or any(is_slice(c.get('path', '')) for c in n['children'])) and not (
                         eid.endswith('[x]') and self.example_type(eid) not in listed):
