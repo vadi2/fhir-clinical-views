@@ -2774,7 +2774,7 @@ class Profile:
         suggested = self.child_fixed(eid, optional=True) if typ == 'coded' and code == 'CodeableConcept' and binding.get('valueSet') else []
         if suggested and not self.child_fixed(eid):
             for c in suggested:
-                c['display'] = c.get('display') or self.b.display(c.get('system'), c['code']) or c['code']
+                c['display'] = c.get('display') or self.b.display(c.get('system'), c['code']) or self.slice_short(eid, c['code']) or c['code']
                 codes.setdefault(c['code'], c['display'])
             names = list(dict.fromkeys(c['display'] for c in suggested))
             n['values'] = names + [x for x in n.get('values', []) if x not in names]
@@ -2820,7 +2820,7 @@ class Profile:
             if isinstance(fv, dict) and 'code' in fv and 'system' in fv:
                 codings = [fv]
             for c in codings:
-                disp = 'code' in c and (c.get('display') or self.b.display(c.get('system'), c['code']))
+                disp = 'code' in c and (c.get('display') or self.b.display(c.get('system'), c['code']) or self.slice_short(vid, c['code']))
                 if disp:
                     codes[c['code']] = disp
             shown = ', '.join(fmt(c, codes) for c in codings) if len(codings) > 1 else fmt(fv, codes)
@@ -3032,6 +3032,22 @@ class Profile:
                 display = (fv.get('display') if isinstance(fv, dict) else None) or fixed_value(self.by_id.get(cid + '.display'))
                 out.append({'system': system, 'code': code, **({'display': display} if isinstance(display, str) and display else {})})
         return out
+
+    def slice_short(self, eid, code):
+        """The short of the coding slice that fixes a code, as the code's name when nothing else gives one; not a short that only
+        repeats the coding's own, the slice name or the code."""
+        for base in (eid, eid + '.concept'):
+            plain = (self.by_id.get(base + '.coding') or {}).get('short')
+            for ce in self.kids.get(base + '.coding', []):
+                if not is_slice(ce['id']) or ce.get('max') == '0':
+                    continue
+                fv = fixed_value(ce)
+                if (fv.get('code') if isinstance(fv, dict) else fixed_value(self.by_id.get(ce['id'] + '.code'))) != code:
+                    continue
+                short = ce.get('short')
+                if isinstance(short, str) and short.strip() and short not in (plain, code, ce.get('sliceName'), 'Code defined by a terminology system'):
+                    return short.strip()
+        return None
 
     def type_profiles(self, e):
         """Datatype profiles the element's type names, e.g. an Identifier profile; core ones such as SimpleQuantity add nothing."""
