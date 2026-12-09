@@ -261,11 +261,13 @@ def tidy(text):
     return '' if FHIR_PATH.fullmatch(t.rstrip('.')) or xver and FHIR_PATH.match(t) else t
 
 
-# codes or displays between pipes, also full-width ones, as 'male ｜ female ｜ other ｜ unknown' or 'Hispanic or Latino|Not Hispanic or Latino'
-CODE_ITEM = r"[\w.'/()]+(?:-[\w.'/()]+)*(?: [\w.'/()]+(?:-[\w.'/()]+)*){0,5}"
-CODE_LIST = re.compile(rf'^{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM})+\s*\+?\s*\.?$')
-# and such a list before or after the words of a text, as in 'home ｜ work ｜ temp ｜ old ｜ billing － 此地址的用途'
-CODE_LIST_AROUND = re.compile(rf'^{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM})+(?:\s*[|｜])?\s*\+?\s*[-－–。.,，:：]?\s*(?=\S)|\s*[,，:：]\s*{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM})+\s*\+?$')
+# codes between pipes, also full-width ones, as 'male ｜ female ｜ other ｜ unknown', or three or more displays, or displays between bare
+# pipes, as 'Hispanic or Latino|Not Hispanic or Latino', unlike 'Regional Registry ID | Identifiant régional' in two languages
+CODE_ITEM = r"[\w.'/()]+(?:-[\w.'/()]+)*"
+DISPLAY_ITEM = r"[\w'/]+(?:-[\w'/]+)*(?: [\w'/]+(?:-[\w'/]+)*){0,5}"
+CODE_LIST = re.compile(rf'^(?:{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM})+|{DISPLAY_ITEM}(?:\s*[|｜]\s*{DISPLAY_ITEM}){{2,}}|{DISPLAY_ITEM}(?:[|｜]{DISPLAY_ITEM})+)\s*\+?\s*\.?$')
+# and three or more codes before or after the words of a text, as in 'home ｜ work ｜ temp ｜ old ｜ billing － 此地址的用途'
+CODE_LIST_AROUND = re.compile(rf'^{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM}){{2,}}(?:\s*[|｜])?\s*\+?\s*[-－–。.,，:：]?\s*(?=\S)|\s*[,，:：]\s*{CODE_ITEM}(?:\s*[|｜]\s*{CODE_ITEM}){{2,}}\s*\+?$')
 IDENTIFIER = re.compile(r'^(?:[A-Za-z][a-z]+(?:[A-Z][a-z]+)+|\S*\[x\])\.?$')
 # base texts of every extension, also those SUSHI and Forge give a slice
 GENERIC = {'extension', 'an extension', 'optional extensions element', 'optional extension element - found in all resources', 'value of extension',
