@@ -3491,7 +3491,7 @@ class Profile:
             elif isinstance(v, str) and re.fullmatch(r'https?://\S+/[A-Z][A-Za-z]+/[A-Za-z0-9.-]{1,64}', v) and self.b.find_instance(v, self.example) is not None:
                 # a link written as the record's address (an R4 canonical to an ObservationDefinition without a url)
                 s = self.b.describe(v, self.example)
-            elif isinstance(v, dict) and isinstance(v.get('reference'), str) and (not v.get('display') or v['display'] in (
+            elif isinstance(v, dict) and isinstance(v.get('reference'), str) and 'expression' not in v and (not v.get('display') or v['display'] in (
                     v['reference'].rpartition('/')[2], (self.b.find_instance(v['reference'], self.example) or {}).get('id'))):
                 # a display that only repeats the record's id says nothing about it
                 s = self.b.describe(v['reference'], self.example) or self.target_kind(eid, v)
