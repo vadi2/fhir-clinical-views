@@ -2348,10 +2348,13 @@ class Profile:
 
     def part_notes(self, n, e):
         """The parts of an element drawn as one field that the profile makes mandatory or supports, e.g. 'Requires: Start, End' on a period.
-        A field holding supported parts is itself supported. Not the parts of a resource held inline, as a Bundle entry's, which are its profile's."""
-        if self.types(e) in (['Extension'], ['Narrative']) or self.resource_types(self.types(e)):
+        A field holding supported parts is itself supported. Of a resource held inline, as a Bundle entry's, only the parts this profile
+        itself constrains count: the rest are the held resource's own profile's."""
+        if self.types(e) in (['Extension'], ['Narrative']):
             return
-        parts = [c for c in self.kids.get(e['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide]
+        held = self.resource_types(self.types(e))
+        parts = [c for c in self.kids.get(e['id'], []) if not is_slice(c['id']) and not is_tech(c) and not self.prohibited(c) and c['id'] not in self.hide
+                 and (not held or c['id'] in self.diff)]
         if any(c.get('mustSupport') for c in parts):
             n['ms'] = True
         parts = [c for c in parts if fixed_value(c) is None]
@@ -2417,8 +2420,8 @@ class Profile:
             if (x['id'].startswith((eid + '.', eid + ':') if eid.endswith('[x]') else eid + '.') and is_slice(x['id']) and x['path'].endswith(('.extension', '.modifierExtension'))
                     and x['id'] not in self.used and self.visible(x)
                     and all(self.by_id.get(a, {}).get('max') != '0' for a in self.ancestors(x['id'], eid))
-                    # an extension inside a resource held inline, as a Bundle entry's, is that resource's own
-                    and not any(self.resource_types(self.types(self.by_id.get(a) or {})) for a in [eid] + self.ancestors(x['id'], eid)[1:])
+                    # an extension inside a resource held inline, as a Bundle entry's, is that resource's own, unless this profile adds it
+                    and (x['id'] in self.diff or not any(self.resource_types(self.types(self.by_id.get(a) or {})) for a in [eid] + self.ancestors(x['id'], eid)[1:]))
                     and not any(is_slice(a) and a.rpartition('.')[2].split(':')[0] in ('extension', 'modifierExtension')
                                 for a in self.ancestors(x['id'], eid)[1:])
                     # the same extension on a choice and on its type slice is one
