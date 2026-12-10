@@ -5814,7 +5814,7 @@ def write_ig(built, assets, includes, pagecontent, page=False):
             '<div class="cv-host">\n<h3 id="clinical-view" data-cv-t="heading">Clinical view</h3>\n'
             '<p data-cv-t="profileIntro">The elements of this profile as clinicians see them: a data table, a mind map and a form preview.</p>\n'
             f'<div class="cv" data-cv="profile" data-cv-model="{escape(m["id"])}"{link}>\n'
-            '<nav id="models" hidden></nav>\n' + shell.format(hide=' hidden') + '\n</div>\n'
+            '<nav id="models" hidden="hidden"></nav>\n' + shell.format(hide=' hidden="hidden"') + '\n</div>\n'
             + scripts(f"{m['id']}.js") + '</div>\n', encoding='utf-8')
     print(f"wrote {assets}/ (app.js, app.css, {'all.js, ' if page else ''}{len(models)} profile data files"
           + (f", the same in {', '.join(f'{x}/' for x in langs[1:])}" if others else '') + ") and "
