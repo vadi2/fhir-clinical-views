@@ -906,6 +906,10 @@ def normalize(sd):
             for k in ('profile', 'targetProfile'):
                 if isinstance(t.get(k), str):
                     t[k] = [t[k]]
+            if re.match(r'https?://', t['code']) and not t['code'].startswith('http://hl7.org/fhirpath/'):
+                # a logical model's element typed as another logical model: read as a reference to it
+                t['targetProfile'] = [t['code']]
+                t['code'] = 'Reference'
         b = e.get('binding')
         if b and 'valueSet' not in b:
             ref = (b.get('valueSetReference') or {}).get('reference') or b.get('valueSetUri')
@@ -1221,7 +1225,8 @@ class Build:
     def base_of(self, sd):
         """The profile a profile derives from, with its page in the guide or the package that defines it; None for a base resource."""
         url = sd.get('baseDefinition') or ''
-        if not url or url == f"http://hl7.org/fhir/StructureDefinition/{sd.get('type')}":
+        if not url or url == f"http://hl7.org/fhir/StructureDefinition/{sd.get('type')}" or sd.get('kind') == 'logical' and url in (
+                'http://hl7.org/fhir/StructureDefinition/Base', 'http://hl7.org/fhir/StructureDefinition/Element'):
             return None
         own = self.by_url.get(url.split('|')[0])
         if own:
@@ -5529,6 +5534,12 @@ def hits(shown, p, eid):
 
 def auto_view(b, sd):
     typ = sd.get('type') or sd['snapshot']['element'][0]['path'].split('.')[0]
+    if sd.get('kind') == 'logical':
+        # a logical model's type is its own address: its initials stand for it
+        title = b.sd_title(sd)
+        icon = ''.join(w[0] for w in re.findall(r'[^\W\d_]+', title)[:2]).upper() or 'LM'
+        return {'id': sd['id'], 'title': title, 'sub': typ.rstrip('/').rpartition('/')[2], 'kind': 'logical', 'icon': icon,
+                'profile': sd['id'], 'concept': title}
     return {'id': sd['id'], 'title': b.sd_title(sd), 'sub': typ, 'kind': 'profile',
             'icon': ''.join(c for c in typ if c.isupper())[:2] if sum(c.isupper() for c in typ) > 1 else typ[:2],
             'profile': sd['id'], 'concept': b.sd_title(sd)}
@@ -5555,7 +5566,7 @@ def views_for(b, cfg, args):
     if not args.no_auto and cfg.get('autoProfiles', True):
         bare = []
         for sd in sorted(b.sds.values(), key=lambda x: (x.get('type', ''), x.get('title') or x.get('name', ''))):
-            if (sd.get('derivation') == 'constraint' and sd.get('kind') == 'resource' and not sd.get('abstract')
+            if ((sd.get('derivation') == 'constraint' and sd.get('kind') == 'resource' or sd.get('kind') == 'logical') and not sd.get('abstract')
                     and sd['id'] not in curated):
                 if 'snapshot' in sd:
                     views.append(auto_view(b, sd))
@@ -5571,7 +5582,7 @@ def views_for(b, cfg, args):
     if not views:
         if args.no_auto or not cfg.get('autoProfiles', True):
             sys.exit(f'error: no curated view matches --only {args.only}' if args.only else 'error: no curated views, and automatic views are off')
-        sys.exit(f'error: no resource profiles with snapshots in {args.output_dir}' + (f' match --only {args.only}' if args.only else ''))
+        sys.exit(f'error: no resource profiles or logical models with snapshots in {args.output_dir}' + (f' match --only {args.only}' if args.only else ''))
     models = [build_view(b, v, cfg.get('profiles')) for v in views]
 
     pkg = b.pkg
