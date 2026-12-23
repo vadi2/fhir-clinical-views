@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/group-disease.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Disease Characterization - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/group-disease.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"3"}
+    h3,h4,h5,h6{--heading-prefix:"3"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Disease Characterization</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Disease Characterization</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#representing-the-cancer-diagnosis" id="markdown-toc-representing-the-cancer-diagnosis">Representing the Cancer Diagnosis</a></li>
+  <li><a href="#staging-and-risk-assessments" id="markdown-toc-staging-and-risk-assessments">Staging and Risk Assessments</a></li>
+  <li><a href="#tumor-marker-tests" id="markdown-toc-tumor-marker-tests">Tumor Marker Tests</a></li>
+  <li><a href="#profiles" id="markdown-toc-profiles">Profiles</a></li>
+  <li><a href="#extensions" id="markdown-toc-extensions">Extensions</a></li>
+  <li><a href="#value-sets" id="markdown-toc-value-sets">Value Sets</a></li>
+  <li><a href="#code-systems" id="markdown-toc-code-systems">Code Systems</a></li>
+</ul>
+
+</div>
+<p>The mCODE <strong>Disease Characterization</strong> group includes data elements specific to the diagnosis and staging of cancer. This includes:</p>
+
+<ul>
+  <li><strong>Cancer Diagnosis</strong> - the date and location (body site/position and laterality) of the cancer diagnosis.</li>
+  <li><strong>Tumor Characteristics</strong> - histological classification, grade, morphology, and behavior of the tumor cell, compared to that of a normal cell.</li>
+  <li><strong>CancerStage</strong> - describes the severity of an individual's cancer based on the magnitude of the original (primary) tumor as well as the extent cancer has spread in the body. Understanding the stage of the cancer helps doctors to develop a prognosis and design a treatment plan for individual patients. Staging calculations leverage results from the previous two categories, along with prognostic factors relevant to the cancer type, in order to assess an overall cancer stage group (source: <a href="https://cancerstaging.org/references-tools/Pages/What-is-Cancer-Staging.aspx">AJCC</a>).</li>
+</ul>
+
+<h3 id="representing-the-cancer-diagnosis">Representing the Cancer Diagnosis</h3>
+
+<p>The cancer diagnosis combines the type, site, and certain characteristics of the cancer. Depending on the EHR and provider organization, different code systems may be used, such as:</p>
+
+<ul>
+  <li><a href="https://www.snomed.org/">Systematized Nomenclature of Medicine - Clinical Terms (SNOMED CT)</a></li>
+  <li><a href="https://www.cdc.gov/nchs/icd/icd10cm.htm">International Classification of Diseases, 10th version, Clinical Modifications (ICD-10-CM)</a></li>
+  <li><a href="https://codes.iarc.fr/">International Classification of Diseases for Oncology, 3rd version (ICD-O-3)</a></li>
+</ul>
+
+<p>Because the use of these code systems vary in different institutions, mCODE supports all three. Two elements and one <a href="https://www.hl7.org/fhir/extensibility.html">extension</a> of the <a href="https://www.hl7.org/fhir/condition.html">FHIR Condition Resource</a> are involved with coding the cancer diagnosis: <code class="highlighter-rouge">Condition.code</code>, <code class="highlighter-rouge">Condition.bodySite</code>, and the <a href="StructureDefinition-mcode-histology-morphology-behavior.html">HistologyMorphologyBehavior</a> extension. How these attributes are used, depending on the code system, is captured in the table below:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Encoding</th>
+      <th>Code</th>
+      <th>Histology Morphology Behavior Extension</th>
+      <th>Body Site</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>SNOMED Encoded</strong></td>
+      <td>Any SNOMED CT code in the <a href="ValueSet-mcode-primary-cancer-disorder-vs.html">Primary Cancer Disorder Value Set</a></td>
+      <td>Any SNOMED CT code in the <a href="ValueSet-mcode-histology-morphology-behavior-vs.html">Histology Morphology Behavior Value Set</a></td>
+      <td>Any descendant of <code class="highlighter-rouge">123037004</code> "Body structure"</td>
+    </tr>
+    <tr>
+      <td><strong>ICD-10-CM Encoded</strong></td>
+      <td>Any ICD-10-CM primary code (precoordinated)</td>
+      <td>omit</td>
+      <td>optional; must be consistent with primary code if provided but may contain more detail</td>
+    </tr>
+    <tr>
+      <td><strong>ICD-O-3 Encoded</strong></td>
+      <td>SNOMED CT code <code class="highlighter-rouge">55342001</code> "Neoplastic disease (disorder)", <code class="highlighter-rouge">363346000</code> "Malignant neoplastic disease (disorder)", or <code class="highlighter-rouge">20376005</code> "Benign neoplastic disease (disorder)"</td>
+      <td>Full ICD-O-3 morphology code*</td>
+      <td>Any ICD-O-3 Topology Code</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>*The ICD-O-3 morphology code should be in the form <code class="highlighter-rouge">HHHH/B G</code> where HHHH is the 4-digit histology code, B is the 1-digit behavior code (i.e., /1, /2, or /3 suffix for primary cancers, and /6 suffix for secondary cancers), and G is the grade or equivalent in leukemias and lymphomas (1 digit). For more information, see <a href="https://apps.who.int/iris/bitstream/handle/10665/96612/9789241548496_eng.pdf">ICD-O Third Edition, Table 8</a>.</p>
+
+<p>Implementers should reference the <a href="StructureDefinition-mcode-primary-cancer-condition.html">PrimaryCancerCondition</a> and <a href="StructureDefinition-mcode-secondary-cancer-condition.html">SecondaryCancerCondition</a> profiles for further details on the use of these terminologies and associated value sets.</p>
+
+<p>Histologic behavior, type, and grade can also be reported in the <a href="StructureDefinition-mcode-histologic-behavior-and-type.html">HistologicBehaviorAndType</a> and <a href="StructureDefinition-mcode-histologic-grade.html">HistologicGrade</a> profiles. The<a href="StructureDefinition-mcode-tumor-morphology.html">TumorMorphology</a> profile references those profiles in a report.</p>
+
+<h4 id="clinical-status">Clinical Status</h4>
+
+<p>On initial diagnosis, the <code class="highlighter-rouge">Condition.clinicalStatus</code> element will be <code class="highlighter-rouge">active</code>. Subsequent changes to the disease status SHOULD be recorded by updating the <code class="highlighter-rouge">clinicalStatus</code> element. The permitted values are active, recurrence, relapse, inactive, remission, resolved. Recurrence and relapse are often used interchangeably in the context of cancer. The resource's history can be accessed to see the history of the status value.</p>
+
+<p>Note that there is another resource profile, the <a href="StructureDefinition-mcode-cancer-disease-status.html">CancerDiseaseStatus</a>, that is used to record the patient's condition on an encounter-by-encounter basis, and uses values such as improved, stable, worsened, as well as full and partial remission. When the value of CancerDiseaseStatus indicates remission, the <code class="highlighter-rouge">Condition.clinicalStatus</code> SHOULD be updated to reflect that finding.</p>
+
+<h4 id="body-location">Body Location</h4>
+
+<p>Body locations in FHIR are typically represented using a single code. However, a single code is often insufficient to describe where a tumor is located, where a surgery is targeted, or where a radiation treatment is focused. When a single code is insufficient, FHIR recommends using a BodyStructure resource. This is appropriate when the BodyStructure is tracked over time, for example, in the case of a <a href="StructureDefinition-mcode-tumor.html">Tumor</a>. But generally, it is better to describe a body location without using an additional resource.</p>
+
+<p>mCODE has adopted an approach that allows the user to add additional code or codes to further define the body site, without the need to create an independent resource. This takes the form of the <a href="StructureDefinition-mcode-laterality-qualifier.html">LateralityQualifier</a> and <a href="StructureDefinition-mcode-body-location-qualifier.html">BodyLocationQualifier</a> extensions. These extensions can be used to specify laterality, directionality, and plane.</p>
+
+<h3 id="staging-and-risk-assessments">Staging and Risk Assessments</h3>
+
+<p>In mCODE, staging and risk assessment information has three components:</p>
+
+<ol>
+  <li>The type of stage or risk assessment reported (e.g., a clinical T category)</li>
+  <li>The staging or risk assessment system, method, or protocol used to perform the staging or risk assessment (e.g., AJCC 7th Edition)</li>
+  <li>The actual stage or risk assessment value (e.g., cT3)</li>
+</ol>
+
+<p>The stage or risk assessment value (3) is always reported. To interpret the meaning of the stage or risk assessment value, the staging or risk assessment system or method must be known. Depending on the code used, the stage or risk assessment type (1) can identify the staging or risk assessment system, the kind of stage or risk assessment reported, and factors such as the timing (e.g., at diagnosis or posttherapy) and the type of evidence (e.g., clinical or pathologic). If the stage or risk assessment type does not imply the staging or risk assessment system, the staging or risk assessment system is reported separately (2).</p>
+
+<p>A degree of redundancy may exist between these three elements. For example:</p>
+
+<ul>
+  <li>If the stage is cT3, then the type of stage is a clinical T stage.</li>
+  <li>If the stage being reported is a Binet stage, it can be assumed that the staging system is Binet and the disease is chronic lymphocytic leukemia.</li>
+</ul>
+
+<p>The data sender must assure that the values in these three fields are self-consistent.</p>
+
+<h4 id="how-to-report-staging-or-risk-assessment-information">How to Report Staging or Risk Assessment Information</h4>
+
+<p>Staging or risk assessment information SHOULD be provided as Observation resource(s) conforming to the <a href="StructureDefinition-mcode-cancer-stage.html">CancerStage</a> or <a href="StructureDefinition-mcode-cancer-risk-assessment.html">CancerRiskAssessment</a> profile or a constrained version of those profiles. CancerStage and CancerRiskAssessment are parent profiles that should be used only if a more specific profile corresponding to a particular staging system or risk assessment is unavailable. If a patient has been staged or assessed more than once, there will be multiple CancerStage or RiskAssessment observations.</p>
+
+<p>In the CancerStage and CancerRiskAssessment profile and its descendants, the following elements are used to describe a stage or classification:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Stage/Risk Assessment Information</th>
+      <th>FHIR Element</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Type</td>
+      <td><code class="highlighter-rouge">Observation.code</code></td>
+      <td>LOINC or SNOMED term that describes the specific type of stage or risk assessment being reported, for example, a TNM stage group or International Federation of Gynecology and Obstetrics (FIGO) ovarian tumor stage. In terms of the SNOMED CT hierarchy, these are terms of type <strong>Observable Entity</strong>.</td>
+    </tr>
+    <tr>
+      <td>System</td>
+      <td><code class="highlighter-rouge">Observation.method</code></td>
+      <td>The staging or risk assessment system, method, or protocol used, for example, AJCC Version 8 or the International Neuroblastoma Staging System. In the SNOMED CT hierarchy, these are terms in the <strong>Staging and Scales</strong> hierarchy, specifically, terms descending from <strong>Tumor Staging</strong> that represent staging systems. <code class="highlighter-rouge">Observation.method</code> is not required if the staging system is implicit in <code class="highlighter-rouge">Observation.code</code>.</td>
+    </tr>
+    <tr>
+      <td>Value</td>
+      <td><code class="highlighter-rouge">Observation.valueCodeableConcept</code></td>
+      <td>Contains the actual stage or category determined for the cancer. In terms of SNOMED CT, these are terms from the <strong>Qualifier Value</strong> and <strong>Finding</strong> hierarchies (some staging values appear, perhaps erroneously, in the Tumor Staging hierarchy).</td>
+    </tr>
+    <tr>
+      <td>Cancer</td>
+      <td><code class="highlighter-rouge">Observation.focus</code></td>
+      <td>A reference to the cancer condition being staged or assessed.</td>
+    </tr>
+    <tr>
+      <td>Prognostic Factors</td>
+      <td><code class="highlighter-rouge">Observation.derivedFrom</code></td>
+      <td>A reference to Observations contributing to the stage or risk assessment.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A reference to the CancerStage observation SHOULD be given in the PrimaryCancerCondition's <code class="highlighter-rouge">Condition.stage.assessment</code> element. If staging has been repeated for a patient, the reference in PrimaryCancerCondition SHOULD point to the most recent staging information.</p>
+
+<h4 id="tnm-staging">TNM Staging</h4>
+
+<p>TNM staging is used for many types of solid-tumor cancers. The <a href="StructureDefinition-mcode-tnm-stage-group.html">TNMStageGroup</a> profile is a specialization of <a href="StructureDefinition-mcode-cancer-stage.html">CancerStage</a> dedicated to AJCC TNM staging. This profile contains the stage group in <code class="highlighter-rouge">Observation.valueCodeableConcept</code> and provides optional references in <code class="highlighter-rouge">Observation.hasMember</code> to additional resources representing the T, N, and M categories. The <code class="highlighter-rouge">Observation.code</code> element value in TNMStageGroup is used to distinguish the type of staging, e.g., <a href="https://www.cancer.gov/publications/dictionaries/cancer-terms/def/clinical-staging">clinical</a> or <a href="https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pathologic-staging">pathologic</a>. For other types of staging (e.g., retreatment (r) or autopsy (a)), a code indicating "other" staging type is used.</p>
+
+<p>Clinical applications vary in their representation of T, N, and M staging category values, falling into one of two naming conventions:</p>
+
+<ul>
+  <li>Prefixed with a staging classification abbreviation (e.g.: <em>cT3</em>, <em>ypT3</em>). This is the coding convention returned by American Joint Commission on Cancer (AJCC) in their digital data content retrieved via the <a href="https://ajcc.3scale.net/">AJCC Application Programming Interface (API)</a>.</li>
+  <li>Without a prefixed staging classification abbreviation (e.g.: <em>T3</em>).</li>
+</ul>
+
+<p>mCODE strongly recommends that the implementers align with AJCC's convention of representing the staging category value <em>including the classification prefix</em>. This code convention is aligned with the AJCC's digital data and clearly distinguishes the staging classification as clinical (c), pathologic (p), neoadjuvant (yc or yp), restage (r), or autopsy (a) without having to retrieve further context from the model. The selected prefix SHALL be consistent with the <code class="highlighter-rouge">Observation.code</code> value.</p>
+
+<p>Several widely-used terminologies in the cancer domain, including ICD-O-3 and AJCC staging, are proprietary and cannot be reproduced in this guide. SNOMED-CT has reached an agreement with AJCC to create SNOMED codes that correspond to AJCC stages. mCODE uses these SNOMED codes where applicable, but licensed sites may continue to use AJCC codes and still be in conformance with mCODE. Under the <a href="https://www.copyright.gov/fair-use/more-info.html">Fair Use doctrine</a>, examples illustrating mCODE's representation of cancer diagnoses may use the more familiar AJCC staging values for the purposes of implementation guidance to FHIR developers.</p>
+
+<h4 id="non-tnm-staging-and-risk-assessments">Non-TNM Staging and Risk Assessments</h4>
+
+<p>Based on discussions with clinical experts, several common non-TNM staging systems and risk assessments were identified and added as profiles in mCODE. Not all cancer types are staged or assessed with a TNM-based staging system, including hematologic cancers like leukemias, multiple myeloma, lymphomas, and some solid tumors, for example, gynecologic tumors are staged using the FIGO (International Federation of Gynecology and Obstetrics) staging system.</p>
+
+<p>Prognostic factors related to the cancer stage group or risk assessment can be specified with the <code class="highlighter-rouge">Observation.derivedFrom</code> element. For example, a hemoglobin lab result which was evaluated in the  staging of chronic lymphocytic leukemia (CLL) using the Binet staging system can be referenced under <code class="highlighter-rouge">Observation.derivedFrom</code> element. <a href="Observation-binet-stage-group-B.html">This example of Binet staging</a> illustrates how this could be represented.</p>
+
+<p><strong>Terminology.</strong> SNOMED CT does not offer codes for every staging system. When SNOMED codes are unavailable, mCODE falls back on codes from the NCI Thesaurus (NCIT). From an implementation perspective, managing two code systems is difficult when there is no consistency of which code system is used for what purpose. We are actively working with SNOMED International to create a more consistent semantic approach to coding stages, by adding concepts required by non-TNM staging systems. The current approach of mixing SNOMED and NCIT depending on the cancer type should be regarded as temporary.</p>
+
+<h4 id="summary-stage-information-in-primarycancercondition">Summary Stage Information in PrimaryCancerCondition</h4>
+
+<p>To keep staging information together with cancer diagnosis, staging values and types can be included in the PrimaryCancerCondition. A stage reported in PrimaryCancerCondition is interpreted as the stage at the time of diagnosis.</p>
+
+<p>In PrimaryCancerCondition, only the stage type and stage value can be reported, as follows:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Stage Information</th>
+      <th>FHIR Element</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Stage Type</td>
+      <td><code class="highlighter-rouge">Condition.stage.type</code></td>
+      <td>See "Reporting Staging Information" above.</td>
+    </tr>
+    <tr>
+      <td>Stage Value</td>
+      <td><code class="highlighter-rouge">Condition.stage.summary</code></td>
+      <td>See "Reporting Staging Information" above.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Representing stage information in this way, i.e., without an explicit staging system, is valid only if the staging system is implicit in the stage type.</p>
+
+<h3 id="tumor-marker-tests">Tumor Marker Tests</h3>
+
+<p>Tumor markers are key prognostic factors in calculating cancer staging, identifying treatment options, and monitoring progression of disease. For example, an abnormal increase in prostate-specific antigen (PSA) levels is a prognostic factor for prostate cancer. Other tumor markers include estrogen receptor (ER) status, progesterone receptor (PR) status, carcinoembryonic antigen (CEA) levels, among others. mCODE distinguishes tumor marker tests from sequencing-based genomic tests measured at the DNA, RNA, or chromosomal level. The latter are addressed in the <a href="group-genomics.html">Genomics</a> section.</p>
+
+<p>mCODE includes single FHIR profile, <a href="StructureDefinition-mcode-tumor-marker-test.html">TumorMarkerTest</a>, for all labs involving serum and tissue-based tumor markers. This is less than ideal. Not specifying units of measure or answer sets on a per-test basis, means reporting could vary. However, given the large number of tumor marker tests, creating individual profiles was judged impractical.</p>
+
+<h3 id="profiles">Profiles</h3>
+
+<ul>
+  <li>Diagnosis
+    <ul>
+      <li><a href="StructureDefinition-mcode-primary-cancer-condition.html">PrimaryCancerCondition</a></li>
+      <li><a href="StructureDefinition-mcode-secondary-cancer-condition.html">SecondaryCancerCondition</a></li>
+    </ul>
+  </li>
+  <li>Characterization
+    <ul>
+      <li><a href="StructureDefinition-mcode-tumor-marker-test.html">TumorMarkerTest</a></li>
+      <li><a href="StructureDefinition-mcode-histologic-behavior-and-type.html">HistologicBehaviorAndType</a></li>
+      <li><a href="StructureDefinition-mcode-histologic-grade.html">HistologicGrade</a></li>
+      <li><a href="StructureDefinition-mcode-tumor-morphology.html">TumorMorphology</a></li>
+    </ul>
+  </li>
+  <li>Staging and Risk Assessment, General
+    <ul>
+      <li><a href="StructureDefinition-mcode-cancer-stage.html">CancerStage</a></li>
+      <li><a href="StructureDefinition-mcode-cancer-risk-assessment.html">CancerRiskAssessment</a></li>
+    </ul>
+  </li>
+  <li>Staging, AJCC TNM
+    <ul>
+      <li><a href="StructureDefinition-mcode-tnm-stage-group.html">TNMStageGroup</a></li>
+      <li><a href="StructureDefinition-mcode-tnm-primary-tumor-category.html">TNMPrimaryTumorCategory</a></li>
+      <li><a href="StructureDefinition-mcode-tnm-regional-nodes-category.html">TNMRegionalNodesCategory</a></li>
+      <li><a href="StructureDefinition-mcode-tnm-distant-metastases-category.html">TNMDistantMetastasesCategory</a></li>
+    </ul>
+  </li>
+  <li>Risk Assessment
+    <ul>
+      <li><a href="StructureDefinition-mcode-rhabdomyosarcoma-risk-assessment.html">RhabdomyosarcomaRiskAssessment</a></li>
+      <li><a href="StructureDefinition-mcode-ALL-risk-assessment.html">ALLRiskAssessment</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="extensions">Extensions</h3>
+
+<ul>
+  <li><a href="StructureDefinition-mcode-body-location-qualifier.html">BodyLocationQualifier</a></li>
+  <li><a href="StructureDefinition-mcode-histology-morphology-behavior.html">HistologyMorphologyBehavior</a></li>
+  <li><a href="StructureDefinition-mcode-laterality-qualifier.html">LateralityQualifier</a></li>
+  <li><a href="StructureDefinition-mcode-related-condition.html">RelatedCondition</a></li>
+</ul>
+
+<h3 id="value-sets">Value Sets</h3>
+
+<ul>
+  <li>Disorder Type (Diagnosis)
+    <ul>
+      <li><a href="ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.html">BenignUncertainNeoplasmBrainCNSDisorderVS</a></li>
+      <li><a href="ValueSet-mcode-cancer-disorder-vs.html">CancerDisorderVS</a></li>
+      <li><a href="ValueSet-mcode-carcinoma-in-situ-disorder-vs.html">CarcinomaInSituDisorderVS</a></li>
+      <li><a href="ValueSet-mcode-hypereosinophilic-syndrome-disorder-vs.html">HypereosinophilicSyndromeDisorderVS</a></li>
+      <li><a href="ValueSet-mcode-melanoma-in-situ-disorder-vs.html">MelanomaInSituDisorderVS</a></li>
+      <li><a href="ValueSet-mcode-primary-cancer-disorder-vs.html">PrimaryCancerDisorderVS</a></li>
+      <li><a href="ValueSet-mcode-primary-malignant-neoplasm-disorder-vs.html">PrimaryMalignantNeoplasmDisorderVS</a></li>
+      <li><a href="ValueSet-mcode-secondary-cancer-disorder-vs.html">SecondaryCancerDisorderVS</a></li>
+    </ul>
+  </li>
+  <li>Characterization
+    <ul>
+      <li><a href="ValueSet-mcode-cytologic-evidence-malignancy-vs.html">CytologicEvidenceOfMalignancyVS</a></li>
+      <li><a href="ValueSet-mcode-histology-morphology-behavior-vs.html">HistologyMorphologyBehaviorVS</a></li>
+      <li><a href="ValueSet-mcode-tumor-marker-test-vs.html">TumorMarkerTestVS</a></li>
+      <li><a href="ValueSet-mcode-histologic-behavior-and-type-vs.html">HistologicBehaviorAndTypeVS</a></li>
+      <li><a href="ValueSet-mcode-histologic-grade-vs.html">HistologicGradeVS</a></li>
+      <li><a href="ValueSet-mcode-histologic-grading-system-vs.html">HistologicGradingSystemVS</a></li>
+    </ul>
+  </li>
+  <li>Location
+    <ul>
+      <li><a href="ValueSet-mcode-body-location-qualifier-vs.html">BodyLocationQualifierVS</a></li>
+      <li><a href="ValueSet-mcode-cancer-body-location-vs.html">CancerBodyLocationVS</a></li>
+      <li><a href="ValueSet-mcode-laterality-qualifier-vs.html">LateralityQualifierVS</a></li>
+    </ul>
+  </li>
+  <li>Staging and Risk Assessment, General
+    <ul>
+      <li><a href="ValueSet-mcode-cancer-staging-method-vs.html">CancerStagingMethodVS</a></li>
+      <li><a href="ValueSet-mcode-cancer-stage-type-vs.html">CancerStageTypeVS</a></li>
+      <li><a href="ValueSet-mcode-cancer-stage-value-vs.html">CancerStageValueVS</a></li>
+      <li><a href="ValueSet-mcode-risk-assessment-type-vs.html">CancerRiskAssessmentTypeVS</a></li>
+      <li><a href="ValueSet-mcode-risk-assessment-vs.html">RiskAssessmentValueVS</a></li>
+    </ul>
+  </li>
+  <li>Staging, TNM
+    <ul>
+      <li><a href="ValueSet-mcode-tnm-staging-method-vs.html">TNMStagingMethodVS</a></li>
+      <li>Stage Group
+        <ul>
+          <li><a href="ValueSet-mcode-tnm-stage-group-vs.html">TNMStageGroupVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-stage-group-max-vs.html">TNMStageGroupMaxVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-stage-group-staging-type-vs.html">TNMStageGroupStagingTypeVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-stage-group-staging-type-max-vs.html">TNMStageGroupStagingTypeMaxVS</a></li>
+        </ul>
+      </li>
+      <li>Primary Tumor (T)
+        <ul>
+          <li><a href="ValueSet-mcode-tnm-primary-tumor-category-vs.html">TNMPrimaryTumorCategoryVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-primary-tumor-category-max-vs.html">TNMPrimaryTumorCategoryMaxVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-primary-tumor-staging-type-vs.html">TNMPrimaryTumorStagingTypeVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-primary-tumor-staging-type-max-vs.html">TNMPrimaryTumorStagingTypeMaxVS</a></li>
+        </ul>
+      </li>
+      <li>Regional Nodes (N)
+        <ul>
+          <li><a href="ValueSet-mcode-tnm-regional-nodes-category-vs.html">TNMRegionalNodesCategoryVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-regional-nodes-category-max-vs.html">TNMRegionalNodesCategoryMaxVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-regional-nodes-staging-type-vs.html">TNMRegionalNodesStagingTypeVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-regional-nodes-staging-type-max-vs.html">TNMRegionalNodesStagingTypeMaxVS</a></li>
+        </ul>
+      </li>
+      <li>Distant Metastases (M)
+        <ul>
+          <li><a href="ValueSet-mcode-tnm-distant-metastases-category-vs.html">TNMDistantMetastasesCategoryVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-distant-metastases-category-max-vs.html">TNMDistantMetastasesCategoryMaxVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-distant-metastases-staging-type-vs.html">TNMDistantMetastasesStagingTypeVS</a></li>
+          <li><a href="ValueSet-mcode-tnm-distant-metastases-staging-type-max-vs.html">TNMDistantMetastasesStagingTypeMaxVS</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>Staging, non-TNM
+    <ul>
+      <li><a href="ValueSet-mcode-binet-stage-value-vs.html">BinetStageValueVS</a></li>
+      <li><a href="ValueSet-mcode-breslow-depth-stage-value-vs.html">BreslowDepthStageValueVS</a></li>
+      <li><a href="ValueSet-mcode-clark-level-value-vs.html">ClarkLevelValueVS</a></li>
+      <li><a href="ValueSet-mcode-clin-or-path-modifier-vs.html">ClinOrPathModifierVS</a></li>
+      <li><a href="ValueSet-mcode-figo-staging-method-vs.html">FIGOStagingMethodVS</a></li>
+      <li><a href="ValueSet-mcode-figo-stage-value-vs.html">FIGOStageValueVS</a></li>
+      <li><a href="ValueSet-mcode-gleason-grade-group-value-vs.html">GleasonGradeGroupValueVS</a></li>
+      <li><a href="ValueSet-mcode-myeloma-iss-stage-value-vs.html">MyelomaISSValueVS</a></li>
+      <li><a href="ValueSet-mcode-myeloma-riss-stage-value-vs.html">MyelomaRISSValueVS</a></li>
+      <li><a href="ValueSet-mcode-lymphoma-staging-method-vs.html">LymphomaStagingMethodVS</a></li>
+      <li><a href="ValueSet-mcode-lymphoma-stage-value-vs.html">LymphomaStageValueVS</a></li>
+      <li><a href="ValueSet-mcode-lymphoma-stage-value-modifier-vs.html">LymphomaStageValueModifierVS</a></li>
+      <li><a href="ValueSet-mcode-lymphoma-stage-bulky-modifier-vs.html">LymphomaStageBulkyModifierVS</a></li>
+      <li><a href="ValueSet-mcode-rai-staging-method-vs.html">RaiStagingMethodVS</a></li>
+      <li><a href="ValueSet-mcode-rai-stage-value-vs.html">RaiStageValueVS</a></li>
+      <li><a href="ValueSet-mcode-neuroblastoma-inss-value-vs.html">NeuroblastomaINSSValueVS</a></li>
+      <li><a href="ValueSet-mcode-neuroblastoma-INRGSS-value-vs.html">NeuroblastomaINRGSSValueVS</a></li>
+      <li><a href="ValueSet-mcode-wilms-tumor-stage-value-vs.html">WilmsTumorStageValueVS</a></li>
+      <li><a href="ValueSet-mcode-wilms-tumor-body-site-vsCOG.html">WilmsTumorBodySiteVS</a></li>
+      <li><a href="ValueSet-mcode-rhabdomyosarcoma-clinical-group-value-vs.html">RhabdomyosarcomaClinicalGroupValueVS</a></li>
+    </ul>
+  </li>
+  <li>Risk Assessment
+    <ul>
+      <li><a href="ValueSet-mcode-rhabdomyosarcoma-assessment-value-vs.html">RhabdomyosarcomaAssessmentValueVS</a></li>
+      <li><a href="ValueSet-mcode-all-risk-assessment-value-vs.html">ALLRiskAssessmentVS</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="code-systems">Code Systems</h3>
+
+<ul>
+  <li>[SnomedRequestedCS]</li>
+</ul>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-core/7.0.0/en/usage-swiss-core-artifacts.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Usage of Swiss Core Artifacts - CH Core (R4) v7.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss Core, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-core/7.0.0/en/usage-swiss-core-artifacts.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"2"}
+    h3,h4,h5,h6{--heading-prefix:"2"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH Core (R4)</span>
+            <br/>
+            <span style="display:inline-block;">7.0.0 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usage-swiss-core-artifacts.html">Usage of Swiss Core Artifacts</a>
+      </li>
+      <li>
+        <a href="sct-swiss-ext.html">SNOMED CT Swiss Extension</a>
+      </li>
+      <li>
+        <a href="readable-representation-epr-docs.html">Readable Representation of EPR Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Usage of Swiss Core Artifacts</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Usage of Swiss Core Artifacts</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<p>The CH Core implementation guide provides the basis for a <strong>layered approach to FHIR interoperability</strong> in the Swiss context and aims to support a coherent and reusable set of FHIR artifacts across Switzerland.</p>
+
+<p>Fig. 1 shows the dependencies between Swiss implementation guides. The CH Core IG is derived from CH Term, the implementation guide where Swiss-specific terminology (e.g., value sets, code systems) is defined. These terminologies can be used in CH Core as well as in exchange format IGs or organization-specific implementations. The CH Core IG defines core profiles as well as EPR (Electronic Patient Record) concepts.</p>
+
+<p>&lt;?plantuml 1.2026.1?&gt;<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="302px" preserveAspectRatio="none" style="width:480px;height:302px;background:#FFFFFF;" version="1.1" viewBox="0 0 480 302" width="480px" zoomAndPan="magnify"><defs xmlns=""></defs><g xmlns=""><!--entity term--><g class="entity" data-qualified-name="term" data-source-line="6" id="ent0002"><rect fill="#FFFFFF" height="52.5938" rx="2.5" ry="2.5" style="stroke:#8B0000;stroke-width:2;" width="150.7783" x="116" y="12"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="67.4023" x="157.688" y="34.9951">CH Term</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="130.7783" x="126" y="51.292">Swiss Terminology</text></g><!--entity core--><g class="entity" data-qualified-name="core" data-source-line="7" id="ent0003"><rect fill="#FFFFFF" height="68.8906" rx="2.5" ry="2.5" style="stroke:#8B0000;stroke-width:2;" width="156.2539" x="113.5" y="120"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="63.1572" x="160.0483" y="142.9951">CH Core</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="136.2539" x="123.5" y="159.292">Swiss Core Profiles,</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="96.6602" x="143.2969" y="175.5889">EPR Concepts</text></g><!--entity emed--><g class="entity" data-qualified-name="emed" data-source-line="8" id="ent0004"><rect fill="#FFFFFF" height="52.5938" rx="2.5" ry="2.5" style="stroke:#000080;stroke-width:2;" width="96.5625" x="6" y="244"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="71.5449" x="18.5088" y="266.9951">CH EMED</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="76.5625" x="16" y="283.292">Medication</text></g><!--entity ips--><g class="entity" data-qualified-name="ips" data-source-line="9" id="ent0005"><rect fill="#FFFFFF" height="52.5938" rx="2.5" ry="2.5" style="stroke:#000080;stroke-width:2;" width="141.4814" x="121" y="244"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="52.418" x="165.5317" y="266.9951">CH IPS</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="121.4814" x="131" y="283.292">Patient Summary</text></g><!--entity others--><g class="entity" data-qualified-name="others" data-source-line="10" id="ent0006"><rect fill="#FFFFFF" height="52.5938" rx="2.5" ry="2.5" style="stroke:#000080;stroke-width:2;" width="194.6787" x="280" y="244"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="42.8203" x="355.9292" y="266.9951">CH ...</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="174.6787" x="290" y="283.292">Other Exchange Formats</text></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" id="lnk7"><polygon fill="#808080" points="191.5,65.0838,187.5,74.0838,191.5,70.0838,195.5,74.0838,191.5,65.0838" style="stroke:#808080;stroke-width:1;"></polygon><path d="M191.5,71.0838 C191.5,87.2329 191.5,102.2746 191.5,119.7794" fill="none" style="stroke:#808080;stroke-width:1;"></path><text fill="#808080" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.1499" x="193.5" y="97.0669">derived</text></g><g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" id="lnk8"><polygon fill="#808080" points="151.1365,189.0872,141.6598,191.7691,147.2931,192.2853,146.7769,197.9186,151.1365,189.0872" style="stroke:#808080;stroke-width:1;"></polygon><path d="M146.5244,192.925 C125.5293,210.3953 104.8781,227.5796 85.4484,243.7474" fill="none" style="stroke:#808080;stroke-width:1;"></path><text fill="#808080" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.1499" x="129.5" y="221.0669">derived</text></g><g class="link" data-entity-1="ent0003" data-entity-2="ent0005" data-link-type="dependency" id="lnk9"><polygon fill="#808080" points="191.5,189.0872,187.5,198.0872,191.5,194.0872,195.5,198.0872,191.5,189.0872" style="stroke:#808080;stroke-width:1;"></polygon><path d="M191.5,195.0872 C191.5,212.5575 191.5,227.5796 191.5,243.7474" fill="none" style="stroke:#808080;stroke-width:1;"></path><text fill="#808080" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.1499" x="193.5" y="221.0669">derived</text></g><g class="link" data-entity-1="ent0003" data-entity-2="ent0006" data-link-type="dependency" id="lnk10"><polygon fill="#808080" points="246.3001,189.0872,251.8833,197.2006,250.5631,191.7,256.0638,190.3798,246.3001,189.0872" style="stroke:#808080;stroke-width:1;"></polygon><path d="M251.4157,192.2225 C280.0272,209.7586 309.3615,227.7377 335.7797,243.9295" fill="none" style="stroke:#808080;stroke-width:1;"></path><text fill="#808080" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.1499" x="302.5" y="221.0669">derived</text></g></g></svg>
+<em>Fig. 1: Schematic overview of the dependencies between the Swiss IGs at the core (in red) and exchange format (in blue) level</em></p>
+
+<p>The core artifacts serve as guidance and recommendations for how FHIR can and should be used in Switzerland. Fig. 2 illustrates this approach. This is implemented, for example, by defining elements such as <code class="language-plaintext highlighter-rouge">Medication.code</code> (see Fig. 2) for GTIN, a commonly used code in Switzerland. Specific value sets are also bound to the corresponding elements, but with low binding strength. Data types are specified according to Swiss-specific requirements as well. <strong>At the core level, the principle is to have no or as few mandatory constraints as possible, to ensure reusability.</strong></p>
+
+<p>&lt;?plantuml 1.2026.1?&gt;<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="399px" preserveAspectRatio="none" style="width:1227px;height:399px;background:#FFFFFF;" version="1.1" viewBox="0 0 1227 399" width="1227px" zoomAndPan="magnify"><defs xmlns=""><filter height="1" id="bk3f13r2g8vdw0" width="1" x="0" y="0"><feFlood flood-color="#FFFF00" result="flood"></feFlood><feComposite in="SourceGraphic" in2="flood" operator="over"></feComposite></filter></defs><g xmlns=""><!--entity term--><g class="entity" data-qualified-name="term" data-source-line="6" id="ent0002"><rect fill="#FFFFFF" height="52.5938" rx="2.5" ry="2.5" style="stroke:#8B0000;stroke-width:2;" width="265.4375" x="485.5" y="12"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="153.5625" x="495.5" y="34.9951">CH Term Value Set:</text><text fill="#800080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="245.4375" x="495.5" y="51.292">EDQM - Pharmaceutical Dose Form</text></g><!--entity core--><g class="entity" data-qualified-name="core" data-source-line="7" id="ent0003"><rect fill="#FFFFFF" height="101.4844" rx="2.5" ry="2.5" style="stroke:#8B0000;stroke-width:2;" width="588.6475" x="323.5" y="120"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="211.9414" x="333.5" y="142.9951">CH Core Medication Profile</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81.9834" x="333.5" y="159.292">- code:GTIN</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="180.168" x="419.9336" y="159.292">(Slice defined in CH Core)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63.6221" x="333.5" y="175.5889">- form -&gt;</text><text fill="#800080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="326.6211" x="401.5723" y="175.5889">EDQM - Pharmaceutical Dose Form (preferred)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="728.1934" y="175.5889">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="169.5039" x="732.6436" y="175.5889">(VS defined in CH Term)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="84.752" x="333.5" y="191.8857">- amount -&gt;</text><text fill="#008000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="225.4014" x="422.7021" y="191.8857">CH EMED Ratio with EMED Units</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="648.1035" y="191.8857">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="219.4063" x="652.5537" y="191.8857">(Data Type defined in CH Core)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="35.752" x="333.5" y="208.1826">- etc.</text></g><!--entity emed--><g class="entity" data-qualified-name="emed" data-source-line="8" id="ent0004"><rect fill="#FFFFFF" height="101.4844" rx="2.5" ry="2.5" style="stroke:#000080;stroke-width:2;" width="607.5283" x="6" y="284.5"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="220.3291" x="16" y="307.4951">CH EMED Medication Profile</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81.9834" x="16" y="323.792">- code:GTIN</text><text fill="#000000" filter="url(#bk3f13r2g8vdw0)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="20.9658" x="102.4336" y="323.792">MS</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="123.3994" y="323.792">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="180.168" x="127.8496" y="323.792">(Slice defined in CH Core)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42.3896" x="16" y="340.0889">- form</text><text fill="#000000" filter="url(#bk3f13r2g8vdw0)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="20.9658" x="62.8398" y="340.0889">MS</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="16.7822" x="88.2559" y="340.0889">-&gt;</text><text fill="#800080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="255.3496" x="109.4883" y="340.0889">EDQM - Pharmaceutical Dose Form (</text><text fill="#800080" filter="url(#bk3f13r2g8vdw0)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="59.2744" x="364.8379" y="340.0889">required</text><text fill="#800080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="5.4619" x="424.1123" y="340.0889">)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="429.5742" y="340.0889">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="169.5039" x="434.0244" y="340.0889">(VS defined in CH Term)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="84.752" x="16" y="356.3857">- amount -&gt;</text><text fill="#008000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="225.4014" x="105.2021" y="356.3857">CH EMED Ratio with EMED Units</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="330.6035" y="356.3857">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="219.4063" x="335.0537" y="356.3857">(Data Type defined in CH Core)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="35.752" x="16" y="372.6826">- etc.</text></g><!--entity ips--><g class="entity" data-qualified-name="ips" data-source-line="9" id="ent0005"><rect fill="#FFFFFF" height="117.7813" rx="2.5" ry="2.5" style="stroke:#000080;stroke-width:2;" width="588.6475" x="632.5" y="276"></rect><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="201.2021" x="642.5" y="298.9951">CH IPS Medication Profile</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="5.0518" x="642.5" y="315.292">-</text><text fill="#000000" filter="url(#bk3f13r2g8vdw0)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="296.3037" x="652.002" y="315.292">imposeProfile Extension -&gt; Medication IPS</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="948.3057" y="315.292">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="219.2422" x="952.7559" y="315.292">(to check conformity to UV IPS)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81.9834" x="642.5" y="331.5889">- code:GTIN</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="180.168" x="728.9336" y="331.5889">(Slice defined in CH Core)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63.6221" x="642.5" y="347.8857">- form -&gt;</text><text fill="#800080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="326.6211" x="710.5723" y="347.8857">EDQM - Pharmaceutical Dose Form (preferred)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="1037.1934" y="347.8857">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="169.5039" x="1041.6436" y="347.8857">(VS defined in CH Term)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="84.752" x="642.5" y="364.1826">- amount -&gt;</text><text fill="#008000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="225.4014" x="731.7021" y="364.1826">CH EMED Ratio with EMED Units</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="957.1035" y="364.1826">&#xa0;</text><text fill="#808080" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="219.4063" x="961.5537" y="364.1826">(Data Type defined in CH Core)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="35.752" x="642.5" y="380.4795">- etc.</text></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" id="lnk6"><polygon fill="#808080" points="618,65.1838,614,74.1838,618,70.1838,622,74.1838,618,65.1838" style="stroke:#808080;stroke-width:1;"></polygon><path d="M618,71.1838 C618,86.797 618,101.2579 618,119.9194" fill="none" style="stroke:#808080;stroke-width:1;"></path><text fill="#808080" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.1499" x="620" y="97.0669">derived</text></g><g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" id="lnk7"><polygon fill="#808080" points="523.9163,221.1383,514.0897,221.8002,519.494,223.4715,517.8228,228.8758,523.9163,221.1383" style="stroke:#808080;stroke-width:1;"></polygon><path d="M518.6096,223.9381 C480.5742,244.0055 442.0686,264.321 404.0379,284.3859" fill="none" style="stroke:#808080;stroke-width:1;"></path><text fill="#808080" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.1499" x="485" y="253.0669">derived</text></g><g class="link" data-entity-1="ent0003" data-entity-2="ent0005" data-link-type="dependency" id="lnk8"><polygon fill="#808080" points="712.3892,221.1383,718.4931,228.8677,716.8146,223.4656,722.2167,221.7871,712.3892,221.1383" style="stroke:#808080;stroke-width:1;"></polygon><path d="M717.6996,223.931 C750.6227,241.245 782.5498,258.0351 816.6538,275.9701" fill="none" style="stroke:#808080;stroke-width:1;"></path><text fill="#808080" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.1499" x="784" y="253.0669">derived</text></g></g></svg>
+<em>Fig. 2: Schematic overview of the dependencies shown at the profile level with focus on reusing the core artifacts</em></p>
+
+<p>Also visible in Fig. 2, at the level of different exchange formats, is that these are derived from the core artifacts. The yellow highlighted text visualizes that requirements can become more strict at this level according to the specific use case.</p>
+
+<p>This principle ensures both the <strong>reusability of common core artifacts</strong> as well as the ability to base further specifications (such as exchange formats) on them <strong>without complex dependencies</strong>.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-core#7.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-17 20:17:00 +0000">
+    2026-12-17
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-core/7.0.0/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-core%237.0.0&amp;page=/en/usage-swiss-core-artifacts.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

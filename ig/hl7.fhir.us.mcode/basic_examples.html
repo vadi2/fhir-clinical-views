@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/basic_examples.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Basic Examples - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/basic_examples.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"20"}
+    h3,h4,h5,h6{--heading-prefix:"20"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Basic Examples</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Basic Examples</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#body-surface-area" id="markdown-toc-body-surface-area">Body Surface Area</a></li>
+  <li><a href="#cancer-disease-status" id="markdown-toc-cancer-disease-status">Cancer Disease Status</a></li>
+  <li><a href="#cancer-patient" id="markdown-toc-cancer-patient">Cancer Patient</a></li>
+  <li><a href="#cancer-related-medication-request" id="markdown-toc-cancer-related-medication-request">Cancer Related Medication Request</a></li>
+  <li><a href="#cancer-related-surgical-procedure" id="markdown-toc-cancer-related-surgical-procedure">Cancer Related Surgical Procedure</a></li>
+  <li><a href="#cancerstage---tnm" id="markdown-toc-cancerstage---tnm">CancerStage - TNM</a></li>
+  <li><a href="#cancerstage---non-tnm" id="markdown-toc-cancerstage---non-tnm">CancerStage - non-TNM</a></li>
+  <li><a href="#comorbidities" id="markdown-toc-comorbidities">Comorbidities</a></li>
+  <li><a href="#deauville-scale---five" id="markdown-toc-deauville-scale---five">Deauville Scale - Five</a></li>
+  <li><a href="#ecog-performance-status" id="markdown-toc-ecog-performance-status">ECOG Performance Status</a></li>
+  <li><a href="#genomic-region-studied" id="markdown-toc-genomic-region-studied">Genomic Region Studied</a></li>
+  <li><a href="#genomics-report" id="markdown-toc-genomics-report">Genomics Report</a></li>
+  <li><a href="#history-of-metastatic-cancer" id="markdown-toc-history-of-metastatic-cancer">History of Metastatic Cancer</a></li>
+  <li><a href="#human-specimen" id="markdown-toc-human-specimen">Human Specimen</a></li>
+  <li><a href="#genomic-variant" id="markdown-toc-genomic-variant">Genomic Variant</a></li>
+  <li><a href="#histologic-behavior-and-type" id="markdown-toc-histologic-behavior-and-type">Histologic Behavior and Type</a></li>
+  <li><a href="#histologic-grade" id="markdown-toc-histologic-grade">Histologic Grade</a></li>
+  <li><a href="#karnofsky-performance-status" id="markdown-toc-karnofsky-performance-status">Karnofsky Performance Status</a></li>
+  <li><a href="#lansky-play-performance-status" id="markdown-toc-lansky-play-performance-status">Lansky Play Performance Status</a></li>
+  <li><a href="#mcode-patient-group" id="markdown-toc-mcode-patient-group">mCODE Patient Group</a></li>
+  <li><a href="#primary-cancer-condition" id="markdown-toc-primary-cancer-condition">Primary Cancer Condition</a></li>
+  <li><a href="#radiotherapy-course-summary" id="markdown-toc-radiotherapy-course-summary">Radiotherapy Course Summary</a></li>
+  <li><a href="#radiotherapy-volume" id="markdown-toc-radiotherapy-volume">Radiotherapy Volume</a></li>
+  <li><a href="#risk-assessments" id="markdown-toc-risk-assessments">Risk Assessments</a></li>
+  <li><a href="#secondary-cancer-condition" id="markdown-toc-secondary-cancer-condition">Secondary Cancer Condition</a></li>
+  <li><a href="#tumor" id="markdown-toc-tumor">Tumor</a></li>
+  <li><a href="#tumor-marker-test" id="markdown-toc-tumor-marker-test">Tumor Marker Test</a></li>
+  <li><a href="#tumor-morphology" id="markdown-toc-tumor-morphology">Tumor Morphology</a></li>
+  <li><a href="#tumor-size" id="markdown-toc-tumor-size">Tumor Size</a></li>
+</ul>
+
+</div>
+<h3 id="body-surface-area"><a href="StructureDefinition-mcode-body-surface-area.html">Body Surface Area</a></h3>
+
+<ul>
+  <li><a href="Observation-body-surface-area-example.html">Body Surface Area - 0.27</a></li>
+</ul>
+
+<h3 id="cancer-disease-status"><a href="StructureDefinition-mcode-cancer-disease-status.html">Cancer Disease Status</a></h3>
+
+<ul>
+  <li><a href="Observation-cancer-disease-status-improved.html">Cancer Disease Status Improved</a></li>
+</ul>
+
+<h3 id="cancer-patient"><a href="StructureDefinition-mcode-cancer-patient.html">Cancer Patient</a></h3>
+
+<ul>
+  <li><a href="Patient-cancer-patient-adam-everyman.html">Cancer Patient Adam</a></li>
+  <li><a href="Patient-cancer-patient-eve-anyperson.html">Cancer Patient Eve</a></li>
+  <li><a href="Patient-cancer-patient-john-anyperson.html">Cancer Patient John</a></li>
+</ul>
+
+<h3 id="cancer-related-medication-request"><a href="StructureDefinition-mcode-cancer-related-medication-request.html">Cancer Related Medication Request</a></h3>
+
+<ul>
+  <li><a href="MedicationRequest-cancer-related-medication-request-cisplatin.html">CisPlatin - ChemoInfusion</a></li>
+  <li><a href="MedicationRequest-cancer-related-medication-request-cisplatin-stopped.html">CisPlatin - ChemoInfusion - Stopped</a></li>
+  <li><a href="MedicationRequest-cancer-related-medication-request-gefitinib.html">GeFitinib - Oral Tablet</a></li>
+</ul>
+
+<h3 id="cancer-related-surgical-procedure"><a href="StructureDefinition-mcode-cancer-related-surgical-procedure.html">Cancer Related Surgical Procedure</a></h3>
+<ul>
+  <li><a href="Procedure-cancer-related-surgical-procedure-lobectomy.html">Lobectomy</a></li>
+</ul>
+
+<h3 id="cancerstage---tnm"><a href="StructureDefinition-mcode-cancer-stage.html">CancerStage - TNM</a></h3>
+
+<ul>
+  <li><a href="Observation-tnm-clinical-distant-metastases-category-cM0.html">TNM Clinical Distant Metastases Category - cM0</a></li>
+  <li><a href="Observation-tnm-clinical-primary-tumor-category-cT3.html">TNM Clinical Primary Tumor Category - cT3</a></li>
+  <li><a href="Observation-tnm-clinical-regional-nodes-category-cN3.html">TNM Clinical Regional Nodes Category - cN3</a></li>
+  <li><a href="Observation-tnm-clinical-stage-group-3c.html">TNM Clinical Stage Group 3</a></li>
+  <li><a href="Observation-lab-result-observation-hemoglobin.html">Prognostic Factor: Lab Result Hemoglobin</a></li>
+</ul>
+
+<h3 id="cancerstage---non-tnm"><a href="StructureDefinition-mcode-cancer-stage.html">CancerStage - non-TNM</a></h3>
+
+<ul>
+  <li><a href="Observation-binet-stage-group-B.html">Binet staging for chronic lymphocytic leukemia</a></li>
+  <li><a href="Observation-rai-stage-II.html">Rai staging for chronic lymphocytic leukemia</a></li>
+  <li><a href="Observation-hodgkins-lymphoma-stage-IIIe.html">Cotswold staging of Hodgkin's disease</a></li>
+  <li><a href="Observation-figo-stage-IIIA.html">Gynecologic tumor staged by FIGO (International Federation of Gynecology and Obstetrics)</a></li>
+  <li><a href="Observation-melanoma-breslow-depth-stage.html">Melanoma Breslow Depth Stage</a></li>
+  <li><a href="Observation-melanoma-clark-level-4.html">Melanoma Clark Level 4</a></li>
+  <li><a href="Observation-multiple-myeloma-iss-stage-II.html">Myeloma stage by International Staging System (ISS)</a></li>
+  <li><a href="Observation-multiple-myeloma-riss-stage-II.html">Myeloma stage by Revised International Staging System (RISS)</a></li>
+  <li><a href="Observation-neuroblastoma-inss-stage-III.html">Neuroblastoma INSS Stage III</a></li>
+  <li><a href="Observation-neuroblastoma-inrgss-stage-MS.html">Neuroblastoma INRGSS Stage M</a></li>
+  <li><a href="Observation-gleason-grade-group-4.html">Prostate cancer graded by Gleason Grade Group</a></li>
+  <li><a href="Observation-rhabdomyosarcoma-clinical-group-stage-IA.html">Rhabdomyosarcoma Clinical Group Stage IA</a></li>
+  <li><a href="Observation-wilms-tumor-stage-III.html">Wilms Tumor Stage III</a></li>
+</ul>
+
+<h3 id="comorbidities"><a href="StructureDefinition-mcode-comorbidities.html">Comorbidities</a></h3>
+
+<ul>
+  <li><a href="Observation-cancer-related-comorbidities-john-anyperson.html">Cancer Related Comorbidities - John Anyperson</a></li>
+  <li><a href="Condition-john-anyperson-chf.html">Congestive Heart Failure Condition</a></li>
+</ul>
+
+<h3 id="deauville-scale---five"><a href="StructureDefinition-mcode-deauville-scale.html">Deauville Scale - Five</a></h3>
+
+<ul>
+  <li><a href="Observation-deauville-scale-five.html">Deauville Scale - Five</a></li>
+</ul>
+
+<h3 id="ecog-performance-status"><a href="StructureDefinition-mcode-ecog-performance-status.html">ECOG Performance Status</a></h3>
+
+<ul>
+  <li><a href="Observation-ecog-performance-status-fully-active.html">ECOG Performance - Fully Active</a></li>
+</ul>
+
+<h3 id="genomic-region-studied"><a href="StructureDefinition-mcode-genomic-region-studied.html">Genomic Region Studied</a></h3>
+
+<ul>
+  <li><a href="Observation-genomic-region-studied-stk11.html">Genomic Region Studied - STK11</a></li>
+</ul>
+
+<h3 id="genomics-report"><a href="StructureDefinition-mcode-genomics-report.html">Genomics Report</a></h3>
+
+<ul>
+  <li><a href="DiagnosticReport-genomics-report-john-anyperson.html">Genomic Diagnostic Report - John Anyperson</a></li>
+</ul>
+
+<h3 id="history-of-metastatic-cancer"><a href="StructureDefinition-mcode-history-of-metastatic-cancer.html">History of Metastatic Cancer</a></h3>
+
+<ul>
+  <li><a href="Observation-history-of-cancer-metastatic-to-liver.html">History of Cancer Metastatic to Liver</a></li>
+  <li><a href="Observation-no-history-of-metastatic-cancer.html">No History of Metastatic Cancer (explicit assertion)</a></li>
+</ul>
+
+<h3 id="human-specimen"><a href="StructureDefinition-mcode-human-specimen.html">Human Specimen</a></h3>
+
+<ul>
+  <li><a href="Specimen-human-specimen-lung.html">Human Specimen - Lung</a></li>
+  <li><a href="Specimen-tumor-specimen-lobular-carcinoma-left-breast.html">Human Specimen - Tumor</a></li>
+</ul>
+
+<h3 id="genomic-variant"><a href="StructureDefinition-mcode-genomic-variant.html">Genomic Variant</a></h3>
+
+<ul>
+  <li><a href="Observation-genomic-variant-fusion.html">Genomic Variant - Gene Fusion</a></li>
+  <li><a href="Observation-genomic-variant-somatic-single-nucleotide.html">Genomic Variant - Single Nucleotide Change</a></li>
+  <li><a href="Observation-genomic-variant-germline-deletion.html">Genomic Variant - Single Germline Deletion</a></li>
+</ul>
+
+<h3 id="histologic-behavior-and-type"><a href="StructureDefinition-mcode-histologic-behavior-and-type.html">Histologic Behavior and Type</a></h3>
+
+<ul>
+  <li><a href="Observation-histologic-behavior-and-type-non-small-cell.html">Histologic Behavior and Type - Non-Small Cell, Malignant, Primary Site</a></li>
+</ul>
+
+<h3 id="histologic-grade"><a href="StructureDefinition-mcode-histologic-grade.html">Histologic Grade</a></h3>
+
+<ul>
+  <li><a href="Observation-histologic-grade-intermediate.html">Histologic Grade - Intermediate</a></li>
+</ul>
+
+<h3 id="karnofsky-performance-status"><a href="StructureDefinition-mcode-karnofsky-performance-status.html">Karnofsky Performance Status</a></h3>
+
+<ul>
+  <li><a href="Observation-karnofsky-performance-status-normal-activity.html">Karnofsky Performance State - Normal Activities</a></li>
+</ul>
+
+<h3 id="lansky-play-performance-status"><a href="StructureDefinition-mcode-lansky-play-performance-status.html">Lansky Play Performance Status</a></h3>
+
+<ul>
+  <li><a href="Observation-lansky-play-performance-status-twenty.html">Lansky Play Performance Status - 20</a></li>
+</ul>
+
+<h3 id="mcode-patient-group"><a href="StructureDefinition-mcode-patient-group.html">mCODE Patient Group</a></h3>
+
+<ul>
+  <li><a href="Group-group-mcode-patients.html">Group identifying in-scope patients</a></li>
+</ul>
+
+<h3 id="primary-cancer-condition"><a href="StructureDefinition-mcode-primary-cancer-condition.html">Primary Cancer Condition</a></h3>
+
+<ul>
+  <li><a href="Condition-primary-cancer-condition-cll.html">Chronic lymphoid leukemia, Binet Stage A</a></li>
+  <li><a href="Condition-primary-cancer-condition-nsclc.html">Non-Small Cell Lung Cancer, Stage IIc</a></li>
+  <li><a href="Condition-primary-cancer-condition-breast.html">Post-coordination example with separate codes for morphology and bodySite</a></li>
+</ul>
+
+<h3 id="radiotherapy-course-summary"><a href="StructureDefinition-mcode-radiotherapy-course-summary.html">Radiotherapy Course Summary</a></h3>
+
+<ul>
+  <li><a href="Procedure-radiotherapy-treatment-summary-other-with-text.html">Radiotherapy summary with novel modality (neutron capture)</a></li>
+</ul>
+
+<h3 id="radiotherapy-volume"><a href="StructureDefinition-mcode-radiotherapy-volume.html">Radiotherapy Volume</a></h3>
+
+<ul>
+  <li><a href="BodyStructure-john-anyperson-treatment-volume.html">Lower lobe of left lung</a></li>
+</ul>
+
+<h3 id="risk-assessments"><a href="StructureDefinition-mcode-cancer-risk-assessment.html">Risk Assessments</a></h3>
+
+<ul>
+  <li><a href="Observation-rhabdomyosarcoma-risk-assessment-low.html">Rhabdomyosarcoma - Low Risk</a></li>
+  <li><a href="Observation-all-risk-assessment-high.html">All Risk Assessment - High Risk</a></li>
+</ul>
+
+<h3 id="secondary-cancer-condition"><a href="StructureDefinition-mcode-secondary-cancer-condition.html">Secondary Cancer Condition</a></h3>
+
+<ul>
+  <li><a href="Condition-secondary-cancer-condition-brain-mets.html">Brain Metastases</a></li>
+</ul>
+
+<h3 id="tumor"><a href="StructureDefinition-mcode-tumor.html">Tumor</a></h3>
+
+<ul>
+  <li><a href="BodyStructure-tumor-lobular-carcinoma-left-breast.html">Lobular tumor in left breast</a></li>
+</ul>
+
+<h3 id="tumor-marker-test"><a href="StructureDefinition-mcode-tumor-marker-test.html">Tumor Marker Test</a></h3>
+
+<ul>
+  <li><a href="Observation-tumor-marker-test-egf.html">Tumor Marker Test - Epidermal Growth Factor</a></li>
+</ul>
+
+<h3 id="tumor-morphology"><a href="StructureDefinition-mcode-tumor-morphology.html">Tumor Morphology</a></h3>
+
+<ul>
+  <li><a href="Observation-tumor-morphology-report-non-small-cell-intermediate-grade.html">Tumor Morphology Report - Non-Small Cell Carcinoma, Malignant, Primary Site, Intermediate Grade</a></li>
+</ul>
+
+<h3 id="tumor-size"><a href="StructureDefinition-mcode-tumor-size.html">Tumor Size</a></h3>
+
+<ul>
+  <li><a href="Observation-tumor-size-pathology.html">Tumor size by gross anatomy</a></li>
+</ul>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-core/7.0.0/en/extensions.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Extensions - CH Core (R4) v7.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss Core, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-core/7.0.0/en/extensions.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH Core (R4)</span>
+            <br/>
+            <span style="display:inline-block;">7.0.0 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usage-swiss-core-artifacts.html">Usage of Swiss Core Artifacts</a>
+      </li>
+      <li>
+        <a href="sct-swiss-ext.html">SNOMED CT Swiss Extension</a>
+      </li>
+      <li>
+        <a href="readable-representation-epr-docs.html">Readable Representation of EPR Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Extensions</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Extensions</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+
+<li><a href="StructureDefinition-ch-core-ext-entry-resource-cross-references.html">Entry Resource Cross References</a> <p>Extension to make a reference beween resources as entries in i.e. document bundles.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-patient-ech-11-placeofbirth.html">Place of Birth according to eCH-0011</a> <p>The registered place of birth of the patient.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-patient-ech-11-placeoforigin.html">Place of Origin according to eCH-0011</a> <p>The place of origin of the patient.</p>
+</li>
+<li><a href="StructureDefinition-ch-emed-ext-substitution.html">Substitution</a> <p>This extension is used to indicate whether the medication can be substituted for this patient, i.e. whether it is allowed.
+(For a prescription, MedicationRequest.substitution is used to record whether a substitution is allowed or not.
+When dispensing, a performed substitution is recorded in MedicationDispense.substitution.)</p>
+</li>
+<li><a href="StructureDefinition-ch-emed-ext-treatmentreason.html">Treatment Reason</a> <p>Extension to represent the treatment reason</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-accident.html">If an encounter is caused by an accident</a> <p>Extension to define an encounter that is caused by an accident and at which time the accident happened</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-author.html">Author of the content</a> <p>Extension to reference the person (and her/his organization) who is responsible for the content
+(e.g. an author of an eMedication document or a recorder of an immunization).
+This extension is used to differentiate on entry level between the author of the content (represented with this extension) and
+the author of the medical decision or the performer of an event (represented e.g. with Resource.performer/informationSource).</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-bfs-ms-admitrole.html">BFS Extension Medical Statistic: Admit Role for Encounter</a> <p>BFS Extension Admit Role for Encounter</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-bfs-ms-dischargedecision.html">BFS Extension Medical Statistic: Discharge Décision for Encounter</a> <p>BFS Extension Discharge Décision for Encounter</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-bfs-ms-dischargedestination.html">BFS Extension Medical Statistic: Discharge Destination for Encounter</a> <p>BFS Extension Discharge Destination for Encounter</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-bfs-ms-encountertype.html">BFS Extension Medical Statistic: Encounter Type (Class) for Encounter</a> <p>BFS Extension Encounter Type (Class) for Encounter</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-biller.html">Biller</a> <p>Extension to reference the biller in the case of a professional service or product provided.</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-10-linetype.html">Address Line Type</a> <p>eCH-0010: Extension to define line types for addresses</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-11-firstname.html">First Name</a> <p>eCH-0011: Extension to define first name type</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-11-maritaldata-separation.html">Marital Data - Separation Type</a> <p>eCH-0011: Extension to define the separation type. For married but separated persons and for persons in a registered partnership but living separately.</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-11-name.html">Name</a> <p>eCH-0011: Extension to define name type</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-46-emailcategory.html">eCH-0046 Email Category</a> <p>Extension to define the e-mail category according to eCH-0046</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-46-internetcategory.html">eCH-0046 Internet Category</a> <p>Extension to define the internet category according to eCH-0046</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-46-phonecategory.html">eCH-0046 Phone Category</a> <p>Extension to define the phone category according to eCH-0046</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-ech-7-municipalityid.html">eCH-0007 Municipality Id – BFS Gemeindenummer</a> <p>eCH-0007: Extension to define a BFS Number for a municipality</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-encounter-susp-readmission.html">Encounter, Suspected Readmission</a> <p>Encounter Extension for suspected readmission</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-epl-regulated-authorization-limitation-indication-code.html">Indication Code</a> <p>Indication Code, as defined by the <a href="https://fhir.ch/ig/ch-epl/index.html">FOPH list of healthcare benefits</a> to be conveyed when referring to prescription/dispense/billing of medicinal products subject to a price model as defined by the FOPH.</p>
+<p><strong>Background:</strong> This extension was introduced in CH Core because the indication code of the FOPH Specialities List (SL) has to be conveyed in billing and medication workflows:</p>
+<ul>
+<li><strong>Billing:</strong> The XML standard <a href="https://www.forum-datenaustausch.ch/xml-standards/rechnung">generalInvoice 5.0</a> of Forum Datenaustausch conveys the SL indication code for drug records (tariff type 402) as <code>xtra_service</code> with the token <code>SLIndication</code> (e.g. <code>SLIndication='21316.01'</code>), see the documentation <a href="https://www.forum-datenaustausch.ch/download_file/a9603080-9f90-49c2-ad0d-f1f48f410f12/412">generalInvoiceRequest500.chm</a> (chapter xtra_service). <a href="https://fhir.ch/ig/ch-alis-connect/">CH ALIS Connect</a> maps the ALIS parameter <code>SLIndicationCode</code> to this extension in its <a href="https://fhir.ch/ig/ch-alis-connect/StructureDefinition-ch-alis-connect-chargeitem.html">ChargeItem profile</a>, so that the code can be conveyed from the clinical system to the invoice.</li>
+</ul>
+<p><strong>Regulation:</strong> Since 1 July 2026 the indication code has to be stated on every prescription and invoice in the ambulatory sector for medicinal products subject to a price model (mark &quot;MP&quot; in the SL). From 1 January 2027 insurers may return invoices without the indication code. For medicinal products without a price model, and for DRG case flat rates and supplementary remunerations, the indication code is recommended but optional. See the FOPH <a href="https://www.bag.admin.ch/dam/fr/sd-web/PtwrsnPGN-1j/Circulaire%20de%20l%27OFSP%20sur%20la%20transmission%20du%20code%20d%27indication%20du%2019%20f%C3%A9vrier%202026.pdf">circular of 19 February 2026</a> and <a href="https://www.bag.admin.ch/dam/fr/sd-web/jSVgsQjjcLZY/Lettre%20d%60information%20sur%20la%20transmission%20du%20code%20d%E2%80%99indication%20du%209%20juillet%202026.pdf">information letter of 9 July 2026</a>, legal basis Art. 42 para. 3 KVG and Art. 59 para. 1 KVV.</p>
+<p><strong>Usage:</strong> The extension is optional in the CH Core profiles, derived implementation guides (e.g. CH ALIS Connect) define where it is required to fulfil the regulation above.</p>
+<p><strong>Code list:</strong> The indication codes are assigned and maintained by the FOPH as part of the SL and are published together with the SL (see <a href="https://fhir.ch/ig/ch-epl/StructureDefinition-regulatedAuthorization-limitation.html">CH EPL</a>, indicationCode). Since 1 August 2026 the ePL generates the indication code automatically for newly entered limitations. CH Core does not define or maintain this code list, updates follow the publication of the SL by the FOPH.</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-epr-confidentialitycode.html">EPR Confidentiality Code</a> <p>Extension for the confidentiality code according to the Swiss EPR regulation</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-epr-dataenterer.html">EPR Data Enterer</a> <p>Extension to define the information about the person and organization that entered data and the time of the data input. <strong>Note:</strong> This extension has its origin from CDA and is deprecated. It will be removed in a future version.</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-epr-informationrecipient.html">EPR Information Recipient</a> <p>Extension for a recipient of this document (corresponds to the addressee of a letter - person or organization). <strong>DEPRECATED</strong>: This extension has CDA origins and will be removed in a future version.</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-epr-time.html">EPR Time</a> <p>Additional timestamp for the author or other elements. <strong>Note:</strong> This extension has its origin from CDA and is deprecated. It will be removed in a future version.</p>
+</li>
+<li><a href="StructureDefinition-ch-ext-responsible.html">Responsible</a> <p>Extension to reference the responsible for a professional service or product provided.</p>
+</li>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-core#7.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-17 20:17:00 +0000">
+    2026-12-17
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-core/7.0.0/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-core%237.0.0&amp;page=/en/extensions.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

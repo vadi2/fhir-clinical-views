@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/valuesets.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Value Sets - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/valuesets.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"16"}
+    h3,h4,h5,h6{--heading-prefix:"16"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Value Sets</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Value Sets</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#value-sets-defined-by-mcode" id="markdown-toc-value-sets-defined-by-mcode">Value Sets Defined by mCODE</a></li>
+  <li><a href="#external-value-sets-used-in-mcode" id="markdown-toc-external-value-sets-used-in-mcode">External Value Sets Used in mCODE</a></li>
+</ul>
+
+</div>
+<h3 id="value-sets-defined-by-mcode">Value Sets Defined by mCODE</h3>
+
+<p>The following value sets are defined in this implementation guide:</p>
+
+<ul>
+  <li><a href="ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.html">BenignUncertainNeoplasmBrainCNSDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-binet-stage-value-vs.html">BinetStageValueVS</a></li>
+  <li><a href="ValueSet-mcode-body-location-and-laterality-qualifier-vs.html">BodyLocationAndLateralityQualifierVS</a></li>
+  <li><a href="ValueSet-mcode-body-location-qualifier-vs.html">BodyLocationQualifierVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-permanent-seeds-technique-vs.html">BrachytherapyPermanentSeedsTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-low-dose-rate-temporary-technique-vs.html">BrachytherapyLowDoseRateTemporaryTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-pulsed-dose-rate-technique-vs.html">BrachytherapyPulsedDoseRateTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-radiopharmaceutical-technique-vs.html">BrachytherapyRadiopharmaceuticalTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-high-dose-rate-electronic-technique-vs.html">BrachytherapyHighDoseRateElectronicTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-high-dose-rate-technique-vs.html">BrachytherapyHighDoseRateTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-modality-vs.html">BrachytherapyModalityVS</a></li>
+  <li><a href="ValueSet-mcode-brachytherapy-technique-vs.html">BrachytherapyTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-breslow-depth-stage-value-vs.html">BreslowDepthStageValueVS</a></li>
+  <li><a href="ValueSet-mcode-cancer-body-location-vs.html">CancerBodyLocationVS</a></li>
+  <li><a href="ValueSet-mcode-cancer-disease-status-evidence-type-vs.html">CancerDiseaseStatusEvidenceTypeVS</a></li>
+  <li><a href="ValueSet-mcode-cancer-disorder-vs.html">CancerDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-cancer-related-surgical-procedure-vs.html">CancerRelatedSurgicalProcedureVS</a></li>
+  <li><a href="ValueSet-mcode-cancer-stage-value-vs.html">CancerStageValueVS</a></li>
+  <li><a href="ValueSet-mcode-cancer-staging-method-vs.html">CancerStagingMethodVS</a></li>
+  <li><a href="ValueSet-mcode-cancer-stage-type-vs.html">CancerStageTypeVS</a></li>
+  <li><a href="ValueSet-mcode-carcinoma-in-situ-disorder-vs.html">CarcinomaInSituDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-clark-level-value-vs.html">ClarkLevelValueVS</a></li>
+  <li><a href="ValueSet-mcode-clin-or-path-modifier-vs.html">ClinOrPathModifierVS</a></li>
+  <li><a href="ValueSet-mcode-condition-status-trend-vs.html">ConditionStatusTrendVS</a></li>
+  <li><a href="ValueSet-mcode-cytologic-evidence-malignancy-vs.html">CytologicEvidenceOfMalignancyVS</a></li>
+  <li><a href="ValueSet-mcode-figo-staging-method-vs.html">FIGOStagingMethodVS</a></li>
+  <li><a href="ValueSet-mcode-figo-stage-value-vs.html">FIGOStageValueVS</a></li>
+  <li><a href="ValueSet-mcode-gleason-grade-group-value-vs.html">GleasonGradeGroupValueVS</a></li>
+  <li><a href="ValueSet-mcode-histology-morphology-behavior-vs.html">HistologyMorphologyBehaviorVS</a></li>
+  <li><a href="ValueSet-mcode-history-of-metastatic-malignant-neoplasm-vs.html">HistoryOfMetastaticMalignantNeoplasmVS</a></li>
+  <li><a href="ValueSet-mcode-human-specimen-type-vs.html">HumanSpecimenTypeVS</a></li>
+  <li><a href="ValueSet-mcode-hypereosinophilic-syndrome-disorder-vs.html">HypereosinophilicSyndromeDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-laterality-qualifier-vs.html">LateralityQualifierVS</a></li>
+  <li><a href="ValueSet-mcode-lymphoma-staging-method-vs.html">LymphomaStagingMethodVS</a></li>
+  <li><a href="ValueSet-mcode-lymphoma-stage-value-vs.html">LymphomaStageValueVS</a></li>
+  <li><a href="ValueSet-mcode-lymphoma-stage-value-modifier-vs.html">LymphomaStageValueModifierVS</a></li>
+  <li><a href="ValueSet-mcode-melanoma-in-situ-disorder-vs.html">MelanomaInSituDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-primary-cancer-disorder-vs.html">PrimaryCancerDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-primary-malignant-neoplasm-disorder-vs.html">PrimaryMalignantNeoplasmDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-procedure-intent-vs.html">ProcedureIntentVS</a></li>
+  <li><a href="ValueSet-mcode-radiotherapy-modality-vs.html">RadiotherapyModalityVS</a></li>
+  <li><a href="ValueSet-mcode-radiotherapy-technique-vs.html">RadiotherapyTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-radiotherapy-treatment-location-qualifier-vs.html">RadiotherapyTreatmentLocationQualifierVS</a></li>
+  <li><a href="ValueSet-mcode-radiotherapy-treatment-location-vs.html">RadiotherapyTreatmentLocationVS</a></li>
+  <li><a href="ValueSet-mcode-radiotherapy-volume-type-vs.html">RadiotherapyVolumeTypeVS</a></li>
+  <li><a href="ValueSet-mcode-rai-staging-method-vs.html">RaiStagingMethodVS</a></li>
+  <li><a href="ValueSet-mcode-rai-stage-value-vs.html">RaiStageValueVS</a></li>
+  <li><a href="ValueSet-mcode-secondary-cancer-disorder-vs.html">SecondaryCancerDisorderVS</a></li>
+  <li><a href="ValueSet-mcode-teleradiotherapy-carbon-ion-beam-technique-vs.html">TeleradiotherapyCarbonIonBeamTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-teleradiotherapy-electron-beam-technique-vs.html">TeleradiotherapyElectronBeamTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-teleradiotherapy-modality-vs.html">TeleradiotherapyModalityVS</a></li>
+  <li><a href="ValueSet-mcode-teleradiotherapy-neutron-beam-technique-vs.html">TeleradiotherapyNeutronTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-teleradiotherapy-photon-beam-technique-vs.html">TeleradiotherapyPhotonBeamTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-teleradiotherapy-proton-beam-technique-vs.html">TeleradiotherapyProtonBeamTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-teleradiotherapy-technique-vs.html">TeleradiotherapyTechniqueVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-distant-metastases-category-vs.html">TNMDistantMetastasesCategoryVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-distant-metastases-category-max-vs.html">TNMDistantMetastasesCategoryMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-distant-metastases-staging-type-vs.html">TNMDistantMetastasesStagingTypeVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-distant-metastases-staging-type-max-vs.html">TNMDistantMetastasesStagingTypeMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-primary-tumor-category-vs.html">TNMPrimaryTumorCategoryVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-primary-tumor-category-max-vs.html">TNMPrimaryTumorCategoryMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-primary-tumor-staging-type-vs.html">TNMPrimaryTumorStagingTypeVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-primary-tumor-staging-type-max-vs.html">TNMPrimaryTumorStagingTypeMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-regional-nodes-category-vs.html">TNMRegionalNodesCategoryVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-regional-nodes-category-max-vs.html">TNMRegionalNodesCategoryMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-regional-nodes-staging-type-vs.html">TNMRegionalNodesStagingTypeVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-regional-nodes-staging-type-max-vs.html">TNMRegionalNodesStagingTypeMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-stage-group-vs.html">TNMStageGroupVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-stage-group-max-vs.html">TNMStageGroupMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-stage-group-staging-type-vs.html">TNMStageGroupStagingTypeVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-stage-group-staging-type-max-vs.html">TNMStageGroupStagingTypeMaxVS</a></li>
+  <li><a href="ValueSet-mcode-tnm-staging-method-vs.html">TNMStagingMethodVS</a></li>
+  <li><a href="ValueSet-mcode-treatment-termination-reason-vs.html">TreatmentTerminationReasonVS</a></li>
+  <li><a href="ValueSet-mcode-tumor-marker-test-vs.html">TumorMarkerTestVS</a></li>
+  <li><a href="ValueSet-mcode-tumor-size-method-vs.html">TumorSizeMethodVS</a></li>
+  <li><a href="ValueSet-mcode-tumor-size-units-vs.html">TumorSizeUnitsVS</a></li>
+</ul>
+
+<p>The following draft (maturity level 0) value sets are defined in this implementation guide:</p>
+
+<ul>
+  <li><a href="ValueSet-mcode-all-risk-assessment-value-vs.html">ALLRiskAssessmentVS</a></li>
+  <li><a href="ValueSet-mcode-risk-assessment-type-vs.html">CancerRiskAssessmentTypeVS</a></li>
+  <li><a href="ValueSet-mcode-deauville-scale-vs.html">DeauvilleScaleVS</a></li>
+  <li><a href="ValueSet-mcode-histologic-behavior-and-type-vs.html">HistologicBehaviorAndTypeVS</a></li>
+  <li><a href="ValueSet-mcode-histologic-grade-vs.html">HistologicGradeVS</a></li>
+  <li><a href="ValueSet-mcode-histologic-grading-system-vs.html">HistologicGradingSystemVS</a></li>
+  <li><a href="ValueSet-mcode-lansky-play-performance-vs.html">LanskyPlayPerformanceStatusVS</a></li>
+  <li><a href="ValueSet-mcode-lymphoma-stage-bulky-modifier-vs.html">LymphomaStageBulkyModifierVS</a></li>
+  <li><a href="ValueSet-mcode-neuroblastoma-inss-value-vs.html">NeuroblastomaINSSValueVS</a></li>
+  <li><a href="ValueSet-mcode-neuroblastoma-INRGSS-value-vs.html">NeuroblastomaINRGSSValueVS</a></li>
+  <li><a href="ValueSet-mcode-normalization-basis-vs.html">NormalizationBasisVS</a></li>
+  <li><a href="ValueSet-mcode-rhabdomyosarcoma-clinical-group-value-vs.html">RhabdomyosarcomaClinicalGroupValueVS</a></li>
+  <li><a href="ValueSet-mcode-rhabdomyosarcoma-assessment-value-vs.html">RhabdomyosarcomaAssessmentValueVS</a></li>
+  <li><a href="ValueSet-mcode-risk-assessment-vs.html">RiskAssessmentValueVS</a></li>
+  <li><a href="ValueSet-mcode-wilms-tumor-body-site-vsCOG.html">WilmsTumorBodySiteVS</a></li>
+  <li><a href="ValueSet-mcode-wilms-tumor-stage-value-vs.html">WilmsTumorStageValueVS</a></li>
+</ul>
+
+<h3 id="external-value-sets-used-in-mcode">External Value Sets Used in mCODE</h3>
+
+<ul>
+  <li><a href="https://loinc.org/LL529-9">ECOG performance status</a></li>
+  <li><a href="https://loinc.org/LL4986-7">Karnofsky performance status</a></li>
+  <li><a href="https://vsac.nlm.nih.gov/valueset/2.16.840.1.113762.1.4.1010.4/expansion">Medication Clinical Drug (RxNorm)</a></li>
+</ul>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Benign Neoplasm of Brain and CNS Disorder Value Set - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"19.14"}
+    h3,h4,h5,h6{--heading-prefix:"19.14"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Benign Neoplasm of Brain and CNS Disorder Value Set</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<div class="col-12">
+  
+  
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+  <h2 id="root">ValueSet: Benign Neoplasm of Brain and CNS Disorder Value Set
+
+  </h2>
+  <table class="colstu">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://hl7.org/fhir/us/mcode/ValueSet/mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/mcode/ValueSet/mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">4.0.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/mcode/ValueSet/mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs|4.0.0"/></span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="3">
+        
+          Active
+          
+            as of 2025-02-16
+          
+        
+      </td>
+
+      <td>
+        <a href="http://hl7.org/fhir/versions.html#maturity">Maturity Level</a>: 4
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">BenignUncertainNeoplasmBrainCNSDisorderVS</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="5">
+        <i>Other Identifiers:</i> OID:2.16.840.1.113883.4.642.40.15.48.2
+      </td>
+    </tr>
+
+
+
+
+    <tr>
+      <td colspan="5"><p><em>Copyright/Legal</em>: This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement</p>
+</td>
+    </tr>
+
+  </table>
+
+<p>
+<p>Types of benign neoplasms and neoplasms of uncertain behavior of the brain and central nervous system, coded in SNOMED CT or ICD-10-CM.</p>
+
+</p>
+
+
+  <p>
+    <b>References</b>
+  </p>
+  
+<ul>
+ <li>Included into <a href="ValueSet-mcode-primary-cancer-disorder-vs.html">PrimaryCancerDisorderVS</a></li>
+</ul>
+<div style="background-color: #fff2ff; border-left: solid 3px #ffa0ff; margin: 4px; padding: 4px">
+<p><b>Changes since version true:</b></p>
+<li>New Content</li>
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <a name="definition"> </a>
+
+<!-- Content Logical Definition heading in the fragment -->
+  <h3>Logical Definition (CLD)</h3>
+<div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs</b></p><a name="mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs"> </a><a name="hcmcode-benign-uncertain-neoplasm-brain-cns-disorder-vs"> </a><a name="mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs-en-US"> </a><p>This value set includes codes based on the following rules:</p>
+<ul><li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 93468003 (Hemangioma of intracranial structure)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 109913001 (Benign neoplasm of meninges)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 92030004 (Benign neoplasm of brain)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 92048008 (Benign neoplasm of central nervous system)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 92296004 (Benign neoplasm of pituitary gland)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 92294001 (Benign neoplasm of pineal gland)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 94963005 (Neoplasm of uncertain behavior of nervous system)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 94767002 (Neoplasm of uncertain behavior of brain)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 95002008 (Neoplasm of uncertain behavior of pineal gland)</li>
+<li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 95004009 (Neoplasm of uncertain behavior of pituitary gland)</li>
+<li>Include these codes as defined in <a href="http://terminology.hl7.org/5.0.0/CodeSystem-icd10CM.html"><code>http://hl7.org/fhir/sid/icd-10-cm</code></a>
+<table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr>
+<tr><td>D18.02</td>
+<td>Hemangioma of intracranial structures</td></tr>
+<tr><td>D32</td>
+<td>BENIGN NEOPLASM OF MENINGES</td></tr>
+<tr><td>D32.0</td>
+<td>Benign neoplasm of cerebral meninges</td></tr>
+<tr><td>D32.1</td>
+<td>Benign neoplasm of spinal meninges</td></tr>
+<tr><td>D32.9</td>
+<td>Benign neoplasm of meninges, unspecified</td></tr>
+<tr><td>D33</td>
+<td>BENIGN NEOPLASM OF BRAIN AND OTHER PARTS OF CENTRAL NERVOUS SYSTEM</td></tr>
+<tr><td>D33.0</td>
+<td>Benign neoplasm of brain, supratentorial</td></tr>
+<tr><td>D33.1</td>
+<td>Benign neoplasm of brain, infratentorial</td></tr>
+<tr><td>D33.2</td>
+<td>Benign neoplasm of brain, unspecified</td></tr>
+<tr><td>D33.3</td>
+<td>Benign neoplasm of cranial nerves</td></tr>
+<tr><td>D33.4</td>
+<td>Benign neoplasm of spinal cord</td></tr>
+<tr><td>D33.7</td>
+<td>Benign neoplasm of other specified parts of central nervous system</td></tr>
+<tr><td>D33.9</td>
+<td>Benign neoplasm of central nervous system, unspecified</td></tr>
+<tr><td>D35.2</td>
+<td>Benign neoplasm of pituitary gland</td></tr>
+<tr><td>D35.3</td>
+<td>Benign neoplasm of craniopharyngeal duct</td></tr>
+<tr><td>D35.4</td>
+<td>Benign neoplasm of pineal gland</td></tr>
+<tr><td>D42.0</td>
+<td>Neoplasm of uncertain behavior of cerebral meninges</td></tr>
+<tr><td>D42.1</td>
+<td>Neoplasm of uncertain behavior of spinal meninges</td></tr>
+<tr><td>D42.9</td>
+<td>Neoplasm of uncertain behavior of meninges, unspecified</td></tr>
+<tr><td>D43.0</td>
+<td>Neoplasm of uncertain behavior of brain, supratentorial</td></tr>
+<tr><td>D43.1</td>
+<td>Neoplasm of uncertain behavior of brain, infratentorial</td></tr>
+<tr><td>D43.2</td>
+<td>Neoplasm of uncertain behavior of brain, unspecified</td></tr>
+<tr><td>D43.3</td>
+<td>Neoplasm of uncertain behavior of cranial nerves</td></tr>
+<tr><td>D43.4</td>
+<td>Neoplasm of uncertain behavior of spinal cord</td></tr>
+<tr><td>D43.8</td>
+<td>Neoplasm of uncertain behavior of other specified parts of central nervous system</td></tr>
+<tr><td>D43.9</td>
+<td>Neoplasm of uncertain behavior of central nervous system, unspecified</td></tr>
+<tr><td>D44.3</td>
+<td>Neoplasm of uncertain behavior of pituitary gland</td></tr>
+<tr><td>D44.4</td>
+<td>Neoplasm of uncertain behavior of craniopharyngeal duct</td></tr>
+<tr><td>D44.5</td>
+<td>Neoplasm of uncertain behavior of pineal gland</td></tr></table></li></ul></div>
+
+  <p>&#160;</p>
+  <a name="expansion"> </a>
+  <h3 id="expansion">Expansion</h3>
+
+  <div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet </b></p><div style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px"><p>Expansion from tx.fhir.org based on:</p><ul><li>codesystem International Classification of Diseases, 10th Revision, Clinical Modification (ICD-10-CM) version2024</li><li>SNOMED CT 900000000000207008 edition 01-Feb 2024</li></ul></div><p>This value set expansion contains 204 concepts.</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>System</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-93468003"> </a>  <a href="http://snomed.info/id/93468003">93468003</a></td><td>http://snomed.info/sct</td><td>Hemangioma of intracranial structure</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-403775003"> </a>  <a href="http://snomed.info/id/403775003">403775003</a></td><td>http://snomed.info/sct</td><td>Hereditary neurocutaneous angiomata (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-428089008"> </a>  <a href="http://snomed.info/id/428089008">428089008</a></td><td>http://snomed.info/sct</td><td>Venous hemangioma of brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-444869007"> </a>  <a href="http://snomed.info/id/444869007">444869007</a></td><td>http://snomed.info/sct</td><td>Cavernous hemangioma of brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-717003001"> </a>  <a href="http://snomed.info/id/717003001">717003001</a></td><td>http://snomed.info/sct</td><td>Hereditary cavernous hemangioma of brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109913001"> </a>  <a href="http://snomed.info/id/109913001">109913001</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92051001"> </a>  <a href="http://snomed.info/id/92051001">92051001</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of cerebral meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92406008"> </a>  <a href="http://snomed.info/id/92406008">92406008</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of spinal meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189016009"> </a>  <a href="http://snomed.info/id/189016009">189016009</a></td><td>http://snomed.info/sct</td><td>Lipoma of spinal canal - intradural</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-253192007"> </a>  <a href="http://snomed.info/id/253192007">253192007</a></td><td>http://snomed.info/sct</td><td>Fibrolipoma of filum terminale</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-277527003"> </a>  <a href="http://snomed.info/id/277527003">277527003</a></td><td>http://snomed.info/sct</td><td>Melanocytoma of meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-429306002"> </a>  <a href="http://snomed.info/id/429306002">429306002</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of spinal intradural intramedullary space (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-429691007"> </a>  <a href="http://snomed.info/id/429691007">429691007</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of spinal intradural space</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-724171006"> </a>  <a href="http://snomed.info/id/724171006">724171006</a></td><td>http://snomed.info/sct</td><td>Benign meningioma (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-765202001"> </a>  <a href="http://snomed.info/id/765202001">765202001</a></td><td>http://snomed.info/sct</td><td>Familial multiple benign meningioma (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-770628008"> </a>  <a href="http://snomed.info/id/770628008">770628008</a></td><td>http://snomed.info/sct</td><td>Diffuse leptomeningeal melanocytosis</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1263529005"> </a>  <a href="http://snomed.info/id/1263529005">1263529005</a></td><td>http://snomed.info/sct</td><td>Olfactory groove benign meningioma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1303290009"> </a>  <a href="http://snomed.info/id/1303290009">1303290009</a></td><td>http://snomed.info/sct</td><td>Isolated transitional filum lipoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1303443009"> </a>  <a href="http://snomed.info/id/1303443009">1303443009</a></td><td>http://snomed.info/sct</td><td>Isolated lipoma of filum terminale (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-8551000119100"> </a>  <a href="http://snomed.info/id/8551000119100">8551000119100</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of spinal intradural extramedullary space</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-104431000119107"> </a>  <a href="http://snomed.info/id/104431000119107">104431000119107</a></td><td>http://snomed.info/sct</td><td>Lipomyelomeningocele</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92030004"> </a>  <a href="http://snomed.info/id/92030004">92030004</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92029009"> </a>  <a href="http://snomed.info/id/92029009">92029009</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of brain stem</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92050000"> </a>  <a href="http://snomed.info/id/92050000">92050000</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of cerebellum</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92052008"> </a>  <a href="http://snomed.info/id/92052008">92052008</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of cerebral ventricle</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92072003"> </a>  <a href="http://snomed.info/id/92072003">92072003</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of craniopharyngeal duct</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92114009"> </a>  <a href="http://snomed.info/id/92114009">92114009</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of frontal lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92253009"> </a>  <a href="http://snomed.info/id/92253009">92253009</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of occipital lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92276007"> </a>  <a href="http://snomed.info/id/92276007">92276007</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of parietal lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92294001"> </a>  <a href="http://snomed.info/id/92294001">92294001</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of pineal gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92296004"> </a>  <a href="http://snomed.info/id/92296004">92296004</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of pituitary gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92427003"> </a>  <a href="http://snomed.info/id/92427003">92427003</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of temporal lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-126948004"> </a>  <a href="http://snomed.info/id/126948004">126948004</a></td><td>http://snomed.info/sct</td><td>Cerebellopontine angle meningioma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-134209002"> </a>  <a href="http://snomed.info/id/134209002">134209002</a></td><td>http://snomed.info/sct</td><td>Prolactinoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-135884009"> </a>  <a href="http://snomed.info/id/135884009">135884009</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of pons</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189162003"> </a>  <a href="http://snomed.info/id/189162003">189162003</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of brain, supratentorial</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-237719001"> </a>  <a href="http://snomed.info/id/237719001">237719001</a></td><td>http://snomed.info/sct</td><td>Pituitary adenoma with extrasellar extension</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-253010003"> </a>  <a href="http://snomed.info/id/253010003">253010003</a></td><td>http://snomed.info/sct</td><td>Microprolactinoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-253011004"> </a>  <a href="http://snomed.info/id/253011004">253011004</a></td><td>http://snomed.info/sct</td><td>Macroprolactinoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254943007"> </a>  <a href="http://snomed.info/id/254943007">254943007</a></td><td>http://snomed.info/sct</td><td>Benign tumor of choroid plexus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254956000"> </a>  <a href="http://snomed.info/id/254956000">254956000</a></td><td>http://snomed.info/sct</td><td>Pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254957009"> </a>  <a href="http://snomed.info/id/254957009">254957009</a></td><td>http://snomed.info/sct</td><td>Somatotroph adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254958004"> </a>  <a href="http://snomed.info/id/254958004">254958004</a></td><td>http://snomed.info/sct</td><td>ACTH-secreting pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254959007"> </a>  <a href="http://snomed.info/id/254959007">254959007</a></td><td>http://snomed.info/sct</td><td>Thyrotroph adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254960002"> </a>  <a href="http://snomed.info/id/254960002">254960002</a></td><td>http://snomed.info/sct</td><td>Gonadotrophin-secreting pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254961003"> </a>  <a href="http://snomed.info/id/254961003">254961003</a></td><td>http://snomed.info/sct</td><td>Mixed-functioning pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254962005"> </a>  <a href="http://snomed.info/id/254962005">254962005</a></td><td>http://snomed.info/sct</td><td>Functionless pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254963000"> </a>  <a href="http://snomed.info/id/254963000">254963000</a></td><td>http://snomed.info/sct</td><td>Pituitary microadenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254964006"> </a>  <a href="http://snomed.info/id/254964006">254964006</a></td><td>http://snomed.info/sct</td><td>Pituitary mesoadenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254965007"> </a>  <a href="http://snomed.info/id/254965007">254965007</a></td><td>http://snomed.info/sct</td><td>Pituitary macroadenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254966008"> </a>  <a href="http://snomed.info/id/254966008">254966008</a></td><td>http://snomed.info/sct</td><td>Suprasellar extension of pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254970000"> </a>  <a href="http://snomed.info/id/254970000">254970000</a></td><td>http://snomed.info/sct</td><td>Benign tumour of olfactory tract</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-255200003"> </a>  <a href="http://snomed.info/id/255200003">255200003</a></td><td>http://snomed.info/sct</td><td>Benign tumour of hypothalamus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-264906008"> </a>  <a href="http://snomed.info/id/264906008">264906008</a></td><td>http://snomed.info/sct</td><td>Pituitary macroadenoma with extrasellar extension</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-271479005"> </a>  <a href="http://snomed.info/id/271479005">271479005</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of pituitary gland and craniopharyngeal duct</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-275269004"> </a>  <a href="http://snomed.info/id/275269004">275269004</a></td><td>http://snomed.info/sct</td><td>Benign cerebral tumour</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-425868004"> </a>  <a href="http://snomed.info/id/425868004">425868004</a></td><td>http://snomed.info/sct</td><td>Benign papilloma of choroid plexus (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-429765002"> </a>  <a href="http://snomed.info/id/429765002">429765002</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of medulla oblongata (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-448135004"> </a>  <a href="http://snomed.info/id/448135004">448135004</a></td><td>http://snomed.info/sct</td><td>Benign teratoma of pineal region (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-699331002"> </a>  <a href="http://snomed.info/id/699331002">699331002</a></td><td>http://snomed.info/sct</td><td>Granular cell tumour of posterior pituitary</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-702375004"> </a>  <a href="http://snomed.info/id/702375004">702375004</a></td><td>http://snomed.info/sct</td><td>Familial isolated pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-722201004"> </a>  <a href="http://snomed.info/id/722201004">722201004</a></td><td>http://snomed.info/sct</td><td>Median cleft of upper lip, corpus callosum lipoma, cutaneous polyp syndrome (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-778046002"> </a>  <a href="http://snomed.info/id/778046002">778046002</a></td><td>http://snomed.info/sct</td><td>Somatomammotropinoma (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-783008000"> </a>  <a href="http://snomed.info/id/783008000">783008000</a></td><td>http://snomed.info/sct</td><td>Pituitary dermoid and epidermoid cysts (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-788756004"> </a>  <a href="http://snomed.info/id/788756004">788756004</a></td><td>http://snomed.info/sct</td><td>Spindle cell oncocytoma of posterior pituitary gland (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-830032008"> </a>  <a href="http://snomed.info/id/830032008">830032008</a></td><td>http://snomed.info/sct</td><td>Dermoid cyst of occipital lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-830033003"> </a>  <a href="http://snomed.info/id/830033003">830033003</a></td><td>http://snomed.info/sct</td><td>Dermoid cyst of brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1157249003"> </a>  <a href="http://snomed.info/id/1157249003">1157249003</a></td><td>http://snomed.info/sct</td><td>Invasive benign pituitary adenoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1196837008"> </a>  <a href="http://snomed.info/id/1196837008">1196837008</a></td><td>http://snomed.info/sct</td><td>Dysembryoplastic neuroepithelial neoplasm of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-87161000119107"> </a>  <a href="http://snomed.info/id/87161000119107">87161000119107</a></td><td>http://snomed.info/sct</td><td>Benign ependymoma of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-350841000119107"> </a>  <a href="http://snomed.info/id/350841000119107">350841000119107</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of infratentorial brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15863451000119107"> </a>  <a href="http://snomed.info/id/15863451000119107">15863451000119107</a></td><td>http://snomed.info/sct</td><td>Lipoma of brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92048008"> </a>  <a href="http://snomed.info/id/92048008">92048008</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of central nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92257005"> </a>  <a href="http://snomed.info/id/92257005">92257005</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of optic nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92405007"> </a>  <a href="http://snomed.info/id/92405007">92405007</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189015008"> </a>  <a href="http://snomed.info/id/189015008">189015008</a></td><td>http://snomed.info/sct</td><td>Lipoma of spinal canal - extradural</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189017000"> </a>  <a href="http://snomed.info/id/189017000">189017000</a></td><td>http://snomed.info/sct</td><td>Lipoma of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254977002"> </a>  <a href="http://snomed.info/id/254977002">254977002</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of optic nerve and nerve sheath (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254979004"> </a>  <a href="http://snomed.info/id/254979004">254979004</a></td><td>http://snomed.info/sct</td><td>Melanocytoma of optic nerve head</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-423361002"> </a>  <a href="http://snomed.info/id/423361002">423361002</a></td><td>http://snomed.info/sct</td><td>Lipoma of dorsal spinal cord (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-426470009"> </a>  <a href="http://snomed.info/id/426470009">426470009</a></td><td>http://snomed.info/sct</td><td>Lipoma of terminal spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-426510004"> </a>  <a href="http://snomed.info/id/426510004">426510004</a></td><td>http://snomed.info/sct</td><td>Schwannoma of spinal cord (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-427939000"> </a>  <a href="http://snomed.info/id/427939000">427939000</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of spinal extradural space (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-782680004"> </a>  <a href="http://snomed.info/id/782680004">782680004</a></td><td>http://snomed.info/sct</td><td>Gangliocytoma of central nervous system (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-830015009"> </a>  <a href="http://snomed.info/id/830015009">830015009</a></td><td>http://snomed.info/sct</td><td>Dermoid cyst of spinal cord (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-838304009"> </a>  <a href="http://snomed.info/id/838304009">838304009</a></td><td>http://snomed.info/sct</td><td>Benign ependymoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-838350007"> </a>  <a href="http://snomed.info/id/838350007">838350007</a></td><td>http://snomed.info/sct</td><td>Adenoma of neuroepithelium of iris</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1003434002"> </a>  <a href="http://snomed.info/id/1003434002">1003434002</a></td><td>http://snomed.info/sct</td><td>Lipoma due to neurospinal dysraphism</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1141661004"> </a>  <a href="http://snomed.info/id/1141661004">1141661004</a></td><td>http://snomed.info/sct</td><td>Neurocutaneous melanosis</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1303289000"> </a>  <a href="http://snomed.info/id/1303289000">1303289000</a></td><td>http://snomed.info/sct</td><td>Extramedullary conus spinal cord lipoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-33441000119100"> </a>  <a href="http://snomed.info/id/33441000119100">33441000119100</a></td><td>http://snomed.info/sct</td><td>Transitional lipoma of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-34041000119108"> </a>  <a href="http://snomed.info/id/34041000119108">34041000119108</a></td><td>http://snomed.info/sct</td><td>Benign neoplasm of extramedullary spinal cord (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16207161000119102"> </a>  <a href="http://snomed.info/id/16207161000119102">16207161000119102</a></td><td>http://snomed.info/sct</td><td>Cavernous haemangioma of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94963005"> </a>  <a href="http://snomed.info/id/94963005">94963005</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-19133005"> </a>  <a href="http://snomed.info/id/19133005">19133005</a></td><td>http://snomed.info/sct</td><td>Neurofibromatosis syndrome</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92503002"> </a>  <a href="http://snomed.info/id/92503002">92503002</a></td><td>http://snomed.info/sct</td><td>Bilateral acoustic neurofibromatosis</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-92824003"> </a>  <a href="http://snomed.info/id/92824003">92824003</a></td><td>http://snomed.info/sct</td><td>Neurofibromatosis type 1</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94722009"> </a>  <a href="http://snomed.info/id/94722009">94722009</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of abducens nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94723004"> </a>  <a href="http://snomed.info/id/94723004">94723004</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of accessory nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94725006"> </a>  <a href="http://snomed.info/id/94725006">94725006</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of acoustic nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94766006"> </a>  <a href="http://snomed.info/id/94766006">94766006</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of brain stem</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94767002"> </a>  <a href="http://snomed.info/id/94767002">94767002</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94782007"> </a>  <a href="http://snomed.info/id/94782007">94782007</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of cauda equina</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94784008"> </a>  <a href="http://snomed.info/id/94784008">94784008</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of central nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94786005"> </a>  <a href="http://snomed.info/id/94786005">94786005</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of cerebellum</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94787001"> </a>  <a href="http://snomed.info/id/94787001">94787001</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of cerebral meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94788006"> </a>  <a href="http://snomed.info/id/94788006">94788006</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of cerebral ventricle</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94789003"> </a>  <a href="http://snomed.info/id/94789003">94789003</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of cerebrum</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94807005"> </a>  <a href="http://snomed.info/id/94807005">94807005</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of cranial nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94808000"> </a>  <a href="http://snomed.info/id/94808000">94808000</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of craniopharyngeal duct</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94833002"> </a>  <a href="http://snomed.info/id/94833002">94833002</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of facial nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94847003"> </a>  <a href="http://snomed.info/id/94847003">94847003</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of frontal lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94855005"> </a>  <a href="http://snomed.info/id/94855005">94855005</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of glossopharyngeal nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94868002"> </a>  <a href="http://snomed.info/id/94868002">94868002</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of hypoglossal nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94968001"> </a>  <a href="http://snomed.info/id/94968001">94968001</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of occipital lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94969009"> </a>  <a href="http://snomed.info/id/94969009">94969009</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of oculomotor nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94970005"> </a>  <a href="http://snomed.info/id/94970005">94970005</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of olfactory nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94971009"> </a>  <a href="http://snomed.info/id/94971009">94971009</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of optic nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-94986003"> </a>  <a href="http://snomed.info/id/94986003">94986003</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of parietal lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95002008"> </a>  <a href="http://snomed.info/id/95002008">95002008</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of pineal gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95004009"> </a>  <a href="http://snomed.info/id/95004009">95004009</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of pituitary gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95108005"> </a>  <a href="http://snomed.info/id/95108005">95108005</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95109002"> </a>  <a href="http://snomed.info/id/95109002">95109002</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of spinal meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95126008"> </a>  <a href="http://snomed.info/id/95126008">95126008</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of temporal lobe</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95148002"> </a>  <a href="http://snomed.info/id/95148002">95148002</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of trigeminal nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95150005"> </a>  <a href="http://snomed.info/id/95150005">95150005</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of trochlear nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-95171000"> </a>  <a href="http://snomed.info/id/95171000">95171000</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of vagus nerve</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109914007"> </a>  <a href="http://snomed.info/id/109914007">109914007</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109917000"> </a>  <a href="http://snomed.info/id/109917000">109917000</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behaviour of peripheral nerves and autonomic nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189179009"> </a>  <a href="http://snomed.info/id/189179009">189179009</a></td><td>http://snomed.info/sct</td><td>Craniopharyngioma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189484008"> </a>  <a href="http://snomed.info/id/189484008">189484008</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behaviour of brain and spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189487001"> </a>  <a href="http://snomed.info/id/189487001">189487001</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain or unknown behavior of brain, supratentorial</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189488006"> </a>  <a href="http://snomed.info/id/189488006">189488006</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain or unknown behaviour of brain, infratentorial</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254241004"> </a>  <a href="http://snomed.info/id/254241004">254241004</a></td><td>http://snomed.info/sct</td><td>Segmental neurofibromatosis</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254945000"> </a>  <a href="http://snomed.info/id/254945000">254945000</a></td><td>http://snomed.info/sct</td><td>Embryonal tumor of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-254954002"> </a>  <a href="http://snomed.info/id/254954002">254954002</a></td><td>http://snomed.info/sct</td><td>Embryonal tumor of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-269496008"> </a>  <a href="http://snomed.info/id/269496008">269496008</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of endocrine glands and nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-277507004"> </a>  <a href="http://snomed.info/id/277507004">277507004</a></td><td>http://snomed.info/sct</td><td>Pilocytic astrocytoma of cerebellum</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-277522009"> </a>  <a href="http://snomed.info/id/277522009">277522009</a></td><td>http://snomed.info/sct</td><td>Hemangiopericytoma of meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-359619007"> </a>  <a href="http://snomed.info/id/359619007">359619007</a></td><td>http://snomed.info/sct</td><td>Pinealoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-403815003"> </a>  <a href="http://snomed.info/id/403815003">403815003</a></td><td>http://snomed.info/sct</td><td>Axillary freckling due to neurofibromatosis (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-403816002"> </a>  <a href="http://snomed.info/id/403816002">403816002</a></td><td>http://snomed.info/sct</td><td>Multiple café-au-lait macules due to neurofibromatosis (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-403817006"> </a>  <a href="http://snomed.info/id/403817006">403817006</a></td><td>http://snomed.info/sct</td><td>Multiple neurofibromas in neurofibromatosis (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-403819009"> </a>  <a href="http://snomed.info/id/403819009">403819009</a></td><td>http://snomed.info/sct</td><td>Elephantiasis neurofibromatosa (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-403820003"> </a>  <a href="http://snomed.info/id/403820003">403820003</a></td><td>http://snomed.info/sct</td><td>Café-au-lait macules with pulmonary stenosis (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-403821004"> </a>  <a href="http://snomed.info/id/403821004">403821004</a></td><td>http://snomed.info/sct</td><td>Café-au-lait macules with temporal dysrhythmia (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-449799008"> </a>  <a href="http://snomed.info/id/449799008">449799008</a></td><td>http://snomed.info/sct</td><td>SEGA - Subependymal giant cell astrocytoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-608817003"> </a>  <a href="http://snomed.info/id/608817003">608817003</a></td><td>http://snomed.info/sct</td><td>Pituicytoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-715344006"> </a>  <a href="http://snomed.info/id/715344006">715344006</a></td><td>http://snomed.info/sct</td><td>Neurofibromatosis Noonan syndrome (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-716592003"> </a>  <a href="http://snomed.info/id/716592003">716592003</a></td><td>http://snomed.info/sct</td><td>Cerebellar liponeurocytoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-716787002"> </a>  <a href="http://snomed.info/id/716787002">716787002</a></td><td>http://snomed.info/sct</td><td>Extraventricular neurocytoma (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-721535002"> </a>  <a href="http://snomed.info/id/721535002">721535002</a></td><td>http://snomed.info/sct</td><td>Central neurocytoma of brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-722377004"> </a>  <a href="http://snomed.info/id/722377004">722377004</a></td><td>http://snomed.info/sct</td><td>Paraganglioma and gastric stromal sarcoma syndrome (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-763865009"> </a>  <a href="http://snomed.info/id/763865009">763865009</a></td><td>http://snomed.info/sct</td><td>Pilocytic astrocytoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-770682007"> </a>  <a href="http://snomed.info/id/770682007">770682007</a></td><td>http://snomed.info/sct</td><td>Rosette-forming glioneuronal neoplasm</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-780822000"> </a>  <a href="http://snomed.info/id/780822000">780822000</a></td><td>http://snomed.info/sct</td><td>Desmoplastic infantile astrocytoma and ganglioglioma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-781641005"> </a>  <a href="http://snomed.info/id/781641005">781641005</a></td><td>http://snomed.info/sct</td><td>Schwannomatosis</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-788757008"> </a>  <a href="http://snomed.info/id/788757008">788757008</a></td><td>http://snomed.info/sct</td><td>Pituicytoma of posterior pituitary gland (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-788758003"> </a>  <a href="http://snomed.info/id/788758003">788758003</a></td><td>http://snomed.info/sct</td><td>Sellar ependymoma of posterior pituitary gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-880093002"> </a>  <a href="http://snomed.info/id/880093002">880093002</a></td><td>http://snomed.info/sct</td><td>17q11 deletion syndrome (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1003465006"> </a>  <a href="http://snomed.info/id/1003465006">1003465006</a></td><td>http://snomed.info/sct</td><td>Familial spinal neurofibromatosis</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1010653007"> </a>  <a href="http://snomed.info/id/1010653007">1010653007</a></td><td>http://snomed.info/sct</td><td>Segmental neurofibromatosis type 1 (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1156407001"> </a>  <a href="http://snomed.info/id/1156407001">1156407001</a></td><td>http://snomed.info/sct</td><td>Myxopapillary ependymoma of spinal cord (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1156412000"> </a>  <a href="http://snomed.info/id/1156412000">1156412000</a></td><td>http://snomed.info/sct</td><td>Angiocentric glioma of central nervous system (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1156457009"> </a>  <a href="http://snomed.info/id/1156457009">1156457009</a></td><td>http://snomed.info/sct</td><td>Papillary glioneuronal tumor of brain (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1156470000"> </a>  <a href="http://snomed.info/id/1156470000">1156470000</a></td><td>http://snomed.info/sct</td><td>Atypical choroid plexus papilloma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1156473003"> </a>  <a href="http://snomed.info/id/1156473003">1156473003</a></td><td>http://snomed.info/sct</td><td>Pineocytoma</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1157161000"> </a>  <a href="http://snomed.info/id/1157161000">1157161000</a></td><td>http://snomed.info/sct</td><td>Meningioma of uncertain behavior (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1196902006"> </a>  <a href="http://snomed.info/id/1196902006">1196902006</a></td><td>http://snomed.info/sct</td><td>Angiocentric glioma of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1197306009"> </a>  <a href="http://snomed.info/id/1197306009">1197306009</a></td><td>http://snomed.info/sct</td><td>Myxopapillary ependymoma of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-19191000119106"> </a>  <a href="http://snomed.info/id/19191000119106">19191000119106</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of peripheral nerve (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-25521000119106"> </a>  <a href="http://snomed.info/id/25521000119106">25521000119106</a></td><td>http://snomed.info/sct</td><td>Neoplasm of uncertain behavior of hypothalamus (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15629411000119106"> </a>  <a href="http://snomed.info/id/15629411000119106">15629411000119106</a></td><td>http://snomed.info/sct</td><td>Subependymoma of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15629451000119107"> </a>  <a href="http://snomed.info/id/15629451000119107">15629451000119107</a></td><td>http://snomed.info/sct</td><td>Subependymoma of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16903531000119107"> </a>  <a href="http://snomed.info/id/16903531000119107">16903531000119107</a></td><td>http://snomed.info/sct</td><td>Atypical meningioma of brain</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D18.02"> </a>  D18.02</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Hemangioma of intracranial structures</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D32"> </a>  D32</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D32.0"> </a>  D32.0</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of cerebral meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D32.1"> </a>  D32.1</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of spinal meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D32.9"> </a>  D32.9</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of meninges, unspecified</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33"> </a>  D33</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of brain and other parts of central nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33.0"> </a>  D33.0</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of brain, supratentorial</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33.1"> </a>  D33.1</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of brain, infratentorial</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33.2"> </a>  D33.2</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of brain, unspecified</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33.3"> </a>  D33.3</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of cranial nerves</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33.4"> </a>  D33.4</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33.7"> </a>  D33.7</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of other specified parts of central nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D33.9"> </a>  D33.9</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of central nervous system, unspecified</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D35.2"> </a>  D35.2</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of pituitary gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D35.3"> </a>  D35.3</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of craniopharyngeal duct</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D35.4"> </a>  D35.4</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Benign neoplasm of pineal gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D42.0"> </a>  D42.0</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of cerebral meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D42.1"> </a>  D42.1</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of spinal meninges</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D42.9"> </a>  D42.9</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of meninges, unspecified</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D43.0"> </a>  D43.0</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of brain, supratentorial</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D43.1"> </a>  D43.1</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of brain, infratentorial</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D43.2"> </a>  D43.2</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of brain, unspecified</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D43.3"> </a>  D43.3</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of cranial nerves</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D43.4"> </a>  D43.4</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of spinal cord</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D43.8"> </a>  D43.8</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of other specified parts of central nervous system</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D43.9"> </a>  D43.9</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of central nervous system, unspecified</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D44.3"> </a>  D44.3</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of pituitary gland</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D44.4"> </a>  D44.4</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of craniopharyngeal duct</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D44.5"> </a>  D44.5</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Neoplasm of uncertain behavior of pineal gland</td></tr></table></div>
+
+  <hr/>
+  <p>
+    Explanation of the columns that may appear on this page:
+  </p>
+  <table class="grid">
+    <tr>
+      <td>Level</td>
+      <td>A few code lists that FHIR defines are hierarchical - each code is assigned a level.
+          In this scheme, some codes are under other codes, and imply that the code they are under also applies</td>
+    </tr>
+    <tr>
+      <td>System</td>
+      <td>The source of the definition of the code (when the value set draws in codes defined elsewhere)</td>
+    </tr>
+    <tr>
+      <td>Code</td>
+      <td>The code (used as the code in the resource instance)</td>
+    </tr>
+    <tr>
+      <td>Display</td>
+      <td>The display (used in the <i>display</i> element of a <a href="http://hl7.org/fhir/R4/datatypes.html#Coding">Coding</a>). If there is no display, implementers should not simply display the code, but map the concept into their application</td>
+    </tr>
+    <tr>
+      <td>Definition</td>
+      <td>An explanation of the meaning of the concept</td>
+    </tr>
+    <tr>
+      <td>Comments</td>
+      <td>Additional notes about how to use the code</td>
+    </tr>
+  </table>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

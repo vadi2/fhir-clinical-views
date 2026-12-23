@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-melanoma-in-situ-disorder-vs.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Melanoma In-Situ Disorder Value Set - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-melanoma-in-situ-disorder-vs.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"19.65"}
+    h3,h4,h5,h6{--heading-prefix:"19.65"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Melanoma In-Situ Disorder Value Set</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<div class="col-12">
+  
+  
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-melanoma-in-situ-disorder-vs.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-melanoma-in-situ-disorder-vs.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/mcode/STU4/ValueSet-mcode-melanoma-in-situ-disorder-vs.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+  <h2 id="root">ValueSet: Melanoma In-Situ Disorder Value Set
+
+  </h2>
+  <table class="colstu">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://hl7.org/fhir/us/mcode/ValueSet/mcode-melanoma-in-situ-disorder-vs<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/mcode/ValueSet/mcode-melanoma-in-situ-disorder-vs"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">4.0.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/mcode/ValueSet/mcode-melanoma-in-situ-disorder-vs|4.0.0"/></span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="3">
+        
+          Active
+          
+            as of 2025-02-16
+          
+        
+      </td>
+
+      <td>
+        <a href="http://hl7.org/fhir/versions.html#maturity">Maturity Level</a>: 4
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">MelanomaInSituDisorderVS</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="5">
+        <i>Other Identifiers:</i> OID:2.16.840.1.113883.4.642.40.15.48.46
+      </td>
+    </tr>
+
+
+
+
+    <tr>
+      <td colspan="5"><p><em>Copyright/Legal</em>: This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement</p>
+</td>
+    </tr>
+
+  </table>
+
+<p>
+<p>Types of melanoma in-situ, coded in SNOMED CT or ICD-10-CM.</p>
+
+</p>
+
+
+  <p>
+    <b>References</b>
+  </p>
+  
+<ul>
+ <li>Included into <a href="ValueSet-mcode-primary-cancer-disorder-vs.html">PrimaryCancerDisorderVS</a></li>
+</ul>
+<div style="background-color: #fff2ff; border-left: solid 3px #ffa0ff; margin: 4px; padding: 4px">
+<p><b>Changes since version true:</b></p>
+<li>New Content</li>
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <a name="definition"> </a>
+
+<!-- Content Logical Definition heading in the fragment -->
+  <h3>Logical Definition (CLD)</h3>
+<div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet mcode-melanoma-in-situ-disorder-vs</b></p><a name="mcode-melanoma-in-situ-disorder-vs"> </a><a name="hcmcode-melanoma-in-situ-disorder-vs"> </a><a name="mcode-melanoma-in-situ-disorder-vs-en-US"> </a><p>This value set includes codes based on the following rules:</p>
+<ul><li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a> where concept  is-a 189758001 (Melanoma in situ)</li>
+<li>Include these codes as defined in <a href="http://terminology.hl7.org/5.0.0/CodeSystem-icd10CM.html"><code>http://hl7.org/fhir/sid/icd-10-cm</code></a>
+<table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr>
+<tr><td>D03</td>
+<td>Melanoma in situ of skin</td></tr>
+<tr><td>D03.0</td>
+<td>Melanoma in situ of lip</td></tr>
+<tr><td>D03.1</td>
+<td>Melanoma in situ of eyelid, including canthus</td></tr>
+<tr><td>D03.10</td>
+<td>Melanoma in situ of unspecified eyelid, including canthus</td></tr>
+<tr><td>D03.11</td>
+<td>Melanoma in situ of right eyelid, including canthus</td></tr>
+<tr><td>D03.111</td>
+<td>Melanoma in situ of right upper eyelid, including canthus</td></tr>
+<tr><td>D03.112</td>
+<td>Melanoma in situ of right lower eyelid, including canthus</td></tr>
+<tr><td>D03.12</td>
+<td>Melanoma in situ of left eyelid, including canthus</td></tr>
+<tr><td>D03.121</td>
+<td>Melanoma in situ of left upper eyelid, including canthus</td></tr>
+<tr><td>D03.122</td>
+<td>Melanoma in situ of left lower eyelid, including canthus</td></tr>
+<tr><td>D03.2</td>
+<td>Melanoma in situ of ear and external auricular canal</td></tr>
+<tr><td>D03.20</td>
+<td>Melanoma in situ of unspecified ear and external auricular canal</td></tr>
+<tr><td>D03.21</td>
+<td>Melanoma in situ of right ear and external auricular canal</td></tr>
+<tr><td>D03.22</td>
+<td>Melanoma in situ of left ear and external auricular canal</td></tr>
+<tr><td>D03.3</td>
+<td>Melanoma in situ of other and unspecified parts of face</td></tr>
+<tr><td>D03.30</td>
+<td>Melanoma in situ of unspecified part of face</td></tr>
+<tr><td>D03.39</td>
+<td>Melanoma in situ of other parts of face</td></tr>
+<tr><td>D03.4</td>
+<td>Melanoma in situ of scalp and neck</td></tr>
+<tr><td>D03.5</td>
+<td>Melanoma in situ of trunk</td></tr>
+<tr><td>D03.51</td>
+<td>Melanoma in situ of anal skin</td></tr>
+<tr><td>D03.52</td>
+<td>Melanoma in situ of breast (skin) (soft tissue)</td></tr>
+<tr><td>D03.59</td>
+<td>Melanoma in situ of other part of trunk</td></tr>
+<tr><td>D03.6</td>
+<td>Melanoma in situ of upper limb, including shoulder</td></tr>
+<tr><td>D03.60</td>
+<td>Melanoma in situ of unspecified upper limb, including shoulder</td></tr>
+<tr><td>D03.61</td>
+<td>Melanoma in situ of right upper limb, including shoulder</td></tr>
+<tr><td>D03.62</td>
+<td>Melanoma in situ of left upper limb, including shoulder</td></tr>
+<tr><td>D03.7</td>
+<td>Melanoma in situ of lower limb, including hip</td></tr>
+<tr><td>D03.70</td>
+<td>Melanoma in situ of unspecified lower limb, including hip</td></tr>
+<tr><td>D03.71</td>
+<td>Melanoma in situ of right lower limb, including hip</td></tr>
+<tr><td>D03.72</td>
+<td>Melanoma in situ of left lower limb, including hip</td></tr>
+<tr><td>D03.8</td>
+<td>Melanoma in situ of other sites</td></tr>
+<tr><td>D03.9</td>
+<td>Melanoma in situ, unspecified</td></tr></table></li></ul></div>
+
+  <p>&#160;</p>
+  <a name="expansion"> </a>
+  <h3 id="expansion">Expansion</h3>
+
+  <div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet </b></p><div style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px"><p>Expansion from tx.fhir.org based on:</p><ul><li>codesystem International Classification of Diseases, 10th Revision, Clinical Modification (ICD-10-CM) version2024</li><li>SNOMED CT 900000000000207008 edition 01-Feb 2024</li></ul></div><p>This value set expansion contains 85 concepts.</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>System</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189758001"> </a>  <a href="http://snomed.info/id/189758001">189758001</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109266006"> </a>  <a href="http://snomed.info/id/109266006">109266006</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin (clinical)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109268007"> </a>  <a href="http://snomed.info/id/109268007">109268007</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of non-skin site</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109270003"> </a>  <a href="http://snomed.info/id/109270003">109270003</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of face</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109272006"> </a>  <a href="http://snomed.info/id/109272006">109272006</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of lip</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109274007"> </a>  <a href="http://snomed.info/id/109274007">109274007</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109276009"> </a>  <a href="http://snomed.info/id/109276009">109276009</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of scalp</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109278005"> </a>  <a href="http://snomed.info/id/109278005">109278005</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of ear</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109280004"> </a>  <a href="http://snomed.info/id/109280004">109280004</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of external auditory canal</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109282007"> </a>  <a href="http://snomed.info/id/109282007">109282007</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of neck</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109284008"> </a>  <a href="http://snomed.info/id/109284008">109284008</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of trunk</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109286005"> </a>  <a href="http://snomed.info/id/109286005">109286005</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of breast</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109288006"> </a>  <a href="http://snomed.info/id/109288006">109288006</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of perianal skin</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109290007"> </a>  <a href="http://snomed.info/id/109290007">109290007</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of upper limb</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109292004"> </a>  <a href="http://snomed.info/id/109292004">109292004</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of shoulder</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109294003"> </a>  <a href="http://snomed.info/id/109294003">109294003</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of lower limb</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-109296001"> </a>  <a href="http://snomed.info/id/109296001">109296001</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of hip</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-189324006"> </a>  <a href="http://snomed.info/id/189324006">189324006</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin structure of scalp and/or neck</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-315036008"> </a>  <a href="http://snomed.info/id/315036008">315036008</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of back of hand</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-315230006"> </a>  <a href="http://snomed.info/id/315230006">315230006</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of back</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-402556000"> </a>  <a href="http://snomed.info/id/402556000">402556000</a></td><td>http://snomed.info/sct</td><td>Malignant melanoma (radial growth phase) (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-402557009"> </a>  <a href="http://snomed.info/id/402557009">402557009</a></td><td>http://snomed.info/sct</td><td>In situ acral lentiginous malignant melanoma (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-722689005"> </a>  <a href="http://snomed.info/id/722689005">722689005</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of conjunctiva (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-878798006"> </a>  <a href="http://snomed.info/id/878798006">878798006</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of scrotum (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-878799003"> </a>  <a href="http://snomed.info/id/878799003">878799003</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of vermilion border of lip (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1286881004"> </a>  <a href="http://snomed.info/id/1286881004">1286881004</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of upper eyelid (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1287198005"> </a>  <a href="http://snomed.info/id/1287198005">1287198005</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of foot (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-352121000119105"> </a>  <a href="http://snomed.info/id/352121000119105">352121000119105</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of right ear</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-352161000119100"> </a>  <a href="http://snomed.info/id/352161000119100">352161000119100</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of right upper limb</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-352191000119107"> </a>  <a href="http://snomed.info/id/352191000119107">352191000119107</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of right lower limb</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1080901000119107"> </a>  <a href="http://snomed.info/id/1080901000119107">1080901000119107</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of left upper limb</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1080911000119105"> </a>  <a href="http://snomed.info/id/1080911000119105">1080911000119105</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of left ear (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-1080931000119100"> </a>  <a href="http://snomed.info/id/1080931000119100">1080931000119100</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of left lower limb (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15937941000119107"> </a>  <a href="http://snomed.info/id/15937941000119107">15937941000119107</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of bilateral ears (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15951341000119104"> </a>  <a href="http://snomed.info/id/15951341000119104">15951341000119104</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of left breast (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15951381000119109"> </a>  <a href="http://snomed.info/id/15951381000119109">15951381000119109</a></td><td>http://snomed.info/sct</td><td>Bilateral melanoma in situ of skin of breasts</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15951421000119100"> </a>  <a href="http://snomed.info/id/15951421000119100">15951421000119100</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of right breast (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-15951461000119105"> </a>  <a href="http://snomed.info/id/15951461000119105">15951461000119105</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of bilateral upper limbs</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16764101000119100"> </a>  <a href="http://snomed.info/id/16764101000119100">16764101000119100</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of cheek</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16782651000119104"> </a>  <a href="http://snomed.info/id/16782651000119104">16782651000119104</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of nose</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16782691000119109"> </a>  <a href="http://snomed.info/id/16782691000119109">16782691000119109</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of chin</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16782731000119102"> </a>  <a href="http://snomed.info/id/16782731000119102">16782731000119102</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of forehead</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16782771000119104"> </a>  <a href="http://snomed.info/id/16782771000119104">16782771000119104</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of temple</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16782851000119103"> </a>  <a href="http://snomed.info/id/16782851000119103">16782851000119103</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of anus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16907161000119103"> </a>  <a href="http://snomed.info/id/16907161000119103">16907161000119103</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of left lower eyelid</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16907201000119108"> </a>  <a href="http://snomed.info/id/16907201000119108">16907201000119108</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of left upper eyelid (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16907241000119105"> </a>  <a href="http://snomed.info/id/16907241000119105">16907241000119105</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of right lower eyelid</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-16907281000119100"> </a>  <a href="http://snomed.info/id/16907281000119100">16907281000119100</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of right upper eyelid (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-359842081000119101"> </a>  <a href="http://snomed.info/id/359842081000119101">359842081000119101</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of right foot (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-428263221000119103"> </a>  <a href="http://snomed.info/id/428263221000119103">428263221000119103</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of epithelium of vagina (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-486168421000119108"> </a>  <a href="http://snomed.info/id/486168421000119108">486168421000119108</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of right shoulder (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-532502421000119102"> </a>  <a href="http://snomed.info/id/532502421000119102">532502421000119102</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of left shoulder (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://snomed.info/sct-619779711000119104"> </a>  <a href="http://snomed.info/id/619779711000119104">619779711000119104</a></td><td>http://snomed.info/sct</td><td>Melanoma in situ of skin of left foot (disorder)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03"> </a>  D03</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.0"> </a>  D03.0</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of lip</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.1"> </a>  D03.1</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.10"> </a>  D03.10</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of unspecified eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.11"> </a>  D03.11</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of right eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.111"> </a>  D03.111</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of right upper eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.112"> </a>  D03.112</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of right lower eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.12"> </a>  D03.12</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of left eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.121"> </a>  D03.121</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of left upper eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.122"> </a>  D03.122</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of left lower eyelid, including canthus</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.2"> </a>  D03.2</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of ear and external auricular canal</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.20"> </a>  D03.20</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of unspecified ear and external auricular canal</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.21"> </a>  D03.21</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of right ear and external auricular canal</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.22"> </a>  D03.22</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of left ear and external auricular canal</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.3"> </a>  D03.3</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of other and unspecified parts of face</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.30"> </a>  D03.30</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of unspecified part of face</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.39"> </a>  D03.39</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of other parts of face</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.4"> </a>  D03.4</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of scalp and neck</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.5"> </a>  D03.5</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of trunk</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.51"> </a>  D03.51</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of anal skin</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.52"> </a>  D03.52</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of breast (skin) (soft tissue)</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.59"> </a>  D03.59</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of other part of trunk</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.6"> </a>  D03.6</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of upper limb, including shoulder</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.60"> </a>  D03.60</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of unspecified upper limb, including shoulder</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.61"> </a>  D03.61</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of right upper limb, including shoulder</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.62"> </a>  D03.62</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of left upper limb, including shoulder</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.7"> </a>  D03.7</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of lower limb, including hip</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.70"> </a>  D03.70</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of unspecified lower limb, including hip</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.71"> </a>  D03.71</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of right lower limb, including hip</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.72"> </a>  D03.72</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of left lower limb, including hip</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.8"> </a>  D03.8</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ of other sites</td></tr><tr><td style="white-space:nowrap"><a name="x-http://hl7.org/fhir/sid/icd-10-cm-D03.9"> </a>  D03.9</td><td>http://hl7.org/fhir/sid/icd-10-cm</td><td>Melanoma in situ, unspecified</td></tr></table></div>
+
+  <hr/>
+  <p>
+    Explanation of the columns that may appear on this page:
+  </p>
+  <table class="grid">
+    <tr>
+      <td>Level</td>
+      <td>A few code lists that FHIR defines are hierarchical - each code is assigned a level.
+          In this scheme, some codes are under other codes, and imply that the code they are under also applies</td>
+    </tr>
+    <tr>
+      <td>System</td>
+      <td>The source of the definition of the code (when the value set draws in codes defined elsewhere)</td>
+    </tr>
+    <tr>
+      <td>Code</td>
+      <td>The code (used as the code in the resource instance)</td>
+    </tr>
+    <tr>
+      <td>Display</td>
+      <td>The display (used in the <i>display</i> element of a <a href="http://hl7.org/fhir/R4/datatypes.html#Coding">Coding</a>). If there is no display, implementers should not simply display the code, but map the concept into their application</td>
+    </tr>
+    <tr>
+      <td>Definition</td>
+      <td>An explanation of the meaning of the concept</td>
+    </tr>
+    <tr>
+      <td>Comments</td>
+      <td>Additional notes about how to use the code</td>
+    </tr>
+  </table>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

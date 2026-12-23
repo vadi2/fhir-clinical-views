@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/index.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Prior Authorization Implementation Guide Home Page - Da Vinci Prior Authorization Support (PAS) FHIR IG v2.2.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Da Vinci Prior Authorization, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/index.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"1"}
+    h3,h4,h5,h6{--heading-prefix:"1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+        <div id="project-nav">
+          <a id="project-logo" data-no-external="true" href="http://hl7.org/about/davinci"><img height="55" alt="Visit the Da Vinci website" src="assets/images/da-vinci_logo.jpg"/> </a>
+        </div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Da Vinci Prior Authorization Support (PAS) FHIR IG</span>
+            <br/>
+            <span style="display:inline-block;">2.2.1 - STU 2.2
+
+
+
+  <img alt="United States of America flag" src="../assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">IG Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="background.html">Reading this IG</a>
+      </li>
+      <li>
+        <a href="usecases.html">Use Cases</a>
+      </li>
+      <li>
+        <a href="credits.html">Project and Participants</a>
+      </li>
+      <li>
+        <a href="epaWorkflow.html">ePA Coordinator</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Specification
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance.html">Conformance Expectations</a>
+      </li>
+      <li>
+        <a href="conformancedetails.html">Conformance Details</a>
+      </li>
+      <li>
+        <a href="specification.html">Technical Specification</a>
+      </li>
+      <li>
+        <a href="additionalinfo.html">Request for Additional Info</a>
+      </li>
+      <li>
+        <a href="regulations.html">HIPAA Regulations</a>
+      </li>
+      <li>
+        <a href="privacy.html">Privacy, Safety, and Security</a>
+      </li>
+      <li>
+        <a href="metrics.html">Metrics</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="fhirArtifacts.html">Overview</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Artifact List</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Base Specs
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/R4/">FHIR R4 Spec</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU3.1.1">US Core 3.1.1</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU6.1">US Core 6.1.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU7">US Core 7.0.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-hrex/1.2.0">HRex 1.2.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-crd/2.2.1">CRD</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-cdex/STU2.1">CDex</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/uv/subscriptions-backport/STU1.1">Subscription Backport</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/208874-Da-Vinci-PAS">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=42993876">Project Page</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/display/DVP/PAS+Implementer+Support">Implementer Support</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/Dashboard.jspa?selectPageId=17320">Specification Dashboard</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&amp;issuetype=10600&amp;customfield_11302=FHIR-us-davinci-pas">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changelog.html">Change Log</a>
+  </li>
+  <li>
+    <a href="http://hl7.org/fhir/us/davinci-pas/history.html">History</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Prior Authorization Implementation Guide Home Page</b></li>
+
+          <span style="float: var(--ig-right);">
+
+            <a href="toc.html">&lt; prev</a> | 
+
+            <a href="#bottom">bottom</a>
+
+          | <a href="background.html">next &gt;</a>
+
+          </span>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Prior Authorization Implementation Guide Home Page</h2>
+  
+
+
+
+
+  <table class="colstu" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://hl7.org/fhir/us/davinci-pas/ImplementationGuide/hl7.fhir.us.davinci-pas<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/davinci-pas/ImplementationGuide/hl7.fhir.us.davinci-pas"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.2.1<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/davinci-pas/ImplementationGuide/hl7.fhir.us.davinci-pas|2.2.1"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" checked="checked" onchange="toggleChanges()"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="4">
+        
+          <i>
+            
+              IG
+            
+            Standards status:
+          </i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Trial-use</a>
+          
+          
+          Active
+          
+
+            as of 
+2026-03-27
+
+          
+        
+      </td>
+
+      <td>
+        <a href="http://hl7.org/fhir/versions.html#maturity">Maturity Level</a>: 4
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">DaVinciPriorAuthorizationSupport</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="6">
+        <i>Other Identifiers:</i> OID:2.16.840.1.113883.4.642.40.24
+      </td>
+    </tr>
+
+
+
+
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
+  <li><a href="#cms-exception" id="markdown-toc-cms-exception">CMS Exception</a></li>
+  <li><a href="#cms-enforcement-discretion" id="markdown-toc-cms-enforcement-discretion">CMS Enforcement Discretion</a></li>
+  <li><a href="#content-and-organization" id="markdown-toc-content-and-organization">Content and Organization</a></li>
+  <li><a href="#dependencies" id="markdown-toc-dependencies">Dependencies</a></li>
+  <li><a href="#snomed-expansion-parameters" id="markdown-toc-snomed-expansion-parameters">SNOMED Expansion Parameters</a></li>
+  <li><a href="#intellectual-property-considerations" id="markdown-toc-intellectual-property-considerations">Intellectual Property Considerations</a></li>
+</ul>
+
+</div>
+<blockquote class="stu-note">
+  <p>This STU update of the specification reflects changes based on implementer feedback about the Prior Authorization Support (hereafter, PAS) specification arising from detailed review, connectathons and implementation experience.  "STU notes" call out additional key considerations where feedback is desired.</p>
+
+  <p>This specification is a Standard for Trial Use.  It is expected to continue to evolve and improve through connectathon testing and feedback from early adopters.</p>
+
+  <p>Feedback is welcome.  Requests for change may be submitted through the <a href="http://hl7.org/fhir-issues">FHIR change tracker</a> indicating "US Da Vinci PAS" as the specification.  Questions should be raised on the <a href="https://chat.fhir.org/#narrow/stream/1208874-Da-Vinci-PAS">PAS Zulip stream</a>.</p>
+
+  <p>Individuals interested in participating in the Da Vinci Burden Reduction project or other HL7 Da Vinci projects can find information about Da Vinci <a href="http://www.hl7.org/about/davinci">here</a>.</p>
+
+  <p>A summary of the major changes from the previous release can be found <a href="changelog.html">here</a>.</p>
+</blockquote>
+
+<p>Note that this implementation guide is intended to support mapping between FHIR and X12 transactions.  To respect X12 intellectual property, all mapping and X12-specific terminology information will be solely published by X12 and made available in accordance with X12 rules - which may require membership and/or payment.  Please see this <a href="https://confluence.hl7.org/display/DVP/Da+Vinci+Reference+to+External+Standards+and+Terminologies">Da Vinci External Reference page</a> for details on how to get this mapping.</p>
+
+<p class="modified-content"><a name="FHIR-52712"> </a>
+The specific X12 transactions that this IG supports are 005010X217 - Health Care Services Review - Request for Review and Response (278) and 005010X215 - Health Care Services Review - Inquiry and Response (278).  There are many situationally required fields that are specified in those guides that do not have guidance in this Implementation Guide. All of these fields are marked as Must Support in this guide. However, due to licensing restrictions, implementers need to consult the above X12 guides to know the requirements for these fields.
+</p>
+
+<blockquote class="stu-note">
+  <p>Several of the profiles will require use of terminologies that are part of X12 which we anticipate being made publicly available.  At such time as this occurs, the implementation guide will be updated to bind to these as external terminologies.</p>
+</blockquote>
+
+<h3 id="overview">Overview</h3>
+<p>Prior authorization is a process commonly used by payer organizations to manage healthcare costs.  However, the process of requesting and receiving prior authorizations can be slow and inefficient.  The Administrative Simplification provisions of HIPAA mandate that the X12 278 Health Care Services Review Request for Review and Response be used for communicating prior authorization requests and responses.  While few electronic health record (EHR) systems have implemented this interface, this functionality is often implemented as a portal solution and/or as a part of Practice Management and Revenue Cycle Management solutions.  As a result, prior authorizations are often solicited by fax or by using payer-specific portals where clinicians re-key relevant information.  Fax submission requires manual transcription on the payer side and may result in significant back-and-forth requesting additional information prior to a decision being made.  Re-keying information is inefficient and can result in data entry errors.</p>
+
+<p>This implementation guide strives to enable direct submission of prior authorization requests from EHR systems using a standard already widely supported by most EHRs - FHIR.  To meet regulatory requirements, these FHIR interfaces will communicate with an intermediary who, when necessary, can convert the FHIR requests to the corresponding X12 instances prior to passing the requests to the payer.  Responses are handled by a reverse mechanism (payer to intermediary as X12, then converted to FHIR and passed to the EHR).  Direct submission of prior authorization requests from the EHR will reduce costs for both providers and payers.  It will also result in faster prior authorization decisions which will lead to improved patient care and experience.</p>
+
+<p>When combined with the Da Vinci <a href="http://www.hl7.org/fhir/us/davinci-crd">Coverage Requirements Discovery (CRD)</a> and <a href="http://www.hl7.org/fhir/us/davinci-dtr">Documentation Templates and Rules (DTR)</a> implementation guides, direct submission of prior authorization requests will further increase efficiency by ensuring that authorizations are always sent when (and only when) necessary, and that such requests will almost always contain all relevant information needed to make the authorization decision on initial submission.</p>
+
+<p>The implementation guide also defines capabilities around the management of prior authorization requests, including checking the status of a previously submitted request, updating a previously submitted request, and canceling a request.</p>
+
+<p>A high-level summary of how all of these IGs will work together can be seen below:</p>
+
+<figure>
+  <img style="padding-top:0;padding-bottom:0px" width="1000px" src="pa-stack.png" alt="Diagram showing interaction of CRD, DTR and PAS" />
+  <figcaption>Figure 1.1 - Interaction of CRD, DTR, and PAS</figcaption>
+</figure>
+
+<h3 id="cms-exception">CMS Exception</h3>
+<p>When using PAS under the <a href="https://confluence.hl7.org/display/DVP/Da+Vinci+HIPAA+Exception">CMS granted exception</a> (Request Number: HL7 FHIR Exception #2021031001), the implementer(s) can disregard any requirements in this Implementation Guide to translate the PAS FHIR Bundle into or out of the X12 278.  The defined PAS FHIR request bundles can then be transmitted intact between the provider and payer.  The PAS FHIR response bundles can also be transmitted intact between the payer and the provider. NOTE: This CMS exception has ended as of June 2024.</p>
+
+<h3 id="cms-enforcement-discretion">CMS Enforcement Discretion</h3>
+<p>The Office of Burden Reduction and Health Informatics (OBRHI) National Standards Group (NSG) announced an enforcement discretion that they would not enforce the requirement to use the X12 278 for prior authorization if the covered entities were using the Fast Healthcare Interoperability Resources (FHIR) based Prior Authorization API as described in the CMS Interoperability and Prior Authorization final rule (CMS-0057-F). This allows the payer to return a prior authorization number for use in the X12 837 in coverage extension of the CRD and DTR IGs or as part of the all FHIR exchange of the Prior Authorization Response Bundle in the PAS IG.</p>
+
+<p>When covered entities are operating under the enforcement discretion, the trading partners can disregard any requirements in this Implementation Guide to translate the PAS FHIR Bundle into or out of the X12 278.  The defined PAS FHIR request bundles can then be transmitted intact between the provider and payer.  The PAS FHIR response bundles can also be be transmitted intact between the payer and the provider.</p>
+
+<h3 id="content-and-organization">Content and Organization</h3>
+<p>This implementation guide (and the menu for it) is organized into the following sections:</p>
+
+<ul>
+  <li><em>Background</em> - Supporting informative pages that do not set conformance expectations
+    <ul>
+      <li><a href="background.html">Reading this IG</a> points to key pages in the FHIR spec and other source specifications that must be understood in order to understand this guide</li>
+      <li><a href="usecases.html">Use Cases</a> describes the intent of the implementation guide, gives examples of its use, and provides a high-level overview of expected process flow</li>
+      <li><a href="credits.html">Project and Participants</a> gives a high-level overview of Da Vinci and identifies the individuals and organizations involved in developing this implementation guide</li>
+      <li><a href="epaWorkflow.html">ePA Coordinators</a> acknowledges that neither the payer nor provider systems involved in PAS are monolithic and shows how the various components of provider and payer systems might interact with "ePA Coordinator" systems to satisfy the requirements of this IG</li>
+    </ul>
+  </li>
+  <li><em>Specification</em> - Pages that set conformance expectations
+    <ul>
+      <li><a href="conformance.html">Conformance Expectations</a> defines base language and expectations for declaring conformance with the guide</li>
+      <li><a href="additionalinfo.html">Request for Additional Info</a> covers considerations around data access, protection, and similar concepts that apply to all implementations</li>
+      <li><a href="regulations.html">HIPAA Regulations</a> covers considerations around data access, protection, and similar concepts that apply to all implementations</li>
+      <li><a href="privacy.html">Privacy, Safety, and Security</a> covers considerations around data access, protection, and similar concepts that apply to all implementations</li>
+      <li><a href="metrics.html">Metrics</a> provides a logical model describing how to capture data that may be relevant to measuring or reporting on PAS use</li>
+    </ul>
+  </li>
+  <li><em>FHIR Artifacts</em>
+    <ul>
+      <li><a href="fhirArtifacts.html">Overview</a> introduces and provides links to the profiles, search parameters and other FHIR artifacts used in this implementation guide</li>
+      <li><a href="artifacts.html">Artifacts</a> points to the complete list of artifacts defined in this guide</li>
+    </ul>
+  </li>
+  <li><em>Base Specifications</em> - Quick links to the various specifications this guide derives from</li>
+  <li><em>Support</em> - Links to help with use of this guide
+    <ul>
+      <li><em>Discussion Forum</em> is a place to ask questions about the guide, discuss potential issues, and search through prior discussions</li>
+      <li><em>Project Home</em> includes information about project calls, agendas, past minutes, and instructions for how to participate</li>
+      <li><em>Implementer Support</em> provides information about reference implementations, resources for testing, known errata, regulatory considerations, and practical implementation pathways</li>
+      <li><em>Project Dashboard</em> shows new and historical issues that have been logged against the specification, proposed dispositions, unapplied changes, etc.</li>
+      <li><em>Propose a Change</em> allows formal submission of requests for change to the specification.  (Consider raising on the discussion forum first.)</li>
+      <li><a href="downloads.html">Downloads</a> allows download of this and other specifications, as well as other useful files</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="dependencies">Dependencies</h3>
+
+<p class="modified-content">
+At present, PAS is based on <a href="http://hl7.org/fhir/R4/">FHIR R4</a>.  In addition, PAS is dependent on the <a href="http://hl7.org/fhir/us/core/STU3.1.1">US Core 3.1 (FHIR R4)</a>, <a href="http://hl7.org/fhir/us/core/STU6.1">US Core 6.1 (FHIR R4)</a> and <a href="http://hl7.org/fhir/us/core/STU7">US Core 7.0 (FHIR R4)</a>  implementation guides.  The first is supported for those systems limited to USCDI 1 capabilities, the second is for upcoming regulatory requirements mandating support for USCDI 3, and the last is to enable support for proposed regulations mandating support for USCDI 4.  Wherever possible, Da Vinci profiles strive to comply with all three releases, simplifying implementation for those who will need to support varying regulatory expectations over time.
+
+In some situations, the payer community requires additional constraints or needs to profile resources that are not yet supported by US Core.  In these cases, this IG does not derive from the US Core profiles, though it does align with them as much as possible.  It is possible that certain PAS profiles and/or descriptive content may migrate to a future release of US Core, and in some cases, to the base FHIR standard.
+</p>
+
+<p>In addition, this guide uses content from the following FHIR-related specifications and implementation guides:</p>
+<ul>
+  <li><a href="http://hl7.org/fhir/uv/subscriptions-backport/STU1.1">Subscriptions R5 Backport</a></li>
+  <li><a href="http://hl7.org/fhir/us/davinci-crd/2.2.1">Da Vinci CRD</a></li>
+  <li><a href="">Da Vinci DTR</a></li>
+  <li><a href="http://hl7.org/fhir/us/davinci-cdex/STU2.1">Da Vinci CDex</a></li>
+</ul>
+
+<p>In addition, this guide also relies on a number of parent implementation guides:</p>
+
+<table style="border: 1px #F0F0F0 solid;"><thead><tr style="border: 1px #F0F0F0 solid; font-size: 11px; font-family: verdana; vertical-align: top;"><th><b>Implementation Guide</b></th><th><b>Version(s)</b></th><th><b>Reason</b></th></tr></thead><tbody><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/us/carin-bb"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://hl7.org/fhir/us/carin-bb/STU2">CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®)</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/carin-bb" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.carin-bb#2.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.carin-bb/2.0.0">2.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.carin-bb#2.0.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Prior Authorization Support (PAS) FHIR IG (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="canonical: http://cds-hooks.hl7.org"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://cds-hooks.hl7.org/2026Jan">CDS Hooks</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://cds-hooks.hl7.org" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.cds-hooks#3.0.0-ballot"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.uv.cds-hooks/3.0.0-ballot">3.0.0-ballot</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.cds-hooks#3.0.0-ballot" /></span></td><td style="font-style: italic;">Imported by Da Vinci - Coverage Requirements Discovery (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="canonical: http://cds-hooks.hl7.org/hooks"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://cds-hooks.hl7.org/hooks/STU1">CDS Hooks Library</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://cds-hooks.hl7.org/hooks" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.cds-hooks-library#1.0.1"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.uv.cds-hooks-library/1.0.1">1.0.1</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.cds-hooks-library#1.0.1" /></span></td><td style="font-style: italic;">Imported by Da Vinci - Coverage Requirements Discovery (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td rowspan="3"><span class="copy-text" title="canonical: http://hl7.org/fhir/us/davinci-crd"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/us/davinci-crd/2.2.1">Da Vinci - Coverage Requirements Discovery</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/davinci-crd" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.davinci-crd#2.2.1"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.us.davinci-crd/2.2.1">2.2.1</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-crd#2.2.1" /></span></td><td><p>Defines the CRD coverage-information extension used by this IG</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: hl7.fhir.us.davinci-crd#2.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.davinci-crd/2.1.0">2.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-crd#2.1.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci - Documentation Templates and Rules (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: hl7.fhir.us.davinci-crd#2.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.davinci-crd/2.0.0">2.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-crd#2.0.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Prior Authorization Support (PAS) FHIR IG (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/us/davinci-dtr"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://hl7.org/fhir/us/davinci-dtr/STU2.1">Da Vinci - Documentation Templates and Rules</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/davinci-dtr" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.davinci-dtr#2.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.davinci-dtr/2.1.0">2.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-dtr#2.1.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Clinical Data Exchange (CDex) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/us/davinci-cdex"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/us/davinci-cdex/STU2.1">Da Vinci Clinical Data Exchange (CDex)</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/davinci-cdex" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.davinci-cdex#2.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.us.davinci-cdex/2.1.0">2.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-cdex#2.1.0" /></span></td><td><p>Defines profiles used in attachment submission</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td rowspan="3"><span class="copy-text" title="canonical: http://hl7.org/fhir/us/davinci-hrex"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/us/davinci-hrex/1.2.0">Da Vinci Health Record Exchange (HRex)</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/davinci-hrex" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.davinci-hrex#1.2.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.us.davinci-hrex/1.2.0">1.2.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-hrex#1.2.0" /></span></td><td><p>Defines common profiles, features, and security expectations common across all Da Vinci IGs</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.fhir.us.davinci-hrex#1.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.davinci-hrex/1.1.0">1.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-hrex#1.1.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Clinical Data Exchange (CDex) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.fhir.us.davinci-hrex#1.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.davinci-hrex/1.0.0">1.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-hrex#1.0.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci - Coverage Requirements Discovery (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/us/davinci-pas"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://hl7.org/fhir/us/davinci-pas/STU2.1">Da Vinci Prior Authorization Support (PAS) FHIR IG</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/davinci-pas" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.davinci-pas#2.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.davinci-pas/2.1.0">2.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.davinci-pas#2.1.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Clinical Data Exchange (CDex) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/uv/xver"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0">Extensions for Using Data Elements from FHIR R5 in FHIR R4</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/uv/xver" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.xver-r5.r4#0.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.uv.xver-r5.r4/0.1.0">0.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.xver-r5.r4#0.1.0" /></span></td><td><p>Needed to pre-adopt R5 Encounter elements in R4</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td rowspan="4"><span class="copy-text" title="canonical: http://hl7.org/fhir/extensions"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/extensions/5.2.0">FHIR Extensions Pack</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/extensions" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.extensions.r4#5.3.0-ballot-tc1"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.uv.extensions.r4/5.3.0-ballot-tc1">5.3.0-ballot-tc1</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.extensions.r4#5.3.0-ballot-tc1" /></span></td><td style="font-style: italic;">Imported by Structured Data Capture (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: hl7.fhir.uv.extensions.r4#5.2.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.uv.extensions.r4/5.2.0">5.2.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.extensions.r4#5.2.0" /></span></td><td><p>Automatically added as a dependency - all IGs depend on the HL7 Extension Pack</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: hl7.fhir.uv.extensions.r4#5.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.uv.extensions.r4/5.1.0">5.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.extensions.r4#5.1.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Clinical Data Exchange (CDex) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: hl7.fhir.uv.extensions.r4#1.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.uv.extensions.r4/1.0.0">1.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.extensions.r4#1.0.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci - Coverage Requirements Discovery (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="canonical: http://hl7.org/fhir"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://hl7.org/fhir/R4">FHIR R4 package : Core</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir" /></span></td><td><span class="copy-text" title="package: hl7.fhir.r4.core#4.0.1"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.r4.core/4.0.1">4.0.1</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.r4.core#4.0.1" /></span></td><td style="font-style: italic;">Imported by HL7 Terminology (THO) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/tools"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/tools/1.1.2">FHIR Tooling Extensions IG</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/tools" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.tools.r4#1.1.2"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.uv.tools.r4/1.1.2">1.1.2</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.tools.r4#1.1.2" /></span></td><td><p>Common tooling features needed by all IGs</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td rowspan="8"><span class="copy-text" title="canonical: http://terminology.hl7.org"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://terminology.hl7.org/7.1.0">HL7 Terminology (THO)</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://terminology.hl7.org" /></span></td><td><span class="copy-text" title="package: hl7.terminology.r4#7.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.terminology.r4/7.1.0">7.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#7.1.0" /></span></td><td><p>Automatically added as a dependency - all IGs depend on HL7 Terminology</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.terminology.r4#7.0.1"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.terminology.r4/7.0.1">7.0.1</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#7.0.1" /></span></td><td style="font-style: italic;">Imported by CDS Hooks (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.terminology.r4#6.5.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.terminology.r4/6.5.0">6.5.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#6.5.0" /></span></td><td style="font-style: italic;">Imported by FHIR Extensions Pack (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.terminology.r4#6.2.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.terminology.r4/6.2.0">6.2.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#6.2.0" /></span></td><td style="font-style: italic;">Imported by CDS Hooks Library (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.terminology.r4#6.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.terminology.r4/6.1.0">6.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#6.1.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Health Record Exchange (HRex) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.terminology.r4#5.5.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.terminology.r4/5.5.0">5.5.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#5.5.0" /></span></td><td style="font-style: italic;">Imported by US Core (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.terminology.r4#5.3.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.terminology.r4/5.3.0">5.3.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#5.3.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci - Coverage Requirements Discovery (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.terminology.r4#5.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.terminology.r4/5.0.0">5.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.terminology.r4#5.0.0" /></span></td><td style="font-style: italic;">Imported by Subscriptions R5 Backport (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="canonical: http://fhir.org/packages/us.cdc.phinvads"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://fhir.org/packages/us.cdc.phinvads">Public Health Information Network Vocabulary Access and Distribution System (PHIN VADS)</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://fhir.org/packages/us.cdc.phinvads" /></span></td><td><span class="copy-text" title="package: us.cdc.phinvads#0.12.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/us.cdc.phinvads/0.12.0">0.12.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="us.cdc.phinvads#0.12.0" /></span></td><td style="font-style: italic;">Imported by US Core (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/smart-app-launch"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://hl7.org/fhir/smart-app-launch/STU2">SMART App Launch</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/smart-app-launch" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.smart-app-launch#2.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.uv.smart-app-launch/2.0.0">2.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.smart-app-launch#2.0.0" /></span></td><td style="font-style: italic;">Imported by US Core (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/us/udap-security"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://hl7.org/fhir/us/udap-security/2021Sep">Security for Scalable Registration, Authentication, and Authorization</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/udap-security" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.udap-security#0.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.us.udap-security/0.1.0">0.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.udap-security#0.1.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Health Record Exchange (HRex) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td rowspan="2"><span class="copy-text" title="canonical: http://hl7.org/fhir/uv/sdc"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/uv/sdc/STU3">Structured Data Capture</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/uv/sdc" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.sdc#4.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.uv.sdc/4.0.0">4.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.sdc#4.0.0" /></span></td><td><p>Needed for referencing the US-Core QuestionnaireResponse profile</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.fhir.uv.sdc#3.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/hl7.fhir.uv.sdc/3.0.0">3.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.sdc#3.0.0" /></span></td><td style="font-style: italic;">Imported by US Core (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="canonical: http://hl7.org/fhir/uv/subscriptions-backport"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/uv/subscriptions-backport/STU1.1">Subscriptions R5 Backport</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/uv/subscriptions-backport" /></span></td><td><span class="copy-text" title="package: hl7.fhir.uv.subscriptions-backport.r4#1.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.uv.subscriptions-backport.r4/1.1.0">1.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.uv.subscriptions-backport.r4#1.1.0" /></span></td><td><p>Needed to reference the Subscription resource for notifications about claim updates</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td rowspan="3"><span class="copy-text" title="canonical: http://hl7.org/fhir/us/core/v311"><a style="font-size: 11px; font-family: verdana; font-weight:bold" href="http://hl7.org/fhir/us/core/STU3.1.1">US Core</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://hl7.org/fhir/us/core/v311" /></span></td><td><span class="copy-text" title="package: hl7.fhir.us.core#7.0.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.us.core.v311/7.0.0">7.0.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.core#7.0.0" /></span></td><td><p>Needed for systems supporting USCDI v4</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.fhir.us.core.v610#6.1.0"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.us.core.v311/6.1.0">6.1.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.core.v610#6.1.0" /></span></td><td><p>Needed for systems supporting USCDI v3</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: white"><td><span class="copy-text" title="package: hl7.fhir.us.core.v311#3.1.1"><a style="font-size: 11px; font-family: verdana; font-weight: bold" href="https://simplifier.net/packages/hl7.fhir.us.core.v311/3.1.1">3.1.1</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="hl7.fhir.us.core.v311#3.1.1" /></span></td><td><p>Needed for systems supporting USCDI v1</p>
+</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td rowspan="4"><span class="copy-text" title="canonical: http://fhir.org/packages/us.nlm.vsac"><a style="font-size: 11px; font-family: verdana; font-weight:normal" href="http://fhir.org/packages/us.nlm.vsac">Value Set Authority Center (VSAC)</a><button class="btn-copy" title="Click to copy URL" data-clipboard-text="http://fhir.org/packages/us.nlm.vsac" /></span></td><td><span class="copy-text" title="package: us.nlm.vsac#0.7.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/us.nlm.vsac/0.7.0">0.7.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="us.nlm.vsac#0.7.0" /></span></td><td style="font-style: italic;">Imported by CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: us.nlm.vsac#0.19.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/us.nlm.vsac/0.19.0">0.19.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="us.nlm.vsac#0.19.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci Health Record Exchange (HRex) (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: us.nlm.vsac#0.18.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/us.nlm.vsac/0.18.0">0.18.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="us.nlm.vsac#0.18.0" /></span></td><td style="font-style: italic;">Imported by US Core (and potentially others)</td></tr><tr style="font-size: 11px; font-family: verdana; vertical-align: top; background-color: #F7F7F7"><td><span class="copy-text" title="package: us.nlm.vsac#0.11.0"><a style="font-size: 11px; font-family: verdana; font-weight: normal" href="https://simplifier.net/packages/us.nlm.vsac/0.11.0">0.11.0</a><button class="btn-copy" title="Click to copy package" data-clipboard-text="us.nlm.vsac#0.11.0" /></span></td><td style="font-style: italic;">Imported by Da Vinci - Coverage Requirements Discovery (and potentially others)</td></tr></tbody></table>
+<!--$$3$$-->
+
+<h3 id="snomed-expansion-parameters">SNOMED Expansion Parameters</h3>
+
+<table class="grid">
+  <tr>
+    <th>Parameter</th>
+    <th>Value</th>
+  </tr>
+  <tr>
+    <td>system-version</td>
+    <td>SNOMED CT[US]</td>
+  </tr>
+</table>
+<!--$$5$$-->
+
+<p>This implementation guide defines additional constraints and usage expectations above and beyond the information found in these base specifications.</p>
+
+<h3 id="intellectual-property-considerations">Intellectual Property Considerations</h3>
+<p>This implementation guide and the underlying FHIR specification are licensed as public domain under the <a href="http://hl7.org/fhir/R4/license.html#license">FHIR license</a>. The license page also describes rules for the use of the FHIR name and logo.</p>
+
+<p>There are a number of X12 codes that are used in the examples in this Implementation Guide.  These codes are listed within an X12 implementation guide and maintained by X12. All X12 work products are copyrighted. See their website for licensing terms and conditions.</p>
+
+<p class="new-content">
+<a name="FHIR-52770"> </a>
+CPT © Copyright 2026 American Medical Association. All rights reserved. AMA and CPT are registered trademarks of the American Medical Association.</p>
+
+<p>This publication includes IP covered under the following statements.</p>
+<ul>
+<li>"Material on this site is the copyrighted property of the United States Postal Service&reg; (Postal Service&trade;). All rights reserved. The information and images presented here may not under any circumstances be reproduced or used without prior written permission. Users may view and download material from this site only for the following purposes: (a) for personal, non-commercial home use; (b) where the materials clearly state that these materials may be copied and reproduced according to the terms stated in those particular pages; or (c) with the express written permission of the Postal Service. In all other cases, you will need written permission from the Postal Service to reproduce, republish, upload, post, transmit, distribute or publicly display material from this Web site. Users agree not to use the site for sale, trade or other commercial purposes. Users may not use language that is threatening, abusive, vulgar, discourteous or criminal. Users also may not post or transmit information or materials that would violate rights of any third party or which contains a virus or other harmful component. The Postal Service reserves the right to remove or edit any messages or material submitted by users."For more information, see <a href="https://about.usps.com/who/legal/terms-of-use.htm"><a href="https://about.usps.com/who/legal/terms-of-use.htm">https://about.usps.com/who/legal/terms-of-use.htm</a></a>
+.<div data-fhir="generated" id="ipp_1" onclick="if (document.getElementById('ipp2_1').innerHTML != '') {document.getElementById('ipp_1').innerHTML = document.getElementById('ipp2_1').innerHTML; document.getElementById('ipp2_1').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_1" style="display: none">
+<ul>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-USPSStateCodes.html">USPS State Codes</a>: <a href="Bundle-ErrorResponseBundleExample.html">Bundle/ErrorResponseBundleExample</a>, <a href="Bundle-PASClaimInquiryResponseBundleExample.html">Bundle/PASClaimInquiryResponseBundleExample</a><span id="ips_1" onclick="document.getElementById('ips_1').innerHTML = document.getElementById('ips2_1').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 5 more</span></span><span id="ips2_1" style="display: none">, <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a>, <a href="Bundle-RejectionResponseBundleExample.html">Bundle/RejectionResponseBundleExample</a>, <a href="Claim-ReferralAuthorizationExample.html">Claim/ReferralAuthorizationExample</a>, <a href="StructureDefinition-extension-identifierJurisdiction.html">IdentifierJurisdiction</a> and <a href="Parameters-PASClaimInquiryOperationResponseExample.html">Parameters/PASClaimInquiryOperationResponseExample</a></span></li>
+</ul>
+</div></li>
+<li>ISO maintains the copyright on the country codes, and controls its use carefully. For further details see the ISO 3166 web page: <a href="https://www.iso.org/iso-3166-country-codes.html">https://www.iso.org/iso-3166-country-codes.html</a><div data-fhir="generated" id="ipp_2" onclick="if (document.getElementById('ipp2_2').innerHTML != '') {document.getElementById('ipp_2').innerHTML = document.getElementById('ipp2_2').innerHTML; document.getElementById('ipp2_2').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_2" style="display: none">
+<ul>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-ISO3166Part1.html">ISO 3166-1 Codes for the representation of names of countries and their subdivisions — Part 1: Country code</a>: <a href="ValueSet-AHANUBCRevenueCodes.html">AHANUBCRevenueCodes</a>, <a href="StructureDefinition-extension-administrationReferenceNumber.html">AdministrationReferenceNumber</a><span id="ips_2" onclick="document.getElementById('ips_2').innerHTML = document.getElementById('ips2_2').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 113 more</span></span><span id="ips2_2" style="display: none">, <a href="StructureDefinition-extension-admissionDates.html">AdmissionDates</a>, <a href="StructureDefinition-extension-authorizationNumber.html">AuthorizationNumber</a>, <a href="StructureDefinition-extension-authorizedProviderType.html">AuthorizedProviderType</a>, <a href="StructureDefinition-extension-timingcalendarpattern.html">CalendarPattern</a>, <a href="StructureDefinition-extension-careTeamClaimScope.html">CareTeamClaimScope</a>, <a href="StructureDefinition-extension-itemCertificationEffectiveDate.html">CertificationEffectiveDate</a>, <a href="StructureDefinition-extension-itemCertificationExpirationDate.html">CertificationExpirationDate</a>, <a href="StructureDefinition-extension-itemCertificationIssueDate.html">CertificationIssueDate</a>, <a href="StructureDefinition-extension-certificationType.html">CertificationType</a>, <a href="OperationDefinition-Claim-inquiry.html">ClaimInquiry</a>, <a href="StructureDefinition-extension-itemCategory.html">ClaimResponseItemCategory</a>, <a href="ValueSet-ClaimResponseOutcome.html">ClaimResponseOutcome</a>, <a href="StructureDefinition-extension-claimResponseReviewer.html">ClaimResponseReviewer</a>, <a href="OperationDefinition-Claim-submit.html">ClaimSubmit</a>, <a href="ValueSet-ClaimTypes.html">ClaimTypes</a>, <a href="StructureDefinition-extension-communicatedDiagnosis.html">CommunicatedDiagnosis</a>, <a href="StructureDefinition-extension-conditionCode.html">ConditionCode</a>, <a href="StructureDefinition-extension-contentModifier.html">ContentModifier</a>, <a href="index.html">DaVinciPriorAuthorizationSupport</a>, <a href="StructureDefinition-extension-timingdeliverypattern.html">DeliveryPattern</a>, <a href="StructureDefinition-extension-diagnosisRecordedDate.html">DiagnosisRecordedDate</a>, <a href="StructureDefinition-extension-dischargeDate.html">DischargeDate</a>, <a href="StructureDefinition-extension-documentInformation.html">DocumentInformation</a>, <a href="StructureDefinition-extension-epsdtIndicator.html">EPSDTIndicator</a>, <a href="StructureDefinition-extension-errorElement.html">ErrorElement</a>, <a href="StructureDefinition-extension-errorFollowupAction.html">ErrorFollowupAction</a>, <a href="StructureDefinition-extension-errorPath.html">ErrorPath</a>, <a href="Requirements-fromNarrative.html">FromNarrative</a>, <a href="StructureDefinition-extension-homeHealthCareInformation.html">HomeHealthCareInformation</a>, <a href="StructureDefinition-extension-identifierJurisdiction.html">IdentifierJurisdiction</a>, <a href="StructureDefinition-extension-identifierSubDepartment.html">IdentifierSubDepartment</a>, <a href="StructureDefinition-modifierextension-infoCancelled.html">InfoCancelledFlag</a>, <a href="StructureDefinition-extension-infoChanged.html">InfoChanged</a>, <a href="StructureDefinition-extension-itemAuthorizedDetail.html">ItemAuthorizedDetail</a>, <a href="StructureDefinition-extension-itemAuthorizedProvider.html">ItemAuthorizedProvider</a>, <a href="StructureDefinition-extension-itemPreAuthIssueDate.html">ItemPreAuthIssueDate</a>, <a href="StructureDefinition-extension-itemPreAuthPeriod.html">ItemPreAuthPeriod</a>, <a href="StructureDefinition-extension-itemRequestedServiceDate.html">ItemRequestedServiceDate</a>, <a href="StructureDefinition-extension-itemTraceNumber.html">ItemTraceNumber</a>, <a href="StructureDefinition-extension-levelOfServiceCode.html">LevelOfServiceCode</a>, <a href="ValueSet-MetricDataSource.html">MetricDataSource</a>, <a href="StructureDefinition-extension-militaryStatus.html">MilitaryStatus</a>, <a href="StructureDefinition-extension-nursingHomeLevelOfCare.html">NursingHomeLevelOfCare</a>, <a href="StructureDefinition-extension-nursingHomeResidentialStatus.html">NursingHomeResidentialStatus</a>, <a href="StructureDefinition-profile-beneficiary.html">PASBeneficiary</a>, <a href="StructureDefinition-profile-claim.html">PASClaim</a>, <a href="StructureDefinition-profile-claim-base.html">PASClaimBase</a>, <a href="StructureDefinition-profile-claim-inquiry.html">PASClaimInquiry</a>, <a href="StructureDefinition-profile-claiminquiryresponse.html">PASClaimInquiryResponse</a>, <a href="StructureDefinition-profile-claimresponse.html">PASClaimResponse</a>, <a href="StructureDefinition-profile-claimresponse-base.html">PASClaimResponseBase</a>, <a href="StructureDefinition-profile-claim-update.html">PASClaimUpdate</a>, <a href="ActorDefinition-client.html">PASClientActor</a>, <a href="StructureDefinition-profile-communicationrequest.html">PASCommunicationRequest</a>, <a href="ValueSet-PASCommunicationRequestMedium.html">PASCommunicationRequestMedium</a>, <a href="ValueSet-cs-categories.html">PASConformanceStatementCategories</a>, <a href="StructureDefinition-profile-coverage.html">PASCoverage</a>, <a href="StructureDefinition-profile-devicerequest.html">PASDeviceRequest</a>, <a href="StructureDefinition-profile-documentreference.html">PASDocumentReference</a>, <a href="CapabilityStatement-EHRCapabilities.html">PASEHR</a>, <a href="StructureDefinition-profile-encounter.html">PASEncounter</a>, <a href="StructureDefinition-profile-identifier.html">PASIdentifier</a>, <a href="ValueSet-PASInformationChangeMode.html">PASInformationChangeMode</a>, <a href="StructureDefinition-profile-pas-inquiry-request-bundle.html">PASInquiryRequestBundle</a>, <a href="StructureDefinition-profile-pas-inquiry-response-bundle.html">PASInquiryResponseBundle</a>, <a href="StructureDefinition-profile-insurer.html">PASInsurer</a>, <a href="CapabilityStatement-IntermediaryCapabilities.html">PASIntermediary</a>, <a href="ValueSet-pas-loinc-attachment-codes.html">PASLOINCAttachmentCodesValueSet</a>, <a href="StructureDefinition-profile-location.html">PASLocation</a>, <a href="StructureDefinition-profile-medicationrequest.html">PASMedicationRequest</a>, <a href="StructureDefinition-PASMetricData.html">PASMetricData</a>, <a href="StructureDefinition-profile-nutritionorder.html">PASNutritionOrder</a>, <a href="StructureDefinition-profile-organization.html">PASOrganization</a>, <a href="ValueSet-pas-pwk01-attachment-report-type-code.html">PASPWK01AttachmentReportTypeCodeValueSet</a>, <a href="ActorDefinition-payer.html">PASPayerActor</a>, <a href="StructureDefinition-profile-practitioner.html">PASPractitioner</a>, <a href="StructureDefinition-profile-practitionerrole.html">PASPractitionerRole</a>, <a href="StructureDefinition-profile-quantity.html">PASQuantity</a>, <a href="StructureDefinition-profile-pas-request-bundle.html">PASRequestBundle</a>, <a href="StructureDefinition-profile-requestor.html">PASRequestor</a>, <a href="StructureDefinition-profile-pas-response-bundle.html">PASResponseBundle</a>, <a href="StructureDefinition-profile-servicerequest.html">PASServiceRequest</a>, <a href="StructureDefinition-profile-subscriber.html">PASSubscriber</a>, <a href="StructureDefinition-profile-subscription.html">PASSubscription</a>, <a href="SubscriptionTopic-PASSubscriptionTopic.html">PASSubscriptionTopic</a>, <a href="ValueSet-PASSupportingInfoType.html">PASSupportingInfoType</a>, <a href="StructureDefinition-profile-task.html">PASTask</a>, <a href="ValueSet-PASTaskCodes.html">PASTaskCodes</a>, <a href="CodeSystem-PASTempCodes.html">PASTempCodes</a>, <a href="StructureDefinition-profile-datatype-timing.html">PASTiming</a>, <a href="StructureDefinition-extension-patientStatus.html">PatientStatus</a>, <a href="StructureDefinition-extension-productOrServiceCodeEnd.html">ProductOrServiceCodeEnd</a>, <a href="StructureDefinition-extension-requestedService.html">RequestedService</a>, <a href="StructureDefinition-extension-revenueCode.html">RevenueCode</a>, <a href="StructureDefinition-extension-revenueUnitRateLimit.html">RevenueUnitRateLimit</a>, <a href="StructureDefinition-extension-reviewAction.html">ReviewAction</a>, <a href="StructureDefinition-extension-reviewActionCode.html">ReviewActionCode</a>, <a href="StructureDefinition-extension-serviceItemRequestType.html">ServiceItemRequestType</a>, <a href="StructureDefinition-extension-serviceLineNumber.html">ServiceLineNumber</a>, <a href="StructureDefinition-extension-TransmissionIdentifiers.html">TransmissionIdentifiers</a>, <a href="ValueSet-X12278ConditionCategory.html">X12278ConditionCategory</a>, <a href="ValueSet-X12278ConditionCode.html">X12278ConditionCode</a>, <a href="ValueSet-X12278DiagnosisCodes.html">X12278DiagnosisCodes</a>, <a href="ValueSet-X12278DiagnosisInformationType.html">X12278DiagnosisInformationType</a>, <a href="ValueSet-X12278DiagnosisType.html">X12278DiagnosisType</a>, <a href="ValueSet-X12278FollowUpActionCodes.html">X12278FollowUpActionCodes</a>, <a href="ValueSet-X12278LocationType.html">X12278LocationType</a>, <a href="ValueSet-X12278NutritionEnteralFormulaType.html">X12278NutritionEnteralFormulaType</a>, <a href="ValueSet-X12278NutritionOralDietType.html">X12278NutritionOralDietType</a>, <a href="ValueSet-X12278RejectReasonCodes.html">X12278RejectReasonCodes</a>, <a href="ValueSet-X12278RequestedServiceModifierType.html">X12278RequestedServiceModifierType</a>, <a href="ValueSet-X12278RequestedServiceType.html">X12278RequestedServiceType</a> and <a href="ValueSet-X12278ReviewDecisionReasonCode.html">X12278ReviewDecisionReasonCode</a></span></li>
+</ul>
+</div></li>
+<li>Licensing information can be found <a href="https://www.nubc.org/license">here</a>
+These codes are listed within the UB-04 Data Specifications Manual. The Official UB-04 Data Specifications Manual, copyrighted by the American Hospital Association, is the only official source of UB-04 billing information adopted by the National Uniform Billing Committee. No other publication—governmental or private/commercial—can be considered authoritative. The AHA wants to make you aware that the use of codes, descriptions, or any other content contained in the manual to be used in a software application, publication, or any other derivative work must be properly licensed by the AHA. If your organization uses or intends to use any of the codes or other related content from the manual in this manner, please contact the AHA’s licensing manager, Tim Carlson, at 312.893.6816 or tcarlson@aha.org<div data-fhir="generated" id="ipp_3" onclick="if (document.getElementById('ipp2_3').innerHTML != '') {document.getElementById('ipp_3').innerHTML = document.getElementById('ipp2_3').innerHTML; document.getElementById('ipp2_3').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_3" style="display: none">
+<ul>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-AHANUBCPatientDischargeStatus.html">AHA NUBC Patient Discharge Status Codes</a>: <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a> and <a href="Encounter-SurgicalEncounterExample.html">Encounter/SurgicalEncounterExample</a></li>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-AHANUBCPointOfOriginNonnewborn.html">AHA NUBC Point of Origin for Non-newborn</a>: <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a> and <a href="Encounter-SurgicalEncounterExample.html">Encounter/SurgicalEncounterExample</a></li>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-AHANUBCPriorityTypeOfAdmitOrVisit.html">AHA NUBC Priority (Type) of Admission or Visit</a>: <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a> and <a href="Encounter-SurgicalEncounterExample.html">Encounter/SurgicalEncounterExample</a></li>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-AHANUBCRevenueCodes.html">AHA NUBC Revenue Codes</a>: <a href="ValueSet-AHANUBCRevenueCodes.html">AHANUBCRevenueCodes</a>, <a href="ClaimResponse-PractitionerRequestorAdditionalContentResponseExample.html">ClaimResponse/PractitionerRequestorAdditionalContentResponseExample</a>, <a href="StructureDefinition-profile-claim-base.html">PASClaimBase</a> and <a href="StructureDefinition-extension-revenueCode.html">RevenueCode</a></li>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-AHANUBCTypeOfBill.html">AHA NUBC Type Of Bill Codes</a>: <a href="StructureDefinition-profile-claim-base.html">PASClaimBase</a> and <a href="ValueSet-X12278LocationType.html">X12278LocationType</a></li>
+</ul>
+</div></li>
+<li>The Centers for Medicare &amp; Medicaid Services (CMS) maintain MS-DRGs used throughout the US health care industry. The CMS MS-DRGs are free to use without restriction.<div data-fhir="generated" id="ipp_4" onclick="if (document.getElementById('ipp2_4').innerHTML != '') {document.getElementById('ipp_4').innerHTML = document.getElementById('ipp2_4').innerHTML; document.getElementById('ipp2_4').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_4" style="display: none">
+<ul>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-MSDRG.html">Medicare Severity Diagnosis Related Groups (MS-DRGs)</a>: <a href="StructureDefinition-extension-communicatedDiagnosis.html">CommunicatedDiagnosis</a>, <a href="StructureDefinition-profile-claim-base.html">PASClaimBase</a> and <a href="ValueSet-X12278DiagnosisCodes.html">X12278DiagnosisCodes</a></li>
+</ul>
+</div></li>
+<li>The UCUM codes, UCUM table (regardless of format), and UCUM Specification are copyright 1999-2009, Regenstrief Institute, Inc. and the Unified Codes for Units of Measures (UCUM) Organization. All rights reserved. <a href="https://ucum.org/trac/wiki/TermsOfUse">https://ucum.org/trac/wiki/TermsOfUse</a><div data-fhir="generated" id="ipp_5" onclick="if (document.getElementById('ipp2_5').innerHTML != '') {document.getElementById('ipp_5').innerHTML = document.getElementById('ipp2_5').innerHTML; document.getElementById('ipp2_5').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_5" style="display: none">
+<ul>
+<li><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-v3-ucum.html">Unified Code for Units of Measure (UCUM)</a>: <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a>, <a href="MedicationRequest-MedicationRequestExample.html">MedicationRequest/MedicationRequestExample</a> and <a href="ServiceRequest-ReferralRequestExample.html">ServiceRequest/ReferralRequestExample</a></li>
+</ul>
+</div></li>
+<li>This CodeSystem is not copyrighted.<div data-fhir="generated" id="ipp_6" onclick="if (document.getElementById('ipp2_6').innerHTML != '') {document.getElementById('ipp_6').innerHTML = document.getElementById('ipp2_6').innerHTML; document.getElementById('ipp2_6').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_6" style="display: none">
+<ul>
+<li><a href="http://hl7.org/fhir/us/carin-bb/STU2/CodeSystem-C4BBIdentifierType.html">C4BB Identifier Type Code System</a>: <a href="StructureDefinition-profile-insurer.html">PASInsurer</a>, <a href="StructureDefinition-profile-organization.html">PASOrganization</a> and <a href="StructureDefinition-profile-requestor.html">PASRequestor</a></li>
+</ul>
+</div></li>
+<li>This material contains content from <a href="http://loinc.org">LOINC</a>. LOINC is copyright &copy; 1995-2020, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the <a href="http://loinc.org/license">license</a>. LOINC&reg; is a registered United States trademark of Regenstrief Institute, Inc.<div data-fhir="generated" id="ipp_7" onclick="if (document.getElementById('ipp2_7').innerHTML != '') {document.getElementById('ipp_7').innerHTML = document.getElementById('ipp2_7').innerHTML; document.getElementById('ipp2_7').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_7" style="display: none">
+<ul>
+<li><a href="http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html">LOINC</a>: <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a>, <a href="CommunicationRequest-CommunicationRequestExample.html">CommunicationRequest/CommunicationRequestExample</a><span id="ips_11" onclick="document.getElementById('ips_11').innerHTML = document.getElementById('ips2_11').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 5 more</span></span><span id="ips2_11" style="display: none">, <a href="StructureDefinition-extension-contentModifier.html">ContentModifier</a>, <a href="DocumentReference-DocumentReferenceExample.html">DocumentReference/DocumentReferenceExample</a>, <a href="ValueSet-pas-loinc-attachment-codes.html">PASLOINCAttachmentCodesValueSet</a>, <a href="Task-AdditionalInformationTaskExample.html">Task/AdditionalInformationTaskExample</a> and <a href="ValueSet-X12278DiagnosisInformationType.html">X12278DiagnosisInformationType</a></span></li>
+</ul>
+</div></li>
+<li>This material derives from the HL7 Terminology (THO). THO is copyright &copy;1989+ Health Level Seven International and is made available under the CC0 designation. For more licensing information see: <a href="https://terminology.hl7.org/license.html">https://terminology.hl7.org/license.html</a><div data-fhir="generated" id="ipp_8" onclick="if (document.getElementById('ipp2_8').innerHTML != '') {document.getElementById('ipp_8').innerHTML = document.getElementById('ipp2_8').innerHTML; document.getElementById('ipp2_8').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_8" style="display: none">
+<ul>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-adjudication.html">Adjudication Value Codes</a>: <a href="Bundle-PASClaimInquiryResponseBundleExample.html">Bundle/PASClaimInquiryResponseBundleExample</a>, <a href="Bundle-PASSubscriptionNotification.html">Bundle/PASSubscriptionNotification</a><span id="ips_12" onclick="document.getElementById('ips_12').innerHTML = document.getElementById('ips2_12').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 12 more</span></span><span id="ips2_12" style="display: none">, <a href="Bundle-ReferralAuthorizationResponseBundleExample.html">Bundle/ReferralAuthorizationResponseBundleExample</a>, <a href="Bundle-ReferralPendingAuthorizationResponseBundleExample.html">Bundle/ReferralPendingAuthorizationResponseBundleExample</a>, <a href="Bundle-RejectionResponseBundleExample.html">Bundle/RejectionResponseBundleExample</a>, <a href="ClaimResponse-PASClaimInquiryResponseExample.html">ClaimResponse/PASClaimInquiryResponseExample</a>, <a href="ClaimResponse-PractitionerRequestorAdditionalContentResponseExample.html">ClaimResponse/PractitionerRequestorAdditionalContentResponseExample</a>, <a href="ClaimResponse-PractitionerRequestorPendingResponseExample.html">ClaimResponse/PractitionerRequestorPendingResponseExample</a>, <a href="ClaimResponse-PractitionerRequestorResponseExample.html">ClaimResponse/PractitionerRequestorResponseExample</a>, <a href="ClaimResponse-RejectionResponseExample.html">ClaimResponse/RejectionResponseExample</a>, <a href="StructureDefinition-profile-claiminquiryresponse.html">PASClaimInquiryResponse</a>, <a href="StructureDefinition-profile-claimresponse.html">PASClaimResponse</a>, <a href="StructureDefinition-profile-claimresponse-base.html">PASClaimResponseBase</a> and <a href="Parameters-PASClaimInquiryOperationResponseExample.html">Parameters/PASClaimInquiryOperationResponseExample</a></span></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-claim-type.html">Claim Type Codes</a>: <a href="Bundle-ErrorResponseBundleExample.html">Bundle/ErrorResponseBundleExample</a>, <a href="Bundle-HomecareAuthorizationBundleExample.html">Bundle/HomecareAuthorizationBundleExample</a><span id="ips_13" onclick="document.getElementById('ips_13').innerHTML = document.getElementById('ips2_13').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 25 more</span></span><span id="ips2_13" style="display: none">, <a href="Bundle-HomecareAuthorizationUpdateBundleExample.html">Bundle/HomecareAuthorizationUpdateBundleExample</a>, <a href="Bundle-MedicalServicesAuthorizationBundleExample.html">Bundle/MedicalServicesAuthorizationBundleExample</a>, <a href="Bundle-PASClaimInquiryBundleExample.html">Bundle/PASClaimInquiryBundleExample</a>, <a href="Bundle-PASClaimInquiryResponseBundleExample.html">Bundle/PASClaimInquiryResponseBundleExample</a>, <a href="Bundle-PASSubscriptionNotification.html">Bundle/PASSubscriptionNotification</a>, <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a>, <a href="Bundle-ReferralAuthorizationResponseBundleExample.html">Bundle/ReferralAuthorizationResponseBundleExample</a>, <a href="Bundle-ReferralPendingAuthorizationResponseBundleExample.html">Bundle/ReferralPendingAuthorizationResponseBundleExample</a>, <a href="Bundle-RejectionResponseBundleExample.html">Bundle/RejectionResponseBundleExample</a>, <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a>, <a href="Claim-HomecareAuthorizationExample.html">Claim/HomecareAuthorizationExample</a>, <a href="Claim-HomecareAuthorizationUpdateExample.html">Claim/HomecareAuthorizationUpdateExample</a>, <a href="Claim-MedicalServicesAuthorizationExample.html">Claim/MedicalServicesAuthorizationExample</a>, <a href="Claim-PASClaimInquiryExample.html">Claim/PASClaimInquiryExample</a>, <a href="Claim-ReferralAuthorizationExample.html">Claim/ReferralAuthorizationExample</a>, <a href="Claim-SurgicalAuthorizationRequestExample.html">Claim/SurgicalAuthorizationRequestExample</a>, <a href="ClaimResponse-ErrorResponseExample.html">ClaimResponse/ErrorResponseExample</a>, <a href="ClaimResponse-PASClaimInquiryResponseExample.html">ClaimResponse/PASClaimInquiryResponseExample</a>, <a href="ClaimResponse-PractitionerRequestorAdditionalContentResponseExample.html">ClaimResponse/PractitionerRequestorAdditionalContentResponseExample</a>, <a href="ClaimResponse-PractitionerRequestorPendingResponseExample.html">ClaimResponse/PractitionerRequestorPendingResponseExample</a>, <a href="ClaimResponse-PractitionerRequestorResponseExample.html">ClaimResponse/PractitionerRequestorResponseExample</a>, <a href="ClaimResponse-RejectionResponseExample.html">ClaimResponse/RejectionResponseExample</a>, <a href="ValueSet-ClaimTypes.html">ClaimTypes</a>, <a href="StructureDefinition-profile-claim-base.html">PASClaimBase</a> and <a href="Parameters-PASClaimInquiryOperationResponseExample.html">Parameters/PASClaimInquiryOperationResponseExample</a></span></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-claimcareteamrole.html">Claim Care Team Role Codes</a>: <a href="StructureDefinition-extension-itemAuthorizedProvider.html">ItemAuthorizedProvider</a></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-coverage-class.html">Coverage Class Codes</a>: <a href="StructureDefinition-profile-coverage.html">PASCoverage</a></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a>: <a href="StructureDefinition-extension-itemAuthorizedDetail.html">ItemAuthorizedDetail</a>, <a href="StructureDefinition-profile-claim-base.html">PASClaimBase</a><span id="ips_16" onclick="document.getElementById('ips_16').innerHTML = document.getElementById('ips2_16').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 5 more</span></span><span id="ips2_16" style="display: none">, <a href="StructureDefinition-profile-claimresponse-base.html">PASClaimResponseBase</a>, <a href="StructureDefinition-profile-devicerequest.html">PASDeviceRequest</a>, <a href="StructureDefinition-profile-servicerequest.html">PASServiceRequest</a>, <a href="StructureDefinition-extension-productOrServiceCodeEnd.html">ProductOrServiceCodeEnd</a> and <a href="ValueSet-X12278RequestedServiceType.html">X12278RequestedServiceType</a></span></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-ex-providerqualification.html">Example Provider Qualification Codes</a>: <a href="StructureDefinition-extension-itemAuthorizedProvider.html">ItemAuthorizedProvider</a></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-ex-relatedclaimrelationship.html">Example Related Claim Relationship Codes</a>: <a href="Bundle-HomecareAuthorizationUpdateBundleExample.html">Bundle/HomecareAuthorizationUpdateBundleExample</a>, <a href="Claim-HomecareAuthorizationUpdateExample.html">Claim/HomecareAuthorizationUpdateExample</a> and <a href="StructureDefinition-profile-claim-update.html">PASClaimUpdate</a></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-operation-outcome.html">Operation Outcome Codes</a>: <a href="StructureDefinition-PASMetricData.html">PASMetricData</a></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-processpriority.html">Process Priority Codes</a>: <a href="Bundle-ErrorResponseBundleExample.html">Bundle/ErrorResponseBundleExample</a>, <a href="Bundle-HomecareAuthorizationBundleExample.html">Bundle/HomecareAuthorizationBundleExample</a><span id="ips_20" onclick="document.getElementById('ips_20').innerHTML = document.getElementById('ips2_20').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 14 more</span></span><span id="ips2_20" style="display: none">, <a href="Bundle-HomecareAuthorizationUpdateBundleExample.html">Bundle/HomecareAuthorizationUpdateBundleExample</a>, <a href="Bundle-MedicalServicesAuthorizationBundleExample.html">Bundle/MedicalServicesAuthorizationBundleExample</a>, <a href="Bundle-PASClaimInquiryBundleExample.html">Bundle/PASClaimInquiryBundleExample</a>, <a href="Bundle-PASClaimInquiryResponseBundleExample.html">Bundle/PASClaimInquiryResponseBundleExample</a>, <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a>, <a href="Bundle-RejectionResponseBundleExample.html">Bundle/RejectionResponseBundleExample</a>, <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a>, <a href="Claim-HomecareAuthorizationExample.html">Claim/HomecareAuthorizationExample</a>, <a href="Claim-HomecareAuthorizationUpdateExample.html">Claim/HomecareAuthorizationUpdateExample</a>, <a href="Claim-MedicalServicesAuthorizationExample.html">Claim/MedicalServicesAuthorizationExample</a>, <a href="Claim-PASClaimInquiryExample.html">Claim/PASClaimInquiryExample</a>, <a href="Claim-ReferralAuthorizationExample.html">Claim/ReferralAuthorizationExample</a>, <a href="Claim-SurgicalAuthorizationRequestExample.html">Claim/SurgicalAuthorizationRequestExample</a> and <a href="Parameters-PASClaimInquiryOperationResponseExample.html">Parameters/PASClaimInquiryOperationResponseExample</a></span></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-subscriber-relationship.html">SubscriberPolicyholder Relationship Codes</a>: <a href="Bundle-HomecareAuthorizationBundleExample.html">Bundle/HomecareAuthorizationBundleExample</a>, <a href="Bundle-HomecareAuthorizationUpdateBundleExample.html">Bundle/HomecareAuthorizationUpdateBundleExample</a><span id="ips_21" onclick="document.getElementById('ips_21').innerHTML = document.getElementById('ips2_21').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 7 more</span></span><span id="ips2_21" style="display: none">, <a href="Bundle-MedicalServicesAuthorizationBundleExample.html">Bundle/MedicalServicesAuthorizationBundleExample</a>, <a href="Bundle-PASClaimInquiryBundleExample.html">Bundle/PASClaimInquiryBundleExample</a>, <a href="Bundle-PASClaimInquiryResponseBundleExample.html">Bundle/PASClaimInquiryResponseBundleExample</a>, <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a>, <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a>, <a href="Coverage-InsuranceExample.html">Coverage/InsuranceExample</a> and <a href="Parameters-PASClaimInquiryOperationResponseExample.html">Parameters/PASClaimInquiryOperationResponseExample</a></span></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-v2-0203.html">identifierType</a>: <a href="Bundle-HomecareAuthorizationBundleExample.html">Bundle/HomecareAuthorizationBundleExample</a>, <a href="Bundle-HomecareAuthorizationUpdateBundleExample.html">Bundle/HomecareAuthorizationUpdateBundleExample</a><span id="ips_22" onclick="document.getElementById('ips_22').innerHTML = document.getElementById('ips2_22').innerHTML">... <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show 8 more</span></span><span id="ips2_22" style="display: none">, <a href="Bundle-MedicalServicesAuthorizationBundleExample.html">Bundle/MedicalServicesAuthorizationBundleExample</a>, <a href="Bundle-PASClaimInquiryBundleExample.html">Bundle/PASClaimInquiryBundleExample</a>, <a href="Bundle-PASClaimInquiryResponseBundleExample.html">Bundle/PASClaimInquiryResponseBundleExample</a>, <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a>, <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a>, <a href="Coverage-InsuranceExample.html">Coverage/InsuranceExample</a>, <a href="StructureDefinition-profile-coverage.html">PASCoverage</a> and <a href="Parameters-PASClaimInquiryOperationResponseExample.html">Parameters/PASClaimInquiryOperationResponseExample</a></span></li>
+<li><a href="http://terminology.hl7.org/7.1.0/CodeSystem-v3-ActCode.html">ActCode</a>: <a href="Bundle-SurgicalRequestBundleExample.html">Bundle/SurgicalRequestBundleExample</a> and <a href="Encounter-SurgicalEncounterExample.html">Encounter/SurgicalEncounterExample</a></li>
+</ul>
+</div></li>
+<li>Used by permission of HL7 International, all rights reserved Creative Commons License<div data-fhir="generated" id="ipp_9" onclick="if (document.getElementById('ipp2_9').innerHTML != '') {document.getElementById('ipp_9').innerHTML = document.getElementById('ipp2_9').innerHTML; document.getElementById('ipp2_9').innerHTML = ''}"> <span style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding-left: 3px; padding-right: 3px; color: black">Show Usage</span></div><div id="ipp2_9" style="display: none">
+<ul>
+<li><a href="http://hl7.org/fhir/us/core/STU7/CodeSystem-us-core-documentreference-category.html">US Core DocumentReferences Category Codes</a>: <a href="Bundle-ReferralAuthorizationBundleExample.html">Bundle/ReferralAuthorizationBundleExample</a> and <a href="DocumentReference-DocumentReferenceExample.html">DocumentReference/DocumentReferenceExample</a></li>
+</ul>
+</div></li>
+</ul>
+<!--$$1$$-->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div style="background-color:var(--footer-nav-bg-color)">
+        <table style="width:100%">
+          <tbody>
+            <tr>
+              <td style="text-align:var(--ig-left);">&#xA0;
+
+                <a href="toc.html">&lt; prev</a>
+
+              </td>
+              <td style="text-align:center">
+                <a href="#top">top</a>
+              </td>
+              <td style="text-align:var(--ig-right);">&#xA0;
+
+                <a href="background.html">next ></a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.davinci-pas#2.2.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 13:58:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/davinci-pas/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

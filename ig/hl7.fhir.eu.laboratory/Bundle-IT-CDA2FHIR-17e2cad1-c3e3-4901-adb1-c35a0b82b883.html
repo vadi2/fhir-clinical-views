@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://hl7.eu/fhir/laboratory/2.1.0/Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Bundle: converted from CDA - HL7 Europe Laboratory Report v2.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+<!-- <link href="assets/css/hl7.css" rel="stylesheet"/> -->
+<link href="assets/css/hl7eu.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of HL7 Europe Laboratory Report, made to show clinical views in a guide. <a href="https://hl7.eu/fhir/laboratory/2.1.0/Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"20.41"}
+    h3,h4,h5,h6{--heading-prefix:"20.41"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Left logo - typically the publisher's logo - project or affiliate -->
+        <!-- <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://hl7.it">
+            <img height="61" alt="Project home" src="assets/images/hl7-eu-logo.png"/>
+          </a>
+        </div> -->
+        <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://hl7europe.org"><img height="60" alt="HL7 Europe website" src="assets/images/hl7-eu-logo.png"/> </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="45" alt="HL7 Europe website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>      
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">HL7 Europe Laboratory Report</span>
+            <br/>
+            <span style="display:inline-block;">2.1.0 - trial-use
+
+
+
+  <span title="">150</span>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Introduction
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="background.html">Background</a>
+      </li>
+      <li>
+        <a href="challenges.html">Challenges</a>
+      </li>
+      <li>
+        <a href="design-choice.html">Design Choices</a>
+      </li>
+      <li>
+        <a href="crm.html">Certified reference material</a>
+      </li>
+      <li>
+        <a href="https://hl7.eu/fhir/base/missing-data.html">Handling Missing Data</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Functional
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="scenarios.html">Scenarios</a>
+      </li>
+      <li>
+        <a href="status-mgmt.html">Managing statuses</a>
+      </li>
+      <li>
+        <a href="logicalmodels.html">Logical Models</a>
+      </li>
+      <li>
+        <a href="obligations.html">Obligations</a>
+      </li>
+      <li>
+        <a href="notes.html">Implementation notes</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Implementation
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="modelmap.html">Mapping to Profiles</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">About
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="contributors.html">Authors and Contributors</a>
+      </li>
+      <li>
+        <a href="knownIssues.html">Known/Open Issues</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download</a>
+      </li>
+      <li>
+        <a href="dependencies.html">Dependencies</a>
+      </li>
+      <li>
+        <a href="expansion-params.html">Expansion parameters</a>
+      </li>
+      <li>
+        <a href="changes.html">Change Log</a>
+      </li>
+      <li>
+        <a href="copyright.html">Copyright</a>
+      </li>
+      <li>
+        <a href="crossversionanalysis.html">Cross-version Analysis</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Bundle: converted from CDA</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<div class="col-12">
+  
+
+  
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="https://hl7.eu/fhir/laboratory/2.1.0/Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://hl7.eu/fhir/laboratory/2.1.0/Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://hl7.eu/fhir/laboratory/2.1.0/Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">Example Bundle: Bundle: converted from CDA</h2>
+
+
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <div data-fhir="generated"><div style="border: 1px solid maroon; padding: 10px; background-color: #f2faf9; min-height: 160px;"><p><b>Document Details</b></p><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-Bundle-eu-lab.html">Bundle: Laboratory Report</a></p><p>Final Document at 2022-03-30 11:24:26+0100 by <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-88868d3e-7ab1-4ee5-983e-b979c4971f5c">Matteo Cervone (urn:oid:2.16.840.1.113883.2.9.4.3.2#MTCORV58E63L294G)</a>, <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-84b2e517-abc2-4268-975d-b12fa8174d30">Filippo Mancusi (urn:oid:2.16.840.1.113883.2.9.4.3.2#FPSSBN85G54D398H)</a> for <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-dc2b606f-3cf7-4711-a2ff-52da04b89e04">Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</a>  in encounter <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-195a7abc-d109-404a-9dc7-ad2e80bafc8a">Encounter: status = finished; class = ambulatory (ActCode#AMB); period = 2022-03-30 11:24:26+0100 --&gt; (ongoing)</a></p></div></div><hr/><div style="border: 1px solid maroon; padding: 10px; background-color: #f2faf9; min-height: 160px;"><p><b>Document Subject</b></p><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/dc2b606f-3cf7-4711-a2ff-52da04b89e04"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/dc2b606f-3cf7-4711-a2ff-52da04b89e04"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-patient-eu-core.html">Patient (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Patient">Contact Detail</td><td colspan="3"><ul><li><a href="mailto:giuseppe.verdi@gmail.com">giuseppe.verdi@gmail.com</a></li><li>ph: 33224456(Mobile)</li><li>Via Aurora 12 Roma 120 00187 100 (home)</li><li>Via Canevari 12B Roma 120 00138 100 (home)</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="The registered place of birth of the patient. A sytem may use the address.text if they don't store the birthPlace address in discrete elements."><a href="http://hl7.org/fhir/extensions/5.3.0/StructureDefinition-patient-birthPlace.html">Patient Birth Place</a></td><td colspan="3">Via voltri 3 Roma 120 100 </td></tr></table></div><hr/><div style="border: 1px solid maroon; padding: 10px; background-color: #f2faf9; min-height: 160px;"><p><b>Document Content</b></p><div><h3>Esami delle Urine</h3></div>Esami delle Urine<div><h4>Albumina nelle Urine</h4></div><ul><li><table id="nota1"><thead><tr><th>Esame</th><th>Metodo utilizzato per l'esame</th><th>Materiale utilizzato per l'esame</th><th>Risultato dell'esame</th><th>Commenti e note</th><th>Unità di Misura</th><th>Range di Riferimento</th><th>Criteri per il range di riferimento</th><th>Interpretazione</th><th>Allegati multimediali</th></tr></thead><tbody><tr><td>Microalbumina massa/volume in urine</td><td/><td>Urine</td><td>16</td><td/><td>mg/L</td><td>0 - 20</td><td/><td>N</td><td/></tr></tbody></table></li></ul></div><hr/><h3>Additional Resources Included in Document</h3><a name="urn-uuid-dc2b606f-3cf7-4711-a2ff-52da04b89e04"> </a><a name="Patient_dc2b606f-3cf7-4711-a2ff-52da04b89e04"> </a><a name="hcPatient_dc2b606f-3cf7-4711-a2ff-52da04b89e04"> </a><hr/><p>Entry 2 - fullUrl = urn:uuid:dc2b606f-3cf7-4711-a2ff-52da04b89e04</p><p>Resource Patient:</p><blockquote><p class="res-header-id"/><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-patient-eu-core.html">Patient (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Patient">Contact Detail</td><td colspan="3"><ul><li><a href="mailto:giuseppe.verdi@gmail.com">giuseppe.verdi@gmail.com</a></li><li>ph: 33224456(Mobile)</li><li>Via Aurora 12 Roma 120 00187 100 (home)</li><li>Via Canevari 12B Roma 120 00138 100 (home)</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="The registered place of birth of the patient. A sytem may use the address.text if they don't store the birthPlace address in discrete elements."><a href="http://hl7.org/fhir/extensions/5.3.0/StructureDefinition-patient-birthPlace.html">Patient Birth Place</a></td><td colspan="3">Via voltri 3 Roma 120 100 </td></tr></table></blockquote><a name="urn-uuid-b8c9663d-2c2b-4a5a-99ea-17eae127fc60"> </a><a name="DiagnosticReport_b8c9663d-2c2b-4a5a-99ea-17eae127fc60"> </a><a name="hcDiagnosticReport_b8c9663d-2c2b-4a5a-99ea-17eae127fc60"> </a><hr/><p>Entry 3 - fullUrl = urn:uuid:b8c9663d-2c2b-4a5a-99ea-17eae127fc60</p><p>Resource DiagnosticReport:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/b8c9663d-2c2b-4a5a-99ea-17eae127fc60"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/b8c9663d-2c2b-4a5a-99ea-17eae127fc60"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-DiagnosticReport-eu-lab.html">DiagnosticReport: Laboratory Report</a></p></div><h4><span title="Codes:{http://loinc.org 11502-2}">Referto di laboratorio</span> (<span title="Codes:{http://loinc.org 18719-5}">Chemistry studies (set)</span>) </h4><table class="grid"><tr><td>Subject</td><td>Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</td></tr><tr><td>Identifier</td><td> <code>urn:oid:2.16.840.1.113883.2.9.2.120.4.4</code>/c030702.TSTSMN63A01F205H.20220325112426.TSS1Tkju</td></tr></table><p><b>Report Details</b></p><table class="grid"><tr><td><b>Code</b></td><td><b>Value</b></td><td><b>Reference Range</b></td><td><b>Flags</b></td><td><b>Relevant Time</b></td></tr><tr><td><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-763f7902-8103-4d10-8bd1-546a726d43ee"><span title="Codes:{http://loinc.org 14957-5}, {urn:oid:2.16.840.1.113883.2.9.2.30.6.11 0090334.02}">Microalbumin Massa/Volume in Urine</span></a></td><td>16 mg/L<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemg/L = 'mg/L')</span></td><td><span title="Codes:{http://terminology.hl7.org/CodeSystem/referencerange-meaning normal}">Normal Range</span>: 0 mg/L - 20 mg/L</td><td>Final, <span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation N}">Normal</span></td><td>2022-03-30 11:24:26+0100</td></tr></table></blockquote><a name="urn-uuid-5837e9bf-8a2b-43c3-bec8-d68dbd7fa7fb"> </a><a name="Specimen_5837e9bf-8a2b-43c3-bec8-d68dbd7fa7fb"> </a><a name="hcSpecimen_5837e9bf-8a2b-43c3-bec8-d68dbd7fa7fb"> </a><hr/><p>Entry 4 - fullUrl = urn:uuid:5837e9bf-8a2b-43c3-bec8-d68dbd7fa7fb</p><p>Resource Specimen:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/5837e9bf-8a2b-43c3-bec8-d68dbd7fa7fb"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/5837e9bf-8a2b-43c3-bec8-d68dbd7fa7fb"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-Specimen-eu-lab.html">Specimen: Laboratory</a></p></div><p><b>type</b>: <span title="Codes:{urn:oid:2.16.840.1.113883.5.129 UR}">Urine</span></p><p><b>subject</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-dc2b606f-3cf7-4711-a2ff-52da04b89e04">Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</a></p></blockquote><a name="urn-uuid-763f7902-8103-4d10-8bd1-546a726d43ee"> </a><a name="Observation_763f7902-8103-4d10-8bd1-546a726d43ee"> </a><a name="hcObservation_763f7902-8103-4d10-8bd1-546a726d43ee"> </a><hr/><p>Entry 5 - fullUrl = urn:uuid:763f7902-8103-4d10-8bd1-546a726d43ee</p><p>Resource Observation:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/763f7902-8103-4d10-8bd1-546a726d43ee"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/763f7902-8103-4d10-8bd1-546a726d43ee"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-Observation-resultslab-eu-lab.html">Observation Results: laboratory</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category laboratory}">Laboratory</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 14957-5}, {urn:oid:2.16.840.1.113883.2.9.2.30.6.11 0090334.02}">Microalbumin Massa/Volume in Urine</span></p><p><b>subject</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-dc2b606f-3cf7-4711-a2ff-52da04b89e04">Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</a></p><p><b>encounter</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-195a7abc-d109-404a-9dc7-ad2e80bafc8a">Encounter: status = finished; class = ambulatory (ActCode#AMB); period = 2022-03-30 11:24:26+0100 --&gt; (ongoing)</a></p><p><b>effective</b>: 2022-03-30 11:24:26+0100</p><p><b>performer</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-a199dc05-af73-44a0-a218-bda5dec557ce">Federico Righi (urn:oid:2.16.840.1.113883.2.9.4.3.2#GPSDGK80E76C765V)</a></p><p><b>value</b>: 16 mg/L<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemg/L = 'mg/L')</span></p><p><b>interpretation</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation N}">Normal</span></p><p><b>specimen</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-5837e9bf-8a2b-43c3-bec8-d68dbd7fa7fb">Specimen: type = Urine</a></p><h4>ReferenceRanges</h4><table class="grid"><tr><td style="display: none">-</td><td><b>Low</b></td><td><b>High</b></td><td><b>Type</b></td></tr><tr><td style="display: none">*</td><td>0 mg/L</td><td>20 mg/L</td><td><span title="Codes:{http://terminology.hl7.org/CodeSystem/referencerange-meaning normal}">Normal Range</span></td></tr></table></blockquote><a name="urn-uuid-ab279a0b-320f-483b-9a5d-f1f7e8ceacb2"> </a><a name="Practitioner_ab279a0b-320f-483b-9a5d-f1f7e8ceacb2"> </a><a name="hcPractitioner_ab279a0b-320f-483b-9a5d-f1f7e8ceacb2"> </a><hr/><p>Entry 6 - fullUrl = urn:uuid:ab279a0b-320f-483b-9a5d-f1f7e8ceacb2</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/ab279a0b-320f-483b-9a5d-f1f7e8ceacb2"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/ab279a0b-320f-483b-9a5d-f1f7e8ceacb2"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Matteo Cervone (urn:oid:2.16.840.1.113883.2.9.4.3.2#MTCORV58E63L294G)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Practitioner">Contact Detail</td><td colspan="3"><ul><li><a href="mailto:matteo.cervone@gmail.it">matteo.cervone@gmail.it</a></li><li><a href="mailto:matteo.cervone@pec.it">matteo.cervone@pec.it</a></li><li>ph: 3478129873(Mobile)</li><li>Via Milano 7 Roma 120 00184 100 </li></ul></td></tr></table></blockquote><a name="urn-uuid-84b2e517-abc2-4268-975d-b12fa8174d30"> </a><a name="PractitionerRole_84b2e517-abc2-4268-975d-b12fa8174d30"> </a><a name="hcPractitionerRole_84b2e517-abc2-4268-975d-b12fa8174d30"> </a><hr/><p>Entry 7 - fullUrl = urn:uuid:84b2e517-abc2-4268-975d-b12fa8174d30</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/84b2e517-abc2-4268-975d-b12fa8174d30"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/84b2e517-abc2-4268-975d-b12fa8174d30"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitionerRole-eu-core.html">PractitionerRole (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Filippo Mancusi (urn:oid:2.16.840.1.113883.2.9.4.3.2#FPSSBN85G54D398H)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-68740937-f732-4ff9-a2e4-bf502d2d125f">Filippo Mancusi (urn:oid:2.16.840.1.113883.2.9.4.3.2#FPSSBN85G54D398H)</a></td></tr></table></blockquote><a name="urn-uuid-68740937-f732-4ff9-a2e4-bf502d2d125f"> </a><a name="Practitioner_68740937-f732-4ff9-a2e4-bf502d2d125f"> </a><a name="hcPractitioner_68740937-f732-4ff9-a2e4-bf502d2d125f"> </a><hr/><p>Entry 8 - fullUrl = urn:uuid:68740937-f732-4ff9-a2e4-bf502d2d125f</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/68740937-f732-4ff9-a2e4-bf502d2d125f"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/68740937-f732-4ff9-a2e4-bf502d2d125f"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Filippo Mancusi (urn:oid:2.16.840.1.113883.2.9.4.3.2#FPSSBN85G54D398H)</p><hr/></blockquote><a name="urn-uuid-a59d2bf2-7d6c-49a5-9ceb-c3f165ebd20d"> </a><a name="Organization_a59d2bf2-7d6c-49a5-9ceb-c3f165ebd20d"> </a><a name="hcOrganization_a59d2bf2-7d6c-49a5-9ceb-c3f165ebd20d"> </a><hr/><p>Entry 9 - fullUrl = urn:uuid:a59d2bf2-7d6c-49a5-9ceb-c3f165ebd20d</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/a59d2bf2-7d6c-49a5-9ceb-c3f165ebd20d"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/a59d2bf2-7d6c-49a5-9ceb-c3f165ebd20d"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-organization-eu-core.html">Organization (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">SAN RAFFAELE NOMENTANA (urn:oid:2.16.840.1.113883.2.9.4.1.2#120148)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the organization">Contact Detail</td><td colspan="3"><ul><li>ph: 390 666 0581(Work)</li><li>Via Emilio Praga 39 Roma 120 00137 100 </li></ul></td></tr></table></blockquote><a name="urn-uuid-0bbabe57-7c43-4211-9e19-81fcec65686d"> </a><a name="Practitioner_0bbabe57-7c43-4211-9e19-81fcec65686d"> </a><a name="hcPractitioner_0bbabe57-7c43-4211-9e19-81fcec65686d"> </a><hr/><p>Entry 10 - fullUrl = urn:uuid:0bbabe57-7c43-4211-9e19-81fcec65686d</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/0bbabe57-7c43-4211-9e19-81fcec65686d"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/0bbabe57-7c43-4211-9e19-81fcec65686d"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Maura Rossi (urn:oid:2.16.840.1.113883.2.9.4.3.2#MURRSI88Y67R012G)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Practitioner">Contact Detail</td><td colspan="3">ph: 062866794(Work)</td></tr></table></blockquote><a name="urn-uuid-a199dc05-af73-44a0-a218-bda5dec557ce"> </a><a name="PractitionerRole_a199dc05-af73-44a0-a218-bda5dec557ce"> </a><a name="hcPractitionerRole_a199dc05-af73-44a0-a218-bda5dec557ce"> </a><hr/><p>Entry 11 - fullUrl = urn:uuid:a199dc05-af73-44a0-a218-bda5dec557ce</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/a199dc05-af73-44a0-a218-bda5dec557ce"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/a199dc05-af73-44a0-a218-bda5dec557ce"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitionerRole-eu-core.html">PractitionerRole (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Federico Righi (urn:oid:2.16.840.1.113883.2.9.4.3.2#GPSDGK80E76C765V)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-b2ba9ea7-8098-4f7a-a2a5-c6a51a35c61c">Federico Righi (urn:oid:2.16.840.1.113883.2.9.4.3.2#GPSDGK80E76C765V)</a></td></tr></table></blockquote><a name="urn-uuid-b2ba9ea7-8098-4f7a-a2a5-c6a51a35c61c"> </a><a name="Practitioner_b2ba9ea7-8098-4f7a-a2a5-c6a51a35c61c"> </a><a name="hcPractitioner_b2ba9ea7-8098-4f7a-a2a5-c6a51a35c61c"> </a><hr/><p>Entry 12 - fullUrl = urn:uuid:b2ba9ea7-8098-4f7a-a2a5-c6a51a35c61c</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/b2ba9ea7-8098-4f7a-a2a5-c6a51a35c61c"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/b2ba9ea7-8098-4f7a-a2a5-c6a51a35c61c"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Federico Righi (urn:oid:2.16.840.1.113883.2.9.4.3.2#GPSDGK80E76C765V)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Practitioner">Contact Detail</td><td colspan="3"><ul><li><a href="mailto:righi.federico@gmail.com">righi.federico@gmail.com</a></li><li>ph: 330987986(Mobile)</li><li>Via Corvetto 3 Roma 120 00164 100 </li></ul></td></tr></table></blockquote><a name="urn-uuid-13792187-4721-4309-a8a4-4a57ffb4e6a1"> </a><a name="PractitionerRole_13792187-4721-4309-a8a4-4a57ffb4e6a1"> </a><a name="hcPractitionerRole_13792187-4721-4309-a8a4-4a57ffb4e6a1"> </a><hr/><p>Entry 13 - fullUrl = urn:uuid:13792187-4721-4309-a8a4-4a57ffb4e6a1</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/13792187-4721-4309-a8a4-4a57ffb4e6a1"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/13792187-4721-4309-a8a4-4a57ffb4e6a1"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitionerRole-eu-core.html">PractitionerRole (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Roberta Rossi (urn:oid:2.16.840.1.113883.2.9.4.3.2#RBTAMA67H99H467D)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-852cec21-4ff9-4cea-b86d-00de92b46894">Roberta Rossi (urn:oid:2.16.840.1.113883.2.9.4.3.2#RBTAMA67H99H467D)</a></td></tr></table></blockquote><a name="urn-uuid-852cec21-4ff9-4cea-b86d-00de92b46894"> </a><a name="Practitioner_852cec21-4ff9-4cea-b86d-00de92b46894"> </a><a name="hcPractitioner_852cec21-4ff9-4cea-b86d-00de92b46894"> </a><hr/><p>Entry 14 - fullUrl = urn:uuid:852cec21-4ff9-4cea-b86d-00de92b46894</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/852cec21-4ff9-4cea-b86d-00de92b46894"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/852cec21-4ff9-4cea-b86d-00de92b46894"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Roberta Rossi (urn:oid:2.16.840.1.113883.2.9.4.3.2#RBTAMA67H99H467D)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Practitioner">Contact Detail</td><td colspan="3"><ul><li><a href="mailto:maggi.roberta@gmail.com">maggi.roberta@gmail.com</a></li><li>ph: 22998276800(Home)</li><li>Via Corvetto 3 Roma 120 00164 100 </li></ul></td></tr></table></blockquote><a name="urn-uuid-c20acec2-5d67-4c05-b35e-d528c35f9ed1"> </a><a name="PractitionerRole_c20acec2-5d67-4c05-b35e-d528c35f9ed1"> </a><a name="hcPractitionerRole_c20acec2-5d67-4c05-b35e-d528c35f9ed1"> </a><hr/><p>Entry 15 - fullUrl = urn:uuid:c20acec2-5d67-4c05-b35e-d528c35f9ed1</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/c20acec2-5d67-4c05-b35e-d528c35f9ed1"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/c20acec2-5d67-4c05-b35e-d528c35f9ed1"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitionerRole-eu-core.html">PractitionerRole (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Silvia Maggi (urn:oid:2.16.840.1.113883.2.9.4.3.2#STVMG77F45N079MF): PRE at SAN RAFFAELE NOMENTANA (urn:oid:2.16.840.1.113883.2.9.4.1.2#120148)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-f7fa317a-66ac-4adf-9199-9bfe1e2eaa21">Silvia Maggi (urn:oid:2.16.840.1.113883.2.9.4.3.2#STVMG77F45N079MF)</a></td></tr><tr><td style="background-color: #f3f5da" title="The organization where the practitioner performs the roles">Organization:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-c1f46c0d-a0f9-41d7-8a33-15ffcf954354">SAN RAFFAELE NOMENTANA (urn:oid:2.16.840.1.113883.2.9.4.1.2#120148)</a></td></tr><tr><td style="background-color: #f3f5da" title="Roles which this practitioner is authorized to perform for the organization">Role:</td><td colspan="3"><span title="Codes:{urn:oid:2.16.840.1.113883.2.9.5.1.88 PRE}">PRE</span></td></tr></table></blockquote><a name="urn-uuid-f7fa317a-66ac-4adf-9199-9bfe1e2eaa21"> </a><a name="Practitioner_f7fa317a-66ac-4adf-9199-9bfe1e2eaa21"> </a><a name="hcPractitioner_f7fa317a-66ac-4adf-9199-9bfe1e2eaa21"> </a><hr/><p>Entry 16 - fullUrl = urn:uuid:f7fa317a-66ac-4adf-9199-9bfe1e2eaa21</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/f7fa317a-66ac-4adf-9199-9bfe1e2eaa21"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/f7fa317a-66ac-4adf-9199-9bfe1e2eaa21"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Silvia Maggi (urn:oid:2.16.840.1.113883.2.9.4.3.2#STVMG77F45N079MF)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Practitioner">Contact Detail</td><td colspan="3"><ul><li><a href="mailto:maggi.silvia@gmail.com">maggi.silvia@gmail.com</a></li><li>Via Vittorio Veneto 3 Roma 120 00187 100 </li></ul></td></tr></table></blockquote><a name="urn-uuid-c1f46c0d-a0f9-41d7-8a33-15ffcf954354"> </a><a name="Organization_c1f46c0d-a0f9-41d7-8a33-15ffcf954354"> </a><a name="hcOrganization_c1f46c0d-a0f9-41d7-8a33-15ffcf954354"> </a><hr/><p>Entry 17 - fullUrl = urn:uuid:c1f46c0d-a0f9-41d7-8a33-15ffcf954354</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/c1f46c0d-a0f9-41d7-8a33-15ffcf954354"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/c1f46c0d-a0f9-41d7-8a33-15ffcf954354"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-organization-eu-core.html">Organization (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">SAN RAFFAELE NOMENTANA (urn:oid:2.16.840.1.113883.2.9.4.1.2#120148)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the organization">Contact Detail</td><td colspan="3"><ul><li>ph: 390 666 0581(Work)</li><li>Via Emilio Praga 39 Roma 120 00137 100 </li></ul></td></tr></table></blockquote><a name="urn-uuid-1d4cbcd1-e0d3-49b6-92d8-1893da8d08e1"> </a><a name="ServiceRequest_1d4cbcd1-e0d3-49b6-92d8-1893da8d08e1"> </a><a name="hcServiceRequest_1d4cbcd1-e0d3-49b6-92d8-1893da8d08e1"> </a><hr/><p>Entry 18 - fullUrl = urn:uuid:1d4cbcd1-e0d3-49b6-92d8-1893da8d08e1</p><p>Resource ServiceRequest:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/1d4cbcd1-e0d3-49b6-92d8-1893da8d08e1"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/1d4cbcd1-e0d3-49b6-92d8-1893da8d08e1"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ServiceRequest-eu-lab.html">ServiceRequest: Laboratory Order</a></p></div><p><b>Many: Laboratory Accredited</b>: true</p><p><b>identifier</b>: <code>urn:oid:2.16.840.1.113883.2.9.4.3.9</code>/[NRE]</p><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>category</b>: <span title="Codes:{http://snomed.info/sct 108252007}">Laboratory procedure</span></p><p><b>priority</b>: ASAP</p><p><b>code</b>: No display for ServiceRequest.code  (concept: Microalbumin Massa/Volume in Urine)</p><p><b>subject</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-dc2b606f-3cf7-4711-a2ff-52da04b89e04">Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</a></p><p><b>encounter</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-195a7abc-d109-404a-9dc7-ad2e80bafc8a">Encounter: status = finished; class = ambulatory (ActCode#AMB); period = 2022-03-30 11:24:26+0100 --&gt; (ongoing)</a></p></blockquote><a name="urn-uuid-1b4b120e-0371-4878-b4c9-b69434e84c72"> </a><a name="PractitionerRole_1b4b120e-0371-4878-b4c9-b69434e84c72"> </a><a name="hcPractitionerRole_1b4b120e-0371-4878-b4c9-b69434e84c72"> </a><hr/><p>Entry 19 - fullUrl = urn:uuid:1b4b120e-0371-4878-b4c9-b69434e84c72</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/1b4b120e-0371-4878-b4c9-b69434e84c72"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/1b4b120e-0371-4878-b4c9-b69434e84c72"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitionerRole-eu-core.html">PractitionerRole (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Mario Rossi (urn:oid:2.16.840.1.113883.2.9.4.3.2#MRSSIO79H59Z317K) at Nuovo Ospedale S.Agostino (MO) (urn:oid:2.16.840.1.113883.2.9.4.1.3#327700102)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-c1bb11b3-87e6-4682-a214-10975487b643">Mario Rossi (urn:oid:2.16.840.1.113883.2.9.4.3.2#MRSSIO79H59Z317K)</a></td></tr><tr><td style="background-color: #f3f5da" title="The organization where the practitioner performs the roles">Organization:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-508f4b29-09ca-4c94-8343-657f1923303a">Nuovo Ospedale S.Agostino (MO) (urn:oid:2.16.840.1.113883.2.9.4.1.3#327700102)</a></td></tr></table></blockquote><a name="urn-uuid-c1bb11b3-87e6-4682-a214-10975487b643"> </a><a name="Practitioner_c1bb11b3-87e6-4682-a214-10975487b643"> </a><a name="hcPractitioner_c1bb11b3-87e6-4682-a214-10975487b643"> </a><hr/><p>Entry 20 - fullUrl = urn:uuid:c1bb11b3-87e6-4682-a214-10975487b643</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/c1bb11b3-87e6-4682-a214-10975487b643"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/c1bb11b3-87e6-4682-a214-10975487b643"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Mario Rossi (urn:oid:2.16.840.1.113883.2.9.4.3.2#MRSSIO79H59Z317K)</p><hr/></blockquote><a name="urn-uuid-508f4b29-09ca-4c94-8343-657f1923303a"> </a><a name="Organization_508f4b29-09ca-4c94-8343-657f1923303a"> </a><a name="hcOrganization_508f4b29-09ca-4c94-8343-657f1923303a"> </a><hr/><p>Entry 21 - fullUrl = urn:uuid:508f4b29-09ca-4c94-8343-657f1923303a</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/508f4b29-09ca-4c94-8343-657f1923303a"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/508f4b29-09ca-4c94-8343-657f1923303a"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-organization-eu-core.html">Organization (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Nuovo Ospedale S.Agostino (MO) (urn:oid:2.16.840.1.113883.2.9.4.1.3#327700102)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The organization of which this organization forms a part">Part Of:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-206fa15d-51ae-4f3d-b8d0-71ee6290ff52">Example Health Trust (urn:oid:2.16.840.1.113883.2.9.4.1.1#080105)</a></td></tr></table></blockquote><a name="urn-uuid-206fa15d-51ae-4f3d-b8d0-71ee6290ff52"> </a><a name="Organization_206fa15d-51ae-4f3d-b8d0-71ee6290ff52"> </a><a name="hcOrganization_206fa15d-51ae-4f3d-b8d0-71ee6290ff52"> </a><hr/><p>Entry 22 - fullUrl = urn:uuid:206fa15d-51ae-4f3d-b8d0-71ee6290ff52</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/206fa15d-51ae-4f3d-b8d0-71ee6290ff52"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/206fa15d-51ae-4f3d-b8d0-71ee6290ff52"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-organization-eu-core.html">Organization (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Example Health Trust (urn:oid:2.16.840.1.113883.2.9.4.1.1#080105)</p><hr/></blockquote><a name="urn-uuid-83ef1c55-566b-4547-affd-f6d7b993a094"> </a><a name="PractitionerRole_83ef1c55-566b-4547-affd-f6d7b993a094"> </a><a name="hcPractitionerRole_83ef1c55-566b-4547-affd-f6d7b993a094"> </a><hr/><p>Entry 23 - fullUrl = urn:uuid:83ef1c55-566b-4547-affd-f6d7b993a094</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/83ef1c55-566b-4547-affd-f6d7b993a094"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/83ef1c55-566b-4547-affd-f6d7b993a094"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitionerRole-eu-core.html">PractitionerRole (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Silvia Turri (urn:oid:2.16.840.1.113883.2.9.4.3.2#SVATPR85Y37T079B)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-1a3064fd-9658-47f1-98f3-3f368761a9da">Silvia Turri (urn:oid:2.16.840.1.113883.2.9.4.3.2#SVATPR85Y37T079B)</a></td></tr></table></blockquote><a name="urn-uuid-1a3064fd-9658-47f1-98f3-3f368761a9da"> </a><a name="Practitioner_1a3064fd-9658-47f1-98f3-3f368761a9da"> </a><a name="hcPractitioner_1a3064fd-9658-47f1-98f3-3f368761a9da"> </a><hr/><p>Entry 24 - fullUrl = urn:uuid:1a3064fd-9658-47f1-98f3-3f368761a9da</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/1a3064fd-9658-47f1-98f3-3f368761a9da"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/1a3064fd-9658-47f1-98f3-3f368761a9da"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitioner-eu-core.html">Practitioner (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Silvia Turri (urn:oid:2.16.840.1.113883.2.9.4.3.2#SVATPR85Y37T079B)</p><hr/></blockquote><a name="urn-uuid-6373bbff-d136-4cfe-a7bc-fab4bff2fc21"> </a><a name="Location_6373bbff-d136-4cfe-a7bc-fab4bff2fc21"> </a><a name="hcLocation_6373bbff-d136-4cfe-a7bc-fab4bff2fc21"> </a><hr/><p>Entry 25 - fullUrl = urn:uuid:6373bbff-d136-4cfe-a7bc-fab4bff2fc21</p><p>Resource Location:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/6373bbff-d136-4cfe-a7bc-fab4bff2fc21"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/6373bbff-d136-4cfe-a7bc-fab4bff2fc21"> </a><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Unnamed Location (urn:oid:2.16.840.1.113883.2.9.4.1.6#XXX)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The organization responsible for the provisioning and upkeep of the location">Managed By:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-0a0cfca8-f1d3-4ed5-8b04-0d6cdcee3a17">[nome_presidio] (urn:oid:2.16.840.1.113883.2.9.4.1.2#XXX)</a></td></tr></table></blockquote><a name="urn-uuid-0a0cfca8-f1d3-4ed5-8b04-0d6cdcee3a17"> </a><a name="Organization_0a0cfca8-f1d3-4ed5-8b04-0d6cdcee3a17"> </a><a name="hcOrganization_0a0cfca8-f1d3-4ed5-8b04-0d6cdcee3a17"> </a><hr/><p>Entry 26 - fullUrl = urn:uuid:0a0cfca8-f1d3-4ed5-8b04-0d6cdcee3a17</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/0a0cfca8-f1d3-4ed5-8b04-0d6cdcee3a17"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/0a0cfca8-f1d3-4ed5-8b04-0d6cdcee3a17"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-organization-eu-core.html">Organization (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">[nome_presidio] (urn:oid:2.16.840.1.113883.2.9.4.1.2#XXX)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The organization of which this organization forms a part">Part Of:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-d5f71fc0-6075-4fed-ad99-b3c609d27f6b">[nome_ente_sanitario] (urn:oid:2.16.840.1.113883.2.9.4.1.1#XXX)</a></td></tr><tr><td style="background-color: #f3f5da" title="Ways to contact the organization">Contact Detail</td><td colspan="3"><ul><li>ph: 0115678965(Work)</li></ul></td></tr></table></blockquote><a name="urn-uuid-d5f71fc0-6075-4fed-ad99-b3c609d27f6b"> </a><a name="Organization_d5f71fc0-6075-4fed-ad99-b3c609d27f6b"> </a><a name="hcOrganization_d5f71fc0-6075-4fed-ad99-b3c609d27f6b"> </a><hr/><p>Entry 27 - fullUrl = urn:uuid:d5f71fc0-6075-4fed-ad99-b3c609d27f6b</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/d5f71fc0-6075-4fed-ad99-b3c609d27f6b"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/d5f71fc0-6075-4fed-ad99-b3c609d27f6b"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-organization-eu-core.html">Organization (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">[nome_ente_sanitario] (urn:oid:2.16.840.1.113883.2.9.4.1.1#XXX)</p><hr/></blockquote><a name="urn-uuid-195a7abc-d109-404a-9dc7-ad2e80bafc8a"> </a><a name="Encounter_195a7abc-d109-404a-9dc7-ad2e80bafc8a"> </a><a name="hcEncounter_195a7abc-d109-404a-9dc7-ad2e80bafc8a"> </a><hr/><p>Entry 28 - fullUrl = urn:uuid:195a7abc-d109-404a-9dc7-ad2e80bafc8a</p><p>Resource Encounter:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/195a7abc-d109-404a-9dc7-ad2e80bafc8a"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/195a7abc-d109-404a-9dc7-ad2e80bafc8a"> </a><p><b>status</b>: completed</p><p><b>class</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-ActCode AMB}">ambulatory</span></p><p><b>subject</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-dc2b606f-3cf7-4711-a2ff-52da04b89e04">Giuseppe Verdi  Male, DoB: 1993-06-19 ( urn:oid:2.16.840.1.113883.2.9.4.3.2#TKLEYP93Y27Z315J)</a></p><p><b>basedOn</b>: <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-1d4cbcd1-e0d3-49b6-92d8-1893da8d08e1">ServiceRequest Microalbumin Massa/Volume in Urine</a></p><h4>Participants</h4><table class="grid"><tr><td style="display: none">-</td><td><b>Type</b></td><td><b>Period</b></td></tr><tr><td style="display: none">*</td><td><span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-ParticipationType REF}">referrer</span></td><td>2022-03-20 11:00:00+0100 --&gt; (ongoing)</td></tr><tr><td style="display: none">*</td><td> </td><td> </td></tr></table><h4>Locations</h4><table class="grid"><tr><td style="display: none">-</td><td><b>Location</b></td></tr><tr><td style="display: none">*</td><td><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-6373bbff-d136-4cfe-a7bc-fab4bff2fc21">Unnamed Location (urn:oid:2.16.840.1.113883.2.9.4.1.6#XXX)</a></td></tr></table></blockquote><a name="urn-uuid-88868d3e-7ab1-4ee5-983e-b979c4971f5c"> </a><a name="PractitionerRole_88868d3e-7ab1-4ee5-983e-b979c4971f5c"> </a><a name="hcPractitionerRole_88868d3e-7ab1-4ee5-983e-b979c4971f5c"> </a><hr/><p>Entry 29 - fullUrl = urn:uuid:88868d3e-7ab1-4ee5-983e-b979c4971f5c</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/88868d3e-7ab1-4ee5-983e-b979c4971f5c"> </a><a name="hcIT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883/88868d3e-7ab1-4ee5-983e-b979c4971f5c"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.eu/fhir/base/2.0.1/StructureDefinition-practitionerRole-eu-core.html">PractitionerRole (EU core)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Matteo Cervone (urn:oid:2.16.840.1.113883.2.9.4.3.2#MTCORV58E63L294G)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html#urn-uuid-ab279a0b-320f-483b-9a5d-f1f7e8ceacb2">Matteo Cervone (urn:oid:2.16.840.1.113883.2.9.4.3.2#MTCORV58E63L294G)</a></td></tr></table></blockquote></div>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2023+ <a style="color:var(--footer-hyperlink-text-color)" href="http://hl7.eu">HL7 Europe</a>.  Package hl7.fhir.eu.laboratory#2.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Fri, Oct 16, 2026 11:48+0200">2026-10-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333">
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="https://hl7.eu/fhir/laboratory/2.1.0/qa.html">QA Report</a>
+  <!--
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.eu/fhir/laboratory/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> |
+-->
+  <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;"
+      alt="CC0" src="cc0.png" /></a>
+  <!--<a style="color: #81BEF7" href="https://hl7.eu/fhir/laboratory/2.1.0/todo.html">Search</a> | -->
+  <a style="color: #81BEF7" target="_blank" href="http://jira.hl7.org">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="external.png" /></a>
+  <div>
+  </div>
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/changelog.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Change Log - Da Vinci Prior Authorization Support (PAS) FHIR IG v2.2.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Da Vinci Prior Authorization, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/changelog.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"16"}
+    h3,h4,h5,h6{--heading-prefix:"16"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+        <div id="project-nav">
+          <a id="project-logo" data-no-external="true" href="http://hl7.org/about/davinci"><img height="55" alt="Visit the Da Vinci website" src="assets/images/da-vinci_logo.jpg"/> </a>
+        </div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Da Vinci Prior Authorization Support (PAS) FHIR IG</span>
+            <br/>
+            <span style="display:inline-block;">2.2.1 - STU 2.2
+
+
+
+  <img alt="United States of America flag" src="../assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">IG Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="background.html">Reading this IG</a>
+      </li>
+      <li>
+        <a href="usecases.html">Use Cases</a>
+      </li>
+      <li>
+        <a href="credits.html">Project and Participants</a>
+      </li>
+      <li>
+        <a href="epaWorkflow.html">ePA Coordinator</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Specification
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance.html">Conformance Expectations</a>
+      </li>
+      <li>
+        <a href="conformancedetails.html">Conformance Details</a>
+      </li>
+      <li>
+        <a href="specification.html">Technical Specification</a>
+      </li>
+      <li>
+        <a href="additionalinfo.html">Request for Additional Info</a>
+      </li>
+      <li>
+        <a href="regulations.html">HIPAA Regulations</a>
+      </li>
+      <li>
+        <a href="privacy.html">Privacy, Safety, and Security</a>
+      </li>
+      <li>
+        <a href="metrics.html">Metrics</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="fhirArtifacts.html">Overview</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Artifact List</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Base Specs
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/R4/">FHIR R4 Spec</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU3.1.1">US Core 3.1.1</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU6.1">US Core 6.1.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU7">US Core 7.0.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-hrex/1.2.0">HRex 1.2.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-crd/2.2.1">CRD</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-cdex/STU2.1">CDex</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/uv/subscriptions-backport/STU1.1">Subscription Backport</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/208874-Da-Vinci-PAS">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=42993876">Project Page</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/display/DVP/PAS+Implementer+Support">Implementer Support</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/Dashboard.jspa?selectPageId=17320">Specification Dashboard</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&amp;issuetype=10600&amp;customfield_11302=FHIR-us-davinci-pas">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changelog.html">Change Log</a>
+  </li>
+  <li>
+    <a href="http://hl7.org/fhir/us/davinci-pas/history.html">History</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Change Log</b></li>
+
+          <span style="float: var(--ig-right);">
+
+            <a href="downloads.html">&lt; prev</a> | 
+
+            <a href="#bottom">bottom</a>
+
+          | <a href="artifacts.html">next &gt;</a>
+
+          </span>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Change Log</h2>
+  
+
+
+
+  <table class="colsi" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Informative</a>
+        
+      </td>
+  
+  
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" checked="checked" onchange="toggleChanges()"/>
+  
+      </td>
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#version--221" id="markdown-toc-version--221">Version = 2.2.1</a></li>
+  <li><a href="#version--220" id="markdown-toc-version--220">Version = 2.2.0</a></li>
+  <li><a href="#version--220-snapshot" id="markdown-toc-version--220-snapshot">Version = 2.2.0-snapshot</a></li>
+  <li><a href="#version--220-ballot" id="markdown-toc-version--220-ballot">Version = 2.2.0-ballot</a></li>
+  <li><a href="#version--210" id="markdown-toc-version--210">Version = 2.1.0</a></li>
+  <li><a href="#version--210-preview" id="markdown-toc-version--210-preview">Version = 2.1.0-preview</a></li>
+  <li><a href="#version--201" id="markdown-toc-version--201">Version = 2.0.1</a></li>
+  <li><a href="#version--200" id="markdown-toc-version--200">Version = 2.0.0</a></li>
+</ul>
+
+</div>
+<p>This is a log of the significant changes that have happened to this specification since it was first released.</p>
+
+<p>For each release, changes are expressed with respect to the prior publication (snapshot, ballot, or official release) and are organized into the following categories:</p>
+<ul>
+  <li><strong>Breaking changes</strong>: Those that will cause instances from prior releases to no potentially no longer be conformant in the newer version of the specification</li>
+  <li><strong>Substantive changes</strong>: Changes that change the expectations on conformant systems.  I.e. systems will likely need to modify their code to continue complying with the guide.</li>
+  <li><strong>Non-substantive changes</strong>: These are changes that do not necessarily require the change of code, but may add clarification or optional features.</li>
+</ul>
+
+<p>NOTES:</p>
+<ul>
+  <li>This categorization is with respect to the standard, not any particular implementation.  Changes that are non-breaking from a standards perspective might still break existing implementations.  Non-substantive changes might still result in a need to add or change software code.</li>
+  <li>This change list is not exhaustive.  Changes to formatting and layout, as well as corrections to spelling, grammar, hyperlinks, etc. are not called out here.</li>
+  <li>Changes mentioned for older changes may no longer be relevant due to changes in subsequent versions.  To see an accurate reflection of changes, review the version of the guide the changes pertain to.</li>
+</ul>
+
+<h3 id="version--221">Version = 2.2.1</h3>
+<p>Minor technical correction that only changed formatting</p>
+
+<h3 id="version--220">Version = 2.2.0</h3>
+<p>No additional changes changes other than technical corrections</p>
+
+<h3 id="version--220-snapshot">Version = 2.2.0-snapshot</h3>
+<p>This version includes changes that arose while updating the guide based on tickets raised during the ballot.</p>
+
+<h4 id="narrative-changes">Narrative Changes</h4>
+<ul>
+  <li>Instrumented any conformance statements so that they appear with conformance ids.</li>
+  <li>Added a new <a href="conformancedetails.html">Conformance Details</a> that provides a table with all of the narrative conformance statements.</li>
+</ul>
+
+<h4 id="jira-issues-applied">JIRA Issues Applied</h4>
+
+<h5 id="breaking-changes">Breaking Changes</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48438">FHIR-48438</a> - Added DocumentReference extension <em>(correction)</em> <a href="StructureDefinition-profile-documentreference.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55394">FHIR-55394</a> - Added clarification to ClaimOperation about input and output parameters <em>Correction</em> <a href="OperationDefinition-Claim-inquiry.html">link</a></li>
+</ul>
+
+<h5 id="substantive-changes">Substantive Changes</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48843">FHIR-48843</a> - Update Member ID mapping and give guidance on Individual identifiers for patients <em>(correction)</em> <a href="StructureDefinition-profile-beneficiary.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-50469">FHIR-50469</a> - Added information on supplemental guides <em>(clarification)</em> <a href="conformance.html#FHIR-50469">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51436">FHIR-51436</a> - Restricted .outcome to complete, error, and partial only <em>(clarification)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51668">FHIR-51668</a> - Added authorizationNumber and administrationReferenceNumber to Claim extension <em>(enhancement)</em> <a href="StructureDefinition-profile-claim.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51750">FHIR-51750</a> - Added requestType, certificationType, and category to ClaimResponse.addItem extension <em>(correction)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51754">FHIR-51754</a> - Included .role and .qualification in the ItemAuthorizedProvider extension <em>(correction)</em> <a href="StructureDefinition-extension-itemAuthorizedProvider.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52722">FHIR-52722</a> - Updated ErrorElement extension to include a processNote <em>(enhancement)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52841">FHIR-52841</a> - Updated information about subscriptions <em>(correction)</em> <a href="specification.html#FHIR-52841">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-53396">FHIR-53396</a> - Updated supportingInformation.additionalInformation.value[x] Reference list <em>(enhancement)</em> <a href="StructureDefinition-profile-claim.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-53539">FHIR-53539</a> - Added clarification to PASTiming and PASQuantity <em>(enhancement)</em> <a href="StructureDefinition-profile-datatype-timing.html">PASTiming</a> <a href="StructureDefinition-profile-quantity.html">PASQuantity</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-53589">FHIR-53589</a> - Moved ServiceLineNumber extension to top level of CommunicationRequest <em>(correction)</em> <a href="StructureDefinition-profile-communicationrequest.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-53639">FHIR-53639</a> - Added constraint to CommunicationRequest.identifier and CommunicationRequest.medium <em>(clarification)</em> <a href="StructureDefinition-profile-communicationrequest.html">link</a></li>
+</ul>
+
+<h5 id="non-substantive-changes">Non-Substantive Changes</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51545">FHIR-51545</a> - created admission and discharge date extensions and added to ClaimResponse.item and .addItem <em>(clarification)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51905">FHIR-51905</a> - Corrected reference to X12N set <em>(clarification)</em> <a href="specification.html#FHIR-51905">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51906">FHIR-51906</a> - Capitalized conformance language <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51910">FHIR-51910</a> - Made Subscription.Endpoint mandatory and must support <em>(correction)</em> <a href="StructureDefinition-profile-subscription.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51953">FHIR-51953</a> - Added clarification about CAT02 <em>(enhancement)</em> <a href="specification.html#FHIR-51953">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51954">FHIR-51954</a> - Amended reference to include patient as a dependent <em>(correction)</em> <a href="specification.html#FHIR-51954">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52712">FHIR-52712</a> - Corrected reference to X12 TR3 <em>(correction)</em> <a href="index.html#FHIR-52712">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52742">FHIR-52742</a> - Added new ClaimResponseReviewer extension to PASClaimResponseBase profile <em>(enhancement)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52770">FHIR-52770</a> - Manually added CPT licensing on index page <em>(correction)</em> <a href="index.html#FHIR-52770">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52771">FHIR-52771</a> - PAS year updated to 2024 <em>(correction)</em> <a href="usecases.html#FHIR-52771">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-53049">FHIR-53049</a> - Added new clarification to section 6.1 <em>(clarification)</em> <a href="conformance.html#FHIR-53049">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-53997">FHIR-53997</a> - Added new clarification to section 7.2.7.1 <em>(clarification)</em> <a href="specification.html#FHIR-53997">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-54423">FHIR-54423</a> - Added CDex as a base spec and dependency in sushi-config file <em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55402">FHIR-55402</a> - Clarified Claim.status and Claim.type <em>Clarification</em> <a href="StructureDefinition-profile-claim.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55616">FHIR-55616</a> - Update statment on Claim.identifier for inquiries <em>(clarification)</em><a href="specification.html#FHIR-55616">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55621">FHIR-55621</a> - Add disclaimer on examples re: X12 situational rules <em>(clarification)</em><a href="fhirArtifacts.html#FHIR-55621">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55643">FHIR-55643</a> - Add conformance statements about zipcodes in address <em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55667">FHIR-55667</a> - Clarify that all applicable US Core profiles are required to be supported<em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55670">FHIR-55670</a> - Clarify unique resource requirements in Bundles <em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55672">FHIR-55672</a> - Clarify Claim reference requirements in ClaimResponse <em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55674">FHIR-55674</a> - Clarify which referenced resources are in the Response Bundle <em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55677">FHIR-55677</a> - Added links to additional information on interpreting responses <em>(clarification)</em><a href="specification.html#FHIR-55677">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55679">FHIR-55679</a> - Clarified number of OperationOutcome instances returned in response <em>(clarification)</em><a href="specification.html#FHIR-55679">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55686">FHIR-55686</a> - Update the Returning Authorized items that are a different section <em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55712">FHIR-55712</a>, <a href="https://jira.hl7.org/browse/FHIR-55737">FHIR-55737</a> - Updated information about server support of rest-hook channels <em>(correction)</em> <a href="specification.html#FHIR-49086">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55718">FHIR-55718</a> - Update the Subscriptions section to be clearer <em>(clarification)</em><a href="specification.html#FHIR-55718">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55722">FHIR-55722</a> - Added links to the subscription section of Specification to the Subscription profile and topic pages <em>(clarification)</em> <a href="StructureDefinition-profile-subscription.html">profile</a> <a href="SubscriptionTopic-PASSubscriptionTopic.html">topic</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55730">FHIR-55730</a> - Updated Updating Authorization Requests section in Specification page <em>(correction)</em> <a href="specification.html#FHIR-55730">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55734">FHIR-55734</a> - Added pointer to relevent section in specification page to Claim Update profile <em>(correction)</em> <a href="StructureDefinition-profile-claim-update.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55735">FHIR-55735</a> - Fixed conformance statement rendering issues <em>(clarification)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55736">FHIR-55736</a> - Added pointers to relevant sections in specification page to Claim Submit and Inquiry pages <em>(correction)</em> <a href="OperationDefinition-Claim-submit.html">Submit</a> <a href="OperationDefinition-Claim-inquiry.html">Inquiry</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55909">FHIR-55909</a> - Added conformance statement about when payers can request additional information <em>(clarification)</em><a href="https://additionalInfo.html#FHIR-55909">link</a></li>
+</ul>
+
+<h5 id="technical-corrections">Technical Corrections</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55719">FHIR-55719</a>,<a href="https://jira.hl7.org/browse/FHIR-55720">FHIR-55720</a> - Have PAS Subscription depend on backport Topic Subscription profile <em>(enhancement)</em><a href="StructureDefinition-profile-subscription.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51976">FHIR-51976</a> - Fixed typo in figure 3.1 <em>(correction)</em> <a href="additionalinfo.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52744">FHIR-52744</a> - Credits updated <em>(correction)</em> <a href="credits.html#FHIR-52744">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52779">FHIR-52779</a> - Now references HTI-4 <em>(correction)</em> <a href="epaWorkflow.html#FHIR-52779">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-52854">FHIR-52854</a> - Corrected JIRA dashboard link <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-53288">FHIR-53288</a> - Updated CommunicationRequest example to remove system and display from string <em>(correction)</em> <a href="CommunicationRequest-CommunicationRequestExample.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55723">FHIR-55723</a> - Added missing extension titles <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55733">FHIR-55733</a> - Updated HomecareAuthorization example to include infoChanged extension <em>(correction)</em> <a href="Claim-HomecareAuthorizationUpdateExample.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55642">FHIR-55642</a> - Coverage.identifier:memberid should have cardinality 1..1 <em>(correction)</em> <a href="StructureDefinition-profile-coverage.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55679">FHIR-55679</a> - Added clarification on OperationOutcome instances when errors occur <em>(correction)</em> <a href="specification.html#FHIR-55679">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55682">FHIR-55682</a> - Updated PA request and response example information <em>(correction)</em> <a href="specification.html#FHIR-55682">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55687">FHIR-55687</a> - Updated prior authorization inquiries section in specification page to be more precise about the returned bundles <em>(correction)</em> <a href="specification.html#FHIR-55687-1">first</a> <a href="specification.html#FHIR-55687-2">second</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55711">FHIR-55711</a> - Reworded Pending Authorization response information for clarity <em>(correction)</em> <a href="specification.html#FHIR-55711">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55721">FHIR-55721</a> - Corrected SubscriptionNotificationParameters example to refer to the PASSubscriptionExample and removed version from canonical address <em>(correction)</em> <a href="Subscription-PASSubscriptionExample.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55887">FHIR-55887</a> - Corrected mapped actors in additional info page <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55890">FHIR-55890</a> - Corrected mapped actors in conformance and privacy pages and introductions to quality and timing profiles <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-56140">FHIR-56140</a> - Removed institutionalEncounterCode from the SupportingInfoType value set <em>(correction)</em></li>
+</ul>
+
+<h3 id="version--220-ballot">Version = 2.2.0-ballot</h3>
+<p>This version includes changes due to comments raised by the community since 2.1.0 and fixes a number of issues with the profiles.</p>
+
+<h4 id="jira-issues-applied-1">JIRA Issues Applied</h4>
+
+<h5 id="breaking-changes-1">Breaking Changes</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51397">FHIR-51397</a> - Made Response Bundle identifier element mandatory and added mapping <em>(correction)</em> <a href="StructureDefinition-profile-pas-response-bundle.html">link</a></li>
+</ul>
+
+<h5 id="substantive-changes-1">Substantive Changes</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48765">FHIR-48765</a> - Added authorizationNumber and administrationReferenceNumber extensions to Claim Response <em>(correction)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48842">FHIR-48842</a> - Added self-beneficiary invariant to Coverage <em>(correction)</em> <a href="StructureDefinition-profile-coverage.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48950">FHIR-48950</a> - Added clarification about sequence numbers as identifiers across request responses <em>(clarification)</em> <a href="specification.html#FHIR-48950">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49021">FHIR-49021</a> - Made ClaimResponse.claim mandatory and added a DataAbsentReason <em>(clarification)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49896">FHIR-49896</a> - Changed PASPractitionerRole to inherit from US Core Practitioner Role <em>(correction)</em> <a href="StructureDefinition-profile-practitionerrole.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51256">FHIR-51256</a> - Updated active and true statuses for ambiguous PAS use cases <em>(correction)</em></li>
+</ul>
+
+<h5 id="non-substantive-changes-1">Non-Substantive Changes</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46022">FHIR-46022</a> - Updated 'look and feel' of IG <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48458">FHIR-48458</a> - US Core QuestionnaireResponse was added to the Claim.supportingInfo[additionalInformation].value[x] options.  Sentence also added section 7.2.2 <em>(clarification)</em> <a href="StructureDefinition-profile-claim.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48835">FHIR-48835</a> - Updated QuestionnaireContext invariant <em>(correction)</em> <a href="StructureDefinition-profile-task.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48890">FHIR-48890</a> - Updated comment on ClaimResponse.item.itemSequence <em>(clarification)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48890">FHIR-48890</a> - Updated comment on ClaimResponse.item.itemSequence <em>(clarification)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49019">FHIR-49019</a> - Added clarification about requested information in prior authorizations <em>(clarification)</em> <a href="specification.html#FHIR-49019">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49086">FHIR-49086</a> - Clarified necessary support for rest-hook <em>(correction)</em> <a href="specification.html#FHIR-49086">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49093">FHIR-49093</a> - Added clarification about the inquire operation while waiting for results <em>(clarification)</em> <a href="specification.html#FHIR-49093">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49248">FHIR-49248</a> - Added a denied ReviewAction to a ClaimResponse example <em>(clarification)</em> <a href="ClaimResponse-RejectionResponseExample.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49349">FHIR-49349</a> - Clarified location of LOINC attachment codes <em>(clarification)</em> <a href="StructureDefinition-profile-communicationrequest.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49634">FHIR-49634</a> - Added clarification about what is sent in a Claim Update bundle <em>(clarification)</em> <a href="specification.html#FHIR-49634">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49860">FHIR-49860</a> - Clarified reference expectations <em>(clarification)</em> <a href="specification.html#FHIR-49860">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-50094">FHIR-50094</a> - Beefed up AdditionalInformation page <em>(clarification)</em> <a href="additionalinfo.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-50191">FHIR-50191</a> - Added invalid request OperationOutcome example <em>(clarification)</em> <a href="OperationOutcome-InvalidRequestResponse.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-50784">FHIR-50784</a> - Altered Claim.dischargeDate to no longer allow a period datatype <em>(correction)</em> <a href="StructureDefinition-profile-claim.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-50928">FHIR-50928</a> - Statement added to usecases.md <em>(clarification)</em> <a href="usecases.html#FHIR-50928">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51007">FHIR-51007</a> - Updated description of Claim.identifier <em>(clarification)</em> <a href="StructureDefinition-profile-claim.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51464">FHIR-51464</a> - Adjusted context of use for Claim and ClaimResponse extensions <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-55394">FHIR-55394</a> - Altered ClaimInquiryOperation to allow multiple ClaimResponse entries <em>(correction)</em> <a href="OperationDefinition-Claim-inquiry.html">link</a></li>
+</ul>
+
+<h5 id="narrative-changes-1">Narrative Changes</h5>
+<ul>
+  <li><a href="usecases.html">Use Cases</a>
+    <ul>
+      <li>Added note about repeating fields <a href="usecases.html#repeating-fields">link</a></li>
+    </ul>
+  </li>
+  <li><a href="specification.html">Technical Specification</a>
+    <ul>
+      <li>Updated guidance on Subscriptions vs Inquiries <a href="specification.html#prior-authorization-inquiries">link</a></li>
+      <li>Updated guidance on the resources that need to be included in each type of Bundle <a href="specification.html#prior-authorization-submission">link</a> <a href="specification.html#prior-authorization-response">link</a> <a href="specification.html#prior-authorization-inquiries">link</a></li>
+      <li>Clarified on how to search for a specific Claim using the REF-BB or REF-NT identifiers <a href="specification.html#prior-authorization-inquiries">link</a></li>
+      <li>Clarified on what the parameters of the Claim Inquiry represent <a href="specification.html#prior-authorization-inquiries">link</a></li>
+      <li>Restricted Subscription channel to 'rest-hook' <a href="specification.html#subscription">link</a></li>
+    </ul>
+  </li>
+  <li><a href="additionalinfo.html">Additional Information</a>
+    <ul>
+      <li>Updated diagrams around attachment workflows</li>
+      <li>Provided specific guidance on which fields are used in CDex</li>
+    </ul>
+  </li>
+</ul>
+
+<h5 id="profile-changes">Profile Changes</h5>
+<ul>
+  <li>Bundle
+    <ul>
+      <li>Added invariant that Claim or ClaimResponse must be the first entry</li>
+    </ul>
+  </li>
+  <li>Claim
+    <ul>
+      <li>Added guidance that sequence numbers will be the same across all instances of the claim and claim response</li>
+      <li>Restricted SupportingInfo DischareDates slice to only be a date</li>
+      <li>Added new DocumentInformation extension to SupportingInfo AdditionalInformation slice</li>
+    </ul>
+  </li>
+  <li>ClaimResponse
+    <ul>
+      <li>Added DataAbsentReason extension to ClaimReponse.request</li>
+      <li>Added guidance that sequence numbers will be the same across all instances of the claim and claim response</li>
+      <li>Made item.noteNumber and processNote Must-Support in ClaimResponse and ClaimInquiryResponse</li>
+    </ul>
+  </li>
+  <li>PractitionerRole
+    <ul>
+      <li>Inherits from US Core PractitionerRole profile</li>
+    </ul>
+  </li>
+  <li>DocumentReference
+    <ul>
+      <li>New profile created to represent the restriction that the attachment data must be included</li>
+    </ul>
+  </li>
+</ul>
+
+<h5 id="operation-changes">Operation Changes</h5>
+<ul>
+  <li>Fixed where the parameter profiles were set</li>
+</ul>
+
+<h5 id="example-changes">Example Changes</h5>
+<ul>
+  <li>Added new Invalid Request example showing a returned OperationOutcome</li>
+  <li>Changed the DENY response example to not be an error but an adjudication of 'CANCELLED'</li>
+</ul>
+
+<h5 id="technical-corrections-1">Technical Corrections</h5>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48904">FHIR-48904</a> - Added text to Timing.repeat.boundsDuration short <em>(correction)</em> <a href="StructureDefinition-profile-datatype-timing.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48978">FHIR-48978</a> - Updated figure 3.2 in AdditionalInformation <em>(correction)</em> <a href="additionalinfo.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49091">FHIR-49091</a> - Moved sentence to correct section of filter criteria <em>(correction)</em> <a href="specification.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49092">FHIR-49092</a> - Updated wording in 6.2.8 to indicate systems other than the submitting system cannot use subscrptions <em>(correction)</em> <a href="specification.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49149">FHIR-49149</a> - Capitalized conformance language <em>(correction)</em> <a href="conformance.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-49870">FHIR-49870</a> - Corrected Base Specs links <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-50092">FHIR-50092</a> - Added 'cancelled' to list of permitted .result values in logical model <em>(correction)</em> <a href="StructureDefinition-PASMetricData.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-50119">FHIR-50119</a> - Removed Homecare Authorization Differential Update Bundle and Homecare Authorization Differential Update examples <em>(correction)</em></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51189">FHIR-51189</a> - Fixed typo on home page <em>(correction)</em> <a href="index.html">link</a></li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-51534">FHIR-51534</a> - Moved processNote and item.noteNumber from InquiryResponse to ClaimResponseBase <em>(correction)</em> <a href="StructureDefinition-profile-claimresponse.html">link</a></li>
+</ul>
+
+<h3 id="version--210">Version = 2.1.0</h3>
+<p>This version updates the guide to be compliant with US Core v3.1.0, v6.0.1, and v7.0.0.  It also includes changes due to comments raised by the community since the introduction of 2.0.0.</p>
+
+<h4 id="jira-issues-applied-2">JIRA Issues Applied</h4>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48674">FHIR-48674</a> - Provide guidance on workflow if responses/notifications get lost</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48621">FHIR-48621</a> - Create a Quantity profile to limit the units</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48616">FHIR-48616</a> - Allow for Event Level Errors</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48586">FHIR-48586</a> - Clarify how to cancel an entire Prior Auth Claim instead of individual items</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48585">FHIR-48585</a> - Clarify inquiries for non-current claims</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48574">FHIR-48574</a> - Link to Claim Update profile for cardinality requirements</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48566">FHIR-48566</a> - Make the Updating Authorization Requests section more precise</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48576">FHIR-48576</a> - Provide profile tense interpretation example</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48747">FHIR-48747</a> - Issues with member ID and member level inquiry</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48673">FHIR-48673</a> - Subscription id-only fails to account for the lack of requesting documentation information in PAS Inquiry</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48536">FHIR-48536</a> - Many related/supporting IG hyperlinks point to outdated IG versions</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48378">FHIR-48378</a> - Clarify Subscription Filter requirements</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48373">FHIR-48373</a> - Subscription Notification "returned identifier" not returned in id-only notifications</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-47770">FHIR-47770</a> - ErrorPath structure</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48587">FHIR-48587</a> - Are there concrete requirements for servers indicating pended and denied claims?</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48581">FHIR-48581</a> - When are referenced resources needed on an inquiry?</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48580">FHIR-48580</a> - Clarify Inquiry matching semantics</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48579">FHIR-48579</a> - Differentiating between automated and manual inquiries</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48573">FHIR-48573</a> - article fix</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48364">FHIR-48364</a> - Reference Resource ID or The entire resource referenced resources in PAS Response Bundle</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-47769">FHIR-47769</a> - ClaimResponse.request is optional</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48575">FHIR-48575</a> - Can't find referenced HRex endpoint discovery content</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48371">FHIR-48371</a> - Clarify value for "requesting provider organization id" Subscription parameter</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48377">FHIR-48377</a> - Additional Subscription Filters needed for non-submitters?</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48535">FHIR-48535</a> - PAS Profiled resources aren't making allowances for differences between US Core versions supported</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48568">FHIR-48568</a> - evoked -&gt; invoked</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48569">FHIR-48569</a> - Unclear figure reference</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48570">FHIR-48570</a> - Duplicate Content in the Monitor for Resolution section</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48571">FHIR-48571</a> - Linked CDex page doesn't discuss monitoring</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48572">FHIR-48572</a> - missing [payer registry] link</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48583">FHIR-48583</a> - Clarify inquiries without a specific service</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48584">FHIR-48584</a> - Clarify subsetted inquiries</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48588">FHIR-48588</a> - Concerns about X12 situationally required fields</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48589">FHIR-48589</a> - payers need to implement PAs for ALL services</li>
+</ul>
+
+<h3 id="version--210-preview">Version = 2.1.0-preview</h3>
+<p>This version updates the guide to be compliant with US Core v3.1.0, v6.0.1, and v7.0.0.  It also includes changes due to comments raised by the community since the introduction of 2.0.0.</p>
+
+<h4 id="jira-issues-applied-3">JIRA Issues Applied</h4>
+<ul>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48478">FHIR-48478</a> - Update Task Profile</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46570">FHIR-46570</a> - Change EMR to EHR throughout</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-47130">FHIR-47130</a> - 2000E Loop - UM01/UM02 Request/Certification Type Mandatory</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46542">FHIR-46542</a> - Claims Inquiry Response FHIR resource doesn't have attribute to capture  place of service (service place) information</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48323">FHIR-48323</a> - PAS Practitioner - defined slices should require .value to be populated if they are present</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46543">FHIR-46543</a> - FHIR validator throws an error for communicatedDiagnosis extension which is valid extension slice under ClaimResponse.item</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46621">FHIR-46621</a> - PAS Request Bundle can't link to PASClaim</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48322">FHIR-48322</a> - PAS Organization Base - defined slices should require .value to be populated if they are presnt</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48312">FHIR-48312</a> - Add date invariants to .accident.date and .serviced[x]</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-47128">FHIR-47128</a> - PAS Update: preserve original and updated claim relationship in X12 278</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46622">FHIR-46622</a> - Clarify attachment types</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48372">FHIR-48372</a> - Subscription filter definition and description out of sync</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-48370">FHIR-48370</a> - no topic discovery needed</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-45305">FHIR-45305</a> - Provide additional details on the use of Organization-level Subscriptions</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-43046">FHIR-43046</a> - clarify what a "your update was rejected because you need to submit a new auth request instead" response looks like</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44695">FHIR-44695</a> - add a slice for 278 Payor Identification to PAS Insurer Organization</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-43603">FHIR-43603</a> - ReviewAction Lacks Pend/Deny Examples</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-47696">FHIR-47696</a> - Change 'prescription benefit' to 'pharmacy benefit' and 'prior auth' to 'prior authorization'</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46516">FHIR-46516</a> - Error Response Bundle Example does not have Error Response</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44888">FHIR-44888</a> - typo in diagram</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46505">FHIR-46505</a> - PAS subscriptions not documented well enough for inferno tests</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44867">FHIR-44867</a> - Clarify CDex interactions in Figure 3.1 - Request For Additional Information Workflow</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44832">FHIR-44832</a> - Remove "polling" in Figure 2.3</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46310">FHIR-46310</a> - Clarification and correction on PAS Update IG</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46650">FHIR-46650</a> - Incorrect Section 5.2.9</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46612">FHIR-46612</a> - Consistent formatting of Conformance Language needed</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46442">FHIR-46442</a> - Add endpoint discovery expectations</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46237">FHIR-46237</a> - PAS ClaimResponse.identifier[n].system has type "uri" but X12 may return arbitrary string or number</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46236">FHIR-46236</a> - Edit the description of the extension : reasonCode</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46223">FHIR-46223</a> - Conformance statements should not be on Home page</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46175">FHIR-46175</a> - PAS Claim Update Missing MS Flags</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46119">FHIR-46119</a> - Place of Service should be required</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46116">FHIR-46116</a> - Why is item.productOrService (procedureCode) always required on the inquiry request</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-46070">FHIR-46070</a> - Discrepancy on x12 spec vs Fhir spec, at 2000E ‚Äî PATIENT EVENT LEVEL in x12</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-45742">FHIR-45742</a> - Update Valueset definition for LOINC Attachment Codes</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-45393">FHIR-45393</a> - Inquire vs Inquiry</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-45391">FHIR-45391</a> - Overuse of 'submit' in PAS operation definitions</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-45258">FHIR-45258</a> - Conformance language requirement is dependent on subjective qualifications</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44882">FHIR-44882</a> - create invariants for Task.owner.identifier and Task.requester.identifier</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44881">FHIR-44881</a> - Task.owner Short Description should be the Provider</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44880">FHIR-44880</a> - Task.requester Short Description should be Provider</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44877">FHIR-44877</a> - Change the Task.code Value Set concept definition</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44677">FHIR-44677</a> - .processNote.number and .text need to be MS to better align with regulation</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44565">FHIR-44565</a> - Conformance language casing needs correcting</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44159">FHIR-44159</a> - PAS changes following CMS-0057-F</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44153">FHIR-44153</a> - clarify subscriptions are required in use cases - monitor for resolution</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-44152">FHIR-44152</a> - Extensions used in Claim/ClaimResponse need to enable use in EOB</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-43031">FHIR-43031</a> - Clarifications and guidance on polling rules for Claim Inquiry</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-42705">FHIR-42705</a> - Fix hyphenation for "pre-authorization"</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-42704">FHIR-42704</a> - Remove references to predetermination from claim-related profiles</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-43913">FHIR-43913</a> - profile-claim-inquiry uses invalid discriminator</li>
+</ul>
+
+<h3 id="version--201">Version = 2.0.1</h3>
+<p>This included a technical correction for a link to the proper CRD.</p>
+
+<h3 id="version--200">Version = 2.0.0</h3>
+<ul>
+  <li>Based on FHIR version: 4.0.1</li>
+</ul>
+
+<p>The changes in this update to the Da Vinci Prior Authorization guide have been reviewed and commented on by the public through the HL7 balloting process.  The resolution of the community comments has been agreed to and voted on by the members of the HL7 International Financial Management work group.</p>
+
+<h4 id="whats-new-in-version-200-of-da-vinci-prior-authorization">What's new in Version 2.0.0 of Da Vinci Prior Authorization:</h4>
+
+<p>This section provides an overview of the significant changes in Version 2.0.0 of Da Vinci Prior Authorization.</p>
+
+<ul>
+  <li>ALL PAGES
+    <ul>
+      <li>Made Conformance verbs bold everywhere (FHIR-36583)</li>
+      <li>Fix typos (FHIR-36608, FHIR-36623, FHIR-36175)</li>
+      <li>Added next-page/previous-page navigation links (FHIR-24358)</li>
+      <li>Added FMM status to the IG and all artifacts (FHIR-24113)</li>
+      <li>Added a change log page (FHIR-36581)</li>
+      <li>Added a new page on Metrics (FHIR-41548)</li>
+      <li>Made Privacy &amp; Security its own page (FHIR-41616)</li>
+    </ul>
+  </li>
+  <li>Home Page
+    <ul>
+      <li>Added link to Da Vinci HIPAA Exception Confluence Page (FHIR-36592)</li>
+      <li>Added a note clarifying how situationally required fields are handled in the guide (FHIR-41635)</li>
+    </ul>
+  </li>
+  <li>Use Cases
+    <ul>
+      <li>Pull notes out of the PA Process diagram (FHIR-34540, FHIR-36153)</li>
+      <li>Add sentence to section 2.3.5 (FHIR-36145)</li>
+      <li>Add link to post-acute orders IG in section 2.3 (FHIR-36252)</li>
+      <li>Fix section 2.3.7 (FHIR-36320)</li>
+      <li>Replace figure 2.4 with new diagram (FHIR-36115, FHIR-36322)</li>
+      <li>Modify bullet #4 in section 2.3.1 (FHIR-36357)</li>
+      <li>Update most recent survey info (FHIR-36560)</li>
+      <li>Update bullet #1 in section 2.3.2 (FHIR-36566)</li>
+      <li>Fix section 2.3.3 (FHIR-36570)</li>
+      <li>Added section on using the inquiry function to find Prior Authorizations (FHIR-36571)</li>
+      <li>Update parentheticals in section 2.3.6 (FHIR-36577)</li>
+      <li>Update section 2.3.7 (FHIR-36578, FHIR-36584, FHIR-36587)</li>
+      <li>Add a Supported Use Case section around what is currently supported in the IG (FHIR-37769)</li>
+      <li>Remove references to polling (FHIR-39750)</li>
+      <li>Added a section on how PAS initiated CDex DTR launch would work (FHIR-40723)</li>
+      <li>Add more information on how Subscription is used and create a PAS SubscriptionTopic resource (FHIR-41446, FHIR-41698, FHIR-41912)</li>
+    </ul>
+  </li>
+  <li>Background
+    <ul>
+      <li>Update section 3.1.1 (FHIR-36593, FHIR-40465)</li>
+      <li>Add a section on how to resolve the X12 codesystem and value sets (FHIR-34393, FHIR-36422, FHIR-36604)</li>
+      <li>Add a section on how Must Support is used in the IG (FHIR-36157)</li>
+    </ul>
+  </li>
+  <li>Formal Specification
+    <ul>
+      <li>Add a note around the use of tense and the Claim resource (FHIR-36044)</li>
+      <li>Use the verb 'update' and reference 5.2.9 and section 2.3 (FHIR-36147)</li>
+      <li>Add a note around the Confluence page and the fact that it is currently empty at time of publication (FHIR-36159, FHIR-36323, FHIR-36590, FHIR-36595)</li>
+      <li>Define 278i and 278r (FHIR-36238)</li>
+      <li>Updates to various sections (FHIR-36152, FHIR-36236, FHIR-36321, FHIR-36324, FHIR-36325, FHIR-36594, FHIR-36611, FHIR-36612, FHIR-36613, FHIR-36616, FHIR-36618, FHIR-36619, FHIR-36620, FHIR-40411, FHIR-40412, FHIR-40414)</li>
+      <li>Remove Polling (FHIR-36350, FHIR-36353, FHIR-36358, FHIR-36565, FHIR-36567, FHIR-36614, FHIR-38199, FHIR-36617)</li>
+      <li>Indicate which version of subscriptions will be used (FHIR-39418)</li>
+      <li>Add a section on endpoint resolution (FHIR-39505)</li>
+      <li>Fix typo in Figure 5.3 (FHIR-36317)</li>
+      <li>Add content and diagrams around ePA workflow (FHIR-36558)</li>
+      <li>Add a sentence that says orders should be annotated with PAS response decisions (FHIR-41444)</li>
+      <li>Add information on how to include DTR QuestionnaireResponse in the Claim.supportingInfo (FHIR-41445)</li>
+    </ul>
+  </li>
+  <li>Credits
+    <ul>
+      <li>Updated credits for new version of guide (FHIR-36621)</li>
+    </ul>
+  </li>
+  <li>Profiles
+    <ul>
+      <li>Added new examples (FHIR-36610)</li>
+      <li>Added capability statements (FHIR-38628)</li>
+      <li>Support CR* condition codes, Home Health Care Prognosis Code and Start Date (FHIR-38137)</li>
+      <li>Add a PASNutritionOrder to the requestedService options (FHIR-39550)</li>
+      <li>Use the FHIR R5 Claim.encounter field (FHIR-24169)</li>
+      <li>Add a link to the base submit operation in the operation details (FHIR-24560)</li>
+      <li>Add descriptions to care team slices (FHIR-36043)</li>
+      <li>Fix serviceExtensionRequestType description (FHIR-36089)</li>
+      <li>Change CommunicationRequest.identifier description (FHIR-36097)</li>
+      <li>Change itemAuthorizedDate extension description and name (FHIR-36100)</li>
+      <li>Add fhirPath element to errorElement extension (FHIR-36103)</li>
+      <li>Fix certExpirationDate and certEffectiveDate descriptions (FHIR-36112)</li>
+      <li>Create PASDocumentReference profile and reference it in the Claim profile (FHIR-36155)</li>
+      <li>Create abstract profiles for Bundle/Claim/ClaimResponse (FHIR-36428)</li>
+      <li>Inquiry operation response should be 0..* (FHIR-40388)</li>
+      <li>Declare specific profiles in the operation parameters (FHIR-40389, FHIR-40390)</li>
+      <li>Add info that the inquiry operation is a query-by-example (FHIR-40410)</li>
+      <li>Make Claim.item.category 1..1 and indicate that it is needed for X12 (FHIR-40758)</li>
+      <li>AdditionalInformation slice should be 0..* (FHIR-39540)</li>
+      <li>Message Text slice should be 0..* (FHIR-39541)</li>
+      <li>Accident Date needs format usage information (FHIR-39544)</li>
+      <li>Coverage.identifier needs to be Must-Support (FHIR-37936)</li>
+      <li>Document that the PASClaim.diagnosis is unbounded but X12 only supports 12 repetitions. (FHIR-39499)</li>
+      <li>Fix the typo on X12 decision reason codes (FHIR-39660)</li>
+      <li>Add a usage note on item.quantity units (FHIR-39611)</li>
+      <li>Update subdepartment and jurisdiction extension descriptions (FHIR-40259)</li>
+      <li>Update inquiry provider description (FHIR-40391)</li>
+      <li>Add TIN Organization identifier slice (FHIR-36099)</li>
+      <li>Add new PractitionerRole profile to Claim.careTeam.provider (FHIR-36485)</li>
+      <li>Create PractitionerRole profile and change provider to reference PractitionerRole (FHIR-36669, FHIR-36737, FHIR-40512)</li>
+      <li>Change Content modifier value set to use proper LOINC codes (FHIR-39728)</li>
+      <li>Change value set for CommunicationRequest.medium (FHIR-36586)</li>
+      <li>Fix display of bundle examples (FHIR-40672)</li>
+      <li>Add note about sending multiple diagnosis codes in ClaimInquiry (FHIR-39500)</li>
+      <li>Claim.item.category is mandatory as ServiceTypeCode is required (FHIR-40758)</li>
+      <li>Add a slice to Coverage.relationship to allow sending the X12 code (FHIR-41312)</li>
+      <li>Add CRD Coverage information extension to the PAS request profiles (FHIR-41443)</li>
+      <li>Made Claim.insurer 1..1 (FHIR-42692)</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="whats-new-in-version-110-of-da-vinci-prior-authorization">What's new in Version 1.1.0 of Da Vinci Prior Authorization</h4>
+<ul>
+  <li>Organization profiles were changed: (FHIR-30880)
+    <ul>
+      <li>Address changed from 1..1 to 0..1</li>
+      <li>Value set changed from https://valueset.x12.org/x217/005010/request/2010B/NM1/1/01/00/98 to https://valueset.x12.org/x217/005010/response/2010B/NM1/1/01/00/98</li>
+    </ul>
+  </li>
+  <li>The AuthorizedProvider profile has a new providerType CodeableConcept added to it. (FHIR-30881)</li>
+  <li>Added NDC codes and a "not applicable" code to the X12278RequestedServiceType value set. (FHIR-30882)</li>
+  <li>Created a new value set for the service modifier types that only has CPT and HCPCS codes. (FHIR-30883)</li>
+  <li>Changed the modifier value in the AuthorizedDetail extension to be 0..* instead of 0..1. (FHIR-30884)</li>
+  <li>Added an extension for state to the new PASIdentifier datatype. (FHIR-30885).</li>
+  <li>Added a constraint to all dates that are used to ensure that a full date is being sent. (FHIR-30886)</li>
+  <li>The Admission date period was change to two separate periods to handle a range of admission dates and a separate range of discharge dates. (FHIR-30887)</li>
+  <li>Fix the extensions on CommunicationRequest to be on the CommunicationRequest.payload where they were intended. (FHIR-30888)</li>
+  <li>All references on elements that are marked as Must Support now reference either PAS or US-Core profiles. (FHIR-30890)</li>
+  <li>The Additional Information supporting info section has had a note added to indicate that the PASDocumentReference profile is the preferred profile for sending extra documentation. (FHIR-31024)</li>
+  <li>New Identifier profile created (PASIdentifier) with the required extensions and uses of Identifier in Claim and ClaimResponse profiles changed to PASIdentifier. (FHIR-31025, FHIR-31372)</li>
+  <li>Added CommunicatedDiagnosis to ClaimResponse and ClaimInquiryResponse. (FHIR-31086, FHIR-31370)</li>
+  <li>Changed Certification Issue Date, Certification Effective Date, and Certifacation Expiration Date to be a date or a period to handle searching by a range. (FHIR-31373)</li>
+  <li>Added short descriptions to every use of an extension and every Claim.supportingInfo slice. (FHIR-31414)</li>
+  <li>Added a note to any value set that includes CPT and HCPCS codes that X12 will identify those codes as being HCPCS no matter what was originally sent in. (FHIR-31630)</li>
+  <li>Created a PASOrganization profile on Organization and used the PASIdentifier datatype on Practitioner and Organization. (FHIR-32427)</li>
+  <li>Change the cardinality of the ReviewAction reasonCode to be 0..*. (FHIR-32426)</li>
+  <li>Add the ItemTraceNumber extension to ClaimInquiryResponse profile and make it 0..*. (FHIR-32425, FHIR-32891)</li>
+  <li>Fix the Claim inquiry operation endpoint to be $inquiry instead of $submit. (FHIR-31948)</li>
+  <li>Add language to the Home Page about ability to not convert into and out of an X12 278. (FHIR-32867)</li>
+  <li>Add language to the Specification to allow other methods of exchanging the FHIR Bundle besides the X12 275. (FHIR-32866)</li>
+  <li>Change extension names to more closely match their IDs. (FHIR-32877)</li>
+  <li>Add a line number extension to the CommunicationRequest payload. (FHIR-32878)</li>
+  <li>Revise the language about how Prior Authorizations are cancelled. (FHIR-32112)</li>
+  <li>Move the ReviewAction extension from the ClaimResponse.item to the ClaimResponse.item.adjudication. (FHIR-32900)</li>
+  <li>Fix the bindings for the CareTeam roles. (FHIR-32954)</li>
+  <li>Remove mandatory XML support and make only JSON the allowed exchange format. (FHIR-33059)</li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div style="background-color:var(--footer-nav-bg-color)">
+        <table style="width:100%">
+          <tbody>
+            <tr>
+              <td style="text-align:var(--ig-left);">&#xA0;
+
+                <a href="downloads.html">&lt; prev</a>
+
+              </td>
+              <td style="text-align:center">
+                <a href="#top">top</a>
+              </td>
+              <td style="text-align:var(--ig-right);">&#xA0;
+
+                <a href="artifacts.html">next ></a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.davinci-pas#2.2.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 13:58:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/davinci-pas/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

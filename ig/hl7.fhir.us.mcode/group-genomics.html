@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/group-genomics.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Genomics - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/group-genomics.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"5"}
+    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Genomics</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Genomics</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#mcode-use-of-genomics-elements" id="markdown-toc-mcode-use-of-genomics-elements">mCODE Use of Genomics Elements</a></li>
+  <li><a href="#assumptions-and-scope" id="markdown-toc-assumptions-and-scope">Assumptions and Scope</a></li>
+  <li><a href="#mcode-and-the-minimal-and-actionable-set-of-data-elements" id="markdown-toc-mcode-and-the-minimal-and-actionable-set-of-data-elements">mCODE and the minimal and actionable set of data elements</a></li>
+  <li><a href="#genomics-test-coding" id="markdown-toc-genomics-test-coding">Genomics Test Coding</a></li>
+  <li><a href="#representing-variants" id="markdown-toc-representing-variants">Representing Variants</a></li>
+  <li><a href="#search-parameters-for-genomic-variants" id="markdown-toc-search-parameters-for-genomic-variants">Search Parameters for Genomic Variants</a></li>
+</ul>
+
+</div>
+<h3 id="mcode-use-of-genomics-elements">mCODE Use of Genomics Elements</h3>
+
+<p>mCODE includes genomics-related data elements needed to inform cancer assessment and treatment options. The profiles directly derive from the <a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/index.html">HL7 CGWG Clinical Genomics Reporting Implementation Guide</a> (GRIG) STU2 release. The GRIG provides helpful foundational concepts and guidance for representing different types of genomics reports. mCODE assumes one is familiar with the GRIG content and uses this additional guidance to identify what is clinically actionable and minimal for the purpose of diagnosis, treatment, and monitoring of cancer patients.</p>
+
+<p>Three profiles relate to the capture of clinical genomics data:</p>
+
+<ul>
+  <li><a href="StructureDefinition-mcode-genomics-report.html">GenomicsReport</a> - Contains results of genomic analyses. Genomic reports vary in complexity and content, as simple as the results for a single discrete variant to complex sequences. This profile inherits from the profile of the same name in GRIG.</li>
+  <li><a href="StructureDefinition-mcode-genomic-variant.html">GenomicVariant</a> - Used to record variants that could be found from tests that broadly analyze genomic regions (e.g.: exome tests) and stores results for any variants that could have been found. The region in which the variant was found could be specified in the RegionStudied attribute of the GenomicsReport profile. This profile derives from the Variant profile in GRIG.</li>
+  <li><a href="StructureDefinition-mcode-genomic-region-studied.html">GenomicRegionStudied</a> - Used to record the portion(s) of the genome that was tested for variants. This profile derives from the RegionStudied profile in GRIG.</li>
+</ul>
+
+<p>Additionally, the following GRIG profiles are optionally included in the mCODE bundle:</p>
+
+<ul>
+  <li><a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/StructureDefinition-diagnostic-implication.html">Diagnostic Implication</a></li>
+  <li><a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/StructureDefinition-therapeutic-implication.html">Therapeutic Implication</a></li>
+  <li><a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/StructureDefinition-tmb.html">Tumor Mutation Burden (TMB)</a></li>
+  <li><a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/StructureDefinition-msi.html">Microsatellite Instability (MSI)</a></li>
+</ul>
+
+<p>The diagram below illustrates the distinction within an mCODE bundle.</p>
+
+<div style="text-align: center;">
+<img src="mcode-cg-overlap.svg" alt="mCODE use of GRIG profiles" />
+</div>
+<blockquote>
+
+</blockquote>
+
+<p><br /></p>
+
+<p>The mCODE example <a href="Bundle-gx-genomic-bundle-adam-anyperson.html"><code class="highlighter-rouge">Bundle-gx-genomic-bundle-adam-anyperson</code></a> demonstrates a bundle containing resources conforming with the GRIG genomics report.</p>
+
+<h3 id="assumptions-and-scope">Assumptions and Scope</h3>
+
+<ul>
+  <li>mCODE genomics elements are a superset of those that may be available for exchange. There is no assumption that all data elements need to be captured or exchanged.</li>
+  <li>Genomic profiles represent results from genomic sequencing, whereas <a href="StructureDefinition-mcode-tumor-marker-test.html">TumorMarkerTest</a> (grouped in the <a href="group-disease.html">Disease Characterization</a>) involve results from gene expression tests (e.g.: HER2 Immunohistochemistry tests) and serum-based measurements which could have an implication on cancer (e.g., PSA).</li>
+</ul>
+
+<h4 id="positioning-of-mcode-with-genomex">Positioning of mCODE with GenomeX</h4>
+
+<p>The GenomeX use case under the CodeX FHIR accelerator has a broader scope that is not limited to oncology-specific genomic tests, with the primary goal of validating the HL7 GRIG. However, it is widely recognized that the most prevalent and pervasive application for genomics and precision medicine is in the field of oncology. Consequently, there is a need for clarification and additional guidance between the mCODE FHIR IG.</p>
+
+<h3 id="mcode-and-the-minimal-and-actionable-set-of-data-elements">mCODE and the minimal and actionable set of data elements</h3>
+
+<p>A minimal set of genomics elements may vary based on the type of test. For example:</p>
+
+<ul>
+  <li>A tumor-normal test will contain references to two specimens (one from a tumor specimen and a non-tumor specimen) as opposed to a cancer gene panel limited to one tumor specimen.</li>
+  <li>A gene panel analyzing somatic variants for one patient will differ from a family trio sequencing test which could analyze genomic sequences for both parents and the child for rare diseases.</li>
+</ul>
+
+<p><strong>NOTE:</strong> The initial mCODE scope will be with somatic variants in gene panels with the intention that these elements will also serve as foundational for non-oncology use cases.</p>
+
+<p>Despite the variations, there is a general list of common elements. The Electronic Medical Records and Genomics (eMERGE) program provides a good illustration of the sections found in <a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/pharmacogenomics.html#how-to-use-the-report-mapping-images">a generalized pharmacogenomics report</a> which includes pharmacogenomics. This conceptual representation  serves as a good start for mCODE scoping but needs further guidance on how to specifically show certain representation patterns. These include the following patterns which will be covered in the sections to follow:</p>
+
+<ul>
+  <li>Genomics test coding</li>
+  <li>Representing variants</li>
+  <li>Fusion events</li>
+  <li>Search parameters for mCODE genomic data</li>
+</ul>
+
+<h3 id="genomics-test-coding">Genomics Test Coding</h3>
+
+<p>There is currently no general consensus on standardizing the ordering of next-generation sequencing (NGS) genomic tests. Regardless, mCODE provides some high level information on test codes that may be helpful for identifying tests.</p>
+
+<p>The identity of non-genomic laboratory tests is typically represented by a <a href="https://loinc.org/">Logical Observation Identifiers and Names (LOINC)</a> code. However, many genomic tests and panels do not have LOINC codes, although some might have an identifier in the <a href="https://www.ncbi.nlm.nih.gov/gtr/">NCBI Genomic Testing Registry (GTR)</a>, a central location for voluntary submission of genomic test information by providers. While GTR is a viable source for identifying many genomic tests, the user should be aware that the GTR is not a single authoritative source since the test data is voluntarily updated. Standardization of codes for genomic tests is essential to facilitate data analysis of genomic tests, and should be a priority for the genomics testing community in the near future. Implementers should also note that, to conform to the requirements of the <a href="https://hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab.html">US Core Laboratory Result Profile</a>, if a suitable LOINC exists, it must be used. If there is no suitable code in LOINC, then a code from an alternative code system such as GTR can be used.</p>
+
+<h3 id="representing-variants">Representing Variants</h3>
+
+<h4 id="variant-nomenclature">Variant Nomenclature</h4>
+
+<p>The <a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/sequencing.html">HL7 GRIG guidance on defining variants</a> states support for two reporting patterns of specifying variants:</p>
+<ol>
+  <li>by <a href="http://varnomen.hgvs.org/">HGVS</a> or <a href="https://www.karger.com/Book/Home/279152">ISCN</a> nomenclature</li>
+  <li>by providing multiple component details in the style of VCF columns</li>
+</ol>
+
+<p>Although mCODE should support both formats, it is preferable to use HGVS nomenclature for coding and protein variants where possible.</p>
+
+<p>A full representation of an HGVS variant SHOULD include the following:</p>
+
+<ul>
+  <li>a transcript identifier or reference sequence id that includes the version number followed by a nomenclature which further characterizes the nature of the variant.</li>
+  <li>the reference sequence assembly version populated in the Variant observation component <a href="https://hl7.org/fhir/uv/genomics-reporting/STU2/StructureDefinition-finding-definitions.html#Observation.component:reference-sequence-assembly">reference-sequence-assembly</a>.</li>
+</ul>
+
+<p><strong>NOTE</strong>: The FHIR IG publisher validates HGVS-notated variants included in the FHIR examples, however it is not intended to validate all possible variants as there is no single HGVS validation tool that comprehensively covers the most up-to-date recognized variants for a given reference sequence.</p>
+
+<p>Every FHIR genomics resource referenced by a genomics report (e.g.: Variant, Diagnostic Implication, Therapeutic Implication), should include a date or datetime, even if there was only one date included in the genomic report for all results. Doing so simplifies the ability for the implementer to directly track changes in cases of a variant reclassification or reinterpretation.</p>
+
+<h4 id="representing-clinical-significance">Representing Clinical Significance</h4>
+
+<p>A genomics report will oftentimes include the classification, or clinical significance, of a variant using a five-tier terminology from the American College of Medical Genetics and Genomics (ACMG) and the Association for Molecular Pathology (AMP) <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4544753/">2015 Guidelines for the interpretation of sequence variants</a>. The five-tier terminology includes the following categories: pathogenic, likely pathogenic, uncertain significance, likely benign, and benign. In alignment with the GRIG, this is represented in the <a href="https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-diagnostic-implication.html">DiagnosticImplication</a> profile as an Observation component, clinical-significance.</p>
+
+<h4 id="pertinent-negatives">Pertinent Negatives</h4>
+
+<p>Some genomics reports are gene panels that include a list of genes that do not have relevant variants, otherwise known as pertinent negatives.</p>
+
+<p>Represent pertinent negatives by creating one instance of GenomicVariant with the following representation:</p>
+<ul>
+  <li>assert that the variant is absent by assigning the value of <code class="highlighter-rouge">LA9634-2 "Absent"</code> to Observation valueCodeableConcept</li>
+  <li>include the list of all genes that are "negative" for the value in Observation component:gene-studied</li>
+</ul>
+
+<h4 id="fusion-events">Fusion Events</h4>
+
+<p>A fusion gene is made by joining parts of two different genes. Fusion genes, and the fusion proteins that come from them, arise when part of the DNA from one chromosome moves to another chromosome. Fusion proteins produced by this change may lead to the development of some types of cancer (source: <a href="https://www.cancer.gov/publications/dictionaries/cancer-terms/def/fusion-gene">NCI Cancer Dictionary</a>).</p>
+
+<p>mCODE represents a fusion gene as an instance of <strong>GenomicVariant</strong> with the following changes:</p>
+
+<ul>
+  <li>The <em><strong>molecularConsequence</strong></em> component is fixed to the SequenceOntology code <em>SO:001565</em> (gene_fusion)</li>
+  <li>Two <em><strong>geneStudied</strong></em> components are included, one for each gene involved in the fusion event</li>
+</ul>
+
+<p>The diagram below shows an example representation for the gene fusion BCR_ABL1:</p>
+
+<div style="text-align: center;">
+<img src="mCODE-gene-fusion.svg" alt="Example mCODE Gene Fusion" />
+</div>
+<blockquote>
+
+</blockquote>
+
+<p>The mCODE example <a href="Observation-genomic-variant-fusion.html"><code class="highlighter-rouge">genomic-variant-fusion</code></a> demonstrates the gene fusion representation.</p>
+
+<p><strong>NOTE:</strong> A fusion event that is related to two variants will be expressed as two separate variant instances. Both variants from the same fusion event can be included as DiagnosticReport.result slices under <a href="StructureDefinition-mcode-genomics-report.html">GenomicsReport</a>.</p>
+
+<h3 id="search-parameters-for-genomic-variants">Search Parameters for Genomic Variants</h3>
+
+<p>The <a href="https://hl7.org/fhir/uv/genomics-reporting/usecases.html#appendix-d-query-guidance">GRIG provides extensive guidance and examples</a> for querying FHIR genomic reporting data. Some of the ones relevant to mCODE are listed below for convenience.</p>
+
+<h4 id="search-for-variants-with-a-given-gene">Search for Variants with a Given Gene</h4>
+
+<p>The following example FHIR query will retrieve all of a patient's variants reported for a given gene. Note that the gene is expressed as an HGNC identifier (e.g.: HGNC:11389 is the STK11 gene).</p>
+
+<p><code class="highlighter-rouge">GET &lt;fhir endpoint&gt;/Observation?subject=cancer-patient-john-anyperson&amp;code=69548-6&amp;component-code=48018-6&amp;component-value-concept=HGNC:11389</code></p>
+
+<h4 id="get-references-to-sequences-with-mutations-interpreted-as-pathogenic">Get References to Sequences with Mutations Interpreted as Pathogenic</h4>
+
+<p><code class="highlighter-rouge">GET &lt;fhir endpoint&gt;/Observation?subject:Patient=123&amp;code-value-concept=http://loinc.org|53037-8$http://loinc.org|LA6668-3&amp;_include:iterate=Observation:derived-from</code></p>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

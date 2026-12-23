@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/uv/ips/2.0.1/en/changes.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Changes - International Patient Summary Implementation Guide v2.0.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of International Patient Summary, made to show clinical views in a guide. <a href="http://hl7.org/fhir/uv/ips/2.0.1/en/changes.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"4"}
+    h3,h4,h5,h6{--heading-prefix:"4"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">International Patient Summary Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">2.0.1 - STU 2
+
+
+
+  <img alt="International flag" src="../assets/images/001.svg" height="16" title="International"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="toc.html">Table of Contents</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">General Principles and Design
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="General-Principles.html">General Principles</a>
+      </li>
+      <li>
+        <a href="Design-Conventions.html">Design Conventions</a>
+      </li>
+      <li>
+        <a href="Must-Support-and-Obligations.html">Must Support and Obligations</a>
+      </li>
+      <li>
+        <a href="Empty-Sections-and-Missing-Data.html">Empty Sections &amp; Missing Data</a>
+      </li>
+      <li>
+        <a href="Generation-and-Data-Inclusion.html">Generation and Data Inclusion</a>
+      </li>
+      <li>
+        <a href="Privacy-and-Security-Considerations.html">Privacy and Security Considerations</a>
+      </li>
+      <li>
+        <a href="Known-Issues-and-Future-Development.html">Known Issues and Future Development</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="Structure-of-the-International-Patient-Summary.html">The &quot;IPS&quot;</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="StructureDefinition-Composition-uv-ips.html">IPS Composition</a>
+      </li>
+      <li>
+        <a href="profiles.html">IPS Library (Profiles)</a>
+      </li>
+      <li>
+        <a href="actors.html">Actors</a>
+      </li>
+      <li>
+        <a href="CapabilityStatement-ips-server.html">CapabilityStatement</a>
+      </li>
+      <li>
+        <a href="OperationDefinition-summary.html">Operations</a>
+      </li>
+      <li>
+        <a href="Data-Types-Defined-in-this-Guide.html">Datatypes</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="StructureDefinition-IPSSectionsLM-mappings.html">Model</a>
+      </li>
+      <li>
+        <a href="examples.html">Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="About.html">About</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="copyrights.html">Copyrights</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changes.html">Change Log</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Changes</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Changes</h2>
+  
+
+
+
+  <table class="colsi" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Informative</a>
+        
+      </td>
+  
+  
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </td>
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#stu-201-errata-release-publication" id="markdown-toc-stu-201-errata-release-publication">STU 2.0.1 Errata Release Publication</a></li>
+  <li><a href="#stu-200-final-publication" id="markdown-toc-stu-200-final-publication">STU 2.0.0 Final Publication</a></li>
+  <li><a href="#stu-200-ballot-update" id="markdown-toc-stu-200-ballot-update">STU 2.0.0-ballot Update</a></li>
+  <li><a href="#stu-110-update" id="markdown-toc-stu-110-update">STU 1.1.0 Update</a></li>
+</ul>
+
+</div>
+<h3 id="stu-201-errata-release-publication">STU 2.0.1 Errata Release Publication</h3>
+
+<p>This is a list of the issues subsequent to the 2.0.0 IPS release that are addressed in the 2.0.1 errata release publication.</p>
+
+<ul>
+  <li><strong>Compatible, Substantive Changes</strong>
+    <ul>
+      <li>Update Dependency to FHIR Extensions 5.3.0 (<a href="https://jira.hl7.org/browse/FHIR-57511">FHIR-57511</a> )</li>
+    </ul>
+  </li>
+  <li><strong>Non-substantive Changes</strong>
+    <ul>
+      <li>Update incorrect FSH aliases for SNOMED CT, RxNorm and LOINC code systems and add alias for NDC (<a href="https://jira.hl7.org/browse/FHIR-57528">FHIR-57528</a> )</li>
+      <li>Fix incorrect LOINC and V3 display names, and replace inactive DICOM codes with LOINC (<a href="https://jira.hl7.org/browse/FHIR-57617">FHIR-57617</a> )</li>
+      <li>Update SNOMED CT "Structuring Terminology Choices" text (<a href="https://jira.hl7.org/browse/FHIR-57618">FHIR-57618</a> )</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="stu-200-final-publication">STU 2.0.0 Final Publication</h3>
+
+<p>This change list provides an overview and detail of changes from the STU 2.0 Ballot to the final publication. For details on the 2.0 IPS publication changes from 1.1, refer to the ballot changes in the next section.</p>
+
+<ul>
+  <li><strong>Non-compatible</strong>
+    <ul>
+      <li>Require Composition.section.code cardinality and add MS and obligations (<a href="https://jira.hl7.org/browse/FHIR-51231">FHIR-51231</a>)</li>
+      <li>Restrict MedicationRequest.doNotPerform  (<a href="https://jira.hl7.org/browse/FHIR-51483">FHIR-51483</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47263">FHIR-47263</a>)</li>
+    </ul>
+  </li>
+  <li><strong>Compatible, Substantive Changes</strong>
+    <ul>
+      <li>Loosen Social History Smoking Status &amp; Valueset Binding (<a href="https://jira.hl7.org/browse/FHIR-40804">FHIR-40804</a> )</li>
+      <li>Add guidance on national adaptations to IPS (<a href="https://jira.hl7.org/browse/FHIR-40839">FHIR-40839</a>)</li>
+      <li>Apply obligations on IPS CodeableConcept (<a href="https://jira.hl7.org/browse/FHIR-42873">FHIR-42873</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-51233">FHIR-51233</a>)</li>
+      <li>Provide guidance on text linking using new extension (<a href="https://jira.hl7.org/browse/FHIR-43316">FHIR-43316</a>)</li>
+      <li>Redefine MustSupport by adding obligations (<a href="https://jira.hl7.org/browse/FHIR-44963">FHIR-44963</a>)</li>
+      <li>Redefine narrative description of Must Support to align with future use of obligations (<a href="https://jira.hl7.org/browse/FHIR-46499">FHIR-46499</a> )</li>
+      <li>Add MustSupport to Composition.section(s).emptyReason (<a href="https://jira.hl7.org/browse/FHIR-47195">FHIR-47195</a> and <a href="https://jira.hl7.org/browse/FHIR-47261">FHIR-47261</a>)</li>
+      <li>IPS Server Capability Statement: missing list of resource types (<a href="https://jira.hl7.org/browse/FHIR-47312">FHIR-47312</a>)</li>
+      <li>Add producer actor with server capability (<a href="https://jira.hl7.org/browse/FHIR-47320">FHIR-47320</a>)</li>
+      <li>Dosage route terminology binding is not SNOMED-CT (<a href="https://jira.hl7.org/browse/FHIR-47325">FHIR-47325</a>)</li>
+      <li>Medication form terminology binding is not SNOMED-CT (<a href="https://jira.hl7.org/browse/FHIR-47327">FHIR-47327</a>)
+Include Must Support obligations on the resource profiles (<a href="https://jira.hl7.org/browse/FHIR-47511">FHIR-47511</a>)</li>
+      <li>IPS should include Gender Harmony defined elements, specifically Gender Identity (<a href="https://jira.hl7.org/browse/FHIR-47779">FHIR-47779</a>)</li>
+      <li>IPS should include exchange of Pronouns (<a href="https://jira.hl7.org/browse/FHIR-47780">FHIR-47780</a>)</li>
+      <li>IPS should provide clear guidance on exchange of Name To Use (<a href="https://jira.hl7.org/browse/FHIR-47781">FHIR-47781</a>)
+add address and telecom elements to OrganizationIPS with mustSupport/obligation (<a href="https://jira.hl7.org/browse/FHIR-47929">FHIR-47929</a>)</li>
+      <li>Include Results with a pending status in the IPS (<a href="https://jira.hl7.org/browse/FHIR-48336">FHIR-48336</a>)</li>
+      <li>Relax DiagnosticReport.category constraints (<a href="https://jira.hl7.org/browse/FHIR-49901">FHIR-49901</a>)
+section-note: relax max cardinality to * (<a href="https://jira.hl7.org/browse/FHIR-50271">FHIR-50271</a>)</li>
+      <li>Remove MustSupport/obligations from Composition.section[results] DiagnosticReport (<a href="https://jira.hl7.org/browse/FHIR-50366">FHIR-50366</a>)</li>
+      <li>Consolidate entry slice for MedicationRequest/MedicationStatement (<a href="https://jira.hl7.org/browse/FHIR-50367">FHIR-50367</a>)</li>
+      <li>Use SHALL:populate for required sections , SHOULD:populate-if-known for recommended sections (<a href="https://jira.hl7.org/browse/FHIR-50368">FHIR-50368</a>)
+Remove display obligations for Bundle profile items marked with MustSupport (<a href="https://jira.hl7.org/browse/FHIR-50370">FHIR-50370</a>)</li>
+      <li>Remove uneeded IPS datatypes (<a href="https://jira.hl7.org/browse/FHIR-50888">FHIR-50888</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-51260">FHIR-51260</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-51235">FHIR-51235</a>)</li>
+      <li>IPS will not align to MustSupport/Obligations from IPA (<a href="https://jira.hl7.org/browse/FHIR-51065">FHIR-51065</a>)</li>
+      <li>Flag AllergyIntolerance clinicalStatus as MS with obligations (<a href="https://jira.hl7.org/browse/FHIR-51103">FHIR-51103</a>)</li>
+      <li>Allow ImmunizationRecommendation in plan of care section (<a href="https://jira.hl7.org/browse/FHIR-51141">FHIR-51141</a>)</li>
+      <li>Remove CodingIps.display MS to avoid cross border language validation issues (<a href="https://jira.hl7.org/browse/FHIR-51232">FHIR-51232</a>)</li>
+      <li>Device profile should not have constraints on patient element (<a href="https://jira.hl7.org/browse/FHIR-51239">FHIR-51239</a>)</li>
+      <li>Remove use of CodableConceptIps profile on elements that are not MS (<a href="https://jira.hl7.org/browse/FHIR-51257">FHIR-51257</a>)</li>
+      <li>Reconsider Extensible bindings for Observation (Radiology) and ImagingStudy (<a href="https://jira.hl7.org/browse/FHIR-51463">FHIR-51463</a>)</li>
+    </ul>
+  </li>
+  <li><strong>Non-substantive Changes</strong>
+    <ul>
+      <li>Discuss relationship of IPA-IPS  (<a href="https://jira.hl7.org/browse/FHIR-39889">FHIR-39889</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47523">FHIR-47523</a>)</li>
+      <li>The IPS should include a section about identifier usage (<a href="https://jira.hl7.org/browse/FHIR-41259">FHIR-41259</a>)</li>
+      <li>Code "165747007" with display of "RhD Positive" omitted from value set (<a href="https://jira.hl7.org/browse/FHIR-42695">FHIR-42695</a>)</li>
+      <li>Improve examples throughout guide (<a href="https://jira.hl7.org/browse/FHIR-42702">FHIR-42702</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47293">FHIR-47293</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47414">FHIR-47414</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47936">FHIR-47936</a> )</li>
+      <li>Reference to Medication in Medications section should be clarified (<a href="https://jira.hl7.org/browse/FHIR-42937">FHIR-42937</a>)</li>
+      <li>There should be a section about narrative (<a href="https://jira.hl7.org/browse/FHIR-43317">FHIR-43317</a>)</li>
+      <li>Allow not only UCUM as code system for units (<a href="https://jira.hl7.org/browse/FHIR-44765">FHIR-44765</a>)</li>
+      <li>Clarify IPS $summary operation parameters (<a href="https://jira.hl7.org/browse/FHIR-45949">FHIR-45949</a>)</li>
+      <li>Add logical model / mapping to IPS (<a href="https://jira.hl7.org/browse/FHIR-46083">FHIR-46083</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47527">FHIR-47527</a>)</li>
+      <li>Update healthcare professionals value set definition (<a href="https://jira.hl7.org/browse/FHIR-46623">FHIR-46623</a>)</li>
+      <li>Typo in Design Conventions (<a href="https://jira.hl7.org/browse/FHIR-46679">FHIR-46679</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47912">FHIR-47912</a>)</li>
+      <li>Relax IPS Medication Template (<a href="https://jira.hl7.org/browse/FHIR-47025">FHIR-47025</a>)</li>
+      <li>Discuss alignment to FHIR Clinical Documents profile (<a href="https://jira.hl7.org/browse/FHIR-47189">FHIR-47189</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47514">FHIR-47514</a>)</li>
+      <li>Remove wording of condition from allergies or intolerances (<a href="https://jira.hl7.org/browse/FHIR-47260">FHIR-47260</a>)</li>
+      <li>Update count of sections in multiple places (<a href="https://jira.hl7.org/browse/FHIR-47268">FHIR-47268</a>)</li>
+      <li>Remove undefined acronyms (<a href="https://jira.hl7.org/browse/FHIR-47274">FHIR-47274</a>)</li>
+      <li>CapabilityStatement should be accessible from FHIR Artefacts drop down (<a href="https://jira.hl7.org/browse/FHIR-47310">FHIR-47310</a>)</li>
+      <li>IPS Server Capability Statement: missing supported Observation profiles (<a href="https://jira.hl7.org/browse/FHIR-47311">FHIR-47311</a>)</li>
+      <li>IPS Server Capability Statement: resource conformance should match The “IPS” (<a href="https://jira.hl7.org/browse/FHIR-47313">FHIR-47313</a>)</li>
+      <li>Break out new sections for Must Support &amp;  Obligations and Empty Sections (<a href="https://jira.hl7.org/browse/FHIR-47315">FHIR-47315</a>)</li>
+      <li>Clarify guidance on representation of person names (<a href="https://jira.hl7.org/browse/FHIR-47316">FHIR-47316</a>)</li>
+      <li>Condition and Procedure profiled bodySite binding is too weak (<a href="https://jira.hl7.org/browse/FHIR-47328">FHIR-47328</a>)</li>
+      <li>Link to external page on process of document generation (<a href="https://jira.hl7.org/browse/FHIR-47346">FHIR-47346</a>)</li>
+      <li>Wording improvements to Home page (<a href="https://jira.hl7.org/browse/FHIR-47488">FHIR-47488</a>)</li>
+      <li>Usage of quotation marks consistency (<a href="https://jira.hl7.org/browse/FHIR-47491">FHIR-47491</a>)</li>
+      <li>Introduction in Datatypes page (<a href="https://jira.hl7.org/browse/FHIR-47500">FHIR-47500</a>)</li>
+      <li>Use SHALL rather than "must" (<a href="https://jira.hl7.org/browse/FHIR-47507">FHIR-47507</a> &amp; <a href="https://jira.hl7.org/browse/FHIR-47512">FHIR-47512</a>)</li>
+      <li>Bold select text (<a href="https://jira.hl7.org/browse/FHIR-47519">FHIR-47519</a>)</li>
+      <li>Add .meta.version obligation to Compostion (<a href="https://jira.hl7.org/browse/FHIR-47521">FHIR-47521</a>)</li>
+      <li>Improve link to IHE Sharing of IPS (<a href="https://jira.hl7.org/browse/FHIR-47522">FHIR-47522</a>)</li>
+      <li>Sections of page to follow the same name of the picture (<a href="https://jira.hl7.org/browse/FHIR-47524">FHIR-47524</a>)</li>
+      <li>Plain Language Summary about HL7 and this Guide to the Home Page. (<a href="https://jira.hl7.org/browse/FHIR-47564">FHIR-47564</a>)</li>
+      <li>Should support UDI for all Devices listed in Device List (<a href="https://jira.hl7.org/browse/FHIR-47601">FHIR-47601</a>)</li>
+      <li>IPS should include Sex Parameter for Clinical Use (SPCU) (<a href="https://jira.hl7.org/browse/FHIR-47782">FHIR-47782</a>)</li>
+      <li>Addition of change log (<a href="https://jira.hl7.org/browse/FHIR-47854">FHIR-47854</a>)</li>
+      <li>Adjust title of IPS and Its Structure (<a href="https://jira.hl7.org/browse/FHIR-47913">FHIR-47913</a>)</li>
+      <li>Adjust title/description of some profiles (<a href="https://jira.hl7.org/browse/FHIR-47915">FHIR-47915</a>)</li>
+      <li>Remove "summary" wording from pregnancy profile (<a href="https://jira.hl7.org/browse/FHIR-47916">FHIR-47916</a>)</li>
+      <li>Adjust title of examples for consistency (<a href="https://jira.hl7.org/browse/FHIR-47923">FHIR-47923</a>)</li>
+      <li>Add better description for Composition.title (<a href="https://jira.hl7.org/browse/FHIR-47926">FHIR-47926</a>)</li>
+      <li>Move the "IG analysis" sub-sections from the Home page to another location (<a href="https://jira.hl7.org/browse/FHIR-48290">FHIR-48290</a>)</li>
+      <li>Clarify that $summary may also be GET (<a href="https://jira.hl7.org/browse/FHIR-48351">FHIR-48351</a>)</li>
+      <li>Results Laboratory/Pathology Observation - IPS ValueSet CLD incorrect (<a href="https://jira.hl7.org/browse/FHIR-48662">FHIR-48662</a>)</li>
+      <li>Add provenance narrative for patient generated and for multi-source (<a href="https://jira.hl7.org/browse/FHIR-48878">FHIR-48878</a>)</li>
+      <li>Clarify scope and role of IPS (<a href="https://jira.hl7.org/browse/FHIR-48880">FHIR-48880</a>)</li>
+      <li>Typo in CapabilityStatement (<a href="https://jira.hl7.org/browse/FHIR-49006">FHIR-49006</a>)</li>
+      <li>Clarify problem list vs. past problems section (<a href="https://jira.hl7.org/browse/FHIR-49213">FHIR-49213</a>)</li>
+      <li>Move MustSupport/obligations from onset[x] or effective[x] to relevant timing datatype across profiles (<a href="https://jira.hl7.org/browse/FHIR-50369">FHIR-50369</a>)</li>
+      <li>Rename AllergyIntolerance valueset (<a href="https://jira.hl7.org/browse/FHIR-50371">FHIR-50371</a>)</li>
+      <li>Add context that IPS is informative not actionable (<a href="https://jira.hl7.org/browse/FHIR-50832">FHIR-50832</a>)</li>
+      <li>Add a narrative section on patient safety (<a href="https://jira.hl7.org/browse/FHIR-50833">FHIR-50833</a>)</li>
+      <li>Explicit modelling of DAR missing on required data elements with Must Support/Obligations (<a href="https://jira.hl7.org/browse/FHIR-50862">FHIR-50862</a>)
+Add IPS Patient and Composition obligations of SHALL:populate (<a href="https://jira.hl7.org/browse/FHIR-50890">FHIR-50890</a>)</li>
+      <li>Remove Bundle.entry MustSupport and Obligations (<a href="https://jira.hl7.org/browse/FHIR-51027">FHIR-51027</a>)</li>
+      <li>Patient Story section - additional context requested (<a href="https://jira.hl7.org/browse/FHIR-51059">FHIR-51059</a>)</li>
+      <li>Procedure performedDateTime and Immunization occurrenceDateTime obligations SHOULD:able-to-populate (<a href="https://jira.hl7.org/browse/FHIR-51114">FHIR-51114</a>)</li>
+      <li>Remove MS and obligations from Bundle.entry and add MS and able-to-populate and handle obligations to entry:composition (<a href="https://jira.hl7.org/browse/FHIR-51136">FHIR-51136</a>)</li>
+      <li>Remove display obligations from composition technical elements (<a href="https://jira.hl7.org/browse/FHIR-51258">FHIR-51258</a>)</li>
+      <li>Promote obligations of Composition section all slices elements to SHALL:populate (<a href="https://jira.hl7.org/browse/FHIR-51259">FHIR-51259</a>)</li>
+      <li>Change IPS Actor title from Producer to Creator (<a href="https://jira.hl7.org/browse/FHIR-51417">FHIR-51417</a>)</li>
+      <li>Clarify patient name guidance for alphabetic representation and family name (<a href="https://jira.hl7.org/browse/FHIR-51419">FHIR-51419</a>)</li>
+      <li>Place all "Considered for Future Use" Issues on "Known Issues and Future Development Page" (<a href="https://jira.hl7.org/browse/FHIR-51514">FHIR-51514</a>)</li>
+      <li>Typo when referring to 'an Creator (IPS)' <a href="https://jira.hl7.org/browse/FHIR-51745">FHIR-51745</a></li>
+      <li>Typographic and word clarity corrections <a href="https://jira.hl7.org/browse/FHIR-51766">FHIR-51766</a></li>
+      <li>Typos and narrative consistency (Structure of IPS) <a href="https://jira.hl7.org/browse/FHIR-51774">FHIR-51774</a></li>
+      <li>Missing Resources in CapabilityStatement <a href="https://jira.hl7.org/browse/FHIR-51795">FHIR-51795</a></li>
+      <li>Adjustments to examples (Allergy and Procedure) <a href="https://jira.hl7.org/browse/FHIR-51797">FHIR-51797</a></li>
+      <li>Remove details on CDA IPS specification <a href="https://jira.hl7.org/browse/FHIR-51798">FHIR-51798</a></li>
+      <li>Add/adjust author names <a href="https://jira.hl7.org/browse/FHIR-51799">FHIR-51799</a></li>
+      <li>Backticks for path expressions <a href="https://jira.hl7.org/browse/FHIR-51851">FHIR-51851</a></li>
+      <li>Adjust results status label <a href="https://jira.hl7.org/browse/FHIR-51966">FHIR-51966</a></li>
+      <li>Correct CapabilityStatement-uv-ips operation definition for IPA $docref <a href="https://jira.hl7.org/browse/FHIR-51968">FHIR-51968</a></li>
+      <li>Various general principles pages grammar and typos <a href="https://jira.hl7.org/browse/FHIR-51971">FHIR-51971</a></li>
+      <li>Mandatory Composition elements obligation SHALL:populate <a href="https://jira.hl7.org/browse/FHIR-51972">FHIR-51972</a></li>
+      <li>Mandatory BundleUvIps elements obligation SHALL:populate <a href="https://jira.hl7.org/browse/FHIR-51973">FHIR-51973</a></li>
+      <li>MS on SpecimenUvIps type, subject and subject.reference <a href="https://jira.hl7.org/browse/FHIR-51974">FHIR-51974</a></li>
+      <li>Consistent use of normative verbs <a href="https://jira.hl7.org/browse/FHIR-52013">FHIR-52013</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="stu-200-ballot-update">STU 2.0.0-ballot Update</h3>
+
+<p>This change list provides an overview and detail of changes in STU 2.0 Ballot.  The major categories of revision include:</p>
+
+<ul>
+  <li>Sending "empty" sections allowed (no section.entry with use of emptyReason)</li>
+  <li>Add Alerts Section</li>
+  <li>Add Patient Story Section</li>
+  <li>Clarifications on the $summary operation</li>
+  <li>Rework of Observation profiles</li>
+  <li>Updates for IPS-IPA Alignment</li>
+  <li>Transition to SNOMED IPS Terminology and Terminology Consolidation</li>
+</ul>
+
+<p>Detailed change list for 2.0.0-ballot since 1.1.0 includes:</p>
+
+<ul>
+  <li><strong>Non-compatible</strong>
+    <ul>
+      <li>AllergyIntolerance.code should have min cardinality of 1.. (<a href="https://jira.hl7.org/browse/FHIR-39530">FHIR-39530</a> )</li>
+      <li>Allow sections with emptyReason and no entries (<a href="https://jira.hl7.org/browse/FHIR-41529">FHIR-41529</a> )</li>
+      <li>Relax cardinality on composition.section.entries to allow for section.text to be used in isolate (<a href="https://jira.hl7.org/browse/FHIR-42872">FHIR-42872</a> )</li>
+      <li>Revision to absent-unknown valueset setup in IPS (<a href="https://jira.hl7.org/browse/FHIR-45004">FHIR-45004</a> )</li>
+      <li>Combine lab/path profiles and remove base results observation profile (<a href="https://jira.hl7.org/browse/FHIR-45294">FHIR-45294</a> )</li>
+    </ul>
+  </li>
+  <li><strong>Compatible, Substantive Changes</strong>
+    <ul>
+      <li>Remove "Target Site - IPS" value set (<a href="https://jira.hl7.org/browse/FHIR-32809">FHIR-32809</a>)</li>
+      <li>Modification profile input definition of $summary  (<a href="https://jira.hl7.org/browse/FHIR-40240">FHIR-40240</a> )</li>
+      <li>Transition the absent-unknown codesystem to SNOMED valueset (<a href="https://jira.hl7.org/browse/FHIR-40456">FHIR-40456</a> )</li>
+      <li>Add a section for Patient commentary / Patient Story (<a href="https://jira.hl7.org/browse/FHIR-41260">FHIR-41260</a> )</li>
+      <li>Revise invariant ips-2 for Lab Observation (<a href="https://jira.hl7.org/browse/FHIR-41554">FHIR-41554</a> )</li>
+      <li>Remove old constraint for radiology Observation that requires valueString or component (<a href="https://jira.hl7.org/browse/FHIR-42870">FHIR-42870</a> )</li>
+      <li>Remove all required LOINC bindings on observation value[x] elements (<a href="https://jira.hl7.org/browse/FHIR-42972">FHIR-42972</a> )</li>
+      <li>Relax cardinality on Condition.clinicalStatus - exception given Required ValueSet deficiency (<a href="https://jira.hl7.org/browse/FHIR-43299">FHIR-43299</a> )
+remove invariant pat-cnt-2or3-char (Patient country code) (<a href="https://jira.hl7.org/browse/FHIR-43370">FHIR-43370</a> )</li>
+      <li>Remove Allergy Abatement Extension and use base extension (<a href="https://jira.hl7.org/browse/FHIR-44847">FHIR-44847</a> )</li>
+      <li>Resolve SNOMED Version challenge with value set (<a href="https://jira.hl7.org/browse/FHIR-44904">FHIR-44904</a> )</li>
+      <li>Remove IPS Bundle.link 0..0 constraint (<a href="https://jira.hl7.org/browse/FHIR-45973">FHIR-45973</a> )</li>
+      <li>Add Alerts section to IPS based on ISO 27269 (<a href="https://jira.hl7.org/browse/FHIR-46289">FHIR-46289</a> )</li>
+      <li>Consolidate SNOMED terminology valuesets and make definitions consistent (<a href="https://jira.hl7.org/browse/FHIR-46365">FHIR-46365</a> )</li>
+      <li>Remove Media profile (<a href="https://jira.hl7.org/browse/FHIR-46401">FHIR-46401</a> )</li>
+      <li>Add reference to new FHIR Clinical Documents profile (<a href="https://jira.hl7.org/browse/FHIR-46458">FHIR-46458</a> )</li>
+      <li>Reinstate revised ResultsSpecimenCollectionMethodUvIps value set (<a href="https://jira.hl7.org/browse/FHIR-46500">FHIR-46500</a> )</li>
+      <li>Reinstate revised ResultsSpecimenCollectionMethodUvIps value set (<a href="https://jira.hl7.org/browse/FHIR-46500">FHIR-46500</a>)</li>
+      <li>Add additional status codes to Result Observation (<a href="https://jira.hl7.org/browse/FHIR-46502">FHIR-46502</a> )</li>
+    </ul>
+  </li>
+  <li><strong>Non-substantive Changes</strong>
+    <ul>
+      <li>Composition-uv-ips profile, changes to clinicaldocument profile reference (<a href="https://jira.hl7.org/browse/FHIR-15995">FHIR-15995</a> )</li>
+      <li>Distinct tabs for Differential View, Snapshot View and Examples (<a href="https://jira.hl7.org/browse/FHIR-16149">FHIR-16149</a> )</li>
+      <li>Profiles used in the entries are not always made explicit (<a href="https://jira.hl7.org/browse/FHIR-16159">FHIR-16159</a> )</li>
+      <li>Add links for downloading this guide and the specified resources (<a href="https://jira.hl7.org/browse/FHIR-16160">FHIR-16160</a> )</li>
+      <li>Rename the observation-uv-ips profile (<a href="https://jira.hl7.org/browse/FHIR-16281">FHIR-16281</a> )</li>
+      <li>Clarify intended use of vital signs (<a href="https://jira.hl7.org/browse/FHIR-37837">FHIR-37837</a> )</li>
+      <li>Addition of change log to IG (<a href="https://jira.hl7.org/browse/FHIR-39449">FHIR-39449</a> )</li>
+      <li>Improve details of IPS Generation and Data Inclusion (<a href="https://jira.hl7.org/browse/FHIR-39598">FHIR-39598</a> )</li>
+      <li>Remove graph parameter from $summary operation (<a href="https://jira.hl7.org/browse/FHIR-40223">FHIR-40223</a> )</li>
+      <li>Text for 6.2.1 Medication Summary is no longer correct (<a href="https://jira.hl7.org/browse/FHIR-41556">FHIR-41556</a> )</li>
+      <li>Update $summary to update identifier param/provide guidance on supply of system (<a href="https://jira.hl7.org/browse/FHIR-43029">FHIR-43029</a> )</li>
+      <li>Display mismatch between value set and code system (<a href="https://jira.hl7.org/browse/FHIR-44806">FHIR-44806</a> )</li>
+      <li>Composition profile restrictions on codes can be improved (<a href="https://jira.hl7.org/browse/FHIR-45197">FHIR-45197</a> )</li>
+      <li>Modify Patient/$summary identifier definition to allow as a query param (<a href="https://jira.hl7.org/browse/FHIR-45441">FHIR-45441</a> )</li>
+      <li>Add guidance for minimal expectations of Composition.text (<a href="https://jira.hl7.org/browse/FHIR-45975">FHIR-45975</a> )</li>
+      <li>Fix example bundle reference errors ( <a href="https://jira.hl7.org/browse/FHIR-45975">FHIR-45979</a> )</li>
+      <li>Add pointer to note extension at Composition.section (<a href="https://jira.hl7.org/browse/FHIR-46084">FHIR-46084</a> )</li>
+      <li>Relax the valueset code binding in Radiology profile (<a href="https://jira.hl7.org/browse/FHIR-46286">FHIR-46286</a> )</li>
+      <li>Add section/narrative on data redaction/confidentiality/security (<a href="https://jira.hl7.org/browse/FHIR-46457">FHIR-46457</a> )</li>
+      <li>Remove ordinalValue extension from the current-smoking-status-uv-ips value set (<a href="https://jira.hl7.org/browse/FHIR-46471">FHIR-46471</a> )</li>
+      <li>Remove IPS ConceptMap instances (<a href="https://jira.hl7.org/browse/FHIR-46474">FHIR-46474</a> )</li>
+      <li>Narrative updates - update STU notes, update images, update authors, design and other narrative updates (<a href="https://jira.hl7.org/browse/FHIR-46488">FHIR-46488</a> )</li>
+      <li>Consider changing example instances to follow best practice for UCUM and avoid using curly braces (<a href="https://jira.hl7.org/browse/FHIR-46501">FHIR-46501</a> )</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="stu-110-update">STU 1.1.0 Update</h3>
+
+<p>This change list provides an overview and detail of changes in STU 1.1.  This publication is an unballoted STU 1.1 update which incorporates implementation feedback, terminology updates and publication cleanup. The major categories of revision include:</p>
+<ul>
+  <li>Addition of <a href="./StructureDefinition-Bundle-uv-ips.html">Bundle Profile</a></li>
+  <li>Addition of <a href="./StructureDefinition-MedicationRequest-uv-ips.html">MedicationRequest Profile</a></li>
+  <li>Addition of a $summary operation (Github Branch: https://github.com/HL7/fhir-ips/pull/17)</li>
+  <li>Reduction of Must Support (Github Branch: https://github.com/HL7/fhir-ips/pull/22)</li>
+  <li>Additional narrative guidance (Github Branch: https://github.com/HL7/fhir-ips/pull/27)</li>
+  <li>Terminology Updates (Github Branch: https://github.com/HL7/fhir-ips/pull/30)</li>
+  <li>Publication clean-up (Github Branch: https://github.com/HL7/fhir-ips/pull/23 and commits in Sept/Oct 2022)</li>
+</ul>
+
+<p>Detailed change list for 1.1.0 since 1.0.0 includes:</p>
+
+<ul>
+  <li><strong>Compatible, Substantive Changes</strong>
+    <ul>
+      <li>Condition.category shouldn't be fixed to a particular code (<a href="https://jira.hl7.org/browse/FHIR-23740">FHIR-23740</a>)</li>
+      <li>Remove unneeded PractitionerRole.code slice and replace with preferred binding. (<a href="https://jira.hl7.org/browse/FHIR-39310">FHIR-39310</a>)</li>
+      <li>Remove unneeded profile elements from DeviceUseStatement.bodySite (<a href="https://jira.hl7.org/browse/FHIR-39296">FHIR-39296</a>)</li>
+      <li>Update SNOMED CT based value set definitions and add an extensionally-defined value set from the IPS free set as an additional binding (<a href="https://jira.hl7.org/browse/FHIR-37834">FHIR-37834</a>)</li>
+      <li>Revise the invariant for the patient name (<a href="https://jira.hl7.org/browse/FHIR-31558">FHIR-31558</a>)</li>
+      <li>Patient.contact relationship bound to v2 values (extensible in R4) but v3 values in IPS (<a href="https://jira.hl7.org/browse/FHIR-34817">FHIR-34817</a>)</li>
+      <li>IPS Practitioner Role ValueSet missing WHO/ISCO codes (<a href="https://jira.hl7.org/browse/FHIR-32156">FHIR-32156</a>)</li>
+      <li>ResultsSpecimenCollectionMethodGpsUvIps ValueSet identical to FHIR Core ValueSet (<a href="https://jira.hl7.org/browse/FHIR-32814">FHIR-32814</a>)</li>
+      <li>Clarify Target Site - IPS value set (<a href="https://jira.hl7.org/browse/FHIR-32809">FHIR-32809</a>)</li>
+      <li>Update and rename microorganism value set due to inactivation of SNOMED Microorganism concept (<a href="https://jira.hl7.org/browse/FHIR-26548">FHIR-26548</a>)</li>
+      <li>DiagnosticReport: refer patient and specimen ips profiles (<a href="https://jira.hl7.org/browse/FHIR-26665">FHIR-26665</a>)</li>
+      <li>Observation Performer : relax constraints (<a href="https://jira.hl7.org/browse/FHIR-26668">FHIR-26668</a>)</li>
+      <li>IPS binding on Patient.contact does not allow specifying an emergency contact (<a href="https://jira.hl7.org/browse/FHIR-29963">FHIR-29963</a>)</li>
+      <li>Must Support should require population if known (<a href="https://jira.hl7.org/browse/FHIR-30077">FHIR-30077</a>)</li>
+      <li>Align the performer cardinality to the base resource (<a href="https://jira.hl7.org/browse/FHIR-31049">FHIR-31049</a>)</li>
+      <li>Change the cardinality of the gender (<a href="https://jira.hl7.org/browse/FHIR-31557">FHIR-31557</a>)</li>
+      <li>Allow for ingredient.itemReference in the Medication resource (<a href="https://jira.hl7.org/browse/FHIR-31561">FHIR-31561</a>)</li>
+      <li>Make Patient contact relationship binding extensible (<a href="https://jira.hl7.org/browse/FHIR-32131">FHIR-32131</a>)</li>
+      <li>Personal Relationship ValueSet missing important relationships (<a href="https://jira.hl7.org/browse/FHIR-32813">FHIR-32813</a>)</li>
+      <li>First element is value set for https://build.fhir.org/ig/HL7/fhir-ips/ValueSet-allergy-reaction-gps-uv-ips.html is for 1985009 Vomitus (substance) and it should be 422400008 Vomiting (disorder) (<a href="https://jira.hl7.org/browse/FHIR-34018">FHIR-34018</a>)</li>
+      <li>0..1 constraint on protocolApplied.targetedDisease too strict (<a href="https://jira.hl7.org/browse/FHIR-34030">FHIR-34030</a>)</li>
+      <li>Replace terminology slices with a base "preferred" binding and "additional binding" extensions. (<a href="https://jira.hl7.org/browse/FHIR-37833">FHIR-37833</a>)</li>
+      <li>Add missing extension sliceName elements and adjust ids for data-absent-reason extension slices (<a href="https://jira.hl7.org/browse/FHIR-37855">FHIR-37855</a>)</li>
+      <li>Comprehensive Review of Must Support (<a href="https://jira.hl7.org/browse/FHIR-38622">FHIR-38622</a>)</li>
+      <li>Addition of Medication Request Profile (<a href="https://jira.hl7.org/browse/FHIR-38624">FHIR-38624</a>)</li>
+      <li>Addition of Bundle profile (<a href="https://jira.hl7.org/browse/FHIR-38625">FHIR-38625</a>)</li>
+      <li>Addition of $summary operation (<a href="https://jira.hl7.org/browse/FHIR-38626">FHIR-38626</a>)</li>
+      <li>Slicing on Immunization.protocolApplied.targetDisease to strict? (<a href="https://jira.hl7.org/browse/FHIR-35876">FHIR-35876</a>)</li>
+      <li>Wrong SNOMED code for vomiting in value set allergy reaction (code from wrong semantic hierarchy) (<a href="https://jira.hl7.org/browse/FHIR-34319">FHIR-34319</a>)</li>
+      <li>ips-1 constraint should only apply to Observation.effectiveDateTime (<a href="https://jira.hl7.org/browse/FHIR-25473">FHIR-25473</a>)</li>
+    </ul>
+  </li>
+  <li><strong>Non-substantive Changes</strong>
+    <ul>
+      <li>Composition.subject is 0..1 (<a href="https://jira.hl7.org/browse/FHIR-33984">FHIR-33984</a>)</li>
+      <li>Add Maturity level (FMM) and Standards status for the IG (<a href="https://jira.hl7.org/browse/FHIR-39315">FHIR-39315</a>)</li>
+      <li>Update the system value for the Belgian CNK code system to the URL (instead of the OID, which is likely unreliable), and update the display string. (<a href="https://jira.hl7.org/browse/FHIR-39313">FHIR-39313</a>)</li>
+      <li>Fix allergy-intolerance-uv-ips value set name and title (<a href="https://jira.hl7.org/browse/FHIR-39299">FHIR-39299</a>)</li>
+      <li>Remove code system fragments used only in examples (<a href="https://jira.hl7.org/browse/FHIR-39295">FHIR-39295</a>)</li>
+      <li>Typo on IPS Structure Page (<a href="https://jira.hl7.org/browse/FHIR-39292">FHIR-39292</a>)</li>
+      <li>Missing MedicationRequest example from examples page (<a href="https://jira.hl7.org/browse/FHIR-39291">FHIR-39291</a>)</li>
+      <li>Add ip-statements, cross-version-analysis, dependency-table and globals-table fragments to IG index page. (<a href="https://jira.hl7.org/browse/FHIR-39281">FHIR-39281</a>)</li>
+      <li>Add R4 and R4B specific packages to Downloads page (<a href="https://jira.hl7.org/browse/FHIR-39284">FHIR-39284</a>)</li>
+      <li>Change list xhtml fragments to 'list-simple-name-' for alphabetical ordering (<a href="https://jira.hl7.org/browse/FHIR-39283">FHIR-39283</a>)</li>
+      <li>Add Composition profile example (<a href="https://jira.hl7.org/browse/FHIR-39272">FHIR-39272</a>)</li>
+      <li>Remove commented out code from example (<a href="https://jira.hl7.org/browse/FHIR-39263">FHIR-39263</a>)</li>
+      <li>Remove declaration of 'global' profiles from IG resource (<a href="https://jira.hl7.org/browse/FHIR-39097">FHIR-39097</a>)</li>
+      <li>Modify profile and value set titles to allow proper Jira spec file generation. (<a href="https://jira.hl7.org/browse/FHIR-38996">FHIR-38996</a>)</li>
+      <li>Fix broken links caused by ConceptMaps (<a href="https://jira.hl7.org/browse/FHIR-38945">FHIR-38945</a>)</li>
+      <li>Remove extra Immunization examples added for testing (<a href="https://jira.hl7.org/browse/FHIR-38944">FHIR-38944</a>)</li>
+      <li>Fix incorrect ICD-11-MMS code system url (<a href="https://jira.hl7.org/browse/FHIR-38916">FHIR-38916</a>)</li>
+      <li>Remove incorrect and unneeded structuredefinition-display-hint extensions (<a href="https://jira.hl7.org/browse/FHIR-38915">FHIR-38915</a>)</li>
+      <li>Remove unneeded DICOM ImagingStudy value sets and ICD-11-MMS and ICD-O-3 code systems (<a href="https://jira.hl7.org/browse/FHIR-38914">FHIR-38914</a>)</li>
+      <li>Add missing 'experimental' elements (<a href="https://jira.hl7.org/browse/FHIR-38913">FHIR-38913</a>)</li>
+      <li>Update IG to version 1.1.0 (<a href="https://jira.hl7.org/browse/FHIR-38910">FHIR-38910</a>)</li>
+      <li>Patient.birthDate should have min cardinality of 0 (<a href="https://jira.hl7.org/browse/FHIR-35092">FHIR-35092</a>)</li>
+      <li>Update Licence Note for Value Sets based on SNOMED GPS (<a href="https://jira.hl7.org/browse/FHIR-25207">FHIR-25207</a>)</li>
+      <li>Fix additional-binding publisher (<a href="https://jira.hl7.org/browse/FHIR-38847">FHIR-38847</a>)</li>
+      <li>Update IG to the new template framework (<a href="https://jira.hl7.org/browse/FHIR-26834">FHIR-26834</a>)</li>
+      <li>Fix incorrect Observation.specimen type constraints (<a href="https://jira.hl7.org/browse/FHIR-27799">FHIR-27799</a>)</li>
+      <li>Should mention joint work with IHE on transport (<a href="https://jira.hl7.org/browse/FHIR-30076">FHIR-30076</a>)</li>
+      <li>please specify how to use doc-ref to access an IPS document (<a href="https://jira.hl7.org/browse/FHIR-34123">FHIR-34123</a>)</li>
+      <li>Remove CodeableConcept.text comment (<a href="https://jira.hl7.org/browse/FHIR-34824">FHIR-34824</a>)</li>
+      <li>What does it mean to support Coding.display.translation (<a href="https://jira.hl7.org/browse/FHIR-36672">FHIR-36672</a>)</li>
+      <li>Broken link in section 1.2 (<a href="https://jira.hl7.org/browse/FHIR-35112">FHIR-35112</a>)</li>
+      <li>Apparent contradiction in IPS Medication example (<a href="https://jira.hl7.org/browse/FHIR-32902">FHIR-32902</a>)</li>
+      <li>Section 1.2 Project Background broken link (<a href="https://jira.hl7.org/browse/FHIR-31396">FHIR-31396</a>)</li>
+    </ul>
+  </li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/patientcare">HL7 International / Patient Care</a>.  
+          Package hl7.fhir.uv.ips#2.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-06-19 00:59:00 +1000">
+    2026-06-19
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/uv/ips/2.0.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/uv/ips/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

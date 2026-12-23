@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/carin-bb/STU2.2/en/Security_And_Privacy_Considerations.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Security and Privacy Considerations - CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®) v2.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of CARIN Blue Button, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/carin-bb/STU2.2/en/Security_And_Privacy_Considerations.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"10"}
+    h3,h4,h5,h6{--heading-prefix:"10"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®)</span>
+            <br/>
+            <span style="display:inline-block;">2.2.0 - STU 2.2
+
+
+
+  <img alt="United States of America flag" src="../assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Background.html#the-carin-alliance">The CARIN Alliance</a>
+      </li>
+      <li>
+        <a href="Background.html#patient-protection">Patient Protection</a>
+      </li>
+      <li>
+        <a href="Background.html#relation-to-other-IGs">Relation to Other IGs</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Use Cases
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Use_Case.html#terms-and-concepts">Terms and Concepts</a>
+      </li>
+      <li>
+        <a href="Use_Case.html#use-cases">Use Cases</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Conformance_Requirements.html">Conformance Requirements</a>
+      </li>
+      <li>
+        <a href="Common_Payer_Consumer_Data_Set.html">Common Payer Consumer Data Set (CPCDS)</a>
+      </li>
+      <li>
+        <a href="General_Guidance.html">General Guidance</a>
+      </li>
+      <li>
+        <a href="Terminology_Licensure.html">Terminology Licensure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html#3">Profiles</a>
+      </li>
+      <li>
+        <a href="searchparameters.html">Search Parameters</a>
+      </li>
+      <li>
+        <a href="artifacts.html#5">Terminology</a>
+      </li>
+      <li>
+        <a href="CapabilityStatement-c4bb.html">Capability Statement</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Security
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Security_And_Privacy_Considerations.html#general-considerations">General Considerations</a>
+      </li>
+      <li>
+        <a href="Security_And_Privacy_Considerations.html#security-requirements">Security Requirements</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html#7">Examples</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=81008633">Project Home</a>
+      </li>
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/204607-CARIN-IG-for-Blue-Button.C2.AE">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&customfield_11302=FHIR-us-carin-bb&issuetype=10600">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_notes.html">Change Notes</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Security and Privacy Considerations</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Security and Privacy Considerations</h2>
+  
+
+
+
+  <table class="colsi" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Informative</a>
+        
+      </td>
+  
+  
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </td>
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#general-considerations" id="markdown-toc-general-considerations">General Considerations</a></li>
+  <li><a href="#securityprivacy-related-technologies-including-explicit-consent-and-security-labels" id="markdown-toc-securityprivacy-related-technologies-including-explicit-consent-and-security-labels">Security/Privacy Related Technologies Including Explicit Consent and Security Labels</a></li>
+  <li><a href="#security-requirements" id="markdown-toc-security-requirements">Security Requirements</a></li>
+  <li><a href="#authentication-and-authorization-requirements" id="markdown-toc-authentication-and-authorization-requirements">Authentication and Authorization Requirements</a></li>
+  <li><a href="#audit-logging-and-provenance" id="markdown-toc-audit-logging-and-provenance">Audit Logging and Provenance</a></li>
+</ul>
+
+</div>
+
+<h3 id="general-considerations">General Considerations</h3>
+
+<p>The CARIN Consumer-Directed Payer Data Exchange involves a patient’s claim and encounter information communicated through a member directed exchange. This data includes the Protected Health Information (PHI), Personally Identifiable Information (PII), and personal financial data. Members need to be able to direct the communication of this information through authenticated, authorized, and secure channels.</p>
+
+<p>Exchange of this information needs to be protected with proper security and privacy protections to avoid malicious or unintentional exposure of such information. All consumer-directed payer data exchanges must be appropriately secured in transit and access limited only to authorized individuals.</p>
+
+<h4 id="legal-and-regulatory-requirements">Legal and Regulatory Requirements</h4>
+
+<p>Implementers must ensure that APIs fully and successfully implement privacy and security features such as, but not limited to, those required to comply with HIPAA privacy and security requirements and other applicable law protecting the privacy and security of protected health information. Note that the HIPAA Privacy Rule applies only to HIPAA covered entities. The HIPAA Privacy Rule applies to HIPAA covered entities. After information leave the control of a HIPAA covered entity, the HIPAA Privacy Rule does not apply.  FTC consumer protection laws and state privacy laws may apply.</p>
+
+<h3 id="securityprivacy-related-technologies-including-explicit-consent-and-security-labels">Security/Privacy Related Technologies Including Explicit Consent and Security Labels</h3>
+<ol>
+  <li>While past ONC regulations did have optional rules for data labeling and consent directives, as of May 2020, ONC has elected to not establish rules for either data labeling and consent directives as part of the <a href="https://www.federalregister.gov/documents/2020/05/01/2020-07419/21st-century-cures-act-interoperability-information-blocking-and-the-onc-health-it-certification">Final Rule for the 21st Century Cures Act</a>.</li>
+  <li>At present there is no explicit regulatory requirement for the use of these technologies in conjunction with this guide.</li>
+  <li>However, to meet the statutes, regulations, and guiding principles above, consent directives and security labels MAY be considered and used.</li>
+  <li>Organizations which plan to take advantage of these additional capabilities are responsible for negotiating support for these mechanisms between trading partners. The FHIR implementation guide defining the recommended standard is the <a href="http://hl7.org/fhir/uv/security-label-ds4p">FHIR Data Segmentation for Privacy IG</a>.</li>
+</ol>
+
+<h4 id="security-considerations-and-guidance">Security Considerations and Guidance</h4>
+<p>All implementers of the CARIN Consumer-Directed Payer Data Exchange Implementation Guide (IG) should follow the FHIR Security guidance, Security and Privacy Module, and the FHIR Implementer’s Safety Checklist guidance as defined in the FHIR standard where applicable and not otherwise superseded by this section of the IG.</p>
+
+<ol>
+  <li>The FHIR Security specification provides guidance related to communication security, authentication, authorization/access control, audit, digital signatures, attachments, labels, narrative, and input validation. The FHIR security specification is available <a href="http://hl7.org/fhir/R4/security.html">here</a>.</li>
+  <li>The FHIR Security and Privacy Module describes access control and authorization considerations to protect a FHIR server, how to document permissions granted, and how to keep records of performed events. The FHIR Security and privacy module can be found <a href="http://hl7.org/fhir/R4/secpriv-module.html">here</a>.</li>
+  <li>The FHIR Implementer’s Safety Checklist helps implementers be sure that they have considered all the parts of FHIR that impact their system design regarding privacy, security, provenance, and safety. The FHIR safety check list is available <a href="http://hl7.org/fhir/R4/safety.html">here</a>.</li>
+</ol>
+
+<h3 id="security-requirements">Security Requirements</h3>
+<p>For the purposes of information exchange defined by this IG, additional security conformance requirements are as follows:</p>
+
+<h4 id="exchange-security">Exchange Security</h4>
+<ol>
+  <li>The exchange of  information <strong>SHOULD</strong> use the current version and <strong>SHALL</strong> use either current or the immediately prior release of Transport Level Security (TLS) as specified by the current release of NIST guidelines (SP 800-52).</li>
+  <li>Implementers of this Implementation Guide <strong>SHOULD</strong> support SMART on FHIR Authorization best practices <a href="https://docs.smarthealthit.org/authorization/best-practices/#11--transport-security">Transport Security section</a>.</li>
+</ol>
+
+<h3 id="authentication-and-authorization-requirements">Authentication and Authorization Requirements</h3>
+<ol>
+  <li>Implementations <strong>SHALL</strong> support the FHIR US Core <a href="http://hl7.org/fhir/us/core/STU7/security.html">Patient Privacy and Security requirements</a>.</li>
+  <li>Server systems <strong>SHALL</strong> publish their authorization and token endpoints for discovery in accordance with the SMART App Launch framework and publicly publish the <a href="https://hl7.org/fhir/smart-app-launch/conformance/index.html#using-well-known">Well-Known Uniform Resource Identifiers (URIs)</a> JSON file with scopes defined in the <code class="language-plaintext highlighter-rouge">scopes_supported</code> property.</li>
+  <li>Implementations <strong>SHOULD</strong> consider the SMART on FHIR Best Practices in Authorization found <a href="https://docs.smarthealthit.org/authorization/best-practices/">here</a>.</li>
+  <li>Server implementation <strong>SHALL</strong> support the following <a href="https://hl7.org/fhir/smart-app-launch/1.0.0/conformance/index.html#core-capabilities">“SMART Core Capabilities”</a> and <strong>MAY</strong> support additional capabilities:
+    <ol>
+      <li><code class="language-plaintext highlighter-rouge">launch-standalone</code>: support for SMART’s Standalone Launch mode</li>
+      <li><code class="language-plaintext highlighter-rouge">client-public</code>: support for SMART’s public client profile (no client authentication)</li>
+      <li><code class="language-plaintext highlighter-rouge">client-confidential-symmetric</code>: support for SMART’s confidential client profile</li>
+      <li><code class="language-plaintext highlighter-rouge">sso-openid-connect</code>: support for SMART’s OpenID Connect profile</li>
+      <li><code class="language-plaintext highlighter-rouge">context-standalone-patient</code>: support for patient-level launch context (requested by launch/patient scope, conveyed via patient token parameter)</li>
+      <li><code class="language-plaintext highlighter-rouge">permission-offline</code>: support for refresh tokens (requested by offline_access scope)</li>
+      <li><code class="language-plaintext highlighter-rouge">permission-patient</code>: support for patient-level scopes (e.g. patient Observation.read)</li>
+      <li><code class="language-plaintext highlighter-rouge">permission-user</code>: support for user-level scopes (e.g. user/Appointment.read)</li>
+    </ol>
+  </li>
+  <li>Server implementations of this Implementation Guide <strong>SHALL</strong> support, at a minimum, the following requested authorization scopes:
+    <ol>
+      <li>openid</li>
+      <li>fhirUser</li>
+      <li>launch/patient</li>
+      <li>patient/ExplanationOfBenefit.read</li>
+      <li>patient/Coverage.read</li>
+      <li>patient/Patient.read</li>
+      <li>patient/Organization.read</li>
+      <li>patient/Practitioner.read</li>
+      <li>patient/Coverage.read</li>
+      <li>user/ExplanationOfBenefit.read</li>
+      <li>user/Coverage.read</li>
+      <li>user/Patient.read</li>
+      <li>user/Organization.read</li>
+      <li>user/Practitioner.read</li>
+    </ol>
+  </li>
+  <li>MAY support the <a href="https://hl7.org/fhir/us/udap-security/">Security for Scalable Registration, Authentication, and Authorization</a> 1.0.0 or later for registration of client applications and (authentication and authorization of client applications or users)
+    <ol>
+      <li>If UDAP is supported, then all server systems and client applications that can protect private cryptographic keys and all systems of record <strong>SHOULD</strong> support UDAP JWT-Based Client Authentication for the authentication of client applications using asymmetric cryptography.</li>
+    </ol>
+  </li>
+</ol>
+
+<h3 id="audit-logging-and-provenance">Audit Logging and Provenance</h3>
+<ol>
+  <li>Relevant audit and provenance events SHALL be recorded.</li>
+  <li>Server implementations <strong>SHOULD</strong> record IG related data access using the <a href="http://hl7.org/fhir/R4/auditevent.html">AuditEvent</a> resource.</li>
+  <li>Server implementations <strong>SHOULD</strong> support the ability to directly record and/or enable clients to assert (store) provenance associated with advance directive information using the <a href="http://hl7.org/fhir/R4/provenance.html">Provenance</a> resource.</li>
+</ol>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.carin-bb#2.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 18:06:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/carin-bb/STU2.2/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/carin-bb/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-emed/6.0.1/en/index.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Home - CH EMED (R4) v6.0.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss eMedication, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-emed/6.0.1/en/index.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"1"}
+    h3,h4,h5,h6{--heading-prefix:"1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH EMED (R4)</span>
+            <br/>
+            <span style="display:inline-block;">6.0.1 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Documents
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="medication-treatment-plan-document.html">Medication Treatment Plan document</a>
+      </li>
+      <li>
+        <a href="medication-prescription-document.html">Medication Prescription document</a>
+      </li>
+      <li>
+        <a href="medication-dispense-document.html">Medication Dispense document</a>
+      </li>
+      <li>
+        <a href="pharmaceutical-advice-document.html">Pharmaceutical Advice document</a>
+      </li>
+      <li>
+        <a href="medication-list-document.html">Medication List document</a>
+      </li>
+      <li>
+        <a href="medication-card-document.html">Medication Card document</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Use Case
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usecase-german.html">German</a>
+      </li>
+      <li>
+        <a href="usecase-french.html">French</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dosage.html">Dosage</a>
+      </li>
+      <li>
+        <a href="repeated-dispense.html">Repeated Dispense (Prescription)</a>
+      </li>
+      <li>
+        <a href="authorship.html">Authorship</a>
+      </li>
+      <li>
+        <a href="relationship-between-documents.html">Relationship Between Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Home</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Home</h2>
+  
+
+
+
+
+  <table class="colsi" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://fhir.ch/ig/ch-emed/ImplementationGuide/ch.fhir.ig.ch-emed<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://fhir.ch/ig/ch-emed/ImplementationGuide/ch.fhir.ig.ch-emed"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">6.0.1<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://fhir.ch/ig/ch-emed/ImplementationGuide/ch.fhir.ig.ch-emed|6.0.1"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Active
+          
+
+            as of 
+2026-12-18
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">CH_EMED</span></td>
+    </tr>
+
+
+
+
+
+    <tr>
+      <td colspan="6" data-fhir="generated"><p><em>Copyright/Legal</em>: CC0-1.0</p>
+</td>
+    </tr>
+
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#introduction" id="markdown-toc-introduction">Introduction</a></li>
+  <li><a href="#conformance-expectations" id="markdown-toc-conformance-expectations">Conformance Expectations</a></li>
+  <li><a href="#collaboration" id="markdown-toc-collaboration">Collaboration</a></li>
+  <li><a href="#ip-statements" id="markdown-toc-ip-statements">IP Statements</a></li>
+  <li><a href="#cross-version-analysis" id="markdown-toc-cross-version-analysis">Cross Version Analysis</a></li>
+  <li><a href="#dependency-table" id="markdown-toc-dependency-table">Dependency Table</a></li>
+  <li><a href="#globals-table" id="markdown-toc-globals-table">Globals Table</a></li>
+</ul>
+
+</div>
+<h3 id="introduction">Introduction</h3>
+<p>The CH EMED implementation guide describes the FHIR representation of the <strong>documents for the exchange of medication information</strong> in the context of the EPR (electronic patient record) in Switzerland. This implementation guide is dependent on <a href="http://fhir.ch/ig/ch-core/index.html">CH Core</a> and <a href="http://fhir.ch/ig/ch-term/index.html">CH Term</a>, which describe the Swiss specific context, especially related to the Swiss EPR.</p>
+
+<p>Initially this implementation guide was based on the CDA-CH-EMED eMedication ART-DECOR® specification which has been published by <a href="https://www.e-health-suisse.ch/en/home.html">eHealth Suisse</a>. CDA-CH-EMED defined the eMedication documents for the information exchange in the context of the EPR in Switzerland. The documents were based on the IHE Pharmacy Technical Framework modelled and specialized in the Building Block Repository CH-PHARM. Base for this modelling was the report from <a href="https://www.e-health-suisse.ch/fileadmin/user_upload/Dokumente/2017/D/170607_Bericht_eMedikation_IPAG.pdf">IPAG eMedikation, 7.6.2017</a> and the work of IPAG/eHealth Suisse.</p>
+
+<p>Due to difficulties in modeling and mapping, the further development of the specifications, especially in the area of dosage, has been difficult. This and the fact that the format CDA-CH-EMED was only little in use, led then to the fact that the CDA format was abandoned and the exchange format on the basis of FHIR was developed further.</p>
+
+<h4 id="scope">Scope</h4>
+<p>The following documents have been defined (and described in more detail on the respective subsections):</p>
+<ul>
+  <li><a href="medication-treatment-plan-document.html">Medication Treatment Plan document</a></li>
+  <li><a href="medication-prescription-document.html">Medication Prescription document</a></li>
+  <li><a href="medication-dispense-document.html">Medication Dispense document</a></li>
+  <li><a href="pharmaceutical-advice-document.html">Pharmaceutical Advice document</a></li>
+  <li><a href="medication-list-document.html">Medication List document</a></li>
+  <li><a href="medication-card-document.html">Medication Card document</a></li>
+</ul>
+
+<p>The use case (<a href="usecase-german.html">de</a>, <a href="usecase-french.html">fr</a>) illustrates the processes related to medication. In successive steps, situations are depicted in which the various eMedication documents are used. For each step, the structured FHIR examples are provided.</p>
+
+<p>To explain the different focus areas in more detail, there is a guidance section with the following topics:</p>
+<ul>
+  <li><a href="dosage.html">Dosage</a></li>
+  <li><a href="repeated-dispense.html">Repeated Dispense (Prescription)</a></li>
+  <li><a href="authorship.html">Authorship (Author(s) &amp; Timestamp)</a></li>
+  <li><a href="relationship-between-documents.html">Relationship Between Documents</a></li>
+</ul>
+
+<div class="stu-note">
+
+  <p><a href="changelog.html">Changelog</a> with significant changes, open and closed issues.</p>
+
+</div>
+
+<p><strong>Download</strong>: You can download this implementation guide in <a href="https://confluence.hl7.org/display/FHIR/NPM+Package+Specification">npm format</a> from <a href="https://fhir.ch/ig/ch-emed/6.0.1/package.tgz">here</a>.</p>
+
+<h3 id="conformance-expectations">Conformance Expectations</h3>
+
+<h4 id="key-words">Key Words</h4>
+<p>The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this implementation guide are to be interpreted as described in <a href="https://www.ietf.org/rfc/rfc2119.txt">RFC 2119</a>.</p>
+
+<h4 id="mustsupport">MustSupport</h4>
+<p>For all elements listed in the <strong>minimum data set in the <a href="https://www.e-health-suisse.ch/fileadmin/user_upload/Dokumente/2017/D/170607_Bericht_eMedikation_IPAG.pdf">IPAG report</a></strong> the corresponding FHIR elements 'mustSupport' flag have been set to <code class="language-plaintext highlighter-rouge">true</code>. 'MustSupport' flags are currently only defined for the <a href="medication-card-document.html#fhir-document-bundle">Medication Card document</a>.</p>
+
+<h5 id="meaning-of-the-flag-mustsupport-for-this-implementation-guide">Meaning of the Flag MustSupport for this Implementation Guide</h5>
+<p>The flag <a href="https://www.hl7.org/fhir/profiling.html#mustsupport">mustSupport</a> follows the IHE use of <strong>R2</strong> as defined in <a href="https://profiles.ihe.net/ITI/TF/Volume2/ch-Z.html#z.10-profiling-conventions-for-constraints-on-fhir">Appendix Z</a>. It demands that the content creator <strong>'must support' these elements if they are known</strong>. If the sending application has data for the element, it is REQUIRED to populate the element with a non-empty value. If the value is not known, the element MAY be omitted. A receiving application MAY ignore the information conveyed by the element. A receiving application SHALL NOT raise an error solely due to the presence or absence of the element.</p>
+
+<h5 id="implication-of-mustsupport-to-the-original-representation">Implication of MustSupport to the Original Representation</h5>
+<p>The original representation of the <a href="medication-card-document.html#fhir-document-bundle">Medication Card document</a> and the <a href="medication-prescription-document.html#fhir-document-bundle">Medication Prescription document</a> MUST be embedded as a PDF in PDF/A-1 or PDF/A-2 format. If elements of the minimum data set in the IPAG report are provided in the bundle, they are also REQUIRED to be represented in the original representation (PDF). Guidance on the readable representation of EPR documents with an example of handling the referencing from narrative to data can be found <a href="https://fhir.ch/ig/ch-core/guidance.html#readable-representation-of-epr-documents">here</a>.</p>
+
+<h3 id="collaboration">Collaboration</h3>
+<p>This guide is the product of collaborative work undertaken with participants from:</p>
+
+<ul>
+  <li><a href="https://www.fhir.ch">Swiss FHIR Implementers Community</a></li>
+  <li><a href="https://www.hl7.ch">HL7 Switzerland</a></li>
+  <li><a href="https://www.e-health-suisse.ch/startseite.html">eHealth Suisse</a></li>
+</ul>
+
+<h3 id="ip-statements">IP Statements</h3>
+<p>This document is licensed under Creative Commons "No Rights Reserved" (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</p>
+
+<p>HL7®, HEALTH LEVEL SEVEN®, FHIR® and the FHIR <img src="icon-fhir-16.png" style="float: none; margin: 0px; padding: 0px; vertical-align: bottom" />® are trademarks owned by Health Level Seven International, registered with the United States Patent and Trademark Office.</p>
+
+<p>This implementation guide contains and references intellectual property owned by third parties ("Third Party IP"). Acceptance of these License Terms does not grant any rights with respect to Third Party IP. The licensee alone is responsible for identifying and obtaining any necessary licenses or authorizations to utilize Third Party IP in connection with the specification or otherwise.</p>
+
+<p>This publication includes IP covered under the following statements.</p>
+<ul>
+<li>CC0-1.0<div data-fhir="generated" id="ipp_1"> <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-usage" data-fhir-target="ipp_1" data-fhir-source="ipp2_1">Show Usage</button></div><div id="ipp2_1" style="display: none">
+<ul>
+<li><a href="http://fhir.ch/ig/ch-term/3.5.0/CodeSystem-edqm-standardterms.html">EDQM - Standard Terms</a>: <a href="Bundle-1-1-MedicationTreatmentPlan.html">Bundle/1-1-MedicationTreatmentPlan</a>, <a href="Bundle-1-2-MedicationDispense.html">Bundle/1-2-MedicationDispense</a><span id="ips_1">... <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-more" data-fhir-target="ips_1" data-fhir-source="ips2_1">Show 36 more</button></span><span id="ips2_1" style="display: none">, <a href="Bundle-2-1-MedicationList.html">Bundle/2-1-MedicationList</a>, <a href="Bundle-2-3-MedicationTreatmentPlan.html">Bundle/2-3-MedicationTreatmentPlan</a>, <a href="Bundle-2-4-MedicationDispense.html">Bundle/2-4-MedicationDispense</a>, <a href="Bundle-2-5-MedicationTreatmentPlan.html">Bundle/2-5-MedicationTreatmentPlan</a>, <a href="Bundle-2-6-MedicationPrescription.html">Bundle/2-6-MedicationPrescription</a>, <a href="Bundle-2-7-MedicationCard.html">Bundle/2-7-MedicationCard</a>, <a href="Bundle-2-7-MedicationCard-UUIDfullUrl.html">Bundle/2-7-MedicationCard-UUIDfullUrl</a>, <a href="Bundle-3-1-MedicationDispense.html">Bundle/3-1-MedicationDispense</a>, <a href="Bundle-3-2-MedicationDispense.html">Bundle/3-2-MedicationDispense</a>, <a href="Bundle-PharmaceuticalAdvice-ChangeDosage.html">Bundle/PharmaceuticalAdvice-ChangeDosage</a>, <a href="StructureDefinition-ch-emed-dosage.html">CHEMEDDosage</a>, <a href="StructureDefinition-ch-emed-medication.html">CHEMEDMedication</a>, <a href="StructureDefinition-ch-emed-medicationadministration.html">CHEMEDMedicationAdministration</a>, <a href="Medication-MedicationWithATC.html">Medication/MedicationWithATC</a>, <a href="Medication-MedicationWithTwoIngredients.html">Medication/MedicationWithTwoIngredients</a>, <a href="Medication-TriatecWithCodeNotFromVS.html">Medication/TriatecWithCodeNotFromVS</a>, <a href="Medication-TriatecWithLocalCodes.html">Medication/TriatecWithLocalCodes</a>, <a href="MedicationAdministration-3-1-MedAdminNacl.html">MedicationAdministration/3-1-MedAdminNacl</a>, <a href="MedicationAdministration-3-2-MedAdminFentanyl.html">MedicationAdministration/3-2-MedAdminFentanyl</a>, <a href="MedicationDispense-1-2-MedDispTriatec.html">MedicationDispense/1-2-MedDispTriatec</a>, <a href="MedicationDispense-2-1-MedDispTriatec.html">MedicationDispense/2-1-MedDispTriatec</a>, <a href="MedicationDispense-2-4-MedDispBeloczok.html">MedicationDispense/2-4-MedDispBeloczok</a>, <a href="MedicationDispense-MedDispTriatec-WasNotSubstituted.html">MedicationDispense/MedDispTriatec-WasNotSubstituted</a>, <a href="MedicationDispense-MedDispTriatec-WasSubstituted.html">MedicationDispense/MedDispTriatec-WasSubstituted</a>, <a href="MedicationRequest-2-6-MedReqNorvasc.html">MedicationRequest/2-6-MedReqNorvasc</a>, <a href="MedicationRequest-MedReq-ChangeMedication.html">MedicationRequest/MedReq-ChangeMedication</a>, <a href="MedicationRequest-MedReq-ComplexDosage.html">MedicationRequest/MedReq-ComplexDosage</a>, <a href="MedicationStatement-1-1-MedStatTriatec.html">MedicationStatement/1-1-MedStatTriatec</a>, <a href="MedicationStatement-2-1-MedStatTriatec.html">MedicationStatement/2-1-MedStatTriatec</a>, <a href="MedicationStatement-2-3-MedStatBeloczok.html">MedicationStatement/2-3-MedStatBeloczok</a>, <a href="MedicationStatement-2-5-MedStatNorvasc.html">MedicationStatement/2-5-MedStatNorvasc</a>, <a href="MedicationStatement-2-7-MedStatBeloczok.html">MedicationStatement/2-7-MedStatBeloczok</a>, <a href="MedicationStatement-2-7-MedStatNorvasc.html">MedicationStatement/2-7-MedStatNorvasc</a>, <a href="MedicationStatement-AsNeededWithMaxDose.html">MedicationStatement/AsNeededWithMaxDose</a>, <a href="MedicationStatement-MedStatTriatec-ChangeDosage.html">MedicationStatement/MedStatTriatec-ChangeDosage</a> and <a href="MedicationStatement-NotRecommendedTimingCodes.html">MedicationStatement/NotRecommendedTimingCodes</a></span></li>
+<li><a href="http://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ihe-pharmaceuticaladvicestatuslist.html">IHE Pharmaceutical Advice Status List CS</a>: <a href="Bundle-2-2-PharmaceuticalAdvice.html">Bundle/2-2-PharmaceuticalAdvice</a>, <a href="Bundle-PharmaceuticalAdvice-ChangeDosage.html">Bundle/PharmaceuticalAdvice-ChangeDosage</a><span id="ips_2">... <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-more" data-fhir-target="ips_2" data-fhir-source="ips2_2">Show 4 more</button></span><span id="ips2_2" style="display: none">, <a href="StructureDefinition-ch-emed-observation.html">CHEMEDObservation</a>, <a href="Observation-2-2-ObsPharmaceuticalAdvice.html">Observation/2-2-ObsPharmaceuticalAdvice</a>, <a href="Observation-Obs-ChangeDosage.html">Observation/Obs-ChangeDosage</a> and <a href="Observation-PharmaceuticalAdvice-ChangeMedicament.html">Observation/PharmaceuticalAdvice-ChangeMedicament</a></span></li>
+</ul>
+</div></li>
+<li>The UCUM codes, UCUM table (regardless of format), and UCUM Specification are copyright 1999-2009, Regenstrief Institute, Inc. and the Unified Codes for Units of Measures (UCUM) Organization. All rights reserved. <a href="https://ucum.org/trac/wiki/TermsOfUse">https://ucum.org/trac/wiki/TermsOfUse</a><div data-fhir="generated" id="ipp_2"> <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-usage" data-fhir-target="ipp_2" data-fhir-source="ipp2_2">Show Usage</button></div><div id="ipp2_2" style="display: none">
+<ul>
+<li><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-v3-ucum.html">Unified Code for Units of Measure (UCUM)</a>: <a href="Bundle-1-1-MedicationTreatmentPlan.html">Bundle/1-1-MedicationTreatmentPlan</a>, <a href="Bundle-1-2-MedicationDispense.html">Bundle/1-2-MedicationDispense</a><span id="ips_3">... <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-more" data-fhir-target="ips_3" data-fhir-source="ips2_3">Show 33 more</button></span><span id="ips2_3" style="display: none">, <a href="Bundle-2-1-MedicationList.html">Bundle/2-1-MedicationList</a>, <a href="Bundle-2-3-MedicationTreatmentPlan.html">Bundle/2-3-MedicationTreatmentPlan</a>, <a href="Bundle-2-4-MedicationDispense.html">Bundle/2-4-MedicationDispense</a>, <a href="Bundle-2-5-MedicationTreatmentPlan.html">Bundle/2-5-MedicationTreatmentPlan</a>, <a href="Bundle-2-6-MedicationPrescription.html">Bundle/2-6-MedicationPrescription</a>, <a href="Bundle-2-7-MedicationCard.html">Bundle/2-7-MedicationCard</a>, <a href="Bundle-2-7-MedicationCard-UUIDfullUrl.html">Bundle/2-7-MedicationCard-UUIDfullUrl</a>, <a href="Bundle-3-1-MedicationDispense.html">Bundle/3-1-MedicationDispense</a>, <a href="Bundle-3-2-MedicationDispense.html">Bundle/3-2-MedicationDispense</a>, <a href="Bundle-PharmaceuticalAdvice-ChangeDosage.html">Bundle/PharmaceuticalAdvice-ChangeDosage</a>, <a href="Medication-MedicationWithATC.html">Medication/MedicationWithATC</a>, <a href="Medication-MedicationWithTwoIngredients.html">Medication/MedicationWithTwoIngredients</a>, <a href="Medication-TriatecWithCodeNotFromVS.html">Medication/TriatecWithCodeNotFromVS</a>, <a href="Medication-TriatecWithLocalCodes.html">Medication/TriatecWithLocalCodes</a>, <a href="MedicationAdministration-3-1-MedAdminNacl.html">MedicationAdministration/3-1-MedAdminNacl</a>, <a href="MedicationAdministration-3-2-MedAdminFentanyl.html">MedicationAdministration/3-2-MedAdminFentanyl</a>, <a href="MedicationDispense-1-2-MedDispTriatec.html">MedicationDispense/1-2-MedDispTriatec</a>, <a href="MedicationDispense-2-1-MedDispTriatec.html">MedicationDispense/2-1-MedDispTriatec</a>, <a href="MedicationDispense-2-4-MedDispBeloczok.html">MedicationDispense/2-4-MedDispBeloczok</a>, <a href="MedicationDispense-MedDispTriatec-WasNotSubstituted.html">MedicationDispense/MedDispTriatec-WasNotSubstituted</a>, <a href="MedicationDispense-MedDispTriatec-WasSubstituted.html">MedicationDispense/MedDispTriatec-WasSubstituted</a>, <a href="MedicationRequest-2-6-MedReqNorvasc.html">MedicationRequest/2-6-MedReqNorvasc</a>, <a href="MedicationRequest-MedReq-ChangeMedication.html">MedicationRequest/MedReq-ChangeMedication</a>, <a href="MedicationRequest-MedReq-ComplexDosage.html">MedicationRequest/MedReq-ComplexDosage</a>, <a href="MedicationStatement-1-1-MedStatTriatec.html">MedicationStatement/1-1-MedStatTriatec</a>, <a href="MedicationStatement-2-1-MedStatTriatec.html">MedicationStatement/2-1-MedStatTriatec</a>, <a href="MedicationStatement-2-3-MedStatBeloczok.html">MedicationStatement/2-3-MedStatBeloczok</a>, <a href="MedicationStatement-2-5-MedStatNorvasc.html">MedicationStatement/2-5-MedStatNorvasc</a>, <a href="MedicationStatement-2-7-MedStatBeloczok.html">MedicationStatement/2-7-MedStatBeloczok</a>, <a href="MedicationStatement-2-7-MedStatNorvasc.html">MedicationStatement/2-7-MedStatNorvasc</a>, <a href="MedicationStatement-AsNeededWithMaxDose.html">MedicationStatement/AsNeededWithMaxDose</a>, <a href="MedicationStatement-MedStatTriatec-ChangeDosage.html">MedicationStatement/MedStatTriatec-ChangeDosage</a> and <a href="MedicationStatement-NotRecommendedTimingCodes.html">MedicationStatement/NotRecommendedTimingCodes</a></span></li>
+</ul>
+</div></li>
+<li>This artifact includes content from Anatomical Therapeutic Chemical (ATC) classification system. ATC codes are copyright World Health Organization (WHO) Collaborating Centre for Drug Statistics Methodology. Terms &amp; Conditions in https://www.whocc.no/use_of_atc_ddd/<div data-fhir="generated" id="ipp_3"> <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-usage" data-fhir-target="ipp_3" data-fhir-source="ipp2_3">Show Usage</button></div><div id="ipp2_3" style="display: none">
+<ul>
+<li>: <a href="Medication-MedicationWithATC.html">Medication/MedicationWithATC</a></li>
+</ul>
+</div></li>
+<li>This material contains content from <a href="http://loinc.org">LOINC</a>. LOINC is copyright &copy; 1995-2020, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the <a href="http://loinc.org/license">license</a>. LOINC&reg; is a registered United States trademark of Regenstrief Institute, Inc.<div data-fhir="generated" id="ipp_4"> <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-usage" data-fhir-target="ipp_4" data-fhir-source="ipp2_4">Show Usage</button></div><div id="ipp2_4" style="display: none">
+<ul>
+<li>LOINC: <a href="Bundle-1-1-MedicationTreatmentPlan.html">Bundle/1-1-MedicationTreatmentPlan</a>, <a href="Bundle-1-2-MedicationDispense.html">Bundle/1-2-MedicationDispense</a><span id="ips_5">... <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-more" data-fhir-target="ips_5" data-fhir-source="ips2_5">Show 27 more</button></span><span id="ips2_5" style="display: none">, <a href="Bundle-2-1-MedicationList.html">Bundle/2-1-MedicationList</a>, <a href="Bundle-2-2-PharmaceuticalAdvice.html">Bundle/2-2-PharmaceuticalAdvice</a>, <a href="Bundle-2-3-MedicationTreatmentPlan.html">Bundle/2-3-MedicationTreatmentPlan</a>, <a href="Bundle-2-4-MedicationDispense.html">Bundle/2-4-MedicationDispense</a>, <a href="Bundle-2-5-MedicationTreatmentPlan.html">Bundle/2-5-MedicationTreatmentPlan</a>, <a href="Bundle-2-6-MedicationPrescription.html">Bundle/2-6-MedicationPrescription</a>, <a href="Bundle-2-7-MedicationCard.html">Bundle/2-7-MedicationCard</a>, <a href="Bundle-2-7-MedicationCard-UUIDfullUrl.html">Bundle/2-7-MedicationCard-UUIDfullUrl</a>, <a href="Bundle-3-1-MedicationDispense.html">Bundle/3-1-MedicationDispense</a>, <a href="Bundle-3-2-MedicationDispense.html">Bundle/3-2-MedicationDispense</a>, <a href="Bundle-PharmaceuticalAdvice-ChangeDosage.html">Bundle/PharmaceuticalAdvice-ChangeDosage</a>, <a href="StructureDefinition-ch-emed-composition-medicationcard.html">CHEMEDCompositionMedicationCard</a>, <a href="StructureDefinition-ch-emed-composition-medicationdispense.html">CHEMEDCompositionMedicationDispense</a>, <a href="StructureDefinition-ch-emed-composition-medicationlist.html">CHEMEDCompositionMedicationList</a>, <a href="StructureDefinition-ch-emed-composition-medicationprescription.html">CHEMEDCompositionMedicationPrescription</a>, <a href="StructureDefinition-ch-emed-composition-medicationtreatmentplan.html">CHEMEDCompositionMedicationTreatmentPlan</a>, <a href="StructureDefinition-ch-emed-composition-pharmaceuticaladvice.html">CHEMEDCompositionPharmaceuticalAdvice</a>, <a href="Composition-1-1-Composition.html">Composition/1-1-Composition</a>, <a href="Composition-1-2-Composition.html">Composition/1-2-Composition</a>, <a href="Composition-2-1-Composition.html">Composition/2-1-Composition</a>, <a href="Composition-2-2-Composition.html">Composition/2-2-Composition</a>, <a href="Composition-2-3-Composition.html">Composition/2-3-Composition</a>, <a href="Composition-2-4-Composition.html">Composition/2-4-Composition</a>, <a href="Composition-2-5-Composition.html">Composition/2-5-Composition</a>, <a href="Composition-3-1-Composition.html">Composition/3-1-Composition</a>, <a href="Composition-3-2-Composition.html">Composition/3-2-Composition</a> and <a href="Composition-Comp-ChangeDosage.html">Composition/Comp-ChangeDosage</a></span></li>
+</ul>
+</div></li>
+<li>This material contains content that is copyright of SNOMED International. Implementers of these specifications must have the appropriate SNOMED CT Affiliate license - for more information contact <a href="https://www.snomed.org/get-snomed">https://www.snomed.org/get-snomed</a> or <a href="mailto:info@snomed.org">info@snomed.org</a>.<div data-fhir="generated" id="ipp_5"> <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-usage" data-fhir-target="ipp_5" data-fhir-source="ipp2_5">Show Usage</button></div><div id="ipp2_5" style="display: none">
+<ul>
+<li><a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED Clinical Terms&amp;reg; (SNOMED CT&amp;reg;)</a>: <a href="Bundle-1-1-MedicationTreatmentPlan.html">Bundle/1-1-MedicationTreatmentPlan</a>, <a href="Bundle-1-2-MedicationDispense.html">Bundle/1-2-MedicationDispense</a><span id="ips_6">... <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-more" data-fhir-target="ips_6" data-fhir-source="ips2_6">Show 51 more</button></span><span id="ips2_6" style="display: none">, <a href="Bundle-2-1-MedicationList.html">Bundle/2-1-MedicationList</a>, <a href="Bundle-2-2-PharmaceuticalAdvice.html">Bundle/2-2-PharmaceuticalAdvice</a>, <a href="Bundle-2-3-MedicationTreatmentPlan.html">Bundle/2-3-MedicationTreatmentPlan</a>, <a href="Bundle-2-4-MedicationDispense.html">Bundle/2-4-MedicationDispense</a>, <a href="Bundle-2-5-MedicationTreatmentPlan.html">Bundle/2-5-MedicationTreatmentPlan</a>, <a href="Bundle-2-6-MedicationPrescription.html">Bundle/2-6-MedicationPrescription</a>, <a href="Bundle-2-7-MedicationCard.html">Bundle/2-7-MedicationCard</a>, <a href="Bundle-2-7-MedicationCard-UUIDfullUrl.html">Bundle/2-7-MedicationCard-UUIDfullUrl</a>, <a href="Bundle-3-1-MedicationDispense.html">Bundle/3-1-MedicationDispense</a>, <a href="Bundle-3-2-MedicationDispense.html">Bundle/3-2-MedicationDispense</a>, <a href="Bundle-PharmaceuticalAdvice-ChangeDosage.html">Bundle/PharmaceuticalAdvice-ChangeDosage</a>, <a href="StructureDefinition-ch-emed-composition-medicationcard.html">CHEMEDCompositionMedicationCard</a>, <a href="StructureDefinition-ch-emed-composition-medicationdispense.html">CHEMEDCompositionMedicationDispense</a>, <a href="StructureDefinition-ch-emed-composition-medicationlist.html">CHEMEDCompositionMedicationList</a>, <a href="StructureDefinition-ch-emed-composition-medicationprescription.html">CHEMEDCompositionMedicationPrescription</a>, <a href="StructureDefinition-ch-emed-composition-medicationtreatmentplan.html">CHEMEDCompositionMedicationTreatmentPlan</a>, <a href="StructureDefinition-ch-emed-composition-pharmaceuticaladvice.html">CHEMEDCompositionPharmaceuticalAdvice</a>, <a href="StructureDefinition-ch-emed-medication.html">CHEMEDMedication</a>, <a href="Composition-1-1-Composition.html">Composition/1-1-Composition</a>, <a href="Composition-1-2-Composition.html">Composition/1-2-Composition</a>, <a href="Composition-2-1-Composition.html">Composition/2-1-Composition</a>, <a href="Composition-2-2-Composition.html">Composition/2-2-Composition</a>, <a href="Composition-2-3-Composition.html">Composition/2-3-Composition</a>, <a href="Composition-2-4-Composition.html">Composition/2-4-Composition</a>, <a href="Composition-2-5-Composition.html">Composition/2-5-Composition</a>, <a href="Composition-3-1-Composition.html">Composition/3-1-Composition</a>, <a href="Composition-3-2-Composition.html">Composition/3-2-Composition</a>, <a href="Composition-Comp-ChangeDosage.html">Composition/Comp-ChangeDosage</a>, <a href="Medication-MedicationWithATC.html">Medication/MedicationWithATC</a>, <a href="Medication-MedicationWithTwoIngredients.html">Medication/MedicationWithTwoIngredients</a>, <a href="Medication-TriatecWithCodeNotFromVS.html">Medication/TriatecWithCodeNotFromVS</a>, <a href="Medication-TriatecWithLocalCodes.html">Medication/TriatecWithLocalCodes</a>, <a href="MedicationAdministration-3-1-MedAdminNacl.html">MedicationAdministration/3-1-MedAdminNacl</a>, <a href="MedicationAdministration-3-2-MedAdminFentanyl.html">MedicationAdministration/3-2-MedAdminFentanyl</a>, <a href="MedicationDispense-1-2-MedDispTriatec.html">MedicationDispense/1-2-MedDispTriatec</a>, <a href="MedicationDispense-2-1-MedDispTriatec.html">MedicationDispense/2-1-MedDispTriatec</a>, <a href="MedicationDispense-2-4-MedDispBeloczok.html">MedicationDispense/2-4-MedDispBeloczok</a>, <a href="MedicationDispense-MedDispTriatec-WasNotSubstituted.html">MedicationDispense/MedDispTriatec-WasNotSubstituted</a>, <a href="MedicationDispense-MedDispTriatec-WasSubstituted.html">MedicationDispense/MedDispTriatec-WasSubstituted</a>, <a href="MedicationRequest-2-6-MedReqNorvasc.html">MedicationRequest/2-6-MedReqNorvasc</a>, <a href="MedicationRequest-MedReq-ChangeMedication.html">MedicationRequest/MedReq-ChangeMedication</a>, <a href="MedicationRequest-MedReq-ComplexDosage.html">MedicationRequest/MedReq-ComplexDosage</a>, <a href="MedicationStatement-1-1-MedStatTriatec.html">MedicationStatement/1-1-MedStatTriatec</a>, <a href="MedicationStatement-2-1-MedStatTriatec.html">MedicationStatement/2-1-MedStatTriatec</a>, <a href="MedicationStatement-2-3-MedStatBeloczok.html">MedicationStatement/2-3-MedStatBeloczok</a>, <a href="MedicationStatement-2-5-MedStatNorvasc.html">MedicationStatement/2-5-MedStatNorvasc</a>, <a href="MedicationStatement-2-7-MedStatBeloczok.html">MedicationStatement/2-7-MedStatBeloczok</a>, <a href="MedicationStatement-2-7-MedStatNorvasc.html">MedicationStatement/2-7-MedStatNorvasc</a>, <a href="MedicationStatement-AsNeededWithMaxDose.html">MedicationStatement/AsNeededWithMaxDose</a>, <a href="MedicationStatement-MedStatTriatec-ChangeDosage.html">MedicationStatement/MedStatTriatec-ChangeDosage</a> and <a href="MedicationStatement-NotRecommendedTimingCodes.html">MedicationStatement/NotRecommendedTimingCodes</a></span></li>
+</ul>
+</div></li>
+<li>This material derives from the HL7 Terminology (THO). THO is copyright &copy;1989+ Health Level Seven International and is made available under the CC0 designation. For more licensing information see: <a href="https://terminology.hl7.org/license.html">https://terminology.hl7.org/license.html</a><div data-fhir="generated" id="ipp_6"> <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-usage" data-fhir-target="ipp_6" data-fhir-source="ipp2_6">Show Usage</button></div><div id="ipp2_6" style="display: none">
+<ul>
+<li><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v2-0203.html">identifierType</a>: <a href="Bundle-1-1-MedicationTreatmentPlan.html">Bundle/1-1-MedicationTreatmentPlan</a>, <a href="Bundle-1-2-MedicationDispense.html">Bundle/1-2-MedicationDispense</a><span id="ips_7">... <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-more" data-fhir-target="ips_7" data-fhir-source="ips2_7">Show 13 more</button></span><span id="ips2_7" style="display: none">, <a href="Bundle-2-1-MedicationList.html">Bundle/2-1-MedicationList</a>, <a href="Bundle-2-2-PharmaceuticalAdvice.html">Bundle/2-2-PharmaceuticalAdvice</a>, <a href="Bundle-2-3-MedicationTreatmentPlan.html">Bundle/2-3-MedicationTreatmentPlan</a>, <a href="Bundle-2-4-MedicationDispense.html">Bundle/2-4-MedicationDispense</a>, <a href="Bundle-2-5-MedicationTreatmentPlan.html">Bundle/2-5-MedicationTreatmentPlan</a>, <a href="Bundle-2-6-MedicationPrescription.html">Bundle/2-6-MedicationPrescription</a>, <a href="Bundle-2-7-MedicationCard.html">Bundle/2-7-MedicationCard</a>, <a href="Bundle-2-7-MedicationCard-UUIDfullUrl.html">Bundle/2-7-MedicationCard-UUIDfullUrl</a>, <a href="Bundle-3-1-MedicationDispense.html">Bundle/3-1-MedicationDispense</a>, <a href="Bundle-3-2-MedicationDispense.html">Bundle/3-2-MedicationDispense</a>, <a href="Bundle-PharmaceuticalAdvice-ChangeDosage.html">Bundle/PharmaceuticalAdvice-ChangeDosage</a>, <a href="Patient-MaxMoser.html">Patient/MaxMoser</a> and <a href="Patient-MonikaWegmueller.html">Patient/MonikaWegmueller</a></span></li>
+<li><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-substanceAdminSubstitution.html">Substance Admin Substitution</a>: <a href="Bundle-1-2-MedicationDispense.html">Bundle/1-2-MedicationDispense</a>, <a href="Bundle-2-1-MedicationList.html">Bundle/2-1-MedicationList</a><span id="ips_8">... <button type="button" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" data-fhir-action="show-more" data-fhir-target="ips_8" data-fhir-source="ips2_8">Show 10 more</button></span><span id="ips2_8" style="display: none">, <a href="Bundle-2-4-MedicationDispense.html">Bundle/2-4-MedicationDispense</a>, <a href="Bundle-2-6-MedicationPrescription.html">Bundle/2-6-MedicationPrescription</a>, <a href="StructureDefinition-ch-emed-medicationdispense.html">CHEMEDMedicationDispense</a>, <a href="StructureDefinition-ch-emed-medicationrequest.html">CHEMEDMedicationRequest</a>, <a href="MedicationDispense-1-2-MedDispTriatec.html">MedicationDispense/1-2-MedDispTriatec</a>, <a href="MedicationDispense-2-1-MedDispTriatec.html">MedicationDispense/2-1-MedDispTriatec</a>, <a href="MedicationDispense-2-4-MedDispBeloczok.html">MedicationDispense/2-4-MedDispBeloczok</a>, <a href="MedicationDispense-MedDispTriatec-WasSubstituted.html">MedicationDispense/MedDispTriatec-WasSubstituted</a>, <a href="MedicationRequest-2-6-MedReqNorvasc.html">MedicationRequest/2-6-MedReqNorvasc</a> and <a href="MedicationRequest-MedReq-ChangeMedication.html">MedicationRequest/MedReq-ChangeMedication</a></span></li>
+</ul>
+</div></li>
+</ul>
+<!--$$1$$-->
+
+<h3 id="cross-version-analysis">Cross Version Analysis</h3>
+
+<p>This is an R4 IG. None of the features it uses are changed in R4B, so it can be used as is with R4B systems. Packages for both <a href="https://fhir.ch/ig/ch-emed/6.0.1/package.r4.tgz">R4 (ch.fhir.ig.ch-emed.r4)</a> and <a href="https://fhir.ch/ig/ch-emed/6.0.1/package.r4b.tgz">R4B (ch.fhir.ig.ch-emed.r4b)</a> are available.</p>
+<!--$$2$$-->
+
+<h3 id="dependency-table">Dependency Table</h3>
+
+<div><table border="0" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" style="border: 0px #F0F0F0 solid; font-size: 11px; font-family: verdana; vertical-align: top;" id="dep" data-fhir="generated-heirarchy"><tr fhir="generated-heirarchy" style="border: 1px #F0F0F0 solid; font-size: 11px; font-family: verdana; vertical-align: top" data-fhir="generated-heirarchy"><th scope="col" style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><span title="Implementation Guide Reference">IG</span></th><th scope="col" style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><span title="The NPM Package Id">Package</span></th><th scope="col" style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><span title="The version of FHIR that the package is based on">FHIR</span></th></tr><tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white" id="dep-a" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: white; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: white; background-color: inherit" title="NPM Package" class="hierarchy" /> <span title="Canonical: http://fhir.ch/ig/ch-emed">CH EMED (R4)</span></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/ch.fhir.ig.ch-emed/6.0.1">ch.fhir.ig.ch-emed#6.0.1</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #F7F7F7" id="dep-aa" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: #F7F7F7; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img data-fhir-action="ht-row" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAACwSURBVDhP7ZLBDsIwCIaLZz34xG3f2cQYo5UfYalJoY07ePFL4GcbpZSVWmvJgwifG+njkLDACgfVIehAQ5ffdMDvxSS2Dmqty62UUmS1rIWD8UuWd9xxVt1AnoaSGx6Buap+0G80K3BTtbtwhLPZQL0CSIA9OwUXON7dZkBeASTAThb3bffMjnCHGy00ZgUeqi5f3YOcsw01vsqYMrMljwgLrBDOwP53xL+D3R2k9ALHsmr3Yu73+gAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: #F7F7F7; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / </span><a href="http://fhir.ch/ig/ch-core/7.0.0" title="Canonical: http://fhir.ch/ig/ch-core">CH Core (R4)</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/ch.fhir.ig.ch-core/7.0.0">ch.fhir.ig.ch-core#7.0.0</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white" id="dep-aaa" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: white; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAAMUlEQVR4Xu3LMQoAIBADwftr/v8GtdbqEAthAtMspJJUx9rYW8ftHwAA+NcRAAAAXplLq0BWj/rZigAAAABJRU5ErkJggg==); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzI3XJ6V3QAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAANklEQVQ4y+2RsQ0AIAzDav7/2VzQwoCY4iWbZSmo1QGoUgNMghvWaIejPQW/CrrNCylIwcOCDYfLNRcNer4SAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: white; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Core (R4) / </span><a href="http://terminology.hl7.org/7.5.0" title="Canonical: http://terminology.hl7.org">HL7 Terminology (THO)</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.terminology.r4/7.5.0">hl7.terminology.r4#7.5.0</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #F7F7F7" id="dep-aab" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: #F7F7F7; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAAMUlEQVR4Xu3LMQoAIBADwftr/v8GtdbqEAthAtMspJJUx9rYW8ftHwAA+NcRAAAAXplLq0BWj/rZigAAAABJRU5ErkJggg==); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzI3XJ6V3QAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAANklEQVQ4y+2RsQ0AIAzDav7/2VzQwoCY4iWbZSmo1QGoUgNMghvWaIejPQW/CrrNCylIwcOCDYfLNRcNer4SAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: #F7F7F7; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Core (R4) / </span><a href="http://hl7.org/fhir/extensions/5.4.1" title="Canonical: http://hl7.org/fhir/extensions">FHIR Extensions Pack</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.fhir.uv.extensions.r4/5.4.1">hl7.fhir.uv.extensions.r4#5.4.1</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white" id="dep-aac" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: white; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img data-fhir-action="ht-row" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAACfSURBVDhP7ZJBD4IwDIVbrvqft/1kEw8egNKHrRKyjiXG4MEvWVtYebwuYxGhCGZsC9tjlaZAD4PlKnBgZcgPOSildFtJKb0PFgJYOWdNz3rDxfKLbR9Wc4RE9LAypCmguAO3fEXws0GOBNAghehm9YyXyh1Bra+CyJEAGlhHwB/X2mfeczTCiFD70GkK6AiTlSEf34PvXuUe/gLnCxAtVClV++yUSjoAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: white; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Core (R4) / </span><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0" title="Canonical: http://hl7.org/fhir/uv/xver">Extensions for Using Data Elements from FHIR R5 in FHIR R4</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.fhir.uv.xver-r5.r4/0.1.0">hl7.fhir.uv.xver-r5.r4#0.1.0</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #F7F7F7" id="dep-aaca" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: #F7F7F7; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIZgEiYEgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAIElEQVQ4y2P8//8/AyWAiYFCMGrAqAGjBowaMGoAAgAALL0DKYQ0DPIAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img data-fhir-action="ht-row" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAACfSURBVDhP7ZJBD4IwDIVbrvqft/1kEw8egNKHrRKyjiXG4MEvWVtYebwuYxGhCGZsC9tjlaZAD4PlKnBgZcgPOSildFtJKb0PFgJYOWdNz3rDxfKLbR9Wc4RE9LAypCmguAO3fEXws0GOBNAghehm9YyXyh1Bra+CyJEAGlhHwB/X2mfeczTCiFD70GkK6AiTlSEf34PvXuUe/gLnCxAtVClV++yUSjoAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: #F7F7F7; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Core (R4) / Extensions for Using Data Elements from FHIR R5 in FHIR R4 / </span><a href="http://terminology.hl7.org/7.1.0" title="Canonical: http://terminology.hl7.org">HL7 Terminology (THO)</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.terminology.r4/7.1.0">hl7.terminology.r4#7.1.0</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white" id="dep-aacaa" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: white; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIZgEiYEgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAIElEQVQ4y2P8//8/AyWAiYFCMGrAqAGjBowaMGoAAgAALL0DKYQ0DPIAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIZgEiYEgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAIElEQVQ4y2P8//8/AyWAiYFCMGrAqAGjBowaMGoAAgAALL0DKYQ0DPIAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzME+lXFigAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAANklEQVQ4y+3OsRUAIAjEUOL+O8cJABttJM11/x1qZAGqRBEVcNIqdWj1efDqQbb3HwwwwEfABmQUHSPM9dtDAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: white; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Core (R4) / Extensions for Using Data Elements from FHIR R5 in FHIR R4 / HL7 Terminology (THO) / </span><a href="http://hl7.org/fhir/extensions/5.2.0" title="Canonical: http://hl7.org/fhir/extensions">FHIR Extensions Pack</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.fhir.uv.extensions.r4/5.2.0">hl7.fhir.uv.extensions.r4#5.2.0</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #F7F7F7" id="dep-ab" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: #F7F7F7; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img data-fhir-action="ht-row" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAACwSURBVDhP7ZLBDsIwCIaLZz34xG3f2cQYo5UfYalJoY07ePFL4GcbpZSVWmvJgwifG+njkLDACgfVIehAQ5ffdMDvxSS2Dmqty62UUmS1rIWD8UuWd9xxVt1AnoaSGx6Buap+0G80K3BTtbtwhLPZQL0CSIA9OwUXON7dZkBeASTAThb3bffMjnCHGy00ZgUeqi5f3YOcsw01vsqYMrMljwgLrBDOwP53xL+D3R2k9ALHsmr3Yu73+gAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: #F7F7F7; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / </span><a href="http://fhir.ch/ig/ch-term/3.5.0" title="Canonical: http://fhir.ch/ig/ch-term">CH Term (R4)</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/ch.fhir.ig.ch-term/3.5.0">ch.fhir.ig.ch-term#3.5.0</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white" id="dep-aba" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: white; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img data-fhir-action="ht-row" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAACfSURBVDhP7ZJBD4IwDIVbrvqft/1kEw8egNKHrRKyjiXG4MEvWVtYebwuYxGhCGZsC9tjlaZAD4PlKnBgZcgPOSildFtJKb0PFgJYOWdNz3rDxfKLbR9Wc4RE9LAypCmguAO3fEXws0GOBNAghehm9YyXyh1Bra+CyJEAGlhHwB/X2mfeczTCiFD70GkK6AiTlSEf34PvXuUe/gLnCxAtVClV++yUSjoAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: white; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Term (R4) / </span><a href="https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.6.0" title="Canonical: https://profiles.ihe.net/fhir/ihe.formatcode.fhir">IHE FormatCode Vocabulary</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/ihe.formatcode.fhir/1.6.0">ihe.formatcode.fhir#1.6.0</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #F7F7F7" id="dep-abaa" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: #F7F7F7; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIZgEiYEgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAIElEQVQ4y2P8//8/AyWAiYFCMGrAqAGjBowaMGoAAgAALL0DKYQ0DPIAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img data-fhir-action="ht-row" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAACfSURBVDhP7ZJBD4IwDIVbrvqft/1kEw8egNKHrRKyjiXG4MEvWVtYebwuYxGhCGZsC9tjlaZAD4PlKnBgZcgPOSildFtJKb0PFgJYOWdNz3rDxfKLbR9Wc4RE9LAypCmguAO3fEXws0GOBNAghehm9YyXyh1Bra+CyJEAGlhHwB/X2mfeczTCiFD70GkK6AiTlSEf34PvXuUe/gLnCxAtVClV++yUSjoAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: #F7F7F7; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Term (R4) / IHE FormatCode Vocabulary / </span><a href="http://terminology.hl7.org/7.3.0" title="Canonical: http://terminology.hl7.org">HL7 Terminology (THO)</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.terminology.r4/7.3.0">hl7.terminology.r4#7.3.0</a></td><td style="background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white" id="dep-abaaa" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: white; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALUlEQVR4Xu3IoREAIAwEwfT6/ddA0GBAxO3NrLlKUj9263wAAAAvrgEAADClAVWFQIBRHMicAAAAAElFTkSuQmCC); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzMPbYccAgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAMElEQVQ4y+3OQREAIBDDwAv+PQcFFN5MIyCzqHMKUGVCpMFLK97heq+gggoq+EiwAVjvMhFGmlEUAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIZgEiYEgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAIElEQVQ4y2P8//8/AyWAiYFCMGrAqAGjBowaMGoAAgAALL0DKYQ0DPIAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIZgEiYEgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAIElEQVQ4y2P8//8/AyWAiYFCMGrAqAGjBowaMGoAAgAALL0DKYQ0DPIAAAAASUVORK5CYII=" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzME+lXFigAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAANklEQVQ4y+3OsRUAIAjEUOL+O8cJABttJM11/x1qZAGqRBEVcNIqdWj1efDqQbb3HwwwwEfABmQUHSPM9dtDAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYZCik0qECmbAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABtUlEQVQoz2P8//8/Ayb4///v8xfM4iIMzKxoMkwMOMC3DVv/vXmEKY5Dw///Pw8c+Xn2CLEa/r55+/P07t/nrxKl4f/PX6+8g1mlP/44c4eAhn8fP33bsOV1dBoT51V2+z/MohIfeyYy/P2LXcPfFy8/NLb9efTs//utgjUfft35xRUY8Hnm/N/Xb2LT8P//h5ZOnvjoj+11giXcTH//MTLp/v/x9c/z279uXsOi4e/LRwzsbz6vmMyTLM6m9fnXE3Y2l+yv+yez2nL9eX0Wi4afF5eyW4r/+3qYP1Xjz/N3P17ZsRsKMrJd4rL9wcTxDIsGZqEvLEKv2VT/Mgl+/XGbXSB72s/zxXyBYmwqLCxSLFg0sKkHsAg+YJX7xfBTmt204s/NXE4dQTZtT2beH6yqFv9ebkDXwMhnxixrySb68f9fcWYRTSbGA6ya2QwMsixCvxk/djByiWIJVkbBBGaNOoafO5nYWVlkPRjYtP5/388s+JdJkI+R1xquDMl9zOqMQioM7BIMjJ8Z2IUYWOQZeT0Y/u5mEF+G7AdGLMn7712GnycY/v1g+HOZga+WgUkYWRIAe6ip9OnE1GoAAAAASUVORK5CYII=" alt="" style="background-color: white; background-color: inherit" title="NPM Package" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / CH Term (R4) / IHE FormatCode Vocabulary / HL7 Terminology (THO) / </span><a href="http://hl7.org/fhir/extensions/5.3.0" title="Canonical: http://hl7.org/fhir/extensions">FHIR Extensions Pack</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.fhir.uv.extensions.r4/5.3.0">hl7.fhir.uv.extensions.r4#5.3.0</a></td><td style="background-color: white; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+<tr fhir="generated-heirarchy" style="border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #fcf7c0" id="dep-ac" data-fhir="generated-heirarchy"><td role="rowheader" style="background-color: #fcf7c0; background-image: url(/home/runner/work/hl7ch.github.io/hl7ch.github.io/buildtmp/ig-builds/ch.fhir.ig.ch-emed#6.0.1/temp/pagesdata:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAACCAYAAACg/LjIAAAALElEQVR4Xu3IsQ0AIAwEsez6+89AqKGGJj7JzVWS+mm3zgcAAMxwDQAAgFcaYAVAgNGLTjgAAAAASUVORK5CYII=); border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top; white-space: nowrap" class="hierarchy"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAWCAYAAAABxvaqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzIs1vtcMQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAE0lEQVQI12P4//8/AxMDAwNdCABMPwMo2ctnoQAAAABJRU5ErkJggg==" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAWCAYAAADJqhx8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wYeFzME+lXFigAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAANklEQVQ4y+3OsRUAIAjEUOL+O8cJABttJM11/x1qZAGqRBEVcNIqdWj1efDqQbb3HwwwwEfABmQUHSPM9dtDAAAAAElFTkSuQmCC" alt="" style="background-color: inherit" class="hierarchy" /><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAAEvnpUWHRSYXcgcHJvZmlsZSB0eXBlIGV4aWYAAHjarVdbdsQmDP1nFV0CEojHcnie0x10+b14EM5kkmbS1k4sLGQk7pVEYsZff07zBy4mScZLTCGHYHH57DMXDJJ9XPV6kvXXc79YHTzpzZlgqByke7xm3voBPca03/N2QmqvCx1PBSO5J0rZ+vqsr3tBTp8X2hE4eni2fX+wF3K8I/KP97YjCjnFp631tj37rUr3r3eRgwSKHk/PNsaQMU5sfQSefQXq4uUeGG1PqtB3NWXExMORs3g6t6N069e7ApnxJMcGhuQiXtilayJdwFtQiRCwcH4sPIs9YH7E5sbom+udbVk4mWMZf2DtTpDn/Dgj+ka/0+CwlsKecM+02nDkl3oSXUgn3PHDHz2ndjw/6cF2+AiF+Uj3nD3Na9PYRfEBWIS9Kd3KNYJdXSheXwXc0QaDrE0YrDvjTrbYhhTotqHSKsaZGNxP8tSp0KRxyUYNIXoeHCGZm2F3KRNIytzcSga/bpockSMdScGuXTnkHZ9Y6HKbL3eNku3GdoIpExZDWv3727xrOOeqJSKbDlaIi1c1IApLoH8JmIERmhtUuQDW+/O1eHVgUC6YEzZYbDWPJarQnVzuItrBUCAftUex7wUAEVwLgiEHBmwgJxQQUWSORAAygaCC0FGNXMEAiXBHkOydCyAH1QHf+CbSZcrCDzW6qvPGiQso2rSqGGR5L8if6BNyqIgTLyJBoiTJUoILq/JCiGG15xJd9FFiiDEmE3MsySWfJIUUU0o5lczZoX1LRp3mlHMuBU4LVi74usCglMrVVV+lhhprqtnU0pA+zTdpocWWWm6lc3cdBd5Djz313MuggVQafsgII4408igTqTbd9FNmmNHMNPMsh7VN68v9C9Zos8YXU8swHtagjVGXoNVOZHEGxtgTCI9gDYwhsRdnNpH3vJhbnOE8QlUII0hZ5HRajIFBP4hl0uFuM2eA4v/Cm4np4o3/K3NmUfcmc6+8fcVaX6dEuxh7lOEC1TpU34yzcMIPjt/vpflqgi6BlVvdGkC8VVHIyzr8Pkljv5n4rbwXykvgtAK0/aGiPvYklbhn6TtpfjJ4UzoT9t6n7YpHLS8j+6M07xp+LdGpdiBm2qzKcmLqQUnid6X55QfphsJpsvSFkwFQkk4kg38byU8RHb7jw+EaWR2JqOeoARZT92Somj2jaEq58n5c5knRmrpqVXXdqy67A8EpomE3LcaOqX5RzMcyqxJ2b4VlbsXx3OQs7Q8aLdzKoXwpQoOKgj36sXMn2/pJt+l/Sk3zkqs8zk4VMZobfT6EpMMlPejC1px+2e7EP1jWE6j8c0zmi/pJCgxXbSPtTo6ssYRwZtF4zO48RQ2bNig66Ha+Qft1Zg+vy5STsvZG6HRBq7Mmxnpa49Rg6vlY9ON4XIwvE8v8Q6YVeYklO/UqGpSQgs25P/dxqodbPrXrtanevULCB8/mnZq8TyV7CNAmzLsg1v8i45SVfhl0K0m34g9q46AW3sXodEX1VHRZOXXp1cicDhaSQpTn5wbGdyf7rheY3/bUl6Nys4Bak/FSEScb+4kp/Lb6f5Lsjtv+8bBfp4jXxJP5uW/8dFLHiT+IsvkbxL7pfRLafrkAAAEiaUNDUElDQyBwcm9maWxlAAB4nJ2Qv0rDUBTGf6niP+qkOKhDBteCg2ZyqQqhoBBjBatTmqRYTGJIUopv4Jvow3QQBJ/BWcHZ70YHB7N44eP8OJzzffdeaNlJmJbzu5BmVeH63cHl4MpefGOZtrTFXhCWedfzTmg8n69Ypr50jFfz3J9nIYrLUHUmZWFeVGAdiJ1plRuWWL/t+0fiB7EdpVkkfhLvRGlk2Oz6aTIJfzzNbdpxdnFu+tI2Lj1O8bAZMmFMQkVHNVPnGId9VZeCgHtKQtWEWL2pZipuRKWcXA5FfZFu05C3Wed5ShnKYywvk3BHKk+Th/nf77WPs3rT2pjlQRHUrTmpNRrB+yOsDmDtGVauG7KWfr+tYcapZ/75xi8Ik1B1a4BIzwAADRxpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDQuNC4wLUV4aXYyIj4KIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIKICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgIHhtbG5zOkdJTVA9Imh0dHA6Ly93d3cuZ2ltcC5vcmcveG1wLyIKICAgIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIgogICAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIgogICB4bXBNTTpEb2N1bWVudElEPSJnaW1wOmRvY2lkOmdpbXA6ZjNlMmQ5MzgtMDE4Yi00YmEyLThiMzQtNDBiM2Q4MmJjZDMzIgogICB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjQ0ZTMwYzM5LTllYWItNGJjZS1hMjU0LTUxOGY3ODRjODg0NiIKICAgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOmUxNzgzM2U1LWQ1ZWMtNDM3NC1hYzJlLTk0YzVlN2I5OGUzNyIKICAgZGM6Rm9ybWF0PSJpbWFnZS9wbmciCiAgIEdJTVA6QVBJPSIyLjAiCiAgIEdJTVA6UGxhdGZvcm09Ik1hYyBPUyIKICAgR0lNUDpUaW1lU3RhbXA9IjE3MjYxMzMyOTE1MjEwMDciCiAgIEdJTVA6VmVyc2lvbj0iMi4xMC4zMCIKICAgdGlmZjpPcmllbnRhdGlvbj0iMSIKICAgeG1wOkNyZWF0b3JUb29sPSJHSU1QIDIuMTAiPgogICA8eG1wTU06SGlzdG9yeT4KICAgIDxyZGY6U2VxPgogICAgIDxyZGY6bGkKICAgICAgc3RFdnQ6YWN0aW9uPSJzYXZlZCIKICAgICAgc3RFdnQ6Y2hhbmdlZD0iLyIKICAgICAgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpmN2Q4YzdkZC1mMGNlLTQxNWYtOWQ1ZS04NGE2YThmNGZkMDUiCiAgICAgIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkdpbXAgMi4xMCAoTWFjIE9TKSIKICAgICAgc3RFdnQ6d2hlbj0iMjAyNC0wOS0xMlQxNzoyODoxMSswODowMCIvPgogICAgPC9yZGY6U2VxPgogICA8L3htcE1NOkhpc3Rvcnk+CiAgPC9yZGY6RGVzY3JpcHRpb24+CiA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgCjw/eHBhY2tldCBlbmQ9InciPz7Mhr9VAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH6AkMCRwLD3FR3AAAABl0RVh0Q29tbWVudABDcmVhdGVkIHdpdGggR0lNUFeBDhcAAAC8SURBVBjTY/gPAf9e/YUwmBig4Nh7CA0T+H/7JqrAhzf3UQR+TeB4DGEx/mdgYPhy/vg32W/iIUxQFW+Xvf7h9tb03AOolv8rHU84/Wf69fsRVOAt80F1+Tcal/k/QAVuqfx0e/tRmVmBBSrAyyPG8zTglpmEEFRAgUfkj8Z9BUVO2ddQFeIC/wQYFBj4PnMwMDCwMDAwCDB95RJj+8DDygsVYBFiY2Bj4f4nCncpA8OfH/9/8zMzMDAwAAB49kdRfpOTuAAAAABJRU5ErkJggg==" alt="" style="background-color: #fcf7c0; background-color: inherit" title="NPM Package IG Dependency" class="hierarchy" /> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CH EMED (R4) / </span><a href="http://hl7.org/fhir/tools/1.3.1" title="Canonical: http://hl7.org/fhir/tools">FHIR Tooling Extensions IG</a></td><td style="background-color: #fcf7c0; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="https://simplifier.net/packages/hl7.fhir.uv.tools.r4/1.3.1">hl7.fhir.uv.tools.r4#1.3.1</a></td><td style="background-color: #fcf7c0; border: 0px #F0F0F0 solid; padding: 0px 4px 0px 4px; text-align : var(--ig-left,left); vertical-align: top" class="hierarchy"><a href="http://hl7.org/fhir/R4">R4</a></td></tr>
+</table></div>
+<table class="grid"><tr><td><p><b>Package hl7.fhir.uv.extensions.r4#5.4.1</b></p>
+<p>This IG defines the global extensions - the ones defined for everyone. These extensions are always in scope wherever FHIR is being used (built Fri, Nov 27, 2026 05:29+1100+11:00)</p>
+</td></tr></table>
+<table class="grid"><tr><td><p><b>Package hl7.fhir.uv.extensions.r4#5.2.0</b></p>
+<p>This IG defines the global extensions - the ones defined for everyone. These extensions are always in scope wherever FHIR is being used (built Mon, Feb 10, 2025 21:45+1100+11:00)</p>
+</td></tr></table>
+<table class="grid"><tr><td><p><b>Package hl7.fhir.uv.xver-r5.r4#0.1.0</b></p>
+<p>Extensions for Using Data Elements from FHIR R5 in FHIR R4 (built Fri, Mar 20, 2026 15:40+1100+11:00)</p>
+</td></tr></table>
+<table class="grid"><tr><td><p><b>Package ch.fhir.ig.ch-core#7.0.0</b></p>
+<p>FHIR implementation guide CH Core (built Thu, Dec 17, 2026 20:17+0000+00:00)</p>
+</td></tr></table>
+<table class="grid"><tr><td><p><b>Package hl7.fhir.uv.extensions.r4#5.3.0</b></p>
+<p>This IG defines the global extensions - the ones defined for everyone. These extensions are always in scope wherever FHIR is being used (built Sat, May 16, 2026 18:32+1000+10:00)</p>
+</td></tr></table>
+<table class="grid"><tr><td><p><b>Package ihe.formatcode.fhir#1.6.0</b></p>
+<p>Implementation Guide for IHE defined FormatCode vocabulary. (built Fri, Sep 11, 2026 11:58-0500-05:00)</p>
+</td></tr></table>
+<table class="grid"><tr><td><p><b>Package ch.fhir.ig.ch-term#3.5.0</b></p>
+<p>Implementation Guide for Swiss Terminology (built Wed, Dec 16, 2026 17:24+0000+00:00)</p>
+</td></tr></table>
+<table class="grid"><tr><td><p><b>Package hl7.fhir.uv.tools.r4#1.3.1</b></p>
+<p>This IG defines the extensions that the tools use internally. Some of these extensions are content that are being evaluated for elevation into the main spec, and others are tooling concerns (built Tue, Dec 1, 2026 11:47+1100+11:00)</p>
+</td></tr></table>
+<!--$$3$$-->
+
+<h3 id="globals-table">Globals Table</h3>
+
+<p><i>There are no Global profiles defined</i></p>
+<!--$$4$$-->
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-emed#6.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-18 06:09:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-emed/6.0.1/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-emed%236.0.1&amp;page=/en/">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

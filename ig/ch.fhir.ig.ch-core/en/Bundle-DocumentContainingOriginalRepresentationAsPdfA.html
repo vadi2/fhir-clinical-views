@@ -1,0 +1,330 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-core/7.0.0/en/Bundle-DocumentContainingOriginalRepresentationAsPdfA.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Transfer note for radiological diagnostics - CH Core (R4) v7.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss Core, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-core/7.0.0/en/Bundle-DocumentContainingOriginalRepresentationAsPdfA.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8.135"}
+    h3,h4,h5,h6{--heading-prefix:"8.135"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH Core (R4)</span>
+            <br/>
+            <span style="display:inline-block;">7.0.0 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usage-swiss-core-artifacts.html">Usage of Swiss Core Artifacts</a>
+      </li>
+      <li>
+        <a href="sct-swiss-ext.html">SNOMED CT Swiss Extension</a>
+      </li>
+      <li>
+        <a href="readable-representation-epr-docs.html">Readable Representation of EPR Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Transfer note for radiological diagnostics</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-instance-base -->
+<div class="col-12">
+  
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="https://fhir.ch/ig/ch-core/7.0.0/en/Bundle-DocumentContainingOriginalRepresentationAsPdfA.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://fhir.ch/ig/ch-core/7.0.0/en/Bundle-DocumentContainingOriginalRepresentationAsPdfA.json.html">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+
+
+  <a name="root"> </a>
+
+
+
+  <h2 id="root">Example Bundle: Transfer note for radiological diagnostics</h2>
+
+
+  <p></p>
+
+
+
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <div data-fhir="generated"><div style="border: 1px solid maroon; padding: 10px; background-color: #f2faf9; min-height: 160px;"><p><b>Document Details</b></p><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profiles: <a href="StructureDefinition-ch-core-document.html">CH Core Document</a>, <a href="StructureDefinition-ch-core-document-epr.html">CH Core Document EPR</a></p><p>Final Document at 2018-02-06 16:57:00+0100 by <a href="Bundle-DocumentContainingOriginalRepresentationAsPdfA.html#urn-uuid-5e5d0948-61b0-4555-9a8f-40bacdc0cb8c">Always Ready (official) (urn:oid:2.51.1.3#GLN#7601000201041)</a>, <a href="Bundle-DocumentContainingOriginalRepresentationAsPdfA.html#urn-uuid-74f3642a-835f-407a-a427-5e403fe8b0b3">Group practice CH (urn:oid:2.51.1.3#GLN#7601000201041)</a> for <a href="Bundle-DocumentContainingOriginalRepresentationAsPdfA.html#urn-uuid-d80b05d6-2b3b-443e-9797-e4ac8615f7ce">John DOE (official) Male, DoB: 1948-06-11 ( Medical record number: 8733)</a> </p></div></div><hr/><div style="border: 1px solid maroon; padding: 10px; background-color: #f2faf9; min-height: 160px;"><p><b>Document Subject</b></p><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA/d80b05d6-2b3b-443e-9797-e4ac8615f7ce"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA/d80b05d6-2b3b-443e-9797-e4ac8615f7ce"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">John DOE (official) Male, DoB: 1948-06-11 ( Medical record number: 8733)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Patient">Contact Detail</td><td colspan="3"><ul><li><a href="tel:+41.32.685.12.34">+41.32.685.12.34</a></li><li><a href="tel:+41.32.123.77.88">+41.32.123.77.88</a></li><li><a href="mailto:john.doe@sampledomain.ch">john.doe@sampledomain.ch</a></li><li>suffering avenue 10 Specimentown 9876 CH (home)</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Patient Links">Links:</td><td colspan="3"><ul><li>Managing Organization: <a href="Bundle-DocumentContainingOriginalRepresentationAsPdfA.html#urn-uuid-c1a98d0c-802b-4cce-b922-93eee325cc14">Dr. med. Always Ready, Group practice CH (urn:oid:2.51.1.3#GLN#7601000201041)</a></li></ul></td></tr></table></div><hr/><div style="border: 1px solid maroon; padding: 10px; background-color: #f2faf9; min-height: 160px;"><p><b>Document Content</b></p><div><h3>Ordered diagnostics</h3></div><span>
+							The patient is awaiting your invitation.<br/></span><span style="font-style: italic">
+							Specification of the desired examination<br/></span><div><h3>Urgency / preferred date</h3></div><span style="font-style: italic">
+							Information on the preferred date
+						</span><div><h3>Question</h3></div><span style="font-style: italic">
+							Reason for the examination and information on the current conditions
+						</span><div><h3>Information about the patient</h3></div><span style="font-style: italic">
+							Successful preliminary examinations<br/>
+							Diagnostic copy - receiver<br/></span><div><h3>Clinical information</h3></div><span style="font-style: italic">
+							Description of the current conditions<br/>
+							Pregnancy (yes / no)<br/>
+							Laboratory results (Quick / Tc, creatinine)<br/>
+							Known allergies<br/></span><div><h3>Original representation</h3></div>Representation of the original view: <span id="50ae23ac-fd7a-4ab2-b23d-5f749bd1154f">PDF</span></div><hr/><h3>Additional Resources Included in Document</h3><a name="urn-uuid-d80b05d6-2b3b-443e-9797-e4ac8615f7ce"> </a><a name="Patient_d80b05d6-2b3b-443e-9797-e4ac8615f7ce"> </a><a name="hcPatient_d80b05d6-2b3b-443e-9797-e4ac8615f7ce"> </a><hr/><p>Entry 2 - fullUrl = urn:uuid:d80b05d6-2b3b-443e-9797-e4ac8615f7ce</p><p>Resource Patient:</p><blockquote><p class="res-header-id"/><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">John DOE (official) Male, DoB: 1948-06-11 ( Medical record number: 8733)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the Patient">Contact Detail</td><td colspan="3"><ul><li><a href="tel:+41.32.685.12.34">+41.32.685.12.34</a></li><li><a href="tel:+41.32.123.77.88">+41.32.123.77.88</a></li><li><a href="mailto:john.doe@sampledomain.ch">john.doe@sampledomain.ch</a></li><li>suffering avenue 10 Specimentown 9876 CH (home)</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Patient Links">Links:</td><td colspan="3"><ul><li>Managing Organization: <a href="Bundle-DocumentContainingOriginalRepresentationAsPdfA.html#urn-uuid-c1a98d0c-802b-4cce-b922-93eee325cc14">Dr. med. Always Ready, Group practice CH (urn:oid:2.51.1.3#GLN#7601000201041)</a></li></ul></td></tr></table></blockquote><a name="urn-uuid-c1a98d0c-802b-4cce-b922-93eee325cc14"> </a><a name="Organization_c1a98d0c-802b-4cce-b922-93eee325cc14"> </a><a name="hcOrganization_c1a98d0c-802b-4cce-b922-93eee325cc14"> </a><hr/><p>Entry 3 - fullUrl = urn:uuid:c1a98d0c-802b-4cce-b922-93eee325cc14</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA/c1a98d0c-802b-4cce-b922-93eee325cc14"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA/c1a98d0c-802b-4cce-b922-93eee325cc14"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Dr. med. Always Ready, Group practice CH (urn:oid:2.51.1.3#GLN#7601000201041)</p><hr/></blockquote><a name="urn-uuid-5e5d0948-61b0-4555-9a8f-40bacdc0cb8c"> </a><a name="Practitioner_5e5d0948-61b0-4555-9a8f-40bacdc0cb8c"> </a><a name="hcPractitioner_5e5d0948-61b0-4555-9a8f-40bacdc0cb8c"> </a><hr/><p>Entry 4 - fullUrl = urn:uuid:5e5d0948-61b0-4555-9a8f-40bacdc0cb8c</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA/5e5d0948-61b0-4555-9a8f-40bacdc0cb8c"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA/5e5d0948-61b0-4555-9a8f-40bacdc0cb8c"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Always Ready (official) (urn:oid:2.51.1.3#GLN#7601000201041)</p><hr/></blockquote><a name="urn-uuid-74f3642a-835f-407a-a427-5e403fe8b0b3"> </a><a name="Organization_74f3642a-835f-407a-a427-5e403fe8b0b3"> </a><a name="hcOrganization_74f3642a-835f-407a-a427-5e403fe8b0b3"> </a><hr/><p>Entry 5 - fullUrl = urn:uuid:74f3642a-835f-407a-a427-5e403fe8b0b3</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA/74f3642a-835f-407a-a427-5e403fe8b0b3"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA/74f3642a-835f-407a-a427-5e403fe8b0b3"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Group practice CH (urn:oid:2.51.1.3#GLN#7601000201041)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the organization">Contact Detail</td><td colspan="3"><ul><li><a href="tel:+41.32.234.55.66">+41.32.234.55.66</a></li><li>fax: +41.32.234.66.77(Work)</li><li><a href="mailto:ready@gruppenpraxis.ch">ready@gruppenpraxis.ch</a></li><li>www.grouppractice.ch</li><li>doctors street 2 Samplecity 8888 CH (work)</li></ul></td></tr></table></blockquote><a name="urn-uuid-7347db10-d4b3-4cc4-be86-dc2224fdf030"> </a><a name="Practitioner_7347db10-d4b3-4cc4-be86-dc2224fdf030"> </a><a name="hcPractitioner_7347db10-d4b3-4cc4-be86-dc2224fdf030"> </a><hr/><p>Entry 6 - fullUrl = urn:uuid:7347db10-d4b3-4cc4-be86-dc2224fdf030</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA/7347db10-d4b3-4cc4-be86-dc2224fdf030"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA/7347db10-d4b3-4cc4-be86-dc2224fdf030"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Always Ready (official) (urn:oid:2.51.1.3#GLN#7601000201041)</p><hr/></blockquote><a name="urn-uuid-28c3d63b-47d4-4f5f-9bbe-afd3a19cefc2"> </a><a name="Organization_28c3d63b-47d4-4f5f-9bbe-afd3a19cefc2"> </a><a name="hcOrganization_28c3d63b-47d4-4f5f-9bbe-afd3a19cefc2"> </a><hr/><p>Entry 7 - fullUrl = urn:uuid:28c3d63b-47d4-4f5f-9bbe-afd3a19cefc2</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA/28c3d63b-47d4-4f5f-9bbe-afd3a19cefc2"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA/28c3d63b-47d4-4f5f-9bbe-afd3a19cefc2"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Group practice CH, Dr. med. Always Ready, General practitioner (urn:oid:2.51.1.3#GLN#7601000201041)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Ways to contact the organization">Contact Detail</td><td colspan="3"><ul><li>Doctors street 2 Samplecity 8888 CH (work)</li></ul></td></tr></table></blockquote><a name="urn-uuid-8f304c87-ed20-4e9a-b928-db4116eb6594"> </a><a name="Binary_8f304c87-ed20-4e9a-b928-db4116eb6594"> </a><a name="hcBinary_8f304c87-ed20-4e9a-b928-db4116eb6594"> </a><hr/><p>Entry 8 - fullUrl = urn:uuid:8f304c87-ed20-4e9a-b928-db4116eb6594</p><p>Resource Binary:</p><blockquote><p class="res-header-id"/><a name="DocumentContainingOriginalRepresentationAsPdfA/8f304c87-ed20-4e9a-b928-db4116eb6594"> </a><a name="hcDocumentContainingOriginalRepresentationAsPdfA/8f304c87-ed20-4e9a-b928-db4116eb6594"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p><b>contentType</b>: application/pdf</p><p><b>data</b>: <code>JVBERi0xLjQNJf////8KNDQgMCBvYmoN...</code> (base64 data - 96,844 base64 chars)</p></blockquote></div>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-core#7.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-17 20:17:00 +0000">
+    2026-12-17
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-core/7.0.0/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-core%237.0.0&amp;page=/en/Bundle-DocumentContainingOriginalRepresentationAsPdfA.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

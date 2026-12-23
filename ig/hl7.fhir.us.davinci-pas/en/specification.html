@@ -1,0 +1,763 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/specification.html"/>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>Technical Specification - Da Vinci Prior Authorization Support (PAS) FHIR IG v2.2.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+      <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+      <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	<link rel="stylesheet" href="assets/css/cqf.css"/>
+      <!-- Placeholder for child template CSS declarations -->
+    <link rel="stylesheet" href="assets/css/hl7.css"/>
+    <link rel="stylesheet" href="assets/css/fhir-ig.css"/>
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+      <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+      <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+      <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Da Vinci Prior Authorization, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/specification.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script src="assets/js/mermaid.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"7"}
+    h3,h4,h5,h6{--heading-prefix:"7"}</style>
+    <div id="segment-header" class="segment">    <!-- segment-header -->
+      <div class="container">    <!-- container -->
+
+          <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" href="http://hl7.org" data-no-external="true">
+            <img src="assets/images/hl7-logo-header.png" alt="Visit the HL7 website" height="50"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" href="http://hl7.org/fhir" data-no-external="true"><img src="assets/images/fhir-logo-www.png" alt="Visit the FHIR website" height="50"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" href="searchform.html" data-no-external="true"><img src="assets/images/search.png" alt="Search FHIR"/></a>
+        </div>
+
+        <div id="project-nav">
+          <a id="project-logo" href="http://hl7.org/about/davinci" data-no-external="true"><img src="assets/images/da-vinci_logo.jpg" alt="Visit the Da Vinci website" height="55"/> </a>
+        </div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Da Vinci Prior Authorization Support (PAS) FHIR IG</span>
+            <br/>
+            <span style="display:inline-block;">2.2.1 - STU 2.2
+
+
+
+  <img src="../assets/images/usa.svg" alt="United States of America flag" title="United States of America" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div>   <!-- /container -->
+    </div>    <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">    <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">    <!-- container -->
+          <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+            <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+                <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">IG Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="background.html">Reading this IG</a>
+      </li>
+      <li>
+        <a href="usecases.html">Use Cases</a>
+      </li>
+      <li>
+        <a href="credits.html">Project and Participants</a>
+      </li>
+      <li>
+        <a href="epaWorkflow.html">ePA Coordinator</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Specification
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance.html">Conformance Expectations</a>
+      </li>
+      <li>
+        <a href="conformancedetails.html">Conformance Details</a>
+      </li>
+      <li>
+        <a href="specification.html">Technical Specification</a>
+      </li>
+      <li>
+        <a href="additionalinfo.html">Request for Additional Info</a>
+      </li>
+      <li>
+        <a href="regulations.html">HIPAA Regulations</a>
+      </li>
+      <li>
+        <a href="privacy.html">Privacy, Safety, and Security</a>
+      </li>
+      <li>
+        <a href="metrics.html">Metrics</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="fhirArtifacts.html">Overview</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Artifact List</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Base Specs
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="http://hl7.org/fhir/R4/" target="_blank">FHIR R4 Spec</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/core/STU3.1.1" target="_blank">US Core 3.1.1</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/core/STU6.1" target="_blank">US Core 6.1.0</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/core/STU7" target="_blank">US Core 7.0.0</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/davinci-hrex/1.2.0" target="_blank">HRex 1.2.0</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/davinci-crd/2.2.1" target="_blank">CRD</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/davinci-cdex/STU2.1" target="_blank">CDex</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/uv/subscriptions-backport/STU1.1" target="_blank">Subscription Backport</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/208874-Da-Vinci-PAS">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=42993876">Project Page</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/display/DVP/PAS+Implementer+Support">Implementer Support</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/Dashboard.jspa?selectPageId=17320">Specification Dashboard</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&amp;issuetype=10600&amp;customfield_11302=FHIR-us-davinci-pas">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changelog.html">Change Log</a>
+  </li>
+  <li>
+    <a href="http://hl7.org/fhir/us/davinci-pas/history.html">History</a>
+  </li>
+</ul>
+            </div>    <!-- /.nav-collapse -->
+
+              
+
+          </div>    <!-- /.container -->
+        </nav>    <!-- /.navbar -->
+        <!-- /HEADER CONTENT -->
+      </div>    <!-- /container -->
+    </div>    <!-- /segment-navbar -->
+      <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">    <!-- segment-breadcrumb -->
+      <div class="container">    <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><b>Technical Specification</b></li>
+
+          <span style="float: var(--ig-right);">
+
+            <a href="conformance.html">&lt; prev</a> | 
+
+            <a href="#bottom">bottom</a>
+
+          | <a href="additionalinfo.html">next &gt;</a>
+
+          </span>
+
+        </ul>
+      </div>    <!-- /container -->
+    </div>    <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">    <!-- segment-content -->
+      <div class="container">    <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+    
+  <h2>Technical Specification</h2>
+  
+
+
+
+  <table class="colstu" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Trial-use</a>
+        
+      </td>
+  
+  
+      <td style="text-align: right;border-left-style: hidden" id="toggle-change-display" title="Enable this to see changes since the last official release">
+        <label for="showChanges" style="margin:0;font-weight:normal">Highlight text changes?</label>
+  
+        <input checked="checked" onchange="toggleChanges()" style="margin:0" id="showChanges" type="checkbox"/>
+  
+      </td>
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+    <p>  <!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#context" id="markdown-toc-context">Context</a></li>
+  <li><a href="#detailed-requirements" id="markdown-toc-detailed-requirements">Detailed Requirements</a></li>
+  <li><a href="#testing-requirements" id="markdown-toc-testing-requirements">Testing Requirements</a></li>
+</ul>
+
+</div>
+<p>This section of the implementation guide defines the specific conformance requirements for systems wishing to conform to this Prior Authorization Support implementation guide.  The bulk of it focuses on the Claim $submit operation, though it also provides guidance on privacy, security and other implementation requirements.</p>
+
+<h3 id="context">Context</h3>
+
+<h4 id="pre-reading">Pre-reading</h4>
+<p>Before reading this formal specification, implementers ought to first familiarize themselves with two other key portions of the specification.</p>
+
+<ul>
+  <li>
+    <p>The <a href="usecases.html">Use Cases &amp; Overview</a> page provides context for what this formal specification is trying to accomplish and will give a sense of both the business context and general process flow enabled by the formal specification below.</p>
+  </li>
+  <li>
+    <p>The <a href="background.html">Technical Background</a> page provides information about the underlying specifications and indicates what portions of them ought to be read and understood to have the necessary foundation to understand the constraints and usage guidance described here.</p>
+  </li>
+</ul>
+
+<h4 id="systems">Systems</h4>
+
+<p>This implementation guide sets expectations for two types of systems:</p>
+
+<ul>
+  <li><strong>Client</strong> systems are electronic medical records, pharmacy systems (for drugs that are part of a medical benefit) and other clinical and administrative systems responsible for requesting prior authorizations</li>
+  <li><strong>Payer</strong> systems are systems run by insurers, clearing houses and other organizations that are responsible for relaying or responding to requests for prior authorization</li>
+</ul>
+
+<h4 id="profiles">Profiles</h4>
+<p>This specification makes significant use of <a href="http://hl7.org/fhir/R4/profiling.html">FHIR profiles</a> and terminology artifacts to describe the content to be shared as part of prior authorization requests and responses.</p>
+
+<p>The full set of profiles defined in this implementation guide can be found by following the links on the <a href="fhirArtifacts.html">Artifacts</a> page.</p>
+
+<h4 id="integration-with-other-implementation-guides">Integration with other Implementation Guides</h4>
+<ul>
+  <li><span id="spec-1?" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-1"> </a>Along with the profiles defined in the PAS implementation guide, implementations <strong>SHALL</strong> also support the relevant US Core profiles for supplementary information.<a href="conformancedetails.html#ci-c-spec-1"><sup>&sect;spec-1</sup></a></span> <span id="spec-2?" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-2"> </a>They <strong>SHOULD</strong> support any other profiles relevant to the types of prior authorizations they process.<a href="conformancedetails.html#ci-c-spec-2"><sup>&sect;spec-2</sup></a></span></li>
+  <li><span id="spec-3?" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-3"> </a>Clients and Servers supporting this implementation guide <strong>SHOULD</strong> also comply with the Da Vinci <a href="http://www.hl7.org/fhir/us/davinci-crd">Coverage Requirements Discovery (CRD)</a> and <a href="http://www.hl7.org/fhir/us/davinci-dtr">Documentation Templates and Rules (DTR)</a> implementation guides.<a href="conformancedetails.html#ci-c-spec-3"><sup>&sect;spec-3</sup></a></span></li>
+  <li><span id="spec-4?" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-4"> </a>Every system claiming conformance to this IG <strong>SHALL</strong> comply with the <a href="http://hl7.org/fhir/us/davinci-hrex/security.html">Security and Privacy page in the Da Vinci HRex guide</a>.<a href="conformancedetails.html#ci-c-spec-4"><sup>&sect;spec-4</sup></a></span> The FHIR implementer's Safety Checklist helps implementers be sure that they have considered all the parts of FHIR that impact their system design regarding privacy, security, provenance, and safety.</li>
+  <li>Payers may have multiple back-end functions that handle different types of decision support and/or different types of services. <span id="spec-5?" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-5"> </a>If a payer supports endpoint discovery, they <strong>SHALL</strong> have at most a single endpoint for each coverage (e.g., Medicare, Medicaid, or commercial) they provide coverage under.<a href="conformancedetails.html#ci-c-spec-5"><sup>&sect;spec-5</sup></a></span> In FHIR, a coverage instance essentially corresponds with the identification information on an insurance card, irrespective of the types of coverages available under that card. <span id="spec-6?" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-6"> </a>If a payer does not support endpoint discovery, they <strong>SHALL</strong> expose only one PAS endpoint capable of handling all coverages.<a href="conformancedetails.html#ci-c-spec-6"><sup>&sect;spec-6</sup></a></span></li>
+  <li>Initial setup of connectivity between client and payer will have a manual component to establish security credentials and a trust relationship (unless both parties are part of a shared trust network).  Dynamic endpoint discovery allows for the potential for the use of different endpoints for different coverages and/or evolution of what endpoints are used for different coverage over time withoutchanging security credential or legal agreement expectations.</li>
+</ul>
+
+<h3 id="detailed-requirements">Detailed Requirements</h3>
+
+<h4 id="summary">Summary</h4>
+<p><strong>NOTE</strong>: FHIR uses a pair of resources called Claim and ClaimResponse for multiple purposes - they are used for actual claim submission, but they are <em>also</em> used for managing prior authorizations and pre-determinations.  These are distinguished by the Claim.use code.  <strong>All references to Claim and ClaimResponse in this implementation guide are using it for the prior authorization purpose. In any element description, where tense is part of the description, it is intended to be interpreted in the context of a prior authorization. An example would be "Product or service provided" which is intended to be interpreted as the product or service being requested to be authorized.</strong></p>
+
+<p>The primary interaction supported by this implementation guide is submitting a prior authorization request and receiving back a response.  To perform this, a <a href="StructureDefinition-profile-pas-request-bundle.html">PASBundle</a> resource is constructed by the client (EHR) system.  That Bundle will contain a <a href="StructureDefinition-profile-claim.html">Claim</a> resource (which FHIR uses to submit prior authorization requests), together with various referenced resources needed to support the population of the 5010 version of the ASC X12N 278 prior authorization request and the 6020 version of the ASC X12N 275 additional documentation transactions.</p>
+
+<figure>
+  <img src="pas-content.png" width="800px" alt="PAS Bundle Content" style="padding-top:0;padding-bottom:30px"/>
+  <figcaption>Figure 5.1 - PAS Bundle Content</figcaption>
+</figure>
+
+<p>This Bundle will then be sent as the sole payload of a <a href="OperationDefinition-Claim-submit.html">Claim submit</a> operation.  The system on which the operation is invoked will convert the Bundle into an ASC X12N 278 and 0..* additional unsolicited 275 transactions and execute them all against the target payer system.  It will then take the resulting 278 response and convert it into a response FHIR <a href="StructureDefinition-profile-pas-response-bundle.html">Bundle</a> containing a <a href="StructureDefinition-profile-claimresponse.html">ClaimResponse</a> and associated resources. <span id="spec-7" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-7"> </a>All of this <strong>SHOULD</strong> happen synchronously with a maximum of 15 seconds between the user initiating the prior authorization request and seeing the resulting response - i.e. including network transmission time for request and response.<a href="conformancedetails.html#ci-c-spec-7"><sup>&sect;spec-7</sup></a></span> (Less time is better.)</p>
+
+<p>In the event that the prior authorization cannot be evaluated and a final response returned within the required timeframe, a response in which one or more of the requested authorization items are 'pended' will be returned. <span id="spec-8" title="Actor: PAS Client" class="fhir-conformance"><a name="ci-c-spec-8"> </a>A subscription-based mechanism <strong>SHALL</strong> be used by the client to be informed of updates to the authorization.<a href="conformancedetails.html#ci-c-spec-8"><sup>&sect;spec-8</sup></a></span> As well, the client (or other interested systems - e.g. patient, caregiver or performing provider systems) can use the <a href="OperationDefinition-Claim-inquiry.html">Claim inquire operation</a> to query for the final results.</p>
+
+<p class="modified-content"><a name="FHIR-49093"></a>
+<span id="spec-9" title="Actors: PAS Payer, PAS Client" class="fhir-conformance"><a name="ci-c-spec-9"> </a><strong>NOTE</strong>: The Claim Inquiry response does not include all of the information that can be returned in a request response, such as any request for additional information, so the inquire operation <strong>SHOULD NOT</strong> be used by the client while waiting for final results.<a href="conformancedetails.html#ci-c-spec-9"><sup>&sect;spec-9</sup></a></span> During this period of time, the same Claim submit operation can be used to request cancellation or modification of the prior authorization.
+</p>
+
+<figure>
+  <img src="pas_sequence_diagram.png" width="800px" alt="PAS Submission Sequence Diagram" style="padding-top:0;padding-bottom:30px"/>
+  <figcaption>Figure 5.2 - PAS Submission Sequence</figcaption>
+</figure>
+
+<h4 id="prior-authorization-submission">Prior Authorization Submission</h4>
+<p>The Claim submit operation is executed by POSTing a FHIR Bundle to the [base url]/Claim/$submit endpoint.  When an EHR configures itself to support a payer's PAS service, it will need to identify which Payer(s) the service supports such that it can ensure that the EHR only sends service calls to PAS services that the patient has current coverage for.  The payer endpoint is responsible for any internal routing based on which processing organization handles the decisions.  For this purpose, payer means 'The organization listed on the member's insurance card'.
+<span id="spec-10" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-10"> </a>Provider and EHR Vendor organizations <strong>MAY</strong> leverage the <a href="https://www.hl7.org/fhir/us/davinci-pdex/payertopayerexchange.html#mtls-endpoint-discovery">payer registry</a> developed by PDex (which will eventually fold into the national directory under FAST) as a means of determining which endpoints exist for which payers as candidates for configuration.<a href="conformancedetails.html#ci-c-spec-10"><sup>&sect;spec-10</sup></a></span></p>
+
+<p><span id="spec-11" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-11"> </a>The Bundle <strong>SHALL</strong> be encoded in JSON.<a href="conformancedetails.html#ci-c-spec-11"><sup>&sect;spec-11</sup></a></span> <span class="modified-content"><a name="FHIR-51905"></a> <span id="spec-12" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-12"> </a>The first entry in the Bundle <strong>SHALL</strong> be a Claim resource complying with the <a href="StructureDefinition-profile-claim.html">profile</a> defined in this IG to ensure the content is sufficient to appropriately populate an  X12N/005010X217 message.<a href="conformancedetails.html#ci-c-spec-12"><sup>&sect;spec-12</sup></a></span></span> <span id="spec-13" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-13"> </a>Additional Bundle entries <strong>SHALL</strong> be populated with any resources referenced by the Claim resource (and any resources referenced by <em>those</em> resources, fully traversing all references and complying with all identified profiles).<a href="conformancedetails.html#ci-c-spec-13"><sup>&sect;spec-13</sup></a></span> <span id="spec-14" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-14"> </a>Each unique resource instance <strong>SHALL</strong> only appear at most once in the Bundle.<a href="conformancedetails.html#ci-c-spec-14"><sup>&sect;spec-14</sup></a></span> <span id="spec-15" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-15"> </a>Only one unique resource instance <strong>SHOULD</strong> be created to represent the same information. In other words, avoid creating multiple Practitioner instances for the same person.<a href="conformancedetails.html#ci-c-spec-15"><sup>&sect;spec-15</sup></a></span> <span id="spec-16" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-16"> </a>Bundle.entry.fullUrl values <strong>SHALL</strong> be:<a href="conformancedetails.html#ci-c-spec-16"><sup>&sect;spec-16</sup></a></span></p>
+
+<ul>
+  <li>the URL at which the resource is available from the EHR if exposed via the client's REST interface; or</li>
+  <li>the form "urn:uuid:[some guid]"</li>
+</ul>
+
+<p><span id="spec-17" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-17"> </a>All GUIDs used <strong>SHALL</strong> be unique, including across independent prior authorization submissions - with the exception that the same resource instance being referenced in distinct prior authorization request Bundles can have the same GUID.<a href="conformancedetails.html#ci-c-spec-17"><sup>&sect;spec-17</sup></a></span></p>
+
+<p>In addition to these core elements needed to populate the 278 message, any "supporting information" resources needed to process the prior authorization request (whether determined by DTR processes or by other means) must also be included in the Bundle. <span id="spec-18" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-18"> </a><a name="FHIR-49860"></a>Relevant resources referenced by those "supporting information" resources <strong>SHALL</strong> also be included (e.g. prescriber Practitioner and Medication for a MedicationRequest).<a href="conformancedetails.html#ci-c-spec-18"><sup>&sect;spec-18</sup></a></span> <span id="spec-19" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-19"> </a>Any such resource that has a US Core profile <strong>SHALL</strong> comply with the relevant US Core profiles.<a href="conformancedetails.html#ci-c-spec-19"><sup>&sect;spec-19</sup></a></span> <span id="spec-20" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-20"> </a>All "supporting information" resources included in the Bundle <strong>SHALL</strong> be pointed to by the Claim resource using the Claim.supportingInfo.valueReference element.<a href="conformancedetails.html#ci-c-spec-20"><sup>&sect;spec-20</sup></a></span> <span id="spec-21" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-21"> </a>To attach non-FHIR instance data such as PDFs, CDAs, JPGs, a DocumentReference instance <strong>SHOULD</strong> be used.<a href="conformancedetails.html#ci-c-spec-21"><sup>&sect;spec-21</sup></a></span>  QuestionnaireResponse is also a common way to return supporting information and so can be included as a reference to the QuestionnaireResponse which will also be included in the Bundle. <span id="spec-22" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-22"> </a>The Claim.supportingInfo.sequence for each entry <strong>SHALL</strong> be unique within the Claim.<a href="conformancedetails.html#ci-c-spec-22"><sup>&sect;spec-22</sup></a></span></p>
+
+<p><span id="spec-23" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-23"> </a>All resources <strong>SHALL</strong> comply with their respective profiles.<a href="conformancedetails.html#ci-c-spec-23"><sup>&sect;spec-23</sup></a></span> <span id="spec-24" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-24"> </a>FHIR elements not marked as 'must support' <strong>MAY</strong> be included in resources within the Bundle, but client systems <strong>SHOULD</strong> have no expectation of such elements being processed by the payer unless prior arrangements have been made.<a href="conformancedetails.html#ci-c-spec-24"><sup>&sect;spec-24</sup></a></span> <span id="spec-25" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-25"> </a>Systems that do not process such elements <strong>SHALL</strong> ignore unsupported elements unless they are 'modifier' elements, in which case the system <strong>MAY</strong> treat the presence of the element as an error.<a href="conformancedetails.html#ci-c-spec-25"><sup>&sect;spec-25</sup></a></span></p>
+
+<p>Details on how to map the FHIR Bundle to the relevant X12N 278 and 275 messages are expected to be published by ASC X12N.  The mapping for the 278 Request and Response will be whatever is currently mandated by HIPAA and the mapping for the 278 Inquiry and Response will be the compatible version.  The system is responsible for performing full conversion of all mapped elements, including execution of terminology translations when necessary. <span id="spec-26" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-26"> </a>In addition, the system <strong>SHALL</strong> make the entire PAS FHIR Bundle available to the intended payer.<a href="conformancedetails.html#ci-c-spec-26"><sup>&sect;spec-26</sup></a></span> <span id="spec-27" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-27"> </a>The method <strong>MAY</strong> be based on the X12 275 or another method that trading partners have agreed to use.<a href="conformancedetails.html#ci-c-spec-27"><sup>&sect;spec-27</sup></a></span> This serves two purposes - it provides full audit traceability for the payer and it also allows the payer to directly process the FHIR content, potentially extracting elements not present in the X12 messages if needed.  (Note: there is no requirement that payers take any such action.). <span id="spec-28" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-28"> </a><span class="modified-content"><a name="FHIR-51953"></a>If the X12 275 is used for this purpose, the 275 BDS01 Filter ID Code element <strong>SHALL</strong> be set to "B64" and the CAT02 Attachment Information Format Code element <strong>SHALL</strong> be sent to "HL".</span><a href="conformancedetails.html#ci-c-spec-28"><sup>&sect;spec-28</sup></a></span> Since the 275 binary segment doesn't contain a field for the binary data MIME type, any system reading that field will have to parse out the first few characters to determine whether the FHIR resources are encoded using XML or JSON syntax. <span id="spec-29" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-29"> </a>Translation/mapping systems <strong>SHOULD</strong> be aware that if the size of the attachments as part of a claims submission would exceed the size limitations of a particular recipient, the intermediary <strong>SHOULD</strong> split the attachments into separate 275s to remain within the overall limit.<a href="conformancedetails.html#ci-c-spec-29"><sup>&sect;spec-29</sup></a></span> All the data required for an X12N 278 is included in the FHIR Bundle request and response, to stay in compliance with HIPAA transaction requirements.</p>
+
+<blockquote class="stu-note">
+  <p>The mapping of Claim.item is driven by the X12 workflow with the use of identifiers on claim items. Although X12 allows this, the Financial Management workgroup has not seen this in other standards and other jurisdictions. This Implementation Guide uses extensions for the various item identifiers, but if this pattern is found to predominate then this might be promoted to an element in the base resource.</p>
+</blockquote>
+
+<p>This IG treats everything that happens beyond the defined operations endpoint receiving the FHIR bundle as a black box.  This black box includes any business associate(s), clearinghouse(s), payers, contracted review entities,  and other intermediaries that may be involved in the PA request and response. It is up to that black box to ensure that any regulatory requirements are met and to perform all processing within the allowed timeframe.</p>
+
+<h4 id="processing-prior-authorization-submissions-under-the-cms-exception">Processing Prior Authorization Submissions under the CMS Exception</h4>
+<blockquote class="stu-note">
+  <p>The following confluence page is still being worked on and might not be complete at this time.</p>
+</blockquote>
+
+<p>There is an <a href="https://confluence.hl7.org/display/DVP/PAS+Exception+Guidance">HL7 Confluence Page</a> that is intended to provide guidance for how to process Prior Authorization submissions under the CMS Exception.</p>
+
+<h4 id="prior-authorization-response">Prior Authorization Response</h4>
+<p>The response to the prior authorization is processed in the reverse order as the request.  The system is responsible for converting the ASC X12N 278 response into a FHIR <a href="StructureDefinition-profile-pas-response-bundle.html">Bundle</a>. <span id="spec-30" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-30"> </a>The Bundle <strong>SHALL</strong> start with a <a href="StructureDefinition-profile-claimresponse-base.html">ClaimResponse</a> entry that contains information mapped from the 278 response.<a href="conformancedetails.html#ci-c-spec-30"><sup>&sect;spec-30</sup></a></span> The ClaimResponse requires that a Claim be referenced in the ClaimResponse.request element. <span class="modified-content"><a name="FHIR-49634"></a> This Claim resource does not need to be included in the Bundle but the Claim URL (found in ClaimResponse.request.reference) or identifier (found in ClaimResponse.request.identifier) does need to be sent so that the ClaimResponse can be matched to the original Claim.</span> <span class="modified-content">All resources that are explicitly referenced by the ClaimResponse need to be returned in the response Bundle.</span> <span id="spec-31" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-31"> </a>Each unique resource instance <strong>SHALL</strong> only appear at most once in the Bundle.<a href="conformancedetails.html#ci-c-spec-31"><sup>&sect;spec-31</sup></a></span>  <span id="spec-32" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-32"> </a>Only one unique resource instance <strong>SHOULD</strong> be created to represent the same information. In other words, avoid creating multiple Practitioner instances for the same person.<a href="conformancedetails.html#ci-c-spec-32"><sup>&sect;spec-32</sup></a></span> <span id="spec-33" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-33"> </a>When echoing back resources that are the same as were present in the prior authorization request, the system <strong>SHALL</strong> ensure that the same fullUrl and resource identifiers are used in the response as appeared in the request.<a href="conformancedetails.html#ci-c-spec-33"><sup>&sect;spec-33</sup></a></span></p>
+
+<p>Whether a response is considered 'pended', 'denied', or 'successful' depends on the review action code returned in the response.  It can be found in ClaimResponse.item.adjudication.extension(reviewaction).code.</p>
+
+<p class="modified-content"><a name="FHIR-48950"></a> 
+<span id="spec-34" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-34"> </a>Each item returned on the PAS ClaimResponse <strong>SHALL</strong> echo the same item.sequence as that same item had on the Claim. The item.sequence element <strong>SHALL</strong> serve as the main tracing identifier of items throughout requests and responses.<a href="conformancedetails.html#ci-c-spec-34"><sup>&sect;spec-34</sup></a></span>
+</p>
+<div class="modified-content">
+  <p><a name="FHIR-55679"></a> 
+It is possible that the incoming prior authorization Bundle can not be processed due to validation errors or other non-business-errors. <span id="spec-35" title="Actor: PAS Client" class="fhir-conformance"><a name="ci-c-spec-35"> </a>In the case of an error in an Operation invocation (e.g., 4XX error), the receiving system <strong>SHALL</strong> return a single OperationOutcome that details why the Bundle could not be processed.<a href="conformancedetails.html#ci-c-spec-35"><sup>&sect;spec-35</sup></a></span> These errors are NOT the errors that are detected by the system processing the request and that can be conveyed in a ClaimResponse via the error capability.</p>
+
+  <p>The resulting Bundle or OperationOutcome is returned as the HTTP body of the POST response.</p>
+</div>
+<div class="modified-content">
+  <p><a name="FHIR-55677"></a> 
+These examples and definitions provide information about prior authorization responses:</p>
+  <ul>
+    <li><a href="Bundle-ReferralAuthorizationResponseBundleExample.html">Approved Example</a></li>
+    <li><a href="Bundle-RejectionResponseBundleExample.html">Denied Example</a></li>
+    <li><a href="Bundle-ReferralPendingAuthorizationResponseBundleExample.html">Pended Example</a></li>
+    <li><a href="StructureDefinition-profile-claimresponse-definitions.html#ClaimResponse.item.adjudication.extension:reviewAction">ClaimResponse.item.adjudication.extension Element</a> or similar</li>
+    <li><a href="StructureDefinition-extension-reviewAction.html">Review Action Extension Definition</a></li>
+    <li><a href="StructureDefinition-extension-reviewAction-definitions.html#Extension.extension:code">Review Action Code Element in the extension</a> or similar</li>
+  </ul>
+</div>
+
+<h5 id="returning-authorized-items-that-are-different-from-what-was-requested">Returning Authorized Items that are different from what was Requested</h5>
+<p class="modified-content">
+It is often the case that what is authorized is different from what was requested.  Sometimes this is a modification of the requested item such as different quantities, eg. requested five counselling sessions but was authorized for three, or different locations, eg. requested services to be provided by Provider A but authorized to be provided by Provider B.  Other times these are authorized items that are in addition to the requested items.
+
+In surveys with payers, it appears that this is returned in X12 responses in two different ways.  Some payers will return the requested items as 'denied' and return the authorized items as extra items.  Others will return the requested items as modified with the differences in the item itself.  To achieve consistency in the FHIR response, we have decided to require one method for returning the authorized items if they are different from what was requested.
+
+<a name="FHIR-55686"></a>
+<span id="spec-36" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-36"> </a>For instances where the authorized item is a modification of the requested item, the requested item details <strong>SHALL</strong> be returned in the ClaimResponse.item with an adjudication status of A6 - 'Modified'.<a href="conformancedetails.html#ci-c-spec-36"><sup>&sect;spec-36</sup></a></span> <span id="spec-37" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-37"> </a>The details of what was actually item <strong>SHALL</strong> be returned in the ClaimResponse.addItem.<a href="conformancedetails.html#ci-c-spec-37"><sup>&sect;spec-37</sup></a></span> The itemSequence element is used to link the addItem to the original item.  NOTE: The <a href="StructureDefinition-extension-itemAuthorizedDetail.html">itemAuthorizedDetail extension</a> is still allowed on the ClaimResponse.item.  When it is found on the ClaimResponse.item, it provides the details of what was requested since the ClaimResponse.item does not have all of this information.  When it is found on the ClaimResponse.addItem, it provides the details of what was authorized.
+
+For instances where there are new authorized items, they are returned in the ClaimResponse.addItem and the itemSequence will not match any of the requested items and thus will indicate that it is a new item.
+</p>
+
+<h5 id="prior-authorization-request-and-response-example">Prior Authorization Request and Response Example</h5>
+<p class="modified-content"><a name="FHIR-55682"></a>
+Joe Smith is a subscriber to Maryland Capital Insurance Company. During a regular physical, Dr. James Gardener, Joe’s primary care physician, diagnoses a potential heart problem. Dr. Gardener determines that it would be best to refer Joe to Dr. Susan Watson, a cardiologist, for a consultation. Dr. Gardener is required by Maryland Capital Insurance to submit a request for review seeking approval to refer Joe to Dr. Watson. Dr. Gardener’s EHR submits a prior authorization request similar to this <a href="Bundle-ReferralAuthorizationBundleExample.html">request example</a>. After review, Maryland Capital approves the referral and responds with a message similar to this <a href="Bundle-ReferralAuthorizationResponseBundleExample.html">response example</a>.
+</p>
+
+<h4 id="prior-authorization-transaction-error-handling">Prior Authorization Transaction Error Handling</h4>
+<blockquote class="stu-note">
+  <p>This section was added in the May 2022 ballot of PAS and we are seeking balloter feedback on it.</p>
+</blockquote>
+
+<p>The need for predictable exchanges of transaction error conditions with PAS to exchange information between providers, intermediaries and payers cannot be overstated.  This section describes the various error conditions the PAS exchange may encounter and the appropriate method of reporting them to the initiating provider. <span id="spec-38" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-38"> </a>Recipients of the transactions <strong>SHOULD</strong> respond as indicated below and senders of the transaction <strong>SHOULD</strong> look for the following responses and then take appropriate actions.<a href="conformancedetails.html#ci-c-spec-38"><sup>&sect;spec-38</sup></a></span></p>
+
+<p>Business errors that are a part of the processing of the 278 payload, eg. in the AAA segments, are represented in the mapping to the response bundle.</p>
+
+<p><span id="spec-39" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-39"> </a>All transactions in PAS are synchronous and <strong>SHALL</strong> require one of the following HTTP responses:<a href="conformancedetails.html#ci-c-spec-39"><sup>&sect;spec-39</sup></a></span></p>
+
+<h5 id="http-responses">HTTP Responses</h5>
+
+<ul>
+  <li>2XX – transaction submission succeeded</li>
+  <li>4XX – transaction failed – bad request - failures are not recoverable by resubmission of the transaction.  There will be an OperationOutcome returned that can be reviewed to determine the actual failure</li>
+  <li>5XX – transaction failed – service unavailable or timeout - failures that may be temporary and resubmission may result in successful processing.  NOTE that no OperationOutcome will be returned in this instance</li>
+</ul>
+
+<p><span id="spec-40" title="Actor: PAS Client" class="fhir-conformance"><a name="ci-c-spec-40"> </a>If an OperationOutcome is received, it may have information regarding errors that <strong>SHOULD</strong> be addressed in the future, but did not cause the transaction to fail.<a href="conformancedetails.html#ci-c-spec-40"><sup>&sect;spec-40</sup></a></span> <span id="spec-41" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-41"> </a>NOTE: These errors <strong>SHOULD</strong> not be returned to the provider but <strong>SHOULD</strong> be reviewed and addressed by technical staff.<a href="conformancedetails.html#ci-c-spec-41"><sup>&sect;spec-41</sup></a></span></p>
+
+<h6 id="operationoutcome-data-elements">OperationOutcome Data Elements</h6>
+
+<table>
+  <thead>
+    <tr>
+      <th>Element</th>
+      <th>Cardinality</th>
+      <th>Datatype</th>
+      <th>Information</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Severity</td>
+      <td>1..1</td>
+      <td>code</td>
+      <td>fatal, error, warning, information</td>
+    </tr>
+    <tr>
+      <td>Code</td>
+      <td>1..1</td>
+      <td>code</td>
+      <td>IssueType</td>
+    </tr>
+    <tr>
+      <td>Details</td>
+      <td>0..1</td>
+      <td>CodeableConcept</td>
+      <td>additional code that clarifies the issue type</td>
+    </tr>
+    <tr>
+      <td>Diagnostics</td>
+      <td>0..1</td>
+      <td>string</td>
+      <td>addl information (response from validation, TA1, 999)</td>
+    </tr>
+    <tr>
+      <td>Expression</td>
+      <td>0..*</td>
+      <td>string</td>
+      <td>FHIRPath of element(s)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>See the <a href="http://hl7.org/fhir/R4/operationoutcome.html">OperationOutcome resource</a> for more information.</p>
+
+<h5 id="prior-authorization-workflow-diagrams">Prior Authorization Workflow Diagrams</h5>
+<p>Here are two workflow diagrams that show the sending of a request, the receiving of a response, and optional error handing.  The diagrams show an optional second intermediary.</p>
+
+<figure>
+  <img src="pas-error-twointermediaries.jpg" width="800px" alt="PAS Two Intermediaries Workflow" style="padding-top:0;padding-bottom:30px"/>
+  <figcaption>Figure 5.3 - PAS Workflow with Two Intermediaries</figcaption>
+</figure>
+
+<figure>
+  <img src="pas-error-after-pend.jpg" width="800px" alt="PAS Pended Transactions Workflow" style="padding-top:0;padding-bottom:30px"/>
+  <figcaption>Figure 5.4 - PAS Workflow for pended transactions</figcaption>
+</figure>
+
+<h5 id="missing-prior-authorization-response">Missing Prior Authorization Response</h5>
+<p>Implementers who are used to using messaging may not be familiar with the process for what happens if a $submit response gets lost or the notification of a prior authorization update gets lost.</p>
+
+<p>For subscriptions, see the Subscription Backport Guide on <a href="https://hl7.org/fhir/uv/subscriptions-backport/errors.html">Handling Errors</a>.</p>
+
+<p>For missing responses to $submit, the FHIR guide has a section on what to do when reliable messaging is not involved: <a href="http://hl7.org/fhir/messaging.html#reliable">Absence of Reliable Messaging</a>.</p>
+
+<h4 id="prior-authorization-inquiries">Prior Authorization Inquiries</h4>
+<p>The <a href="OperationDefinition-Claim-inquiry.html">prior authorization inquiry operation</a> allows for inquiries about prior authorization submissions.  This inquiry is used for other systems checking the status of a request and for generic inquiries.  Providers are expected to perform the same query-by-example inquiry even under the CMS exception.  This Implementation Guide does not specify a different way of searching for prior authorizations in the exception case.</p>
+
+<p>Inquiries will happen as a result of manual invocation. <span id="spec-42" title="Actor: PAS Client" class="fhir-conformance"><a name="ci-c-spec-42"> </a>Although there are no constraints on the frequency of the query, clients <strong>SHOULD</strong> ensure that no repetitive inquiries do not happen so as not to stress payer systems.<a href="conformancedetails.html#ci-c-spec-42"><sup>&sect;spec-42</sup></a></span></p>
+
+<p>The parameter to the inquiry operation is a <a href="StructureDefinition-profile-pas-inquiry-request-bundle.html">PAS Inquiry Request Bundle</a> which has a <a href="StructureDefinition-profile-claim-inquiry.html">Claim Inquiry profile instance</a> as the first resource as well as any resources referenced by the Claim Inquiry.  The operation is a 'query-by-example' where the resource sent in provides an example of the data that is being searched for. The system uses the example to generate the query and find matching records. The exact rules for which elements are required and how those elements are used in the search are contained in the X12 278 Inquiry and Response guide.</p>
+
+<p class="modified-content"><a name="FHIR-55616"></a>
+The Claim.identifier is for the TRN of the ClaimInquiry and is used to identify the inquiry itself and is not used in searches for previous authorizations. To search for a specific authorization, the REF-NT and REF-BB can be used and specific extensions have been created for sending those identifiers.
+</p>
+
+<p>In the base FHIR specification, the item.productOrService is mandatory. To conduct an inquiry that is not for a specific service, the 'not-applicable' code that is in the bound value set is sent. <span id="spec-43" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-43"> </a>Intermediaries <strong>SHALL</strong> interpret the 'not-applicable' code as no product or service code.<a href="conformancedetails.html#ci-c-spec-43"><sup>&sect;spec-43</sup></a></span></p>
+
+<p class="modified-content">
+<a name="FHIR-49019"></a>NOTE: The inquiry operation must contain the details of the organization making the query (the X12 Requester, Loop 2000B), a payer organization (the X12 UMO, Loop 2000A), and a patient (Loop 2000C) for the inquiry. <a name="FHIR-51954"></a> As per the X12 Inquiry guide, loop 2000C is always valued when inquiring about authorizations for a specific patient.  Loop 2000D is also used when necessary to identify a patient as a dependent.  Thus Loop 2000D may be present in the case where the patient is a dependent. The operation does not allow inquiries that do not identify a specific patient, such as an inquiry for all prior authorization requests submitted on a specific date.  The patient will be identified by their member identifier.  This identifier is a specific slice on the Patient resource that is identified with a type of 'MB'.  The identifier system will indicate the payer that the member identifier is associated with.  Providers will need correspond with payers to know what system to send.
+</p>
+
+<p>The information in the Bundle is mapped to a 278 Health Care Services Review Information - Inquiry transaction (278i request). <span class="modified-content"><a name="FHIR-55687-1"></a>The 278 Health Care Services Review Information - Response (278i response) is then mapped to zero or more <a href="StructureDefinition-profile-pas-inquiry-response-bundle.html">PAS Inquiry Response Bundles</a> each containing the ClaimResponse for a single matching Claim.</span></p>
+
+<p class="modified-content"><a name="FHIR-55687-2"></a>
+Each Bundle in the response will have a <a href="StructureDefinition-profile-claiminquiryresponse.html">Claim Inquiry Response instance</a> as the first entry. <span id="spec-44" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-44"> </a>This Claim Inquiry Response <strong>SHALL</strong> either reference a Claim or have a Data Absent Reason indicating why the Claim can not be referenced (eg. original claim received by fax).<a href="conformancedetails.html#ci-c-spec-44"><sup>&sect;spec-44</sup></a></span> <span id="spec-45" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-45"> </a>The referenced Claim instance <strong>SHOULD</strong> be returned if there is information in the Response that needs to be present can not be returned in the Claim Response instance.<a href="conformancedetails.html#ci-c-spec-45"><sup>&sect;spec-45</sup></a></span>
+</p>
+
+<p>Notes:</p>
+<ul>
+  <li><span id="spec-46" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-46"> </a>the returned ClaimResponse <strong>SHALL</strong> include the current results for all submitted items, including any items changed or canceled since the original authoriation request.<a href="conformancedetails.html#ci-c-spec-46"><sup>&sect;spec-46</sup></a></span> (See <a href="#updating-authorization-requests">Updating authorization requests</a> below.)</li>
+  <li><span id="spec-47" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-47"> </a>if a specific reference number (either the REF-NT or REF-BB) is submitted and is not the 'current' number (because subsequent additions/changes/cancellations have been made to the prior authorization request), the returned record <strong>SHALL</strong> be the current authorization response - even though it no longer has the same identifier.<a href="conformancedetails.html#ci-c-spec-47"><sup>&sect;spec-47</sup></a></span> <span id="spec-48" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-48"> </a>I.e. If a search is for a 'replaced' prior authorization, the search result <strong>SHALL</strong> include the 'current' prior authorization response for the most recent replacing prior authorization request.<a href="conformancedetails.html#ci-c-spec-48"><sup>&sect;spec-48</sup></a></span></li>
+  <li><span id="spec-49" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-49"> </a>systems <strong>MAY</strong> withhold information about prior authorizations that are 'open' but are deemed to be not relevant to the provider (eg. prior authorization requests for sensitive care where the requesting provider is neither the ordering nor rendering provider) who is checking for the prior authorization status if not searching by a specific Claim identifier.<a href="conformancedetails.html#ci-c-spec-49"><sup>&sect;spec-49</sup></a></span> <span id="spec-50" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-50"> </a>In such situations the response <strong>SHOULD</strong> include an OperationOutcome warning that some prior authorizations have been suppressed and provide an alternative mechanism (e.g. telephone number) to provide further information if needed.<a href="conformancedetails.html#ci-c-spec-50"><sup>&sect;spec-50</sup></a></span></li>
+</ul>
+
+<h4 id="pended-authorization-responses">Pended Authorization Responses</h4>
+<p class="modified-content"><a name="FHIR-55711"></a>
+When the response indicates that an item is pended, it means that the payer requires additional time to make a final determination on all items within the prior authorization request. In this situation, the submitting client system will need to obtain the prior authorization response at a later point once a final decision has been made.  <span id="spec-51" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-51"> </a>Implementers <strong>SHALL</strong> support subscriptions to provide the final response.<a href="conformancedetails.html#ci-c-spec-51"><sup>&sect;spec-51</sup></a></span> <a href="Bundle-ReferralPendingAuthorizationResponseBundleExample.html">Here</a> is an example of a pended response.
+</p>
+<p>Note: There are use-cases for multiple systems potentially needing to check on the status of a 'pended' prior authorization.  In addition to the provider who submitted the prior authorization request, the status might also be of interest to:</p>
+
+<ul>
+  <li>the provider(s) who will be involved in delivering the service for which authorization was sought</li>
+  <li>the patient</li>
+  <li>the patient's caregivers</li>
+  <li>other members of the patient's care team</li>
+</ul>
+
+<p>As a result, queries seeking the status of the prior authorization response may come from multiple systems. <span id="spec-52" class="fhir-conformance"><a name="ci-c-spec-52"> </a>^payerServers <strong>SHALL</strong> permit access to the prior authorization response to systems other than the original submitter.<a href="conformancedetails.html#ci-c-spec-52"><sup>&sect;spec-52</sup></a></span> <span id="spec-53" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-53"> </a>They <strong>SHALL</strong> require a match on the patient member or subscriber id (identifier on the Claim.patient) plus the ordering and/or rendering provider identifier, i.e. the provider's NPI.<a href="conformancedetails.html#ci-c-spec-53"><sup>&sect;spec-53</sup></a></span></p>
+
+<blockquote class="stu-note">
+  <p>We recognize that knowledge of the Patient member or subscriber identifier may not be sufficient access-control for subsequent queries.  We are looking for implementer feedback on this, in particular, on how to pass information through the X12 inquiry mechanism to the payer that helps attest to the 'right to know'.</p>
+</blockquote>
+
+<h5 id="subscription">Subscription</h5>
+<p><a name="FHIR-55718"></a>
+<span id="spec-54" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-54"> </a>Implementers <strong>SHALL</strong> support the R4 Subscriptions referenced in the <a href="http://hl7.org/fhir/uv/subscriptions-backport/">Subscriptions for R5 Backport Implementation Guide</a>.<a href="conformancedetails.html#ci-c-spec-54"><sup>&sect;spec-54</sup></a></span></p>
+
+<h6 id="server-requirements">Server Requirements</h6>
+<ul>
+  <li><span id="spec-55" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-55"> </a>Servers supporting subscriptions <strong>SHALL</strong> expose this as part of their CapabilityStatement<a href="conformancedetails.html#ci-c-spec-55"><sup>&sect;spec-55</sup></a></span>. This includes:
+    <ul>
+      <li>Support for the create interaction</li>
+      <li>Support for the update interaction</li>
+      <li>Support for the delete interaction</li>
+    </ul>
+  </li>
+  <li><span id="spec-56" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-56"> </a><span class="modified-content"><a name="FHIR-49086"></a>Servers <strong>SHALL</strong> only support the <a href="https://hl7.org/fhir/uv/subscriptions-backport/channels.html#rest-hook-1">rest-hook channel type</a></span><a href="conformancedetails.html#ci-c-spec-56"><sup>&sect;spec-56</sup></a></span></li>
+</ul>
+
+<p>Servers do not need to advertise the available topics in their CapabilityStatement as there is only one topic of interest - <a href="SubscriptionTopic-PASSubscriptionTopic.html">PAS Subscription Topic</a> - for this implementation guide.</p>
+
+<h6 id="client-requirements">Client Requirements</h6>
+<p>When using the subscription retrieval mechanism, the Client will POST a new Subscription instance to the Server's [base]/Subscription endpoint. <span id="spec-57" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-57"> </a>This Subscription <strong>SHALL</strong> conform to the <a href="StructureDefinition-profile-subscription.html">PAS Subscription profile</a>.<a href="conformancedetails.html#ci-c-spec-57"><sup>&sect;spec-57</sup></a></span> <span class="modified-content"><a name="FHIR-52841"></a>The subscription is created at the level of a sending system and not at the level of each individual prior authorization request. <span id="spec-58" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-58"> </a>The Subscription filter criteria <strong>SHALL</strong> be org-identifier = [sending system identifier].<a href="conformancedetails.html#ci-c-spec-58"><sup>&sect;spec-58</sup></a></span> NOTE: The sending system identifier is equivalent to what is currently sent in the ISA06.  These identifiers can be found in the FHIR Claim instance in the <a href="StructureDefinition-extension-TransmissionIdentifiers.html">Transmission Identifiers extension</a>.  Multiple criteria can be sent by listing them with the ',' as a separator, example: org-identifier=N123456,4543315. <span id="spec-59" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-59"> </a>Intermediaries <strong>SHALL</strong> ensure that subscriptions to monitor a particular sending system's prior authorizations are only created or modified by that sending system.<a href="conformancedetails.html#ci-c-spec-59"><sup>&sect;spec-59</sup></a></span></span>.</p>
+
+<h6 id="notification-requirements">Notification Requirements</h6>
+
+<p><span id="spec-60" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-60"> </a>Once the <a href="Subscription-PASSubscriptionExample.html">subscription</a> has been created, the Server <strong>SHALL</strong> send a <a href="Bundle-PASSubscriptionNotification.html">notification</a> over the requested channel indicating that a prior authorization response submitted by the requesting provider organization has changed.<a href="conformancedetails.html#ci-c-spec-60"><sup>&sect;spec-60</sup></a></span> <span class="new-content"><a name="FHIR-53997"></a><span id="spec-61" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-61"> </a>This notification <strong>SHALL</strong> include a full PAS Response Bundle.<a href="conformancedetails.html#ci-c-spec-61"><sup>&sect;spec-61</sup></a></span></span> This may happen when the response is complete, but may also occur when information on one or more of the items has been adjusted but the overall response remains as 'pended'. <span id="spec-62" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-62"> </a>Due to the inquiry not supporting all of the required information needed in a PAS response, PAS Clients and Intermediaries <strong>SHALL</strong> only support subscriptions with content='full-resource'.<a href="conformancedetails.html#ci-c-spec-62"><sup>&sect;spec-62</sup></a></span> This will allow Servers to send the entire response as part of the subscription notification.</p>
+
+<h4 id="checking-status">Checking Status</h4>
+<p>Systems other than the requesting system are unable to subscribe to the prior authorization response so they must use the Inquiry operation to check the status at the request of a user.  There are no retry limits for user-initiated status checks.</p>
+
+<h4 id="updating-authorization-requests">Updating Authorization Requests</h4>
+<div class="modified-content">
+  <p><a name="FHIR-55730"></a>
+In some cases, the needs associated with a prior authorization may change after the prior authorization request was submitted. This might be a change to one of the services needed, the timeframe over which the service is provided, the quantity of the service or product, or even the elimination of the need for a given service.</p>
+
+  <p>Since submitting an update for a new authorization is frequently player/plan-specific, this IG recommends that an update is attempted first.  <span id="spec-63" title="Actor: PAS Client" class="fhir-conformance"><a name="ci-c-spec-63"> </a>When details of a submitted request change and a provider needs to request prior authorization of a different set of items, clients <strong>SHOULD</strong> submit an update to the previously submitted Claim.<a href="conformancedetails.html#ci-c-spec-63"><sup>&sect;spec-63</sup></a></span> <span id="spec-64" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-64"> </a>Servers <strong>MAY</strong> reject updates and require that a new request is made by providing the appropriate X12 error code.<a href="conformancedetails.html#ci-c-spec-64"><sup>&sect;spec-64</sup></a></span> <a href="Bundle-RejectionResponseBundleExample.html">Here</a> is an example of a rejected response to an update.</p>
+
+  <p>There are four types of changes possible:</p>
+  <ul>
+    <li>Cancel the entire prior authorization: no parts of the original request need to be evaluated.</li>
+    <li>Cancel items and remove supporting information: Items within the request can be canceled and supporting documentation removed from consideration. Canceling an item means that the service is no longer required and no authorization is required. Communicating the cancellation of an item if the corresponding order is canceled and a final authorization determination has not yet been received for that item allows payers to avoid expending resources reviewing requests that are no longer needed. Items may also need to be canceled if a new item is being added that replaces them, e.g. to avoid issues with a payer having concerns about duplicated therapy. Supporting documentation may be removed if irrelevant information was determined to have been provided in the original submission.</li>
+    <li>Modify Items and supporting information: Certain elements can be revised within a previously submitted item or supporting documentation entry. Some examples of these elements are Claim.billablePeriod, Claim.item.serviced[x], Claim.item.quantity, and Claim.item.net. This may occur for claims that are pended or claims for which a final authorization decision has been made. Typically this will be done if there's a need to extend the time-period and/or increase the quantity. Other types of changes are accomplished by canceling an existing item and adding a new item. Modifications to supporting documentation may occur when errors in the original submission are detected, e.g., to provided dates.</li>
+    <li>Add Items and Supporting Information: Additional items and/or supporting documentation can be added to the prior authorization request. This is appropriate if the added items share the same context and are best evaluated in conjunction with the other items in the previously submitted authorization request. It is also appropriate if the new supporting documentation helps provide justification for the request.</li>
+  </ul>
+
+  <p>From an X12 perspective, only those items/attachments that are being added, modified, or cancelled need to be present. From an HL7 FHIR perspective, resources are generally represented as a cohesive whole, not a set of deltas from a previous resource. For the purposes of this IG, updates will contain all items and supporting information including items that have not changed at all. Clients will flag items that have changed so that the intermediary can create 278 and/or 275 submissions with only the items and supporting documentation entries that have changed. The benefit of this approach is that it is consistent with the way the prior authorization would need to be passed around if it is ever shared in a completely RESTful manner. However, it can be bandwidth intensive if the prior authorization contains a large number of items, but only a small number of those have changed.</p>
+
+  <p>To communicate updates clients will use the $submit operation to provide a <a href="StructureDefinition-profile-pas-request-bundle.html">PAS Request Bundle</a> with a <a href="StructureDefinition-profile-claim-update.html">PAS Claim Update</a> instance as the first entry. <span id="spec-65" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-65"> </a>The Claim that is being updated <strong>SHALL</strong> be referenced in the Claim.related.claim element and included in the Bundle.<a href="conformancedetails.html#ci-c-spec-65"><sup>&sect;spec-65</sup></a></span> <span id="spec-66" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-66"> </a>If that Claim instance is itself a Claim Update, its referenced Claim <strong>SHALL NOT</strong> be included.<a href="conformancedetails.html#ci-c-spec-66"><sup>&sect;spec-66</sup></a></span> <span id="spec-67" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-67"> </a>All other referenced resources <strong>SHALL</strong> be included in the Bundle.<a href="conformancedetails.html#ci-c-spec-67"><sup>&sect;spec-67</sup></a></span>  To cancel the entire request, clients will send a <a href="StructureDefinition-extension-certificationType.html">certificationType extension</a> with a code of 3 (Cancel) in the Claim.extension element of a PAS Claim Update resource. No items are needed to be sent to cancel the entire authorization. <span id="spec-68" title="Actor: PAS Client" class="fhir-conformance"><a name="ci-c-spec-68"> </a>When changing the details of the request, the Claim instance <strong>SHALL</strong> contain all item and supportingInfo entries from the original Claim and any previous update Claims with <code class="language-plaintext highlighter-rouge">sequence</code> values preserved, but with the current request details.<a href="conformancedetails.html#ci-c-spec-68"><sup>&sect;spec-68</sup></a></span> Additionally, items and supportingInfo entries will be flagged with extensions in the following cases:</p>
+
+  <ul>
+    <li><span id="spec-69" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-69"> </a>Cancelled entries: item and supportingInfo entries that have been removed from the request <strong>SHALL</strong> include the infoCancelled modifier extension with a valueBoolean of <code class="language-plaintext highlighter-rouge">true</code> in the Claim.item.modifierExtension or Claim.supportingInfo.modifierExtension element.<a href="conformancedetails.html#ci-c-spec-69"><sup>&sect;spec-69</sup></a></span> <span id="spec-70" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-70"> </a>Canceled items <strong>SHALL</strong> additionally contain a certificationType extension with a code of 3 (Cancel) in the Claim.item.extension element.<a href="conformancedetails.html#ci-c-spec-70"><sup>&sect;spec-70</sup></a></span></li>
+    <li><span id="spec-71" title="Actors: PAS Client, PAS Payer" class="fhir-conformance"><a name="ci-c-spec-71"> </a>Entries added, modified, or cancelled compared to the immediately prior version of the Claim referenced in the Claim.related.claim element <strong>SHALL</strong> contain a <a href="StructureDefinition-extension-infoChanged.html">infoChanged extension</a> within the Claim.item or the Claim.supportingInfo element.<a href="conformancedetails.html#ci-c-spec-71"><sup>&sect;spec-71</sup></a></span> <span id="spec-72" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-72"> </a>The <a href="StructureDefinition-extension-infoChanged.html">infoChanged extension</a> for added entries <strong>SHALL</strong> have a valueCode of <code class="language-plaintext highlighter-rouge">changed</code> and those for modified or deleted entries SHALL have a valueCode of <code class="language-plaintext highlighter-rouge">changed</code> (newly marking an item as canceled is considered a 'change').<a href="conformancedetails.html#ci-c-spec-72"><sup>&sect;spec-72</sup></a></span> Entries that were previously added, modified or canceled will not be marked as changes unless they have been further changed in this version of the prior authorization.</li>
+  </ul>
+</div>
+
+<h6 id="updated-request-example">Updated Request Example</h6>
+<p>An example of a updated request can be found at <a href="Bundle-HomecareAuthorizationUpdateBundleExample.html">Updated Homecare Request</a> along with the <a href="Bundle-HomecareAuthorizationBundleExample.html">original Homecare Request</a>.</p>
+
+<h4 id="additional-notes">Additional Notes</h4>
+<ol>
+  <li>
+    <p><span id="spec-73" title="Actor: PAS Payer" class="fhir-conformance"><a name="ci-c-spec-73"> </a>PAS systems <strong>SHALL</strong> ensure that prior authorizations that were initially pended remain available for query for at least 6 months after the anticipated completion of the services whose authorization was requested.<a href="conformancedetails.html#ci-c-spec-73"><sup>&sect;spec-73</sup></a></span></p>
+  </li>
+  <li>
+    <p>If the prior authorization response is a denial, it is not permitted to send an 'update' to the request. Instead, a new request must be initiated.</p>
+  </li>
+  <li>
+    <p>Note that data submitted by client systems will comply with US Core profiles, meaning that codes for medications, conditions, etc. will be those used for clinical purposes, not billing.  The intermediary will be responsible for performing any necessary mappings (e.g. SNOMED diagnosis codes to ICD10).</p>
+  </li>
+</ol>
+
+<h3 id="testing-requirements">Testing Requirements</h3>
+<p>It is the intent of this implementation guide to provide specifications for the exchange of prior authorization in a way that is conducive to developing test scripts and a reference implementation (RI) that can be used to validate/exercise the IG at connectathons and during piloting and production deployment. It is also the intent of this guide that any test scripts will include testing of:</p>
+
+<ol>
+  <li>resources and profiles defined in this guide</li>
+  <li>artifacts used from referenced IGs such as DTR and CRD</li>
+  <li>testing of conformance to the underlying FHIR standards for the associated release (e.g. FHIR R4)</li>
+</ol>
+
+
+
+
+</div>
+        </div>    <!-- /inner-wrapper -->
+      </div>    <!-- /row -->
+    </div>    <!-- /container -->
+  </div>    <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>       <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">    <!-- segment-footer -->
+    <div class="container" data-fhir="generated">    <!-- container -->
+
+      <div style="background-color:var(--footer-nav-bg-color)">
+        <table style="width:100%">
+          <tbody>
+            <tr>
+              <td style="text-align:var(--ig-left);">&nbsp;
+
+                <a href="conformance.html">&lt; prev</a>
+
+              </td>
+              <td style="text-align:center">
+                <a href="#top">top</a>
+              </td>
+              <td style="text-align:var(--ig-right);">&nbsp;
+
+                <a href="additionalinfo.html">next &gt;</a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.davinci-pas#2.2.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 13:58:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/davinci-pas/history.html" target="_blank">Version History</a> |
+                 <a rel="license" style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/license.html"><img src="cc0.png" alt="CC0" style="border-style: none;"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir-issues" target="_blank">Propose a change</a>
+          </span>
+        </p>
+      </div>    <!-- /inner-wrapper -->
+    </div>    <!-- /container -->
+  </div>    <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">    <!-- segment-post-footer -->
+    <div class="container">    <!-- container -->
+    </div>    <!-- /container -->
+  </div>    <!-- /segment-post-footer -->
+
+    <!-- JS and analytics only. -->
+    <!-- Bootstrap core JavaScript
+  ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+    <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

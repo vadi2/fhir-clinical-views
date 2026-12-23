@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-emed/6.0.1/en/authorship.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Authorship - CH EMED (R4) v6.0.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss eMedication, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-emed/6.0.1/en/authorship.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"12"}
+    h3,h4,h5,h6{--heading-prefix:"12"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH EMED (R4)</span>
+            <br/>
+            <span style="display:inline-block;">6.0.1 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Documents
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="medication-treatment-plan-document.html">Medication Treatment Plan document</a>
+      </li>
+      <li>
+        <a href="medication-prescription-document.html">Medication Prescription document</a>
+      </li>
+      <li>
+        <a href="medication-dispense-document.html">Medication Dispense document</a>
+      </li>
+      <li>
+        <a href="pharmaceutical-advice-document.html">Pharmaceutical Advice document</a>
+      </li>
+      <li>
+        <a href="medication-list-document.html">Medication List document</a>
+      </li>
+      <li>
+        <a href="medication-card-document.html">Medication Card document</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Use Case
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usecase-german.html">German</a>
+      </li>
+      <li>
+        <a href="usecase-french.html">French</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dosage.html">Dosage</a>
+      </li>
+      <li>
+        <a href="repeated-dispense.html">Repeated Dispense (Prescription)</a>
+      </li>
+      <li>
+        <a href="authorship.html">Authorship</a>
+      </li>
+      <li>
+        <a href="relationship-between-documents.html">Relationship Between Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Authorship</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Authorship</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#authors" id="markdown-toc-authors">Author(s)</a></li>
+  <li><a href="#timestamp" id="markdown-toc-timestamp">Timestamp</a></li>
+</ul>
+
+</div>
+<p>In order to maintain the contextual knowledge (document context) also in a single resource and to be able to use it in the further eMedication process (e.g. LIST) as a standalone resource, the <a href="#authors">author(s)</a>, as well as the <a href="#timestamp">timestamp</a>, are documented at the level of the document and the individual entries (resources).</p>
+
+<h3 id="authors">Author(s)</h3>
+<p>When creating/publishing an eMedication document, there MAY be one or more authors. A differentiation is made between the <strong>author of the document</strong> and the <strong>author of the medical decision</strong>. Use cases are described below to illustrate these different cases for the various document types and to show where the corresponding information is mapped.</p>
+
+<h4 id="one-author">One Author</h4>
+<p><em>The general practitioner Dr. med. Familien Hausarzt recommends medication treatment with Triatec to Monika Wegmüller. He documents his therapy decision using the <a href="Bundle-1-1-MedicationTreatmentPlan.html">Medication Treatment Plan document</a>.</em></p>
+
+<p>In this case, the author of the document and the medical decision is the same. In the eMedication document Dr. med. Familien Hausarzt is mapped twice.</p>
+<ul>
+  <li><strong>Author of the document</strong>: Composition.author (<em>Dr. med. Familien Hausarzt</em>)</li>
+  <li><strong>Author of the medical decision</strong>: MedicationStatement.informationSource (<em>Dr. med. Familien Hausarzt</em>)</li>
+</ul>
+
+<h4 id="different-authors">Different Authors</h4>
+
+<h5 id="elementary-documents-mtp-pre-dis-padv">"Elementary" Documents (MTP, PRE, DIS, PADV)</h5>
+<p><em>The specialist Dr. med. Sandra Meier orders Monika Wegmüller to be treated with Aspirin and also issues a prescription. The medical practice assistant Andrew Stabilo creates the corresponding eMedication documents (MTP, PRE).</em></p>
+
+<p>In this case, the author of the document and the author of the medical decision are different. In the eMedication documents, these two authors are mapped differently.</p>
+<ul>
+  <li><strong>Author of the document</strong>: Composition.author (<em>Andrew Stabilo</em>)</li>
+  <li><strong>Author of the medical decision</strong>: MedicationStatement.informationSource (MTP) &amp; MedicationRequest.requester (PRE) (<em>Dr. med. Sandra Meier</em>)</li>
+</ul>
+
+<h5 id="overview-document-card">"Overview" Document CARD</h5>
+<p><em>The pharmacist Peter Pharma creates a Medication Plan document for Mona Muster, which provides the patient with an overview of her current medication. Mona Muster is currently taking Aspirin cardio. This medication was initiated and authored by the general practitioner Dr. med. Familien Hausarzt (MTP). The specialist Dr. med. Sandra Meier later adjusted the dosage and the medical practice assistant Andrew Stabilo documented this accordingly (PADV).</em></p>
+
+<ul>
+  <li><strong>Author document</strong>: Composition.author (<em>Peter Pharma</em>)</li>
+  <li>For each entry:
+    <ul>
+      <li><strong>Author of the last medical decision</strong>: MedicationStatement.informationSource (<em>Dr. med. Sandra Meier</em>)</li>
+      <li><strong>Author of the last original document</strong> (if different from the author of the medical decision): MedicationStatement.extension:authorDocument (<em>Andrew Stabilo</em>)</li>
+    </ul>
+  </li>
+</ul>
+
+<h5 id="overview-document-list">"Overview" Document LIST</h5>
+<p><em>The pharmacist wants to get an overview of Mona Muster's current medication and therefore requests his Medication List document. (Same use case as described above for CARD.)</em></p>
+
+<ul>
+  <li><strong>Author document</strong>: The Medication List document is a dynamically generated document, generally created by a machine/software; Composition.author (<em>Device</em>)</li>
+  <li>For each entry:
+    <ul>
+      <li><strong>Author of the medical decision</strong>
+        <ul>
+          <li>MTP: MedicationStatement.informationSource (<em>Dr. med. Familien Hausarzt</em>)</li>
+          <li>PRE: MedicationRequest.requester</li>
+          <li>DIS: MedicationDispense.performer.actor, MedicationAdministration.performer.actor</li>
+          <li>PADV: Observation.performer (<em>Dr. med. Sandra Meier</em>)</li>
+        </ul>
+      </li>
+      <li><strong>Author of the original document</strong> (if different from the author of the medical decision)
+        <ul>
+          <li>MTP: MedicationStatement.extension:authorDocument (<em>no value because identical with author medical decision</em>)</li>
+          <li>PRE: MedicationRequest.extension:authorDocument</li>
+          <li>DIS: MedicationDispense.extension:authorDocument, MedicationAdministration.extension:authorDocument</li>
+          <li>PADV: Observation.extension:authorDocument (<em>Andrew Stabilo</em>)</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="overview-table">Overview Table</h4>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Document</th>
+      <th>Author of the document<br />(person | device)</th>
+      <th>Author of the medical decision<br />(person)</th>
+      <th>Author original document; if different from the author of the medical decision<br />(person)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>MTP</strong></td>
+      <td>Composition.author 1..<br />(person 1.. | device 0..)</td>
+      <td>MedicationStatement.informationSource 1..</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><strong>PRE</strong></td>
+      <td>Composition.author 1..<br />(person 1.. | device 0..)</td>
+      <td>MedicationRequest.requester 1..</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><strong>DIS</strong></td>
+      <td>Composition.author 1..<br />(person 1.. | device 0..)</td>
+      <td>MedicationDispense.performer.actor 1..<br />MedicationAdministration.performer.actor 1..</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><strong>PADV</strong></td>
+      <td>Composition.author 1..<br />(person 1.. | device 0..)</td>
+      <td>Observation.performer 1..</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><strong>LIST</strong></td>
+      <td>Composition.author 1..<br />(device, which dynamically<br />generates the document)</td>
+      <td>MedicationStatement.informationSource 1..<br />MedicationRequest.requester 1..<br />MedicationDispense.performer.actor 1..<br />MedicationAdministration.performer.actor 1..<br />Observation.performer 1..</td>
+      <td>MedicationStatement.extension:authorDocument 0..<br />MedicationRequest.extension:authorDocument 0..<br />MedicationDispense.extension:authorDocument 0..<br />MedicationAdministration.extension:authorDocument 0..<br />Observation.extension:authorDocument 0..</td>
+    </tr>
+    <tr>
+      <td><strong>CARD</strong></td>
+      <td>Composition.author 1..<br />(person or device)</td>
+      <td>MedicationStatement.informationSource* 1..</td>
+      <td>MedicationStatement.extension:authorDocument* 0..</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>*: The CARD is an aggregation of all medications, respectively all documents, which MAY have had different authors. The “last author” (author of the last input for this treatment) is indicated in each case.</p>
+
+<h3 id="timestamp">Timestamp</h3>
+<ul>
+  <li>The document's creation date and time is mapped for all documents in Bundle.timestamp and Composition.date.</li>
+  <li>In addition, a timestamp is specified at entry level:
+    <ul>
+      <li><a href="StructureDefinition-ch-emed-medicationstatement.html">MedicationStatement.dateAsserted</a> (1..1) When the statement was asserted</li>
+      <li><a href="StructureDefinition-ch-emed-medicationrequest.html">MedicationRequest.authoredOn</a> (1..1) When request was initially authored</li>
+      <li><a href="StructureDefinition-ch-emed-medicationdispense.html">MedicationDispense.whenHandedOver</a> (1..1) When product was given out</li>
+      <li><a href="StructureDefinition-ch-emed-medicationadministration.html">MedicationAdministration.effective[x]</a> (1..1) Start and end time of administration</li>
+      <li><a href="StructureDefinition-ch-emed-observation.html">Observation.issued</a> (1..1) Date/Time this version was made available</li>
+    </ul>
+  </li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-emed#6.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-18 06:09:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-emed/6.0.1/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-emed%236.0.1&amp;page=/en/authorship.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

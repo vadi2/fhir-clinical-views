@@ -1,0 +1,405 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/west-a-patient-mapping.html"/><meta http-equiv="Content-Security-Policy" content="script-src 'self' https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src 'none'; base-uri 'none'"/>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>WEST-A Patient Mapping - WEST-A Triage FHIR Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+    <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	
+
+<style type="text/css">body h2{--heading-prefix:"2"}</style>
+
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="fhir-publisher-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+    <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of WEST-A Triage, made to show clinical views in a guide. <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/west-a-patient-mapping.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"2"}
+    h3,h4,h5,h6{--heading-prefix:"2"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">WEST-A Triage FHIR Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img src="../assets/images/swe.svg" alt="Sweden flag" title="Sweden" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Mapping
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="west-a-patient-mapping.html">Patient</a>
+      </li>
+      <li>
+        <a href="west-a-triage-mapping.html">Triage</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="west-a-computable-guidelines.html">Computable guidelines</a>
+  </li>
+  <li>
+    <a href="clinical-views.html">Clinical views</a>
+  </li>
+  <li>
+    <a href="west-a-architecture.html">Architecture</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="changelog.html">Changelog</a>
+  </li>
+  <li>
+    <a href="https://vadimperetok.in/west-a-triage-ig/demo/">Demo</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><b>WEST-A Patient Mapping</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>WEST-A Patient Mapping</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
+  <li><a href="#patient-identity" id="markdown-toc-patient-identity">Patient identity</a></li>
+  <li><a href="#age-and-sex" id="markdown-toc-age-and-sex">Age and sex</a></li>
+  <li><a href="#data-in-west-a-that-is-not-patient-administrative-data" id="markdown-toc-data-in-west-a-that-is-not-patient-administrative-data">Data in WEST-A that is not patient administrative data</a></li>
+  <li><a href="#open-questions" id="markdown-toc-open-questions">Open questions</a></li>
+</ul>
+
+</div>
+<style>
+  table.mapping td:nth-child(1) { width: 18%; }
+  table.mapping td:nth-child(2) { width: 18%; }
+  table.mapping td:nth-child(3) { width: 14%; }
+  table.mapping td:nth-child(4) { width: 30%; }
+  table.mapping td:nth-child(5) { width: 20%; }
+</style>
+
+<h3 id="overview">Overview</h3>
+
+<p>This page maps the patient administrative data that WEST-A uses to FHIR R4. The source is the <a href="https://mellanarkiv-offentlig.vgregion.se/alfresco/s/archive/stream/public/v1/source/available/sofia/su1226-506079272-668/surrogate/WEST%20A%202025%20%C3%96stra.pdf">WEST-A triage manual</a> for adults, VGR version 2025:02:01. WEST-A has no registration form of its own. The administrative data comes from two places:</p>
+
+<ul>
+  <li>the SBAR handover (page 49), which asks for the patient's name, age and, if available, personnummer;</li>
+  <li>the triage rules, which depend on the patient's age (pages 4, 43, 44 and 46) and sex (pages 3, 21-22 and 41).</li>
+</ul>
+
+<p>All of it maps to one resource: <a href="StructureDefinition-west-a-patient.html">WEST-A Patient</a>, which derives from the <a href="https://fhir.vgregion.se/ig/base/StructureDefinition-VGRBasePatient.html">VGR Base Patient</a> and through it from the HL7 Sweden <a href="http://hl7.se/fhir/ig/base/StructureDefinition-SEBasePatient.html">SE Base Patient</a>. Examples: <a href="Patient-example-patient-personnummer.html">patient with a personnummer</a>, <a href="Patient-example-patient-samordningsnummer.html">patient with a samordningsnummer</a> and <a href="Patient-example-patient-lrid.html">unidentified patient with a VGR reserve number</a>.</p>
+
+<p>Page numbers refer to the WEST-A PDF.</p>
+
+<p><a name="l366">​</a>The <a href="clinical-views.html#west-a-patient">clinical view</a> shows WEST-A Patient for clinicians: an overview, a data table, a mind map and a form preview.</p>
+
+<h3 id="patient-identity">Patient identity</h3>
+
+<table class="grid mapping">
+<thead>
+<tr><th>WEST-A (sv)</th><th>English</th><th>Source</th><th>FHIR path</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>patientens namn</td>
+  <td>patient's name</td>
+  <td>SBAR, p. 49</td>
+  <td><code>Patient.name.family</code>, <code>Patient.name.given</code>, <code>Patient.name.text</code></td>
+  <td>Ljungberg; Maria, Birgitta</td>
+</tr>
+<tr>
+  <td>eventuellt personnummer</td>
+  <td>personal identity number, if available</td>
+  <td>SBAR, p. 49</td>
+  <td><code>Patient.identifier[personnummer]</code><br/>system <code>http://electronichealth.se/identifier/personnummer</code></td>
+  <td><code>196101182803</code></td>
+</tr>
+<tr>
+  <td>(not in WEST-A)</td>
+  <td>coordination number</td>
+  <td>-</td>
+  <td><code>Patient.identifier[samordningsnummer]</code><br/>system <code>http://electronichealth.se/identifier/samordningsnummer</code></td>
+  <td><code>198503723135</code></td>
+</tr>
+<tr>
+  <td>(not in WEST-A)</td>
+  <td>national reserve number</td>
+  <td>-</td>
+  <td><code>Patient.identifier[nationelltReservnummer]</code><br/>system <code>http://electronichealth.se/identifier/nationelltReservnummer</code></td>
+  <td>-</td>
+</tr>
+<tr>
+  <td>(not in WEST-A)</td>
+  <td>VGR local reserve number</td>
+  <td>VGR Base</td>
+  <td><code>Patient.identifier[LRID]</code><br/>system <code>https://fhir.vgregion.se/NamingSystem/LRID</code></td>
+  <td><code>19700101M081</code></td>
+</tr>
+<tr>
+  <td>(not in WEST-A)</td>
+  <td>superseded VGR reserve number</td>
+  <td>VGR Base</td>
+  <td><code>Patient.identifier[GRID]</code><br/>system <code>https://fhir.vgregion.se/NamingSystem/GRID</code></td>
+  <td>-</td>
+</tr>
+</tbody>
+</table>
+
+<p>WEST-A says "eventuellt personnummer" because not every patient has one. Swedish care then uses a samordningsnummer, or a reserve number when the patient has neither or cannot be identified. These slices come from Swedish practice, not from WEST-A: the personnummer, samordningsnummer and national reserve number from SE Base, and the VGR reserve numbers LRID and GRID from VGR Base, which also checks their format. This guide adds format rules for the personnummer and the samordningsnummer.</p>
+
+<h3 id="age-and-sex">Age and sex</h3>
+
+<table class="grid mapping">
+<thead>
+<tr><th>WEST-A (sv)</th><th>English</th><th>Source</th><th>FHIR path</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>ålder</td>
+  <td>age</td>
+  <td>SBAR, p. 49</td>
+  <td><code>Patient.birthDate</code></td>
+  <td><code>1961-01-18</code></td>
+</tr>
+<tr>
+  <td>≥65 år</td>
+  <td>65 years or older (head injury with antiplatelet drugs)</td>
+  <td>pp. 4, 44</td>
+  <td>age at triage, calculated from <code>Patient.birthDate</code></td>
+  <td>-</td>
+</tr>
+<tr>
+  <td>ålder &lt;5 år eller &gt;60 år</td>
+  <td>under 5 or over 60 (trauma: observe)</td>
+  <td>p. 43</td>
+  <td>age at triage, calculated from <code>Patient.birthDate</code></td>
+  <td>-</td>
+</tr>
+<tr>
+  <td>alla över 75 år</td>
+  <td>everyone over 75 (frailty screening)</td>
+  <td>p. 46</td>
+  <td>age at triage, calculated from <code>Patient.birthDate</code></td>
+  <td>-</td>
+</tr>
+<tr>
+  <td>Kvinna / Män</td>
+  <td>woman / men (sex-specific complaints)</td>
+  <td>pp. 3, 21-22, 41</td>
+  <td><code>Patient.gender</code></td>
+  <td><code>female</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>Age is not stored. WEST-A applies its age rules at the moment of triage, so a system calculates the age from <code class="language-plaintext highlighter-rouge">birthDate</code> and the triage date. A personnummer or samordningsnummer contains the date of birth, but <code class="language-plaintext highlighter-rouge">birthDate</code> is still sent on its own so that receivers don't have to parse the number.</p>
+
+<p><code class="language-plaintext highlighter-rouge">Patient.gender</code> is administrative gender. The gynaecological pages (21-22) and the pages for men (41) choose by the patient's sex. When the triage nurse needs the clinical sex rather than the registered one, that is a clinical observation, outside this profile.</p>
+
+<h3 id="data-in-west-a-that-is-not-patient-administrative-data">Data in WEST-A that is not patient administrative data</h3>
+
+<p>These items appear near the administrative data in WEST-A but belong to other resources. Apart from the triage colour, they are not modelled yet.</p>
+
+<table class="grid">
+<thead>
+<tr><th>WEST-A (sv)</th><th>English</th><th>Source</th><th>Likely FHIR resource</th></tr>
+</thead>
+<tbody>
+<tr><td>eget namn, titel, enhet</td><td>the caller's name, title and unit</td><td>SBAR, p. 49</td><td>Practitioner, PractitionerRole, Organization</td></tr>
+<tr><td>bor på särskilt boende</td><td>lives in residential care (FRESH, 2 points)</td><td>p. 46</td><td>Observation (social history, part of the FRESH screening)</td></tr>
+<tr><td>gravid, graviditetsvecka</td><td>pregnant, week of pregnancy</td><td>pp. 5, 19</td><td>Observation (pregnancy status)</td></tr>
+<tr><td>frihetsberövad</td><td>deprived of liberty</td><td>p. 5</td><td>to decide: Flag or Observation</td></tr>
+<tr><td>eventuell allergi</td><td>allergy, if any</td><td>SBAR, p. 49</td><td>AllergyIntolerance</td></tr>
+<tr><td>eventuell smittorisk</td><td>infection risk, if any</td><td>SBAR, p. 49</td><td>Flag or Condition</td></tr>
+<tr><td>Röd / Orange / Gul / Grön</td><td>triage colour</td><td>pp. 3-5</td><td>Observation: <a href="StructureDefinition-west-a-triage-observation.html">WEST-A Triage Observation</a></td></tr>
+</tbody>
+</table>
+
+<h3 id="open-questions">Open questions</h3>
+
+<ol>
+  <li><strong>Unidentified patients.</strong> An unconscious, unidentified patient has no known date of birth, but WEST-A still needs an estimated age. R4 <code class="language-plaintext highlighter-rouge">Patient</code> has no element for an estimated age. The <a href="Patient-example-patient-lrid.html">LRID example</a> sends an estimated birth year only; the alternative is to leave <code class="language-plaintext highlighter-rouge">birthDate</code> out and record the estimated age as an Observation.</li>
+  <li><strong>Protected identity.</strong> SE Base marks protected identity (<em>sekretessmarkering</em>, <em>skyddad folkbokföring</em>) in <code class="language-plaintext highlighter-rouge">meta.security</code>. WEST-A does not mention it. Should this profile carry it?</li>
+  <li><strong>Check digit.</strong> The format rules check the digits and the date, not the last (Luhn) check digit.</li>
+  <li><strong>National or regional reserve number.</strong> VGR Base has both the national reserve number and VGR's own LRID. Which one does the VGR emergency department assign to an unidentified patient today?</li>
+</ol>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/vadi2/west-a-triage-ig">WEST-A FHIR modelling (unofficial draft)</a>.  
+          Package west-a.triage#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-23 13:52:00 +0000">
+    2026-12-23
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

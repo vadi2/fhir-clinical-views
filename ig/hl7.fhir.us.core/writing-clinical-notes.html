@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/core/STU9/writing-clinical-notes.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Writing Clinical Notes - US Core Implementation Guide v9.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of US Core, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/core/STU9/writing-clinical-notes.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"11.3"}
+    h3,h4,h5,h6{--heading-prefix:"11.3"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">US Core Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">9.0.0 - STU 9
+
+
+
+  <span title="">US</span>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="general-requirements.html">General Requirements</a>
+      </li>
+      <li>
+        <a href="must-support.html">Must Support</a>
+      </li>
+      <li>
+        <a href="scopes.html">SMART on FHIR Obligations and Capabilities</a>
+      </li>
+      <li>
+        <a href="security.html">Security</a>
+      </li>
+      <li>
+        <a href="requirements.html">Requirements Tables</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="uscdi.html">USCDI</a>
+      </li>
+      <li>
+        <a href="general-guidance.html">General Guidance</a>
+      </li>
+      <li>
+        <a href="clinical-notes.html">Clinical Notes</a>
+      </li>
+      <li>
+        <a href="medication-list.html">Medication List</a>
+      </li>
+      <li>
+        <a href="basic-provenance.html">Basic Provenance</a>
+      </li>
+      <li>
+        <a href="screening-and-assessments.html">Screening and Assessments</a>
+      </li>
+      <li>
+        <a href="relationship-with-other-igs.html">Relationship With Other IGs</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles-and-extensions.html#profiles">Profiles</a>
+      </li>
+      <li>
+        <a href="profiles-and-extensions.html#extensions">Extensions</a>
+      </li>
+      <li>
+        <a href="search-parameters-and-operations.html#search-parameters">Search Parameters</a>
+      </li>
+      <li>
+        <a href="search-parameters-and-operations.html#operations">Operations</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="capability-statements.html#capability-statement">Capability Statements</a>
+      </li>
+      <li>
+        <a href="capability-statements.html#requirements-resource">Requirements</a>
+      </li>
+      <li>
+        <a href="examples.html">Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Version History
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="changes.html">Change Log</a>
+      </li>
+      <li>
+        <a href="changes-between-versions.html">Changes Between Versions</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Looking Ahead
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="us-core-roadmap.html">US Core Roadmap</a>
+      </li>
+      <li>
+        <a href="writing-vital-signs.html">Writing Vital Signs</a>
+      </li>
+      <li>
+        <a href="writing-clinical-notes.html">Writing Clinical Notes</a>
+      </li>
+      <li>
+        <a href="patient-data-feed.html">Patient Data Feed</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='looking-ahead.html'><b>Looking Ahead</b></a></li><li><b>Writing Clinical Notes</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Writing Clinical Notes</h2>
+  
+
+
+
+
+
+  <table class="colsi">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standard Status">Informative</a>
+        
+      </td>
+  
+  
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#purpose-and-scope" id="markdown-toc-purpose-and-scope">Purpose and Scope</a></li>
+  <li><a href="#relationship-to-us-core-clinical-notes" id="markdown-toc-relationship-to-us-core-clinical-notes">Relationship to US Core Clinical Notes</a></li>
+  <li><a href="#modes-of-operation" id="markdown-toc-modes-of-operation">Modes of Operation</a></li>
+  <li><a href="#required-and-must-support-elements-expanded" id="markdown-toc-required-and-must-support-elements-expanded">Required and Must-Support Elements (Expanded)</a></li>
+  <li><a href="#terminology" id="markdown-toc-terminology">Terminology</a></li>
+  <li><a href="#authorization-smart-on-fhir" id="markdown-toc-authorization-smart-on-fhir">Authorization (SMART on FHIR)</a></li>
+  <li><a href="#api-behavior" id="markdown-toc-api-behavior">API Behavior</a></li>
+  <li><a href="#examples" id="markdown-toc-examples">Examples</a></li>
+  <li><a href="#conformance-checklist" id="markdown-toc-conformance-checklist">Conformance Checklist</a></li>
+  <li><a href="#references" id="markdown-toc-references">References</a></li>
+</ul>
+
+</div>
+<p class="bg-info">The conformance verbs used below describe the intended semantics if the content is adopted, but they carry no US Core conformance or certification requirements until the page standards status changes from 'informative'.</p>
+
+<h3 id="purpose-and-scope">Purpose and Scope</h3>
+
+<p>This page defines a US Core approach to writing <strong>clinical notes</strong> using the FHIR R4 <code class="language-plaintext highlighter-rouge">DocumentReference</code> resource.</p>
+
+<p>It complements the <strong><a href="clinical-notes.html">US Core Clinical Notes</a></strong> guidance and adopts conventions used in <strong><a href="writing-vital-signs.html">Writing Vital Signs</a></strong> (SMART scopes, CapabilityStatement documentation, error semantics).</p>
+
+<p><strong>In scope</strong></p>
+
+<ul>
+  <li>Create (and optionally update) notes as <code class="language-plaintext highlighter-rouge">DocumentReference</code> resources.</li>
+  <li>Two modes:
+    <ul>
+      <li><strong>Direct Write</strong> (provider-initiated; immediate filing).</li>
+      <li><strong>Mediated Submission</strong> (patient-asserted; server-governed review/promotion).</li>
+    </ul>
+  </li>
+  <li>Interoperable note typing (LOINC; at least the ten “Common Clinical Notes”).</li>
+  <li>MIME and size expectations.</li>
+  <li>“Little-p provenance” via native <code class="language-plaintext highlighter-rouge">DocumentReference</code> fields.</li>
+  <li>SMART scopes and server capability discovery.</li>
+</ul>
+
+<p><strong>Out of scope</strong></p>
+
+<ul>
+  <li>Stateful/draft workflows (e.g., ambient scribing, continuous audio capture).</li>
+  <li>No requirement for FHIR <code class="language-plaintext highlighter-rouge">transaction</code> support; a single <code class="language-plaintext highlighter-rouge">POST</code> suffices. FHIR Bundle transactions (type='transaction') are out of scope for this specification; clients <strong>SHALL</strong> rely on individual <code class="language-plaintext highlighter-rouge">POST</code>/<code class="language-plaintext highlighter-rouge">PUT</code> operations. However, servers <strong>MAY</strong> support transactions extensionally (e.g., for creating paired resources like <code class="language-plaintext highlighter-rouge">DocumentReference</code> + <code class="language-plaintext highlighter-rouge">DiagnosticReport</code>), and clients <strong>MAY</strong> use them where available.</li>
+</ul>
+
+<hr />
+
+<h3 id="relationship-to-us-core-clinical-notes">Relationship to US Core Clinical Notes</h3>
+
+<p><a href="clinical-notes.html">US Core Clinical Notes</a> requires servers to expose notes through <code class="language-plaintext highlighter-rouge">DocumentReference</code> and, for some content, also via <code class="language-plaintext highlighter-rouge">DiagnosticReport</code>.</p>
+
+<p>This write guidance standardizes <strong>writes via <code class="language-plaintext highlighter-rouge">DocumentReference</code></strong>. Servers <strong>MAY</strong> also create a paired <code class="language-plaintext highlighter-rouge">DiagnosticReport.presentedForm</code> to maintain read parity.</p>
+
+<hr />
+
+<h3 id="modes-of-operation">Modes of Operation</h3>
+
+<h4 id="direct-write">Direct Write</h4>
+<p>Provider writes directly to the clinical system via a provider-facing app.</p>
+
+<ul>
+  <li>Client <code class="language-plaintext highlighter-rouge">POST</code>s a <code class="language-plaintext highlighter-rouge">DocumentReference</code>.</li>
+  <li>On success, the note <strong>SHALL</strong> be discoverable through the normal FHIR search/read API.</li>
+</ul>
+
+<p><em>Example Scenario:</em> A provider uses a SMART on FHIR risk assessment app during a patient encounter. The app calculates a cardiovascular risk score, and the provider clicks "Save to Chart" to write the assessment report directly into the patient's record as a progress note. The EHR associates the note with the current encounter.</p>
+
+<h4 id="mediated-submission-patient-asserted">Mediated Submission (patient-asserted)</h4>
+<p>Patient mediates the exchange of a clinical note from one provider to another via a patient-facing app or a note authored by a patient-facing app.</p>
+
+<ul>
+  <li>Client <code class="language-plaintext highlighter-rouge">POST</code>s a <code class="language-plaintext highlighter-rouge">DocumentReference</code> with a <code class="language-plaintext highlighter-rouge">meta.security</code> code "PATAST".</li>
+  <li>Server <strong>MAY</strong> hold the note for review/promotion.</li>
+  <li>Server <strong>MAY</strong> add the <code class="language-plaintext highlighter-rouge">meta.security</code> code "PATAST" by policy (e.g., based on authorization context), even if it is omitted by the client, and <strong>SHOULD</strong> document this behavior.</li>
+</ul>
+
+<p><em>Example Scenarios:</em></p>
+
+<ol>
+  <li>A patient retrieves a consultation note from their specialist's EHR using a patient-facing app, then writes it to their primary care provider's EHR.</li>
+  <li>A patient uses a wellness app to document symptoms and self-management activities. The app writes this information to the patient's EHR as a patient-asserted note (tagged with "PATAST").</li>
+</ol>
+
+<hr />
+
+<h3 id="required-and-must-support-elements-expanded">Required and Must-Support Elements (Expanded)</h3>
+
+<p>This write profile builds directly on the <strong>US Core DocumentReference</strong> profile.</p>
+
+<h4 id="references-author-and-encounter">References: Author and Encounter</h4>
+
+<ul>
+  <li><strong>Client requirement.</strong> Clients <strong>SHALL</strong> be capable of populating <code class="language-plaintext highlighter-rouge">author</code> and <code class="language-plaintext highlighter-rouge">context.encounter</code> when known.</li>
+  <li>
+    <p><strong>How to populate.</strong> The <code class="language-plaintext highlighter-rouge">reference.reference</code> element <strong>SHALL</strong> contain either:</p>
+
+    <ul>
+      <li>a <strong>resolvable relative reference</strong> to a resource on the target server (e.g., <code class="language-plaintext highlighter-rouge">"Practitioner/123"</code>), or</li>
+      <li>a <strong>contained resource</strong> reference (e.g., <code class="language-plaintext highlighter-rouge">"#prac1"</code>) when a resolvable reference is not possible.</li>
+    </ul>
+  </li>
+  <li><strong>Display.</strong> Clients <strong>SHOULD</strong> also provide a <code class="language-plaintext highlighter-rouge">display</code> string for usability.</li>
+  <li><strong>Server handling.</strong> Servers <strong>SHALL</strong> accept either approach. They <strong>SHOULD</strong> attempt to match references to existing entities, and <strong>MAY</strong> persist contained resource content at their discretion.</li>
+  <li><strong>Non-blocking.</strong> Servers <strong>SHALL NOT</strong> reject a submission solely because the reference cannot be resolved.</li>
+</ul>
+
+<h4 id="author">Author</h4>
+
+<ul>
+  <li>Acceptable resource types: <code class="language-plaintext highlighter-rouge">Practitioner</code>, <code class="language-plaintext highlighter-rouge">PractitionerRole</code>, <code class="language-plaintext highlighter-rouge">Organization</code>, <code class="language-plaintext highlighter-rouge">Device</code>, <code class="language-plaintext highlighter-rouge">Patient</code>, <code class="language-plaintext highlighter-rouge">RelatedPerson</code>.</li>
+</ul>
+
+<h4 id="contextencounter">Context.encounter</h4>
+
+<ul>
+  <li>Servers <strong>SHALL</strong> accept either a resolvable encounter reference or a contained <code class="language-plaintext highlighter-rouge">Encounter</code> reference.</li>
+  <li>Business rules <strong>MAY</strong> require an encounter association, but servers <strong>SHALL NOT</strong> reject merely because the reference is not resolvable.</li>
+</ul>
+
+<h4 id="date-handling">Date handling</h4>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">DocumentReference.date</code> represents the <strong>time the reference was created</strong> (an <code class="language-plaintext highlighter-rouge">instant</code>).</li>
+  <li>There is <strong>no distinct “authored date”</strong> element in R4. This specification does not attempt to introduce one.</li>
+  <li>The <strong>clinically relevant timeframe</strong> <strong>SHALL</strong> be expressed using <code class="language-plaintext highlighter-rouge">context.period</code>.</li>
+</ul>
+
+<h4 id="identifier">Identifier</h4>
+
+<ul>
+  <li>Clients <strong>SHOULD</strong> supply a stable <code class="language-plaintext highlighter-rouge">identifier</code>.</li>
+  <li>Servers <strong>SHALL</strong> support conditional create (<code class="language-plaintext highlighter-rouge">If-None-Exist</code>) for idempotency.</li>
+  <li>Servers <strong>MAY</strong> deduplicate using identifiers, hashes, or other heuristics.</li>
+</ul>
+
+<h4 id="contentformat">Content.format</h4>
+
+<ul>
+  <li>Clients <strong>SHOULD</strong> populate <code class="language-plaintext highlighter-rouge">content.format</code> for additional detail.</li>
+  <li>Servers <strong>SHALL</strong> persist and round-trip when provided.</li>
+</ul>
+
+<h4 id="other-context-elements">Other context elements</h4>
+
+<ul>
+  <li>Clients <strong>MAY</strong> populate other <code class="language-plaintext highlighter-rouge">context.*</code> elements.</li>
+  <li>Servers <strong>SHALL NOT</strong> reject because they are present.</li>
+</ul>
+
+<h4 id="patient-asserted-signaling">Patient-asserted signaling</h4>
+
+<ul>
+  <li>Clients <strong>SHALL</strong> include <code class="language-plaintext highlighter-rouge">meta.security</code> with code "PATAST" when data are patient-supplied.</li>
+  <li>Servers <strong>MAY</strong> add a <code class="language-plaintext highlighter-rouge">meta.security</code> code "PATAST" by policy.</li>
+</ul>
+
+<h4 id="mime-support">MIME support</h4>
+
+<ul>
+  <li>Servers <strong>SHALL</strong> accept: <code class="language-plaintext highlighter-rouge">text/plain; charset=utf-8</code>, <code class="language-plaintext highlighter-rouge">application/pdf</code>.</li>
+  <li>Servers <strong>SHOULD</strong> accept: <code class="language-plaintext highlighter-rouge">application/cda+xml</code> or <code class="language-plaintext highlighter-rouge">text/xml</code> when paired with CDA <code class="language-plaintext highlighter-rouge">content.format</code> codes.</li>
+</ul>
+
+<h4 id="size-limits">Size limits</h4>
+
+<ul>
+  <li>Servers <strong>SHALL</strong> accept inline attachments up to at least <strong>5 MiB</strong>.</li>
+  <li>Servers <strong>MAY</strong> support submissions via <code class="language-plaintext highlighter-rouge">.attachment.url</code> that points to larger files than this</li>
+  <li>Servers <strong>SHALL NOT</strong> link to client-supplied URLs for subsequent readers.</li>
+  <li>Servers <strong>SHALL</strong> document size limits in their API documentation.</li>
+</ul>
+
+<h4 id="error-handling">Error handling</h4>
+
+<ul>
+  <li>On failed writes, servers <strong>SHOULD</strong> return an <code class="language-plaintext highlighter-rouge">OperationOutcome</code>.</li>
+</ul>
+
+<h4 id="status-correction">Status correction</h4>
+
+<ul>
+  <li>Servers <strong>SHOULD</strong> allow updates of <code class="language-plaintext highlighter-rouge">status</code> to "entered-in-error".</li>
+  <li>Clients <strong>MAY</strong> submit a partial <code class="language-plaintext highlighter-rouge">PUT</code> request to a <code class="language-plaintext highlighter-rouge">DocumentReference</code> resource, including only the <code class="language-plaintext highlighter-rouge">id</code>, <code class="language-plaintext highlighter-rouge">status</code> (set to "entered-in-error"), <code class="language-plaintext highlighter-rouge">subject</code> (for verification), and other top-level fields as needed—omitting the full content or context. Servers <strong>SHALL</strong> accept such partial updates without requiring the original document content and <strong>SHOULD</strong> transition the resource's status accordingly. Servers <strong>MAY</strong> subsequently exclude the resource from search results (e.g., to limit visibility), but <strong>SHALL</strong> still support read access via direct ID lookup if authorized.</li>
+</ul>
+
+<h4 id="capability-discovery">Capability discovery</h4>
+
+<ul>
+  <li>Servers <strong>SHOULD</strong> support the FHIR <code class="language-plaintext highlighter-rouge">ValueSet/$expand</code> operation with <code class="language-plaintext highlighter-rouge">contextDirection=incoming</code> to enable client discovery of supported note and report categories/codes (e.g., LOINC for <code class="language-plaintext highlighter-rouge">DocumentReference.type</code>). See <a href="clinical-notes.html">US Core Clinical Notes</a> for details on invocation (e.g., contexts for <code class="language-plaintext highlighter-rouge">us-core-documentreference</code> category/type and equivalent <code class="language-plaintext highlighter-rouge">DiagnosticReport</code> elements): https://build.fhir.org/ig/HL7/US-Core/clinical-notes.html#using-expand. Note that discovery of supported MIME types (section 4.9) and content formats (section 4.6) is separate and out-of-band: Servers <strong>SHALL</strong> document these in their API documentation, including any limits or extensions beyond the minima in this specification.</li>
+</ul>
+
+<h4 id="correction-and-replacement">Correction and Replacement</h4>
+
+<ul>
+  <li>Clients have two distinct mechanisms for corrections: entered-in-error for full retractions (see 4.12) and replacement for supersessions (below). These provide technical signals of "this was a mistake" or "this document replaces that one," respectively. Downstream handling (e.g., archiving, notifications, visibility to readers) is out of scope and a server policy decision.</li>
+  <li>When a client needs to supersede an existing document (e.g., due to revisions without full retraction), they <strong>SHOULD</strong> create a new <code class="language-plaintext highlighter-rouge">DocumentReference</code> via <code class="language-plaintext highlighter-rouge">POST</code> and populate <code class="language-plaintext highlighter-rouge">relatesTo</code> with <code class="language-plaintext highlighter-rouge">code</code> = "replaces" and <code class="language-plaintext highlighter-rouge">targetReference</code> to the original resource's ID. The new document <strong>SHALL</strong> include the updated content.</li>
+  <li>Servers <strong>SHALL</strong> accept incoming <code class="language-plaintext highlighter-rouge">relatesTo</code> elements on create (and round-trip them) but <strong>MAY</strong> ignore the relationship for local policy decisions.</li>
+</ul>
+
+<hr />
+
+<h3 id="terminology">Terminology</h3>
+
+<ul>
+  <li>
+    <p><strong>Type.</strong> <code class="language-plaintext highlighter-rouge">DocumentReference.type</code> <strong>SHALL</strong> use LOINC and support, at minimum, the ten <strong>Common Clinical Notes</strong>. Servers <strong>SHALL</strong> support at minimum the following LOINC codes for <code class="language-plaintext highlighter-rouge">DocumentReference.type</code> (the 'Common Clinical Notes' from US Core):</p>
+
+    <ul>
+      <li>11488-4: Consultation note</li>
+      <li>11535-2: Discharge summary note</li>
+      <li>11502-2: Operative note</li>
+      <li>11506-3: Progress note</li>
+      <li>34133-9: Summary of episode note</li>
+      <li>34132-1: Summary of death note</li>
+      <li>28655-1: History and physical</li>
+      <li>18842-5: Diagnostic imaging report</li>
+      <li>34745-8: Continuity of care document</li>
+      <li>51848-0: Functional status assessment note</li>
+    </ul>
+
+    <p>Clients <strong>SHALL</strong> use these where applicable. For other note types, clients <strong>SHOULD</strong> use LOINC codes when available; servers <strong>MAY</strong> accept additional terminology (e.g., SNOMED) if no suitable LOINC exists, but <strong>SHALL</strong> round-trip them. (<a href="clinical-notes.html">US Core Clinical Notes</a>)</p>
+  </li>
+  <li>
+    <p><strong>Category.</strong> Servers <strong>SHALL</strong> support the US Core DocumentReference Category (<code class="language-plaintext highlighter-rouge">clinical-note</code>). (<a href="StructureDefinition-us-core-documentreference.html">US Core DocRef</a>)</p>
+  </li>
+</ul>
+
+<hr />
+
+<h3 id="authorization-smart-on-fhir">Authorization (SMART on FHIR)</h3>
+
+<p>Servers <strong>SHALL</strong> support SMART v2 scopes for create/update and advertise them in <code class="language-plaintext highlighter-rouge">/.well-known/smart-configuration</code>. (<a href="writing-vital-signs.html">Writing Vital Signs</a>)</p>
+
+<p><strong>Recommended granular scopes</strong></p>
+
+<ul>
+  <li>
+    <p><strong>Patient-facing:</strong></p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">patient/DocumentReference.c?category=clinical-note</code></li>
+      <li><code class="language-plaintext highlighter-rouge">patient/DocumentReference.u?category=clinical-note</code></li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Provider/System-facing:</strong></p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">user/DocumentReference.c?category=clinical-note</code></li>
+      <li><code class="language-plaintext highlighter-rouge">system/DocumentReference.c?category=clinical-note</code></li>
+      <li><code class="language-plaintext highlighter-rouge">user/DocumentReference.u?category=clinical-note</code></li>
+      <li><code class="language-plaintext highlighter-rouge">system/DocumentReference.u?category=clinical-note</code></li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h3 id="api-behavior">API Behavior</h3>
+
+<p><strong>Create</strong></p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">POST [base]/DocumentReference</code></li>
+  <li>Response: <code class="language-plaintext highlighter-rouge">201 Created</code> (success), or <code class="language-plaintext highlighter-rouge">202 Accepted</code> (for Mediated Submission).</li>
+</ul>
+
+<p><strong>Update</strong></p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">PUT [base]/DocumentReference/{id}</code></li>
+  <li>Supported for correcting status (e.g., "entered-in-error") via partial updates (see 4.12) or other changes. Clients <strong>SHOULD</strong> use <code class="language-plaintext highlighter-rouge">POST</code> with <code class="language-plaintext highlighter-rouge">relatesTo</code> (code="replaces") for document supersessions instead of in-place content updates (see 4.14).</li>
+</ul>
+
+<hr />
+
+<h3 id="examples">Examples</h3>
+
+<h4 id="direct-write--provider-authored-resolvable-encounter">Direct Write — Provider authored (resolvable Encounter)</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DocumentReference"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://ehr.example.org/doc-ids"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CONS-2025-08-21-987"</span><span class="w"> </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://loinc.org"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11488-4"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Consultation note"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clinical-note"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"subject"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient/123"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PractitionerRole/456"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dr. Rivera (Endocrinology)"</span><span class="w"> </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-22T16:00:00Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"attachment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"contentType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text/plain; charset=utf-8"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VmlzaXQgc3VtbWFyeS4uLg=="</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"encounter"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Encounter/enc-789"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Office visit 2025-08-21"</span><span class="w"> </span><span class="p">}],</span><span class="w">
+    </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-21"</span><span class="p">,</span><span class="w"> </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-21"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="direct-write--provider-authored-contained-encounter">Direct Write — Provider authored (contained Encounter)</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DocumentReference"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://loinc.org"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11506-3"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Progress note"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clinical-note"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"subject"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient/123"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dr. Alex Khan"</span><span class="w"> </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"contained"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Encounter"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://ehr.example.org/encounters"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E-20250821-42"</span><span class="w"> </span><span class="p">}],</span><span class="w">
+    </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-21T09:00:00Z"</span><span class="p">,</span><span class="w"> </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-21T09:30:00Z"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"encounter"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#e1"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Office visit — identifier E-20250821-42"</span><span class="w"> </span><span class="p">}],</span><span class="w">
+    </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-21"</span><span class="p">,</span><span class="w"> </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-21"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"attachment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"contentType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/pdf"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JVBERi0xLjcKJcTl8uXrp/Og0MTGCg=="</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">20480</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-22T14:05:00Z"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="mediated-submission--patient-asserted">Mediated Submission — Patient asserted</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DocumentReference"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"security"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://terminology.hl7.org/CodeSystem/v3-ObservationValue"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PATAST"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"patient asserted"</span><span class="w"> </span><span class="p">}]</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://loinc.org"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11506-3"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Progress note"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clinical-note"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"subject"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient/123"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"contained"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Device"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"deviceName"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wellness Coach App"</span><span class="p">,</span><span class="w"> </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manufacturer-name"</span><span class="w"> </span><span class="p">}]</span><span class="w">
+  </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#app1"</span><span class="p">,</span><span class="w"> </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wellness Coach App"</span><span class="w"> </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-22T14:10:00Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"attachment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"contentType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/pdf"</span><span class="p">,</span><span class="w"> </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JVBERi0xLjcKJcTl8uXrp/Og0MTGCg=="</span><span class="p">,</span><span class="w"> </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">20480</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-20"</span><span class="p">,</span><span class="w"> </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-20"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.example.org/notes"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p-note-20250820-001"</span><span class="w"> </span><span class="p">}]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="status-correction-1">Status Correction</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PUT [base]/DocumentReference/abc
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w"> </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DocumentReference"</span><span class="p">,</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc"</span><span class="p">,</span><span class="w"> </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"entered-in-error"</span><span class="p">,</span><span class="w"> </span><span class="nl">"subject"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient/123"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="conformance-checklist">Conformance Checklist</h3>
+
+<p><strong>Servers</strong></p>
+
+<p>☐ <strong>SHALL</strong> support create for <code class="language-plaintext highlighter-rouge">DocumentReference</code>; <strong>SHOULD</strong> support update.</p>
+
+<p>☐ <strong>SHALL</strong> accept &amp; persist all Mandatory and Must Support elements.</p>
+
+<p>☐ <strong>SHALL</strong> accept inline content up to at least 5 MiB.</p>
+
+<p>☐ <strong>SHALL</strong> accept <code class="language-plaintext highlighter-rouge">author</code> and <code class="language-plaintext highlighter-rouge">context.encounter</code> either as resolvable relative references or contained resources, with optional <code class="language-plaintext highlighter-rouge">display</code>.</p>
+
+<p>☐ <strong>SHALL</strong> accept <code class="language-plaintext highlighter-rouge">text/plain; charset=utf-8</code> and <code class="language-plaintext highlighter-rouge">application/pdf</code>.</p>
+
+<p>☐ <strong>SHALL</strong> support conditional create (<code class="language-plaintext highlighter-rouge">If-None-Exist</code>).</p>
+
+<p>☐ <strong>SHALL</strong> document limits and mediated submission policy.</p>
+
+<p>☐ <strong>SHALL</strong> accept partial <code class="language-plaintext highlighter-rouge">PUT</code>s for <code class="language-plaintext highlighter-rouge">status</code> = "entered-in-error" without full content; <strong>SHOULD</strong> transition status and <strong>MAY</strong> suppress from searches.</p>
+
+<p>☐ <strong>SHALL</strong> accept and round-trip <code class="language-plaintext highlighter-rouge">relatesTo</code> with <code class="language-plaintext highlighter-rouge">code</code> = "replaces" on create; <strong>MAY</strong> ignore for policy.</p>
+
+<p>☐ <strong>SHOULD</strong> return <code class="language-plaintext highlighter-rouge">OperationOutcome</code> on failed writes and when limits are exceeded.</p>
+
+<p>☐ <strong>SHOULD</strong> allow <code class="language-plaintext highlighter-rouge">status</code> updates to "entered-in-error".</p>
+
+<p>☐ <strong>MAY</strong> support URLs for content with higher limits.</p>
+
+<p>☐ <strong>MAY</strong> deduplicate using identifiers, hashes, or heuristics.</p>
+
+<p><strong>Clients</strong></p>
+
+<p>☐ <strong>SHALL</strong> supply <code class="language-plaintext highlighter-rouge">status</code>, <code class="language-plaintext highlighter-rouge">type</code>, <code class="language-plaintext highlighter-rouge">category</code>, <code class="language-plaintext highlighter-rouge">subject</code>, <code class="language-plaintext highlighter-rouge">content</code>, and <code class="language-plaintext highlighter-rouge">content.attachment.contentType</code>.</p>
+
+<p>☐ <strong>SHALL</strong> support both inline and URL content.</p>
+
+<p>☐ <strong>SHALL</strong> be capable of populating <code class="language-plaintext highlighter-rouge">author</code> and <code class="language-plaintext highlighter-rouge">context.encounter</code> with either resolvable or contained references.</p>
+
+<p>☐ <strong>SHOULD</strong> provide stable identifiers.</p>
+
+<p>☐ <strong>SHOULD</strong> populate <code class="language-plaintext highlighter-rouge">date</code>.</p>
+
+<p>☐ <strong>SHOULD</strong> populate <code class="language-plaintext highlighter-rouge">content.format</code>.</p>
+
+<p>☐ <strong>SHOULD</strong> populate <code class="language-plaintext highlighter-rouge">context.period</code>.</p>
+
+<p>☐ <strong>SHOULD</strong> include a <code class="language-plaintext highlighter-rouge">meta.security</code> code "PATAST" for patient-asserted notes.</p>
+
+<p>☐ <strong>SHOULD</strong> use <code class="language-plaintext highlighter-rouge">relatesTo</code> = "replaces" for superseding documents instead of in-place updates.</p>
+
+<p>☐ <strong>SHOULD</strong> use <code class="language-plaintext highlighter-rouge">ValueSet/$expand?contextDirection=incoming</code> for type discovery per US Core guidance.</p>
+
+<hr />
+
+<h3 id="references">References</h3>
+
+<ul>
+  <li><a href="clinical-notes.html">US Core Clinical Notes</a></li>
+  <li><a href="writing-vital-signs.html">US Core Writing Vital Signs</a></li>
+  <li><a href="StructureDefinition-us-core-documentreference.html">US Core DocumentReference Profile</a></li>
+  <li><a href="https://hl7.org/fhir/R4/documentreference.html">FHIR R4 DocumentReference</a></li>
+  <li><a href="https://build.fhir.org/ig/HL7/smart-app-launch/scopes-and-launch-context.html">SMART App Launch v2.2.0 Scopes</a></li>
+</ul>
+
+<hr />
+
+<hr />
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cgp">HL7 International / Cross-Group Projects</a>.  Package hl7.fhir.us.core#9.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, May 31, 2026 03:27+1000">2026-05-31</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/core/STU9/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/core/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

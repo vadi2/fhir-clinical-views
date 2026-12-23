@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/carin-bb/STU2.2/en/General_Guidance.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>General Guidance - CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®) v2.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of CARIN Blue Button, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/carin-bb/STU2.2/en/General_Guidance.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"5"}
+    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®)</span>
+            <br/>
+            <span style="display:inline-block;">2.2.0 - STU 2.2
+
+
+
+  <img alt="United States of America flag" src="../assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Background.html#the-carin-alliance">The CARIN Alliance</a>
+      </li>
+      <li>
+        <a href="Background.html#patient-protection">Patient Protection</a>
+      </li>
+      <li>
+        <a href="Background.html#relation-to-other-IGs">Relation to Other IGs</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Use Cases
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Use_Case.html#terms-and-concepts">Terms and Concepts</a>
+      </li>
+      <li>
+        <a href="Use_Case.html#use-cases">Use Cases</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Conformance_Requirements.html">Conformance Requirements</a>
+      </li>
+      <li>
+        <a href="Common_Payer_Consumer_Data_Set.html">Common Payer Consumer Data Set (CPCDS)</a>
+      </li>
+      <li>
+        <a href="General_Guidance.html">General Guidance</a>
+      </li>
+      <li>
+        <a href="Terminology_Licensure.html">Terminology Licensure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html#3">Profiles</a>
+      </li>
+      <li>
+        <a href="searchparameters.html">Search Parameters</a>
+      </li>
+      <li>
+        <a href="artifacts.html#5">Terminology</a>
+      </li>
+      <li>
+        <a href="CapabilityStatement-c4bb.html">Capability Statement</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Security
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Security_And_Privacy_Considerations.html#general-considerations">General Considerations</a>
+      </li>
+      <li>
+        <a href="Security_And_Privacy_Considerations.html#security-requirements">Security Requirements</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html#7">Examples</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=81008633">Project Home</a>
+      </li>
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/204607-CARIN-IG-for-Blue-Button.C2.AE">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&customfield_11302=FHIR-us-carin-bb&issuetype=10600">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_notes.html">Change Notes</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>General Guidance</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>General Guidance</h2>
+  
+
+
+
+  <table class="colsi" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Informative</a>
+        
+      </td>
+  
+  
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </td>
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#considerations-for-improving-interoperability" id="markdown-toc-considerations-for-improving-interoperability">Considerations for Improving Interoperability</a></li>
+  <li><a href="#printed-example-explanation-of-benefit-mapping" id="markdown-toc-printed-example-explanation-of-benefit-mapping">Printed Example Explanation Of Benefit Mapping</a></li>
+  <li><a href="#us-core-data-for-interoperability-and-2015-edition-common-clinical-data-set" id="markdown-toc-us-core-data-for-interoperability-and-2015-edition-common-clinical-data-set">U.S. Core Data for Interoperability and 2015 Edition Common Clinical Data Set</a></li>
+</ul>
+
+</div>
+
+<p><a name="considerations-for-improving-interoperability"></a></p>
+
+<h3 id="considerations-for-improving-interoperability">Considerations for Improving Interoperability</h3>
+<p>Many of the codes used in this guide are proprietary with <a href="Terminology_Licensure.html">licensing requirements</a>. While it is recommended that consumer apps acquire the necessary licenses to show descriptions for these codes, not all app developers may be in a position to do so. Because of this, payers <strong>MAY</strong> choose to provide a concept text <code class="language-plaintext highlighter-rouge">[CodeableConcept].text</code> or the coding display `[CodeableConcept].coding.display. It is the responsibility of the payer to make sure that the descriptions provided are correct.</p>
+
+<p>Payers should note that some authors of proprietary code systems used in this Implementation Guide allow for expression of code descriptions depending on use. Some of these code systems may go further and provide consumer-friendly descriptors of these codes, such as the American Medical Association(c) CPT(R) which provides a "<a href="https://www.ama-assn.org/delivering-care/patient-support-advocacy/cpt-descriptors-comply-transparency-rule-health-plans-and">Consumer Friendly Descriptor</a>" for its codes. Payers should strongly consider including these descriptors to make the information they provide to their members more usable for them.</p>
+
+<p>Payers may consider placing the descriptor in the <code class="language-plaintext highlighter-rouge">CodeableConcept.text</code> or <code class="language-plaintext highlighter-rouge">CodeableConcept.coding.display</code> depending on their needs.</p>
+
+<p>If the 'display' element is populated, the string used in <code class="language-plaintext highlighter-rouge">display</code> <strong>SHALL</strong> be one of the display strings defined for that code by the code system (code systems may define multiple display strings for a single code). If the code description available is not known to be an exact match of a display string defined by the code system, the  <code class="language-plaintext highlighter-rouge">[CodeableConcept].text</code> should be used in place of the <code class="language-plaintext highlighter-rouge">[CodeableConcept].coding.display</code>.</p>
+
+<p>Payers <strong>MAY</strong> choose to also provide resource level text to enable consumers apps to render resources in a manner that the payer would like to have the data presented. The <code class="language-plaintext highlighter-rouge">[Resource].text</code> is a Narrative datatype that has a <code class="language-plaintext highlighter-rouge">div</code> element that is an xhtml datatype. This element <strong>MAY</strong> be used to provide an easily renderable version of the resource that is meant for human viewing. This capability may be of particular interest to payers for ExplanationOfBenefit resources and can be used to enable the rendering of the Explanation of Benefit data in a fashion similar to their mailed or portal accessible Explanation of Benefit documents.</p>
+
+<p>Explanation of Benefit information can be complex. Many of the data elements in this guide go beyond what is commonly included in printed Explanation of Benefit documents today. Payers may also provide additional data elements beyond what is in this guide. As part of their API documentation, Payers <strong>SHOULD</strong> include descriptions of the data elements they provide, particularly for data elements not covered in this guide, and may consider providing a display mapping like can be found in the <a href="#example-printed-eob-mapping">Example Printed Explanation Of Benefit Mapping</a> section of this implementation guide.</p>
+
+<p><a name="example-printed-eob-mapping"></a></p>
+
+<h3 id="printed-example-explanation-of-benefit-mapping">Printed Example Explanation Of Benefit Mapping</h3>
+
+<p>Explanation Of Benefits documents that are either mailed in a physical form or downloaded through a member portal vary widely from payer to payer. There is no such thing as a standardized Explanation Of Benefits document format. There are some common elements across many of these documents, such as how much was charged by a provider and how much is covered by the insurance, but the manner in which this data is presented is determined by the individual payer.</p>
+
+<p>The information found in payer Explanation Of Benefits documents represent only a subset of the data that may be available through the use of the profiles defined in this implementation guide. Printed Explanation of Benefits documents usually present a member friendly overview of services, charges, cost sharing, and benefits and do not usually contain the claim details or other more detailed codified and discrete data made available through this implementation guide's profiles.</p>
+
+<p>Below is an example generic Explanation Of Benefits document that represents some of the information one might find from payers. This example is not exhaustive, but does present some common information found on these documents. As shown in this example document, payers may include more than one claim on a single explanation of benefit document. The ExplanationOfBenefit profiles in this guide address a single claim. In this example there would be two ExplanationOfBenefit resources, one for each claim, that both relate to this one "printed" document. Below is an example mapping from these informational elements to CPCDS data elements and specific resource data element paths. This mapping can be used by app developers as guidance to understanding how information found on EOB documents relate to the profiles in this guide. This mapping can also be used by payers as guidance for how they could further develop their API documentation to enable client apps connecting to their API.</p>
+
+<p><img style="float: none; align: middle;" src="EOBRender.png" /></p>
+
+<table border="1">
+<colgroup>
+<col style="background-color:#ED7D32;text-align:center" />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr style="background-color:#4471C4;color:white"><th style="text-align:center;font-weight:bold" valign="middle">CPCDS Element ID</th><th style="text-align:center;font-weight:bold" valign="middle">CPCDS Element Description</th><th style="text-align:center;font-weight:bold" valign="middle">Resource/Profile Paths</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align:center;font-weight:bold;color:white">175</td><td>Claim Payer Name</td><td>ExplanationOfBenefit.insurer.reference-&gt; Organization.name</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">179</td><td>Adjudication Date</td><td>ExplanationOfBenefit.created</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">130</td><td>Patient Name</td><td>ExplanationOfBenefit.patient.reference-&gt;Patient.name</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">1</td><td>Member Id</td><td>ExplanationOfBenefit.patient.reference-&gt;Patient.identifier:memberid</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">132</td><td>Subscriber Id</td><td>ExplanationOfBenefit.insurance.coverage.reference-&gt;Coverage.subscriberId</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">135</td><td>Group Name</td><td>ExplanationOfBenefit.insurance.coverage.reference-&gt;Coverage.class:group.name</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">134</td><td>Group Id</td><td>ExplanationOfBenefit.insurance.coverage.reference-&gt;Coverage.class:group.value</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">155</td><td>Plan Name</td><td>ExplanationOfBenefit.insurance.coverage.reference-&gt;Coverage.class:plan.name</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">154</td><td>Plan Id</td><td>ExplanationOfBenefit.insurance.coverage.reference-&gt;Coverage.class:plan.value</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">177</td><td>Statement From Date</td><td>ExplanationOfBenefit.billablePeriod.start</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">178</td><td>Statement Through Date</td><td>ExplanationOfBenefit.billablePeriod.end</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">35</td><td>Payer Claim Unique Identifier</td><td>ExplanationOfBenefit.identifier[type.coding.code = ‘uc’].value</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">167</td><td>Claim Billing Provider Name</td><td>ExplanationOfBenefit.provider.reference-&gt;Organization.name<br /> &nbsp; <i>or</i><br />Practitioner.name</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">101</td><td>Claim Billing Provider Networking Status (If claim is not adjudicated in alignment with network status, an process note is typically provided)</td><td>ExplanationOfBenefit.adjudication<br /> &nbsp; :adjudicationamounttype[category.coding.code=billingnetworkcontractingstatus]<br /> &nbsp; .reason</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">94</td><td>Claim Billing Provider NPI</td><td>ExplanationOfBenefit.provider.reference-&gt;Organization.identifier[NPI]<br /> &nbsp; <i>or</i><br />Practitioner.identifier[NPI]</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">121</td><td>Claim Payee</td><td>ExplanationOfBenefit.payee.party.reference-&gt;Organization.name<br /> &nbsp; <i>or</i><br />Practitioner.name<br /> &nbsp; <i>or</i><br />Patient.name</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">36</td><td>Line Number</td><td>ExplanationOfBenefit.item.sequence</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">90</td><td>Service (From Date) (Outpatient &amp; Pharmacy)</td><td>ExplanationOfBenefit.item.ServicedDate<br /> &nbsp; <i>or</i><br />ExplanationOfBenefit.item.ServicedPeriod.start</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">118</td><td>Service From Date (Professional &amp; Oral EOB)</td><td>ExplanationOfBenefit.item.ServicedDate<br /> &nbsp; <i>or</i><br />ExplanationOfBenefit.item.ServicedPeriod.start</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">86</td><td>Revenue Center Code (IG requires codes only, a display/text may not be provided)</td><td>ExplanationOfBenefit.item.revenue</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">20a</td><td>Line Submitted Amount</td><td>ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’submitted’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">20b</td><td>Line Eligible Amount</td><td>ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’eligible’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">20c</td><td>Line Discount Amount</td><td>ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’discount’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">20d</td><td>Line Copay Amount or Line Co-insurance Amount</td><td>ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’copay’].amount<br /> &nbsp; <i>or</i><br />ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’coinsurance’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">20e</td><td>Line Patient Deductible</td><td>ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’deductible’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">20f</td><td>Sum of<br /> &nbsp; - Line Amount Paid to Provider<br /> &nbsp; - Line Member Reimbursement</td><td>ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’paidtoprovider’].amount<br /> &nbsp; +<br />ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’paidtopatient’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">20g</td><td>Line Member Liability</td><td>ExplanationOfBenefit.item.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’memberliability’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">148a</td><td>Claim Submitted Amount</td><td>ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’submitted’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">148b</td><td>Claim Eligible Amount</td><td>ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’eligible’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">148c</td><td>Claim Discount Amount</td><td>ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’discount’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">148d</td><td>Copay Amount or Co-insurance Liability Amount</td><td>ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’copay’].amount<br /> &nbsp; <i>or</i><br />ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’coinsurance’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">148e</td><td>Member Paid Deductible</td><td>ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’deductible’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">148f</td><td>Sum of<br /> &nbsp; - Claim Amount Paid to Provider<br /> &nbsp; - Member Reimbursement</td><td>ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’paidtoprovider’].amount<br /> &nbsp; +<br />ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’paidtopatient’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">148g</td><td>Member Liability</td><td>ExplanationOfBenefit.adjudication:adjudicationamounttype<br /> &nbsp; [category.coding.code=’memberliability’].amount</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">92</td><td>Line Payment Denial Code (In EOB Documents, this is a payer defined code. These codes are not included in the IG. Instead, this IG uses <a href="ValueSet-X12ClaimAdjustmentReasonCodesCMSRemittanceAdviceRemarkCodes.html">CARC and RARC codes</a>. Payers may include their own codes and descriptions in process note – 181)</td><td>ExplanationOfBenefit.item.adjudication:denialreason.reason</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">40</td><td>Procedure Code (IG requires codes only, display/text may not be provided)</td><td>ExplanationOfBenefit.item.productOrService</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">181</td><td>Payment Member Explanation</td><td>ExplanationOfBenefit.processNote.text[number = ExplanationOfBenefit.item.noteNumber]</td></tr>
+<tr><td style="text-align:center;font-weight:bold;color:white">*</td><td>Remark codes are payer specific and not defined by this IG. These remarks are generally included in the process note, which can be linked by the noteNumber</td><td>ExplanationOfBenefit.item.noteNumber</td></tr>
+</tbody>
+</table>
+
+<h3 id="us-core-data-for-interoperability-and-2015-edition-common-clinical-data-set">U.S. Core Data for Interoperability and 2015 Edition Common Clinical Data Set</h3>
+
+<p>The US Core Profiles were originally designed to meet the 2015 Edition certification criterion for Patient Selection 170.315(g)(7), and Application Access - Data Category Request 170.315(g)(8). They were created for each item in the&nbsp;<a href="https://www.healthit.gov/sites/default/files/ccds_reference_document_v1_1.pdf">2015 Edition Common Clinical Data Set (CCDS).&nbsp;</a>The 3.1.1 version of the US Core Profiles IG includes requirements from a previous ONC rule including U.S. Core Data for Interoperability(USCDI) v1 and the more recent 6.1.0 version of the US Core Profiles IG includes requirements from a more recent ONC rule including USCDI v3&lt;/a&gt;</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.carin-bb#2.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 18:06:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/carin-bb/STU2.2/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/carin-bb/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

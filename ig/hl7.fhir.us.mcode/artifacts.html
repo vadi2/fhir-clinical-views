@@ -1,0 +1,3552 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/artifacts.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Artifacts Summary - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/artifacts.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"19"}
+    h3,h4,h5,h6{--heading-prefix:"19.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Artifacts Summary</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Artifacts Summary</h2>
+  
+  
+  
+  <!--DO NOT EDIT THIS FILE - It is generated by https://github.com/HL7/ig-template-base/blob/master/scripts/createArtifactSummary.xslt and any changes made will be overwritten--><div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     class="markdown-toc">
+   <p>Contents:</p>
+   <ul>
+      <li>
+         <a href="#1">Behavior: Capability Statements</a>
+      </li>
+      <li>
+         <a href="#2">Behavior: Operation Definitions</a>
+      </li>
+      <li>
+         <a href="#3">Behavior: Search Parameters</a>
+      </li>
+      <li>
+         <a href="#4">Terminology: Value Sets</a>
+      </li>
+      <li>
+         <a href="#5">Terminology: Code Systems</a>
+      </li>
+      <li>
+         <a href="#6">Terminology: Concept Maps</a>
+      </li>
+      <li>
+         <a href="#7">Example: Example Instances</a>
+      </li>
+      <li>
+         <a href="#8">Other</a>
+      </li>
+   </ul>
+</div>
+<div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml">
+   <p>This page provides a list of the FHIR artifacts defined as part of this implementation guide.</p>
+   <a name="1"> </a>
+   <h3>Behavior: Capability Statements </h3>
+    <p>The following artifacts define the specific capabilities that different types of systems are expected to have in order to comply with this implementation guide.  Systems conforming to this implementation guide are expected to declare conformance to one or more of the following capability statements.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-receiver-patients-and-cancer-conditions.html"
+                  title="CapabilityStatement/mcode-receiver-patients-and-cancer-conditions">mCODE Data Receiver CapabilityStatement: Get in-scope patients (and associated Conditions) using _include</a>
+            </td>
+            <td>
+<p>Uses <code class="highlighter-rouge">_include</code> to retrieve a Bundle of Condition resources with a code in mCODE's cancer condition value set, along with the associated Patient resources. Use ONLY when reverse chaining is not available on the system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-receiver-patients-with-cancer-condition.html"
+                  title="CapabilityStatement/mcode-receiver-patients-with-cancer-condition">mCODE Data Receiver CapabilityStatement: Get in-scope patients using reverse chaining</a>
+            </td>
+            <td>
+<p>Uses reverse chaining to retrieve a Bundle of Patient resources with a condition code in mCODE's cancer condition value set.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-receiver-patient-bundle.html"
+                  title="CapabilityStatement/mcode-receiver-patient-bundle">mCODE Data Receiver: Get Bundle for a Patient</a>
+            </td>
+            <td>
+<p>Gets an <a href="StructureDefinition-mcode-patient-bundle.html">mCODE Patient Bundle</a> for a specific patient that contains all of that patient's resources that conform to mCODE Profiles.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-receiver-cancer-conditions-then-patients.html"
+                  title="CapabilityStatement/mcode-receiver-cancer-conditions-then-patients">mCODE Data Receiver: Get Conditions then Patients</a>
+            </td>
+            <td>
+<p>Retrieves a Bundle of Condition resources with a code in mCODE's cancer condition value set, and allows for associated Patient resources to be retrieved in a subsequent request. Use ONLY when reverse chaining AND <code class="highlighter-rouge">_include</code> are not available on the system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-receiver-patients-in-group.html"
+                  title="CapabilityStatement/mcode-receiver-patients-in-group">mCODE Data Receiver: Get Patients in Group</a>
+            </td>
+            <td>
+<p>Capabilities for an mCODE Data Receiver where not all cancer patients conform to mCODE. Retrieves a Group of references to Patient resources that conform to mCODE, and allows for the full Patient resources to be retrieved in a subsequent request.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-sender-patients-and-cancer-conditions.html"
+                  title="CapabilityStatement/mcode-sender-patients-and-cancer-conditions">mCODE Data Sender CapabilityStatement: Get in-scope patients (and associated Conditions) using _include</a>
+            </td>
+            <td>
+<p>Uses <code class="highlighter-rouge">_include</code> to retrieve a Bundle of Condition resources with a code in mCODE's cancer condition value set, along with the associated Patient resources. Use ONLY when reverse chaining is not available on the system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-sender-patients-with-cancer-condition.html"
+                  title="CapabilityStatement/mcode-sender-patients-with-cancer-condition">mCODE Data Sender CapabilityStatement: Get in-scope patients using reverse chaining</a>
+            </td>
+            <td>
+<p>Uses reverse chaining to retrieve a Bundle of Patient resources with a condition code in mCODE's cancer condition value set.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-sender-patient-bundle.html"
+                  title="CapabilityStatement/mcode-sender-patient-bundle">mCODE Data Sender: Get Bundle for a Patient</a>
+            </td>
+            <td>
+<p>Retrieves a Bundle of Condition resources with a code in mCODE's cancer condition value set, and allows for associated Patient resources to be retrieved in a subsequent request. Use ONLY when reverse chaining AND <code class="highlighter-rouge">_include</code> are not available on the system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-sender-cancer-conditions-then-patients.html"
+                  title="CapabilityStatement/mcode-sender-cancer-conditions-then-patients">mCODE Data Sender: Get Conditions then Patients</a>
+            </td>
+            <td>
+<p>Retrieves a Bundle of Condition resources with a code in mCODE's cancer condition value set, and allows for associated Patient resources to be retrieved in a subsequent request. Use ONLY when reverse chaining AND <code class="highlighter-rouge">_include</code> are not available on the system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-mcode-sender-patients-in-group.html"
+                  title="CapabilityStatement/mcode-sender-patients-in-group">mCODE Data Sender: Get Patients in Group</a>
+            </td>
+            <td>
+<p>Capabilities for an mCODE Data Sender where not all cancer patients conform to mCODE. Retrieves a Group of references to Patient resources that conform to mCODE, and allows for the full Patient resources to be retrieved in a subsequent request.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="2"> </a>
+   <h3>Behavior: Operation Definitions </h3>
+    <p>These are custom operations that can be supported by and/or invoked by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="OperationDefinition-mcode-patient-everything.html"
+                  title="OperationDefinition/mcode-patient-everything">Fetch mCODE Patient Bundle for a given Patient</a>
+            </td>
+            <td>
+<p>Gets an <a href="StructureDefinition-mcode-patient-bundle.html">mCODE Patient Bundle</a> for a specific patient that contains all of that patient's resources that conform to mCODE Profiles.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="3"> </a>
+   <h3>Behavior: Search Parameters </h3>
+    <p>These define the properties by which a RESTful server can be searched.  They can also be used for sorting and including related resources.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-code.html"
+                  title="SearchParameter/Condition-code">Search by code:in in Conditions</a>
+            </td>
+            <td>
+<p>This SearchParameter enables query of conditions by code with the <code class="highlighter-rouge">in</code> modifier.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="4"> </a>
+   <h3>Terminology: Value Sets </h3>
+    <p>These define sets of codes used by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-all-risk-assessment-value-vs.html"
+                  title="ValueSet/mcode-all-risk-assessment-value-vs">Acute Lymphoblastic Leukemia (ALL) Risk Assessment Value Set</a>
+            </td>
+            <td>
+<p>Codes in the ALL risk assessment system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs.html"
+                  title="ValueSet/mcode-benign-uncertain-neoplasm-brain-cns-disorder-vs">Benign Neoplasm of Brain and CNS Disorder Value Set</a>
+            </td>
+            <td>
+<p>Types of benign neoplasms and neoplasms of uncertain behavior of the brain and central nervous system, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-binet-stage-value-vs.html"
+                  title="ValueSet/mcode-binet-stage-value-vs">Binet Stage Value Set</a>
+            </td>
+            <td>
+<p>Codes in the Binet staging system representing Chronic Lymphocytic Leukemia (CLL) stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-body-location-qualifier-vs.html"
+                  title="ValueSet/mcode-body-location-qualifier-vs">Body Location Qualifier Value Set</a>
+            </td>
+            <td>
+<p>Qualifiers to refine a body structure or location including qualifiers for relative location, directionality, number, and plane, and excluding qualifiers for laterality.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-body-location-and-laterality-qualifier-vs.html"
+                  title="ValueSet/mcode-body-location-and-laterality-qualifier-vs">Body Location and Laterality Qualifier Value Set</a>
+            </td>
+            <td>
+<p>Qualifiers to refine a body structure or location including qualifiers for relative location, directionality, number, plane, and laterality.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-high-dose-rate-electronic-technique-vs.html"
+                  title="ValueSet/mcode-brachytherapy-high-dose-rate-electronic-technique-vs">Brachytherapy High Dose Rate Electronic Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for brachytherapy modality High Dose Rate electronic</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-high-dose-rate-technique-vs.html"
+                  title="ValueSet/mcode-brachytherapy-high-dose-rate-technique-vs">Brachytherapy High Dose Rate Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for brachytherapy modality High Dose Rate</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-low-dose-rate-temporary-technique-vs.html"
+                  title="ValueSet/mcode-brachytherapy-low-dose-rate-temporary-technique-vs">Brachytherapy Low Dose Rate Temporary Radiation Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for brachytherapy modality Low Dose Rate using temporary radiation source</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-modality-vs.html"
+                  title="ValueSet/mcode-brachytherapy-modality-vs">Brachytherapy Modality Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the modalities of brachytherapy procedures.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-permanent-seeds-technique-vs.html"
+                  title="ValueSet/mcode-brachytherapy-permanent-seeds-technique-vs">Brachytherapy Permanent Seeds Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for brachytherapy modality internal radiotherapy - permanent seeds</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-pulsed-dose-rate-technique-vs.html"
+                  title="ValueSet/mcode-brachytherapy-pulsed-dose-rate-technique-vs">Brachytherapy Pulsed Dose Rate Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for brachytherapy modality Pulsed Dose Rate</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-radiopharmaceutical-technique-vs.html"
+                  title="ValueSet/mcode-brachytherapy-radiopharmaceutical-technique-vs">Brachytherapy Radiopharmaceutical Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for brachytherapy modality radiopharmaceutical</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-brachytherapy-technique-vs.html"
+                  title="ValueSet/mcode-brachytherapy-technique-vs">Brachytherapy Technique Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the techniques of brachytherapy (internal or surface radiation) procedures.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-breslow-depth-stage-value-vs.html"
+                  title="ValueSet/mcode-breslow-depth-stage-value-vs">Breslow Depth Stage Value Set</a>
+            </td>
+            <td>
+<p>Codes in the Breslow staging system representing melanoma depth.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-body-location-vs.html"
+                  title="ValueSet/mcode-cancer-body-location-vs">Cancer Body Location Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the location(s) of primary or secondary cancer. The value set includes all codes from the SNOMED CT body structure hierarchy (codes descending from 123037004 'Body Structure'). The cancer body location may also be expressed using ICD-O-3 topography codes, however, those codes are not included here due to intellectual property restrictions. These topography terms have four-character codes that run from C00.0 to C80.9 <a href="https://apps.who.int/iris/bitstream/handle/10665/96612/9789241548496_eng.pdf">ref</a>. Only SNOMED CT and ICD-O-3 are considered conformant.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-disease-status-evidence-type-vs.html"
+                  title="ValueSet/mcode-cancer-disease-status-evidence-type-vs">Cancer Disease Status Evidence Type Value Set</a>
+            </td>
+            <td>
+<p>The type of evidence backing up the clinical determination of cancer progression.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-disorder-vs.html"
+                  title="ValueSet/mcode-cancer-disorder-vs">Cancer Disorder Value Set</a>
+            </td>
+            <td>
+<p>A broad cancer-related value set containing both primary and secondary tumor types, with codes from ICD-10 and SNOMED CT, including both diagnosis and histology/morphology/behavior codes. ICD-O-3 morphology codes may also be used and are considered conformant to the specification. For SNOMED, the value set includes all codes descending from 363346000 'Malignant neoplastic disease (disorder)' and 108369006 'Neoplasm (morphologic abnormality)'.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-stage-type-vs.html"
+                  title="ValueSet/mcode-cancer-stage-type-vs">Cancer Stage Type Value Set</a>
+            </td>
+            <td>
+<p>Codes that identify the kind of stage reported in an Observation, necessary to correctly interpret the value associated with a staging Observation. In terms of the SNOMED CT hierarchy, these codes represent observable entities. If the staging system used to determine the stage is not implicit in this code, the staging system must be separately recorded in Observation.method. More specific staging profiles, if available, should be consulted before determining the correct code.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-stage-value-vs.html"
+                  title="ValueSet/mcode-cancer-stage-value-vs">Cancer Stage Value Set</a>
+            </td>
+            <td>
+<p>A non-exhaustive value set containing codes that result from cancer staging, i.e., the stage or category of the cancer.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-staging-method-vs.html"
+                  title="ValueSet/mcode-cancer-staging-method-vs">Cancer Staging Method Value Set</a>
+            </td>
+            <td>
+<p>Staging system or method used for staging cancers. The terms in this value set describe staging systems, not specific stages or descriptors used within those systems.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-staging-prognostic-factor-type-vs.html"
+                  title="ValueSet/mcode-cancer-staging-prognostic-factor-type-vs">Cancer Staging Prognostic Factors Types</a>
+            </td>
+            <td>
+<p>Types of prognostic factors used to determine cancer stage</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-staging-prognostic-factor-value-vs.html"
+                  title="ValueSet/mcode-cancer-staging-prognostic-factor-value-vs">Cancer Staging Prognostic Factors Value</a>
+            </td>
+            <td>
+<p>Values of prognostic factors used to determine cancer stage</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cancer-related-surgical-procedure-vs.html"
+                  title="ValueSet/mcode-cancer-related-surgical-procedure-vs">Cancer-Related Surgical Procedure Value Set</a>
+            </td>
+            <td>
+<p>Includes surgical procedure codes from SNOMED CT, ICD-10-PCS and CPT. The value set may be a superset of cancer surgery codes, but narrowing the set further risks eliminating potentially useful and relevant codes.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-teleradiotherapy-carbon-ion-beam-technique-vs.html"
+                  title="ValueSet/mcode-teleradiotherapy-carbon-ion-beam-technique-vs">Carbon Ion Beam Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for carbon ion beam modality</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-carcinoma-in-situ-disorder-vs.html"
+                  title="ValueSet/mcode-carcinoma-in-situ-disorder-vs">Carcinoma In-Situ Disorder Value Set</a>
+            </td>
+            <td>
+<p>Types of carcinoma in-situ, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-clark-level-value-vs.html"
+                  title="ValueSet/mcode-clark-level-value-vs">Clark Level Value Set</a>
+            </td>
+            <td>
+<p>Levels for Clark staging of melanoma</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-clin-or-path-modifier-vs.html"
+                  title="ValueSet/mcode-clin-or-path-modifier-vs">Clinical or Pathologic Modifier</a>
+            </td>
+            <td>
+<p>Stage value modifier indicating if staging was based on clinical or pathologic evidence.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-condition-status-trend-max-vs.html"
+                  title="ValueSet/mcode-condition-status-trend-max-vs">Condition Status Trend Maximum Value Set</a>
+            </td>
+            <td>
+<p>Like the ConditionStatusTrendVS, but includes two additional deprecated codes. Codes from the SNOMED CT disorder hierarchy were less than ideal because the value of an Observation should be either a finding or a qualifier (see https://confluence.ihtsdotools.org/display/FHIR/Observation+binding for details).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-condition-status-trend-vs.html"
+                  title="ValueSet/mcode-condition-status-trend-vs">Condition Status Trend Value Set</a>
+            </td>
+            <td>
+<p>How patient's given disease, condition, or ability is trending.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-cytologic-evidence-malignancy-vs.html"
+                  title="ValueSet/mcode-cytologic-evidence-malignancy-vs">Cytologic Evidence of Malignancy Value Set</a>
+            </td>
+            <td>
+<p>Types of cytological evidence of malignancy, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-deauville-scale-vs.html"
+                  title="ValueSet/mcode-deauville-scale-vs">Deauville Scale Value Set</a>
+            </td>
+            <td>
+<p>Codes indicating the value of the Deauville assessment.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-teleradiotherapy-electron-beam-technique-vs.html"
+                  title="ValueSet/mcode-teleradiotherapy-electron-beam-technique-vs">Electron Beam Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for electron beam modality</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-fab-classification-value-vs.html"
+                  title="ValueSet/mcode-fab-classification-value-vs">FAB Classification Value</a>
+            </td>
+            <td>
+<p>French American British classification for acute myeloid leukemias, acute lymphoblastic leukemias, and myelodysplastic syndromes.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-figo-stage-value-vs.html"
+                  title="ValueSet/mcode-figo-stage-value-vs">FIGO Stage Value Set</a>
+            </td>
+            <td>
+<p>Values for International Federation of Gynecology and Obstetrics (FIGO) Staging System.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-figo-staging-method-vs.html"
+                  title="ValueSet/mcode-figo-staging-method-vs">FIGO Staging Method Value Set</a>
+            </td>
+            <td>
+<p>Staging methods from International Federation of Gynecology and Obstetrics (FIGO).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-gleason-grade-group-value-vs.html"
+                  title="ValueSet/mcode-gleason-grade-group-value-vs">Gleason Grade Value Set</a>
+            </td>
+            <td>
+<p>Gleason grade for prostatic cancer, with values that explicitly reference the Gleason score.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-histologic-behavior-and-type-vs.html"
+                  title="ValueSet/mcode-histologic-behavior-and-type-vs">Histologic Behavior and Type Value Set</a>
+            </td>
+            <td>
+<p>A description of a tumor based on how abnormal the cancer cells and tissue look under a microscope and how quickly the cancer cells are likely to grow and spread.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-histologic-grade-vs.html"
+                  title="ValueSet/mcode-histologic-grade-vs">Histologic Grade Value Set</a>
+            </td>
+            <td>
+<p>A description of a tumor based on how abnormal the cancer cells and tissue look under a microscope.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-histologic-grading-system-vs.html"
+                  title="ValueSet/mcode-histologic-grading-system-vs">Histologic Grading System Value Set</a>
+            </td>
+            <td>
+<p>A description of a tumor based on how abnormal the cancer cells and tissue look under a microscope and how quickly the cancer cells are likely to grow and spread.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-histology-morphology-behavior-vs.html"
+                  title="ValueSet/mcode-histology-morphology-behavior-vs">Histology Morphology Behavior Value Set</a>
+            </td>
+            <td>
+<p>Codes representing the structure, arrangement, and behavioral characteristics of malignant neoplasms, and cancer cells. Inclusion criteria: in situ neoplasms and malignant neoplasms. Exclusion criteria: benign neoplasms and neoplasms of unspecified behavior. Note: ICD-O-3 morphology codes are referenced in the logical definition but not expanded in the value set for intellectual property reasons. For primary cancers, the ICD-O-3 behavior suffix should be /1, /2, or /3. For secondary cancers, the ICD-O-3 behavior suffix should be /6.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-history-of-metastatic-malignant-neoplasm-vs.html"
+                  title="ValueSet/mcode-history-of-metastatic-malignant-neoplasm-vs">History of Metastatic Malignant Neoplasm Value Set</a>
+            </td>
+            <td>
+<p>Values defining history of metastatic cancer.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-human-specimen-type-vs.html"
+                  title="ValueSet/mcode-human-specimen-type-vs">Human Specimen Type Value Set</a>
+            </td>
+            <td>
+<p>Specimen taken from a human subject. The values include the subset of codes in the HL7 Specimen Type code system (https://terminology.hl7.org/CodeSystem-v2-0487.html) representing body sites and body fluids likely to be used in tumor marker or genomic testing. The most specific term available should be used, for example, for arterial blood, use #BLDA not #BLD.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-neuroblastoma-INRGSS-value-vs.html"
+                  title="ValueSet/mcode-neuroblastoma-INRGSS-value-vs">International Neuroblastoma Risk Group Staging System (INRGSS) for Neuroblastoma Risk Assessment Value Set</a>
+            </td>
+            <td>
+<p>Codes in the INRGSS system representing neuroblastoma stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-neuroblastoma-inss-value-vs.html"
+                  title="ValueSet/mcode-neuroblastoma-inss-value-vs">International Neuroblastoma Staging System (INSS) for Neuroblastoma Stage Value Set</a>
+            </td>
+            <td>
+<p>Codes in INSS staging system representing neuroblastoma stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-international-retinoblastoma-stage-value-vs.html"
+                  title="ValueSet/mcode-international-retinoblastoma-stage-value-vs">International Retinoblastoma Stage Value</a>
+            </td>
+            <td>
+<p>Codes in the international retinoblastoma staging system representing retinoblastoma stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-myeloma-iss-stage-value-vs.html"
+                  title="ValueSet/mcode-myeloma-iss-stage-value-vs">International Staging System (ISS) for Myeloma Stage Value Set</a>
+            </td>
+            <td>
+<p>Codes in ISS staging system representing plasma cell or multiple myeloma stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-lansky-play-performance-vs.html"
+                  title="ValueSet/mcode-lansky-play-performance-vs">Lansky Play Performance Status VS</a>
+            </td>
+            <td>
+<p>Value set for Lansky Play-Performance performance status.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-laterality-qualifier-vs.html"
+                  title="ValueSet/mcode-laterality-qualifier-vs">Laterality Qualifier Value Set</a>
+            </td>
+            <td>
+<p>Qualifiers to specify laterality.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-lymphoma-stage-bulky-modifier-vs.html"
+                  title="ValueSet/mcode-lymphoma-stage-bulky-modifier-vs">Lymphoma Stage Bulky Modifier Value Set</a>
+            </td>
+            <td>
+<p>Bulky modifier indicating if the lymphoma has the presence of bulky disease.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-lymphoma-stage-value-modifier-vs.html"
+                  title="ValueSet/mcode-lymphoma-stage-value-modifier-vs">Lymphoma Stage Value Modifier Value Set</a>
+            </td>
+            <td>
+<p>Staging modifiers indicating symptoms and extent for lymphomas.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-lymphoma-stage-value-vs.html"
+                  title="ValueSet/mcode-lymphoma-stage-value-vs">Lymphoma Stage Value Set</a>
+            </td>
+            <td>
+<p>Stage values used in lymphoma staging systems.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-lymphoma-staging-method-vs.html"
+                  title="ValueSet/mcode-lymphoma-staging-method-vs">Lymphoma Staging System Value Set</a>
+            </td>
+            <td>
+<p>Staging Systems used to stage lymphomas (Hodgkin's and non-Hodgkin's).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-melanoma-in-situ-disorder-vs.html"
+                  title="ValueSet/mcode-melanoma-in-situ-disorder-vs">Melanoma In-Situ Disorder Value Set</a>
+            </td>
+            <td>
+<p>Types of melanoma in-situ, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-teleradiotherapy-neutron-beam-technique-vs.html"
+                  title="ValueSet/mcode-teleradiotherapy-neutron-beam-technique-vs">Neutron Beam Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for neutron beam modality</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-normalization-basis-vs.html"
+                  title="ValueSet/mcode-normalization-basis-vs">Normalization Basis Value Set</a>
+            </td>
+            <td>
+<p>Normalization basis values.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-pretext-stage-value-vs.html"
+                  title="ValueSet/mcode-pretext-stage-value-vs">PRETEXT Stage Value</a>
+            </td>
+            <td>
+<p>Codes in the PRETEXT staging system representing hepatoblastoma stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-teleradiotherapy-photon-beam-technique-vs.html"
+                  title="ValueSet/mcode-teleradiotherapy-photon-beam-technique-vs">Photon Beam Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for photon beam modality</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-primary-cancer-disorder-vs.html"
+                  title="ValueSet/mcode-primary-cancer-disorder-vs">Primary Cancer Disorder Value Set</a>
+            </td>
+            <td>
+<p>Types of primary malignant neoplastic disease, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-primary-malignant-neoplasm-disorder-vs.html"
+                  title="ValueSet/mcode-primary-malignant-neoplasm-disorder-vs">Primary Malignant Neoplasm Disorder Value Set</a>
+            </td>
+            <td>
+<p>Types of primary malignant neoplasms, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-procedure-intent-vs.html"
+                  title="ValueSet/mcode-procedure-intent-vs">Procedure Intent Value Set</a>
+            </td>
+            <td>
+<p>The purpose of a procedure.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-teleradiotherapy-proton-beam-technique-vs.html"
+                  title="ValueSet/mcode-teleradiotherapy-proton-beam-technique-vs">Proton Beam Technique Value Set</a>
+            </td>
+            <td>
+<p>Allowed techniques for proton beam modality</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-radiotherapy-modality-vs.html"
+                  title="ValueSet/mcode-radiotherapy-modality-vs">Radiotherapy Modality Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the modalities of external beam and brachytherapy radiation procedures, for use with radiotherapy summaries.  This value set is the union of the teleradiotherapy and brachytherapy modality value sets.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-radiotherapy-technique-vs.html"
+                  title="ValueSet/mcode-radiotherapy-technique-vs">Radiotherapy Technique Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the techniques of external beam and brachytherapy radiation procedures, for use with radiotherapy summaries. This is the union of the EBRT and brachytherapy technique value sets.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-radiotherapy-treatment-location-qualifier-vs.html"
+                  title="ValueSet/mcode-radiotherapy-treatment-location-qualifier-vs">Radiotherapy Treatment Location Qualifier Value Set</a>
+            </td>
+            <td>
+<p>Various modifiers that can be applied to body locations where radiotherapy treatments can be directed.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-radiotherapy-treatment-location-vs.html"
+                  title="ValueSet/mcode-radiotherapy-treatment-location-vs">Radiotherapy Treatment Location Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the body locations where radiotherapy treatments can be directed. Based on TG263.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-radiotherapy-volume-type-vs.html"
+                  title="ValueSet/mcode-radiotherapy-volume-type-vs">Radiotherapy Volume Type Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the types of body volumes used in radiotherapy planning and treatment. The value set includes the most common codes from DICOM CID 9534 Radiotherapy Targets (UID 1.2.840.10008.6.1.1244) and adds a code for Organs at Risk (OAR).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-rai-stage-value-vs.html"
+                  title="ValueSet/mcode-rai-stage-value-vs">Rai Stage Value Set</a>
+            </td>
+            <td>
+<p>Codes in the Rai staging system representing Chronic Lymphocytic Leukemia (CLL) stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-rai-staging-method-vs.html"
+                  title="ValueSet/mcode-rai-staging-method-vs">Rai Staging System Value Set</a>
+            </td>
+            <td>
+<p>Rai Staging Systems used to stage chronic lymphocytic leukemia (CLL).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-myeloma-riss-stage-value-vs.html"
+                  title="ValueSet/mcode-myeloma-riss-stage-value-vs">Revised International Staging System (ISS) for Multiple Myeloma Stage Value Set</a>
+            </td>
+            <td>
+<p>Codes in RISS staging system representing plasma cell or multiple myeloma stage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-rhabdomyosarcoma-assessment-value-vs.html"
+                  title="ValueSet/mcode-rhabdomyosarcoma-assessment-value-vs">Rhabdomyosarcoma Assessment Value Set</a>
+            </td>
+            <td>
+<p>Codes in the Rhabdomyosarcoma risk assessment system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-rhabdomyosarcoma-clinical-group-value-vs.html"
+                  title="ValueSet/mcode-rhabdomyosarcoma-clinical-group-value-vs">Rhabdomyosarcoma Clinical Group Value</a>
+            </td>
+            <td>
+<p>Intergroup code indicating whether the rhabdomyosarcoma is confined to its primary location or has extended beyond the site of origin.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-risk-assessment-type-vs.html"
+                  title="ValueSet/mcode-risk-assessment-type-vs">Risk Assessment Type Value Set</a>
+            </td>
+            <td>
+<p>Codes that identify the kind of risk assessment reported in an Observation, necessary to correctly interpret the value associated with a risk assessment Observation. In terms of the SNOMED CT hierarchy, these codes represent observable entities. If the staging system used to determine the stage is not implicit in this code, the staging system must be separately recorded in Observation.method. More specific risk assessment profiles, if available, should be consulted before determining the correct code.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-risk-assessment-vs.html"
+                  title="ValueSet/mcode-risk-assessment-vs">Risk Assessment Value Set</a>
+            </td>
+            <td>
+<p>A non-exhaustive value set containing codes that result from risk assessments, i.e., the risk level of the cancer.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-secondary-cancer-disorder-vs.html"
+                  title="ValueSet/mcode-secondary-cancer-disorder-vs">Secondary Cancer Disorder Value Set</a>
+            </td>
+            <td>
+<p>Types of secondary malignant neoplastic disease, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-hypereosinophilic-syndrome-disorder-vs.html"
+                  title="ValueSet/mcode-hypereosinophilic-syndrome-disorder-vs">Specific Diagnosis of Cancer Value Set</a>
+            </td>
+            <td>
+<p>Types of hypereosinophilic syndrome, coded in SNOMED CT or ICD-10-CM.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-tg263-vs.html" title="ValueSet/tg263-vs">TG263 ValueSet</a>
+            </td>
+            <td>
+<p>Placeholder ValueSet to represent concepts from the American Association of Physicists in Medicine (AAPM) [Task Group 263 report on Standardizing Nomenclatures in Radiation Oncology][TG263].</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-distant-metastases-category-vs.html"
+                  title="ValueSet/mcode-tnm-distant-metastases-category-vs">TNM Distant Metastases Category Value Set</a>
+            </td>
+            <td>
+<p>Result values for AJCC M category. This value set contains SNOMED-CT equivalents of AJCC codes for the M category, according to TNM staging rules.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-distant-metastases-category-max-vs.html"
+                  title="ValueSet/mcode-tnm-distant-metastases-category-max-vs">TNM Distant Metastases Maximum Value Set</a>
+            </td>
+            <td>
+<p>Values for TNM distant metastases category under AJCC staging rules MUST be selected from this value set, which includes all codes from AJCC and all codes from TNMDistantMetastasesCategoryVS.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-distant-metastases-staging-type-max-vs.html"
+                  title="ValueSet/mcode-tnm-distant-metastases-staging-type-max-vs">TNM Distant Metastases Staging Type Maximum Value Set</a>
+            </td>
+            <td>
+<p>Like TNMDistantMetastasesStagingTypeVS, but in addition, contains deprecated LOINC codes (which are still allowed).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-distant-metastases-staging-type-vs.html"
+                  title="ValueSet/mcode-tnm-distant-metastases-staging-type-vs">TNM Distant Metastases Staging Type Value Set</a>
+            </td>
+            <td>
+<p>Identifying codes for the type of cancer staging performed, i.e., clinical, pathological, or other, for distant metastases (M) staging observation, under AJCC staging guidelines.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-primary-tumor-category-vs.html"
+                  title="ValueSet/mcode-tnm-primary-tumor-category-vs">TNM Primary Tumor Category Value Set</a>
+            </td>
+            <td>
+<p>Result values for T category, following AJCC staging guidelines. This value set contains SNOMED-CT equivalents of AJCC codes for the T category, according to AJCC TNM staging rules.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-primary-tumor-category-max-vs.html"
+                  title="ValueSet/mcode-tnm-primary-tumor-category-max-vs">TNM Primary Tumor Maximum Value Set</a>
+            </td>
+            <td>
+<p>Values for TNM primary tumor category MUST be selected from this value set, when using AJCC staging guidelines. The value set includes all codes from AJCC and all codes from TNMPrimaryTumorCategoryVS.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-primary-tumor-staging-type-max-vs.html"
+                  title="ValueSet/mcode-tnm-primary-tumor-staging-type-max-vs">TNM Primary Tumor Staging Type Maximum Value Set</a>
+            </td>
+            <td>
+<p>Like TNMPrimaryTumorStagingTypeVS, but in addition, contains deprecated LOINC codes (which are still allowed).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-primary-tumor-staging-type-vs.html"
+                  title="ValueSet/mcode-tnm-primary-tumor-staging-type-vs">TNM Primary Tumor Staging Type Value Set</a>
+            </td>
+            <td>
+<p>Identifying codes for the type of cancer staging performed, i.e., clinical, pathological, or other, for primary tumor (T) staging observation, under AJCC guidelines.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-regional-nodes-category-vs.html"
+                  title="ValueSet/mcode-tnm-regional-nodes-category-vs">TNM Regional Nodes Category Value Set</a>
+            </td>
+            <td>
+<p>Result values for AJCC N category. This value set contains SNOMED-CT equivalents of AJCC codes for the N category, according to AJCC TNM staging rules.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-regional-nodes-category-max-vs.html"
+                  title="ValueSet/mcode-tnm-regional-nodes-category-max-vs">TNM Regional Nodes Maximum Value Set</a>
+            </td>
+            <td>
+<p>Values for TNM regional nodes category under AJCC staging rules MUST be selected from this value set, which includes all codes from AJCC and all codes from TNMRegionalNodesCategoryVS.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-regional-nodes-staging-type-max-vs.html"
+                  title="ValueSet/mcode-tnm-regional-nodes-staging-type-max-vs">TNM Regional Nodes Staging Type Maximum Value Set</a>
+            </td>
+            <td>
+<p>Like TNMRegionalNodesStagingTypeVS, but additionally contains deprecated LOINC codes(which are still allowed).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-regional-nodes-staging-type-vs.html"
+                  title="ValueSet/mcode-tnm-regional-nodes-staging-type-vs">TNM Regional Nodes Staging Type Value Set</a>
+            </td>
+            <td>
+<p>Identifying codes for the type of cancer staging performed for AJCC N category, i.e., clinical, pathological, or other, for regional nodes (N) staging observation.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-stage-group-max-vs.html"
+                  title="ValueSet/mcode-tnm-stage-group-max-vs">TNM Stage Group Maximum Value Set</a>
+            </td>
+            <td>
+<p>Values for AJCC TNM stage group MUST be selected from this value set, which includes all codes from AJCC and all codes from TNMStageGroupVS.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-stage-group-staging-type-max-vs.html"
+                  title="ValueSet/mcode-tnm-stage-group-staging-type-max-vs">TNM Stage Group Staging Type Maximum Value Set</a>
+            </td>
+            <td>
+<p>Like TNMStageGroupStagingTypeVS, but additionally contains deprecated LOINC codes (which are still allowed).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-stage-group-staging-type-vs.html"
+                  title="ValueSet/mcode-tnm-stage-group-staging-type-vs">TNM Stage Group Staging Type Value Set</a>
+            </td>
+            <td>
+<p>Identifying codes for the type of cancer staging performed, i.e., clinical, pathological, or other, for AJCC stage group observation.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-stage-group-vs.html"
+                  title="ValueSet/mcode-tnm-stage-group-vs">TNM Stage Group Value Set</a>
+            </td>
+            <td>
+<p>Result values for cancer stage group using TNM staging following AJCC staging guidelines. This value set contains SNOMED-CT equivalents of AJCC codes for Stage Group, according to TNM staging rules.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tnm-staging-method-vs.html"
+                  title="ValueSet/mcode-tnm-staging-method-vs">TNM Staging Method Value Set</a>
+            </td>
+            <td>
+<p>Staging method used for AJCC TNM staging, e.g., AJCC 8th edition, UICC 7th edition, etc.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-teleradiotherapy-modality-vs.html"
+                  title="ValueSet/mcode-teleradiotherapy-modality-vs">Teleradiotherapy Modality Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the modalities of teleradiotherapy (external beam) procedures.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-teleradiotherapy-technique-vs.html"
+                  title="ValueSet/mcode-teleradiotherapy-technique-vs">Teleradiotherapy Technique Value Set</a>
+            </td>
+            <td>
+<p>Codes describing the techniques of teleradiotherapy (external beam) procedures.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-treatment-termination-reason-vs.html"
+                  title="ValueSet/mcode-treatment-termination-reason-vs">Treatment Termination Reason Value Set</a>
+            </td>
+            <td>
+<p>Values used to describe the reasons for stopping a treatment or episode of care. Includes code for 'treatment completed' as well as codes for unplanned (early) stoppage. Applies to medications and other treatments that take place over a period of time, such as radiation treatments.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tumor-marker-test-vs.html"
+                  title="ValueSet/mcode-tumor-marker-test-vs">Tumor Marker Test Value Set</a>
+            </td>
+            <td>
+<p>Codes representing tests for tumor markers. This value set of LOINC codes is not comprehensive and can be extended. Other vocabularies can be used only if the test of interest is not covered by LOINC. Tumor marker tests differ from genetic tests in that they measure levels of protein or other substances produced downstream from RNA protein synthesis.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tumor-morphology-code-max-vs.html"
+                  title="ValueSet/mcode-tumor-morphology-code-max-vs">Tumor Morphology Code Max Value Set</a>
+            </td>
+            <td>
+<p>Contains the preferred codes for tumor morphology and the old, inactive code used in STU2, for backwards compatibility.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tumor-morphology-code-vs.html"
+                  title="ValueSet/mcode-tumor-morphology-code-vs">Tumor Morphology Code Value Set</a>
+            </td>
+            <td>
+<p>Contains the preferred preferred (active) code for tumor morphology.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tumor-size-method-vs.html"
+                  title="ValueSet/mcode-tumor-size-method-vs">Tumor Size Method Value Set</a>
+            </td>
+            <td>
+<p>Code for methods of measuring tumor size, including physical examination, pathology, and imaging.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-tumor-size-units-vs.html"
+                  title="ValueSet/mcode-tumor-size-units-vs">Tumor Size Units Value Set</a>
+            </td>
+            <td>
+<p>Acceptable units for measuring tumor size</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-wilms-tumor-body-site-vsCOG.html"
+                  title="ValueSet/mcode-wilms-tumor-body-site-vsCOG">Wilms Tumor Body Site Value Set</a>
+            </td>
+            <td>
+<p>Codes indicating the location of the Wilms Tumor.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-mcode-wilms-tumor-stage-value-vs.html"
+                  title="ValueSet/mcode-wilms-tumor-stage-value-vs">Wilms Tumor Stage Value Set</a>
+            </td>
+            <td>
+<p>Codes in the National Wilms Tumor Study Group representing Wilms Tumor stage.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="5"> </a>
+   <h3>Terminology: Code Systems </h3>
+    <p>These define new code systems used by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-tg263-cs.html" title="CodeSystem/tg263-cs">TG263 CodeSystem</a>
+            </td>
+            <td>
+<p>Placeholder Codesystem to represent concepts from the American Association of Physicists in Medicine (AAPM) [Task Group 263 report on Standardizing Nomenclatures in Radiation Oncology][TG263].</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="6"> </a>
+   <h3>Terminology: Concept Maps </h3>
+    <p>These define transformations to convert between codes by systems conforming with this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ConceptMap-TG263CM.html" title="ConceptMap/TG263CM">TG263 Concept Map</a>
+            </td>
+            <td>
+<p>A mapping between [TG263] Concepts and FHIR TG263 Value Set</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="7"> </a>
+   <h3>Example: Example Instances </h3>
+    <p>These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-all-risk-assessment-high.html"
+                  title="Observation/all-risk-assessment-high">all-risk-assessment-high</a>
+            </td>
+            <td>
+<p>Example of leukemia with a standard risk assessment.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-all-risk-assessment-standard-brian-l.html"
+                  title="Observation/all-risk-assessment-standard-brian-l">all-risk-assessment-standard-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: ALL risk assessment standard</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-binet-stage-group-B.html"
+                  title="Observation/binet-stage-group-B">binet-stage-group-B</a>
+            </td>
+            <td>
+<p>Example of Binet staging for CLL.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-body-surface-area-brian-l.html"
+                  title="Observation/body-surface-area-brian-l">body-surface-area-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: body surface area</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-body-surface-area-example.html"
+                  title="Observation/body-surface-area-example">body-surface-area-example</a>
+            </td>
+            <td>
+<p>Example of body surface area.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-bodyheight-jenny-m-2018-03-06.html"
+                  title="Observation/bodyheight-jenny-m-2018-03-06">bodyheight-jenny-m-2018-03-06</a>
+            </td>
+            <td>
+<p>Extended example: example of body height vital sign</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-bodyweight-jenny-m-2018-03-16.html"
+                  title="Observation/bodyweight-jenny-m-2018-03-16">bodyweight-jenny-m-2018-03-16</a>
+            </td>
+            <td>
+<p>Extended example: example of body weight vital sign</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-bodyweight-jenny-m-2018-04-22.html"
+                  title="Observation/bodyweight-jenny-m-2018-04-22">bodyweight-jenny-m-2018-04-22</a>
+            </td>
+            <td>
+<p>Extended example: body weight vital sign at the time of chemotherapy administration</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-bone-marrow-aspirate-result-brian-l.html"
+                  title="Observation/bone-marrow-aspirate-result-brian-l">bone-marrow-aspirate-result-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing bone marrow aspirate test result</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-bone-marrow-biopsy-result-brian-l.html"
+                  title="Observation/bone-marrow-biopsy-result-brian-l">bone-marrow-biopsy-result-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing bone marrow biopsy test result</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-cancer-disease-status-improved.html"
+                  title="Observation/cancer-disease-status-improved">cancer-disease-status-improved</a>
+            </td>
+            <td>
+<p>Example of Cancer Disease Status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-cancer-disease-status-improved-brian-l.html"
+                  title="Observation/cancer-disease-status-improved-brian-l">cancer-disease-status-improved-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: improved cancer disease status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-cancer-disease-status-jenny-m.html"
+                  title="Observation/cancer-disease-status-jenny-m">cancer-disease-status-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing disease status (patient's condition improved)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-cancer-patient-adam-everyman.html"
+                  title="Patient/cancer-patient-adam-everyman">cancer-patient-adam-everyman</a>
+            </td>
+            <td>
+<p>Example of Patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-cancer-patient-brian-l.html"
+                  title="Patient/cancer-patient-brian-l">cancer-patient-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example cancer patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-cancer-patient-eve-anyperson.html"
+                  title="Patient/cancer-patient-eve-anyperson">cancer-patient-eve-anyperson</a>
+            </td>
+            <td>
+<p>Example of Patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-cancer-patient-jenny-m.html"
+                  title="Patient/cancer-patient-jenny-m">cancer-patient-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example cancer patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-cancer-patient-john-anyperson.html"
+                  title="Patient/cancer-patient-john-anyperson">cancer-patient-john-anyperson</a>
+            </td>
+            <td>
+<p>Example of Patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-cancer-patient-lucy-child.html"
+                  title="Patient/cancer-patient-lucy-child">cancer-patient-lucy-child</a>
+            </td>
+            <td>
+<p>Example of Patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-cancer-related-comorbidities-jenny-m.html"
+                  title="Observation/cancer-related-comorbidities-jenny-m">cancer-related-comorbidities-jenny-m</a>
+            </td>
+            <td>
+<p>mCODE Example for Cancer-Related Comorbidities</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-cancer-related-comorbidities-john-anyperson.html"
+                  title="Observation/cancer-related-comorbidities-john-anyperson">cancer-related-comorbidities-john-anyperson</a>
+            </td>
+            <td>
+<p>Example of Cancer-Related Comorbidities</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationAdministration-cancer-related-medication-admin-cyclophosphamide-brian-l.html"
+                  title="MedicationAdministration/cancer-related-medication-admin-cyclophosphamide-brian-l">cancer-related-medication-admin-cyclophosphamide-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationAdministration-cancer-related-medication-admin-cyclophosphamide-jenny-m.html"
+                  title="MedicationAdministration/cancer-related-medication-admin-cyclophosphamide-jenny-m">cancer-related-medication-admin-cyclophosphamide-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationAdministration-cancer-related-medication-admin-doxorubicin-jenny-m.html"
+                  title="MedicationAdministration/cancer-related-medication-admin-doxorubicin-jenny-m">cancer-related-medication-admin-doxorubicin-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationAdministration-cancer-related-medication-admin-idarubicin-brian-l.html"
+                  title="MedicationAdministration/cancer-related-medication-admin-idarubicin-brian-l">cancer-related-medication-admin-idarubicin-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationAdministration-cancer-related-medication-admin-paclitaxel-jenny-m.html"
+                  title="MedicationAdministration/cancer-related-medication-admin-paclitaxel-jenny-m">cancer-related-medication-admin-paclitaxel-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationAdministration-cancer-related-medication-admin-prednisone-brian-l.html"
+                  title="MedicationAdministration/cancer-related-medication-admin-prednisone-brian-l">cancer-related-medication-admin-prednisone-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationAdministration-cancer-related-medication-admin-vincristine-brian-l.html"
+                  title="MedicationAdministration/cancer-related-medication-admin-vincristine-brian-l">cancer-related-medication-admin-vincristine-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-anastrozole-jenny-m.html"
+                  title="MedicationRequest/cancer-related-medication-request-anastrozole-jenny-m">cancer-related-medication-request-anastrozole-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-cisplatin.html"
+                  title="MedicationRequest/cancer-related-medication-request-cisplatin">cancer-related-medication-request-cisplatin</a>
+            </td>
+            <td>
+<p>Example of CancerRelatedMedicationRequest - Chemo Infusion</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-cisplatin-stopped.html"
+                  title="MedicationRequest/cancer-related-medication-request-cisplatin-stopped">cancer-related-medication-request-cisplatin-stopped</a>
+            </td>
+            <td>
+<p>Example of CancerRelatedMedicationRequest - Chemo Infusion</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-cyclophosphamide-brian-l.html"
+                  title="MedicationRequest/cancer-related-medication-request-cyclophosphamide-brian-l">cancer-related-medication-request-cyclophosphamide-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-cyclophosphamide-jenny-m.html"
+                  title="MedicationRequest/cancer-related-medication-request-cyclophosphamide-jenny-m">cancer-related-medication-request-cyclophosphamide-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-doxorubicin-jenny-m.html"
+                  title="MedicationRequest/cancer-related-medication-request-doxorubicin-jenny-m">cancer-related-medication-request-doxorubicin-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-gefitinib.html"
+                  title="MedicationRequest/cancer-related-medication-request-gefitinib">cancer-related-medication-request-gefitinib</a>
+            </td>
+            <td>
+<p>Example of CancerRelatedMedicationRequest</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-idarubicin-brian-l.html"
+                  title="MedicationRequest/cancer-related-medication-request-idarubicin-brian-l">cancer-related-medication-request-idarubicin-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-paclitaxel-jenny-m.html"
+                  title="MedicationRequest/cancer-related-medication-request-paclitaxel-jenny-m">cancer-related-medication-request-paclitaxel-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-prednisone-brian-l.html"
+                  title="MedicationRequest/cancer-related-medication-request-prednisone-brian-l">cancer-related-medication-request-prednisone-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-cancer-related-medication-request-vincristine-brian-l.html"
+                  title="MedicationRequest/cancer-related-medication-request-vincristine-brian-l">cancer-related-medication-request-vincristine-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing chemotherapy medication</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-cancer-related-surgical-procedure-jenny-m.html"
+                  title="Procedure/cancer-related-surgical-procedure-jenny-m">cancer-related-surgical-procedure-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing partial mastectomy surgical procedure</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-cancer-related-surgical-procedure-lobectomy.html"
+                  title="Procedure/cancer-related-surgical-procedure-lobectomy">cancer-related-surgical-procedure-lobectomy</a>
+            </td>
+            <td>
+<p>Example of Cancer Related Surgical Procedure</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-deauville-scale-five.html"
+                  title="Observation/deauville-scale-five">deauville-scale-five</a>
+            </td>
+            <td>
+<p>Example of Deauville Scale.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-ecog-performance-status-fully-active.html"
+                  title="Observation/ecog-performance-status-fully-active">ecog-performance-status-fully-active</a>
+            </td>
+            <td>
+<p>Example of ECOG Performance Status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-ecog-performance-status-jenny-m.html"
+                  title="Observation/ecog-performance-status-jenny-m">ecog-performance-status-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing ECOG performance status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="FamilyMemberHistory-family-member-history-aunt-jenny-m.html"
+                  title="FamilyMemberHistory/family-member-history-aunt-jenny-m">family-member-history-aunt-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing family member history of cancer</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="FamilyMemberHistory-family-member-history-grandmother-brian-l.html"
+                  title="FamilyMemberHistory/family-member-history-grandmother-brian-l">family-member-history-grandmother-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing family member history of cancer</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="FamilyMemberHistory-family-member-history-sister-jenny-m.html"
+                  title="FamilyMemberHistory/family-member-history-sister-jenny-m">family-member-history-sister-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing family member history of cancer</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="FamilyMemberHistory-family-member-history-uncle-jenny-m.html"
+                  title="FamilyMemberHistory/family-member-history-uncle-jenny-m">family-member-history-uncle-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing family member history of cancer</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-figo-stage-IIIA.html"
+                  title="Observation/figo-stage-IIIA">figo-stage-IIIA</a>
+            </td>
+            <td>
+<p>Example of gynecologic tumor staged by International Federation of Gynecology and Obstetrics (FIGO) Staging System.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-genomic-region-studied-jenny-m.html"
+                  title="Observation/genomic-region-studied-jenny-m">genomic-region-studied-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing which regions were included in the genomics panel</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-genomic-region-studied-stk11.html"
+                  title="Observation/genomic-region-studied-stk11">genomic-region-studied-stk11</a>
+            </td>
+            <td>
+<p>mCODE Example for Genomic Region Studied</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-genomic-variant-fusion.html"
+                  title="Observation/genomic-variant-fusion">genomic-variant-fusion</a>
+            </td>
+            <td>
+<p>mCODE Example for Genomic Variant gene fusion event</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-genomic-variant-germline-deletion.html"
+                  title="Observation/genomic-variant-germline-deletion">genomic-variant-germline-deletion</a>
+            </td>
+            <td>
+<p>mCODE Example for Genomic Variant</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-genomic-variant-jenny-m.html"
+                  title="Observation/genomic-variant-jenny-m">genomic-variant-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing genomic variant found by breast cancer genomics panel</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-genomic-variant-somatic-single-nucleotide.html"
+                  title="Observation/genomic-variant-somatic-single-nucleotide">genomic-variant-somatic-single-nucleotide</a>
+            </td>
+            <td>
+<p>mCODE Example for Genomic Variant</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-genomics-report-jenny-m.html"
+                  title="DiagnosticReport/genomics-report-jenny-m">genomics-report-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example of gene panel report</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-genomics-report-john-anyperson.html"
+                  title="DiagnosticReport/genomics-report-john-anyperson">genomics-report-john-anyperson</a>
+            </td>
+            <td>
+<p>mCODE Example for Genomics Report</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gleason-grade-group-4.html"
+                  title="Observation/gleason-grade-group-4">gleason-grade-group-4</a>
+            </td>
+            <td>
+<p>Example of Gleason Grade Group for prostatic cancer, with Gleason score 3 + 5 = 8.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-gx-cancer-patient-adam-anyperson.html"
+                  title="Patient/gx-cancer-patient-adam-anyperson">gx-cancer-patient-adam-anyperson</a>
+            </td>
+            <td>
+<p>GenomeX Example of NGS Patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-gx-genomic-bundle-adam-anyperson.html"
+                  title="Bundle/gx-genomic-bundle-adam-anyperson">gx-genomic-bundle-adam-anyperson</a>
+            </td>
+            <td>
+<p>Extended genomics example conformant with an mCODE Bundle.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-diagnostic-implication-bap1.html"
+                  title="Observation/gx-genomic-diagnostic-implication-bap1">gx-genomic-diagnostic-implication-bap1</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for functional effect (loss of function) - BAP1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-diagnostic-implication-pof1b.html"
+                  title="Observation/gx-genomic-diagnostic-implication-pof1b">gx-genomic-diagnostic-implication-pof1b</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Clinical Significance of VUS - POF1B</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-diagnostic-implication-polrmt.html"
+                  title="Observation/gx-genomic-diagnostic-implication-polrmt">gx-genomic-diagnostic-implication-polrmt</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Clinical Significance of VUS - POLRMT</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-msi.html"
+                  title="Observation/gx-genomic-msi">gx-genomic-msi</a>
+            </td>
+            <td>
+<p>Example for Microsatellite Instability</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-gx-genomic-specimen-tumornormal-normal.html"
+                  title="Specimen/gx-genomic-specimen-tumornormal-normal">gx-genomic-specimen-tumornormal-normal</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Specimen - Tumor specimen of the TumorNormal test</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-gx-genomic-specimen-tumornormal-tumor.html"
+                  title="Specimen/gx-genomic-specimen-tumornormal-tumor">gx-genomic-specimen-tumornormal-tumor</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Specimen - Tumor specimen of the TumorNormal test</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-therapeutic-implication-alectinib.html"
+                  title="Observation/gx-genomic-therapeutic-implication-alectinib">gx-genomic-therapeutic-implication-alectinib</a>
+            </td>
+            <td>
+<p>Example of how Genomics Reporting IG Therapeutic Implications fits with mCODE</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-therapeutic-implication-brigatinib.html"
+                  title="Observation/gx-genomic-therapeutic-implication-brigatinib">gx-genomic-therapeutic-implication-brigatinib</a>
+            </td>
+            <td>
+<p>Example of how Genomics Reporting IG Therapeutic Implications fits with mCODE</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-therapeutic-implication-ceritinib.html"
+                  title="Observation/gx-genomic-therapeutic-implication-ceritinib">gx-genomic-therapeutic-implication-ceritinib</a>
+            </td>
+            <td>
+<p>Example of how Genomics Reporting IG Therapeutic Implications fits with mCODE</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-therapeutic-implication-crizotinib.html"
+                  title="Observation/gx-genomic-therapeutic-implication-crizotinib">gx-genomic-therapeutic-implication-crizotinib</a>
+            </td>
+            <td>
+<p>Example of how Genomics Reporting IG Therapeutic Implications fits with mCODE</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-therapeutic-implication-lorlatinib.html"
+                  title="Observation/gx-genomic-therapeutic-implication-lorlatinib">gx-genomic-therapeutic-implication-lorlatinib</a>
+            </td>
+            <td>
+<p>Example of how Genomics Reporting IG Therapeutic Implications fits with mCODE</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-tmb.html"
+                  title="Observation/gx-genomic-tmb">gx-genomic-tmb</a>
+            </td>
+            <td>
+<p>Example for Tumor Mutation Burden</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-fusion-ETV6-RUNX1-brian-l.html"
+                  title="Observation/gx-genomic-variant-fusion-ETV6-RUNX1-brian-l">gx-genomic-variant-fusion-ETV6-RUNX1-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing gene fusion</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-fusion-met-alk.html"
+                  title="Observation/gx-genomic-variant-fusion-met-alk">gx-genomic-variant-fusion-met-alk</a>
+            </td>
+            <td>
+<p>mCODE Example for Genomic Variant gene fusion event</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-pertinent-negative-nras-kit-braf.html"
+                  title="Observation/gx-genomic-variant-pertinent-negative-nras-kit-braf">gx-genomic-variant-pertinent-negative-nras-kit-braf</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for the absence of a notable variant - KIT and BRAF</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-bap1-indel.html"
+                  title="Observation/gx-genomic-variant-somatic-bap1-indel">gx-genomic-variant-somatic-bap1-indel</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - BAP1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-cdkn2a-cnv.html"
+                  title="Observation/gx-genomic-variant-somatic-cdkn2a-cnv">gx-genomic-variant-somatic-cdkn2a-cnv</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - CDKN2A</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-cdkn2b-cnv.html"
+                  title="Observation/gx-genomic-variant-somatic-cdkn2b-cnv">gx-genomic-variant-somatic-cdkn2b-cnv</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - CDKN2B</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-kdm5d.html"
+                  title="Observation/gx-genomic-variant-somatic-kdm5d">gx-genomic-variant-somatic-kdm5d</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - KDM5D</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-mtap.html"
+                  title="Observation/gx-genomic-variant-somatic-mtap">gx-genomic-variant-somatic-mtap</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - MTAP</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-mycn.html"
+                  title="Observation/gx-genomic-variant-somatic-mycn">gx-genomic-variant-somatic-mycn</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - MYCN</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-pof1b.html"
+                  title="Observation/gx-genomic-variant-somatic-pof1b">gx-genomic-variant-somatic-pof1b</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - POF1B</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-gx-genomic-variant-somatic-polrmt.html"
+                  title="Observation/gx-genomic-variant-somatic-polrmt">gx-genomic-variant-somatic-polrmt</a>
+            </td>
+            <td>
+<p>GenomeX mCODE Example for Genomic Variant - POLRMT</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-gx-genomics-report-adam-anyperson.html"
+                  title="DiagnosticReport/gx-genomics-report-adam-anyperson">gx-genomics-report-adam-anyperson</a>
+            </td>
+            <td>
+<p>GenomeX Example for Genomics Report</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ServiceRequest-gx-order-tumornormal-gensop-inc.html"
+                  title="ServiceRequest/gx-order-tumornormal-gensop-inc">gx-order-tumornormal-gensop-inc</a>
+            </td>
+            <td>
+<p>GenomeX example: Order information</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-gx-practitioner-test-pathologist.html"
+                  title="Practitioner/gx-practitioner-test-pathologist">gx-practitioner-test-pathologist</a>
+            </td>
+            <td>
+<p>GenomeX mCODE example: results interpreter of the NGS test.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-gx-us-core-organization-gensop-inc.html"
+                  title="Organization/gx-us-core-organization-gensop-inc">gx-us-core-organization-gensop-inc</a>
+            </td>
+            <td>
+<p>GenomeX example: example organization</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-hematocrit-brian-l.html"
+                  title="Observation/hematocrit-brian-l">hematocrit-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing hematocrit blood test result</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-hemoglobin-brian-l.html"
+                  title="Observation/hemoglobin-brian-l">hemoglobin-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing hemoglobin blood test result</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-histologic-behavior-and-type-non-small-cell.html"
+                  title="Observation/histologic-behavior-and-type-non-small-cell">histologic-behavior-and-type-non-small-cell</a>
+            </td>
+            <td>
+<p>Example of non-small cell lung cancer.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-histologic-grade-intermediate.html"
+                  title="Observation/histologic-grade-intermediate">histologic-grade-intermediate</a>
+            </td>
+            <td>
+<p>Example of intermediate histologic grade.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-history-of-cancer-metastatic-to-liver.html"
+                  title="Observation/history-of-cancer-metastatic-to-liver">history-of-cancer-metastatic-to-liver</a>
+            </td>
+            <td>
+<p>Example showing history of metastatic cancer in the liver.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-hodgkins-lymphoma-stage-IIIe.html"
+                  title="Observation/hodgkins-lymphoma-stage-IIIe">hodgkins-lymphoma-stage-IIIe</a>
+            </td>
+            <td>
+<p>Example of staging using Cotswold staging of Hodgkin's disease.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-human-specimen-left-breast-jenny-m.html"
+                  title="Specimen/human-specimen-left-breast-jenny-m">human-specimen-left-breast-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing human specimen for genomic sequencing</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-human-specimen-lung.html"
+                  title="Specimen/human-specimen-lung">human-specimen-lung</a>
+            </td>
+            <td>
+<p>mCODE Example of human specimen</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-immunophenotype-brian-l.html"
+                  title="Observation/immunophenotype-brian-l">immunophenotype-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing immunophenotyping test result</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="BodyStructure-jenny-m-chest-wall-lymph-nodes-treatment-volume.html"
+                  title="BodyStructure/jenny-m-chest-wall-lymph-nodes-treatment-volume">jenny-m-chest-wall-lymph-nodes-treatment-volume</a>
+            </td>
+            <td>
+<p>Anatomic volume 2 for Jenny M's teleradiotherapy.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="BodyStructure-jenny-m-chest-wall-treatment-volume.html"
+                  title="BodyStructure/jenny-m-chest-wall-treatment-volume">jenny-m-chest-wall-treatment-volume</a>
+            </td>
+            <td>
+<p>Anatomic volume 1 for Jenny M's teleradiotherapy.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-john-anyperson-chf.html"
+                  title="Condition/john-anyperson-chf">john-anyperson-chf</a>
+            </td>
+            <td>
+<p>Example of comorbid condition (congestive heart failure) present</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-john-anyperson-hd.html"
+                  title="Condition/john-anyperson-hd">john-anyperson-hd</a>
+            </td>
+            <td>
+<p>Example of past heart disease</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="BodyStructure-john-anyperson-treatment-volume.html"
+                  title="BodyStructure/john-anyperson-treatment-volume">john-anyperson-treatment-volume</a>
+            </td>
+            <td>
+<p>Anatomic volume for John Anyperson's brachytherapy.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-karnofsky-performance-status-normal-activity.html"
+                  title="Observation/karnofsky-performance-status-normal-activity">karnofsky-performance-status-normal-activity</a>
+            </td>
+            <td>
+<p>Example of Karnofsky Performance Status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-lab-result-observation-hemoglobin.html"
+                  title="Observation/lab-result-observation-hemoglobin">lab-result-observation-hemoglobin</a>
+            </td>
+            <td>
+<p>Hemoglobin lab result to support TNMStageGroup example</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-lansky-performance-status-brian-l.html"
+                  title="Observation/lansky-performance-status-brian-l">lansky-performance-status-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing Lansky performance status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-lansky-play-performance-status-twenty.html"
+                  title="Observation/lansky-play-performance-status-twenty">lansky-play-performance-status-twenty</a>
+            </td>
+            <td>
+<p>Example of Lansky Play Performance Status.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Group-group-mcode-patients.html"
+                  title="Group/group-mcode-patients">mCODE Patient Group Example</a>
+            </td>
+            <td>
+<p>Example of a Group identifying in-scope patients</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-mcode-patient-bundle-jenny-m.html"
+                  title="Bundle/mcode-patient-bundle-jenny-m">mcode-patient-bundle-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example as a mCODE Patient Bundle</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-melanoma-breslow-depth-stage.html"
+                  title="Observation/melanoma-breslow-depth-stage">melanoma-breslow-depth-stage</a>
+            </td>
+            <td>
+<p>Example of Breslow depth stage for melanoma.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-melanoma-clark-level-4.html"
+                  title="Observation/melanoma-clark-level-4">melanoma-clark-level-4</a>
+            </td>
+            <td>
+<p>Example of Clark level staging for melanoma.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-multiple-myeloma-iss-stage-II.html"
+                  title="Observation/multiple-myeloma-iss-stage-II">multiple-myeloma-iss-stage-II</a>
+            </td>
+            <td>
+<p>Example of use of International Staging System (ISS) for myeloma staging.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-multiple-myeloma-riss-stage-II.html"
+                  title="Observation/multiple-myeloma-riss-stage-II">multiple-myeloma-riss-stage-II</a>
+            </td>
+            <td>
+<p>Example of Revised International Staging System (RISS) for myeloma staging.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-neuroblastoma-inrgss-stage-MS.html"
+                  title="Observation/neuroblastoma-inrgss-stage-MS">neuroblastoma-inrgss-stage-MS</a>
+            </td>
+            <td>
+<p>Example of International Neuroblastoma Risk Group Staging System (INSS) for neuroblastoma staging.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-neuroblastoma-inss-stage-III.html"
+                  title="Observation/neuroblastoma-inss-stage-III">neuroblastoma-inss-stage-III</a>
+            </td>
+            <td>
+<p>Example of International Neuroblastoma Staging System (INSS) for neuroblastoma staging.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-no-history-of-metastatic-cancer.html"
+                  title="Observation/no-history-of-metastatic-cancer">no-history-of-metastatic-cancer</a>
+            </td>
+            <td>
+<p>Example showing no history of metastatic cancer</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-observation-smoking-pack-years-jenny-m.html"
+                  title="Observation/observation-smoking-pack-years-jenny-m">observation-smoking-pack-years-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing smoking history</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-primary-cancer-condition-breast.html"
+                  title="Condition/primary-cancer-condition-breast">primary-cancer-condition-breast</a>
+            </td>
+            <td>
+<p>mCODE Example for Primary Cancer Condition (breast). The example shows post-coordinated coding using SNOMED CT, with separate codes for morphology and bodySite.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-primary-cancer-condition-brian-l.html"
+                  title="Condition/primary-cancer-condition-brian-l">primary-cancer-condition-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing primary cancer condition</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-primary-cancer-condition-cll.html"
+                  title="Condition/primary-cancer-condition-cll">primary-cancer-condition-cll</a>
+            </td>
+            <td>
+<p>Example of Primary Cancer Condition - hematologic cancer</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-primary-cancer-condition-jenny-m.html"
+                  title="Condition/primary-cancer-condition-jenny-m">primary-cancer-condition-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing primary cancer condition</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-primary-cancer-condition-nonspecific.html"
+                  title="Condition/primary-cancer-condition-nonspecific">primary-cancer-condition-nonspecific</a>
+            </td>
+            <td>
+<p>A non-specific Primary Cancer Condition (PCC) used in IG examples. Any real PCC would use a specific diagnostic code.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-primary-cancer-condition-nsclc.html"
+                  title="Condition/primary-cancer-condition-nsclc">primary-cancer-condition-nsclc</a>
+            </td>
+            <td>
+<p>Example of Primary Cancer Condition</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-radiotherapy-treatment-summary-chest-wall-jenny-m.html"
+                  title="Procedure/radiotherapy-treatment-summary-chest-wall-jenny-m">radiotherapy-treatment-summary-chest-wall-jenny-m</a>
+            </td>
+            <td>
+<p>Example of radiotherapy treatment summary involving external beam radiation to chest wall and regional node radiation with a chest wall boost</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-radiotherapy-treatment-summary-other-with-text.html"
+                  title="Procedure/radiotherapy-treatment-summary-other-with-text">radiotherapy-treatment-summary-other-with-text</a>
+            </td>
+            <td>
+<p>Example of radiotherapy treatment summary involving external beam radiation to chest wall and regional node radiation with a chest wall boost</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-rai-stage-II.html" title="Observation/rai-stage-II">rai-stage-II</a>
+            </td>
+            <td>
+<p>Example of Rai staging for CLL.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-rhabdomyosarcoma-clinical-group-stage-IA.html"
+                  title="Observation/rhabdomyosarcoma-clinical-group-stage-IA">rhabdomyosarcoma-clinical-group-stage-IA</a>
+            </td>
+            <td>
+<p>Example of Rhabdomyosarcoma Clinical Group Stage for rhabdomyosarcoma staging.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-rhabdomyosarcoma-risk-assessment-low.html"
+                  title="Observation/rhabdomyosarcoma-risk-assessment-low">rhabdomyosarcoma-risk-assessment-low</a>
+            </td>
+            <td>
+<p>Example of rhabdomyosarcoma with a low risk assessment.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-secondary-cancer-condition-brain-mets.html"
+                  title="Condition/secondary-cancer-condition-brain-mets">secondary-cancer-condition-brain-mets</a>
+            </td>
+            <td>
+<p>Example of Secondary Cancer Condition</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-distant-metastases-category-cM0.html"
+                  title="Observation/tnm-clinical-distant-metastases-category-cM0">tnm-clinical-distant-metastases-category-cM0</a>
+            </td>
+            <td>
+<p>Example of TNM Clinical Distant Metastases Category</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-distant-metastases-category-jenny-m.html"
+                  title="Observation/tnm-clinical-distant-metastases-category-jenny-m">tnm-clinical-distant-metastases-category-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (M)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-primary-tumor-category-cT3.html"
+                  title="Observation/tnm-clinical-primary-tumor-category-cT3">tnm-clinical-primary-tumor-category-cT3</a>
+            </td>
+            <td>
+<p>Example of TNM Clinical Primary Tumor Category</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-primary-tumor-category-jenny-m.html"
+                  title="Observation/tnm-clinical-primary-tumor-category-jenny-m">tnm-clinical-primary-tumor-category-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (T)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-regional-nodes-category-cN3.html"
+                  title="Observation/tnm-clinical-regional-nodes-category-cN3">tnm-clinical-regional-nodes-category-cN3</a>
+            </td>
+            <td>
+<p>Example of TNM Clinical Regional Nodes Category</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-regional-nodes-category-jenny-m.html"
+                  title="Observation/tnm-clinical-regional-nodes-category-jenny-m">tnm-clinical-regional-nodes-category-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (N)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-stage-group-3c.html"
+                  title="Observation/tnm-clinical-stage-group-3c">tnm-clinical-stage-group-3c</a>
+            </td>
+            <td>
+<p>Example of TNM Clinical Stage Group</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-clinical-stage-group-jenny-m.html"
+                  title="Observation/tnm-clinical-stage-group-jenny-m">tnm-clinical-stage-group-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (stage group)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-pathologic-distant-metastases-category-jenny-m.html"
+                  title="Observation/tnm-pathologic-distant-metastases-category-jenny-m">tnm-pathologic-distant-metastases-category-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (M)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-pathologic-primary-tumor-category-jenny-m.html"
+                  title="Observation/tnm-pathologic-primary-tumor-category-jenny-m">tnm-pathologic-primary-tumor-category-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (T)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-pathologic-regional-nodes-category-jenny-m.html"
+                  title="Observation/tnm-pathologic-regional-nodes-category-jenny-m">tnm-pathologic-regional-nodes-category-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (N)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tnm-pathologic-stage-group-jenny-m.html"
+                  title="Observation/tnm-pathologic-stage-group-jenny-m">tnm-pathologic-stage-group-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing TNM staging (stage group)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="BodyStructure-tumor-lobular-carcinoma-left-breast.html"
+                  title="BodyStructure/tumor-lobular-carcinoma-left-breast">tumor-lobular-carcinoma-left-breast</a>
+            </td>
+            <td>
+<p>Example of a resource conforming to the tumor profile.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-marker-test-egf.html"
+                  title="Observation/tumor-marker-test-egf">tumor-marker-test-egf</a>
+            </td>
+            <td>
+<p>mCODE Example for Tumor Marker Test</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-marker-test-er-jenny-m.html"
+                  title="Observation/tumor-marker-test-er-jenny-m">tumor-marker-test-er-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing ER status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-marker-test-her2-jenny-m.html"
+                  title="Observation/tumor-marker-test-her2-jenny-m">tumor-marker-test-her2-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing HER2 status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-marker-test-oncotype-dx-jenny-m.html"
+                  title="Observation/tumor-marker-test-oncotype-dx-jenny-m">tumor-marker-test-oncotype-dx-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing Oncotype DX breast recurrence score. Note that this test has no assigned LOINC code, so GTR is being used as a backup. Only the score from the Oncotype DX panel (as opposed to variant data from the genes in the panel) is represented here.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-marker-test-pr-jenny-m.html"
+                  title="Observation/tumor-marker-test-pr-jenny-m">tumor-marker-test-pr-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing PR status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-morphology-report-non-small-cell-intermediate-grade.html"
+                  title="Observation/tumor-morphology-report-non-small-cell-intermediate-grade">tumor-morphology-report-non-small-cell-intermediate-grade</a>
+            </td>
+            <td>
+<p>Example of a tumor morphology report showing non-small cell cancer with an intermediate histologic grade.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-size-jenny-m.html"
+                  title="Observation/tumor-size-jenny-m">tumor-size-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing tumor size</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-tumor-size-pathology.html"
+                  title="Observation/tumor-size-pathology">tumor-size-pathology</a>
+            </td>
+            <td>
+<p>Example of a resource conforming to the tumor size profile.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-tumor-specimen-left-breast-jenny-m.html"
+                  title="Specimen/tumor-specimen-left-breast-jenny-m">tumor-specimen-left-breast-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example tumor specimen</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-tumor-specimen-lobular-carcinoma-left-breast.html"
+                  title="Specimen/tumor-specimen-lobular-carcinoma-left-breast">tumor-specimen-lobular-carcinoma-left-breast</a>
+            </td>
+            <td>
+<p>Example of a tumor specimen, linked to <a href="BodyStructure-tumor-lobular-carcinoma-left-breast.html">this Tumor</a> via <code class="highlighter-rouge">identifier</code>.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-us-core-condition-anxiety-jenny-m.html"
+                  title="Condition/us-core-condition-anxiety-jenny-m">us-core-condition-anxiety-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing comorbid condition (anxiety)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-us-core-condition-atrial-septal-defect-brian-l.html"
+                  title="Condition/us-core-condition-atrial-septal-defect-brian-l">us-core-condition-atrial-septal-defect-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing past medical condition (atrial septal defect)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-us-core-condition-depression-jenny-m.html"
+                  title="Condition/us-core-condition-depression-jenny-m">us-core-condition-depression-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing comorbid condition (depression)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-us-core-condition-hypertension-jenny-m.html"
+                  title="Condition/us-core-condition-hypertension-jenny-m">us-core-condition-hypertension-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing comorbid condition (hypertension)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-us-core-diagnosticreport-cbc-brian-l.html"
+                  title="DiagnosticReport/us-core-diagnosticreport-cbc-brian-l">us-core-diagnosticreport-cbc-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example of cbc.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-us-core-diagnosticreport-lab-jenny-m.html"
+                  title="DiagnosticReport/us-core-diagnosticreport-lab-jenny-m">us-core-diagnosticreport-lab-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example of pathology findings represented as a DiagnosticReport resource.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-lumbar-puncture-result-brian-l.html"
+                  title="Observation/us-core-lumbar-puncture-result-brian-l">us-core-lumbar-puncture-result-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing negative result for cancer spreading to brian or spine</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-observation-lab-neutrophils-jenny-m.html"
+                  title="Observation/us-core-observation-lab-neutrophils-jenny-m">us-core-observation-lab-neutrophils-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: neutrophils lab test</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-observation-lab-sentinel-nodes-jenny-m.html"
+                  title="Observation/us-core-observation-lab-sentinel-nodes-jenny-m">us-core-observation-lab-sentinel-nodes-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing 3 sentinel lymph nodes were examined</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-observation-lab-tumor-dcis-jenny-m.html"
+                  title="Observation/us-core-observation-lab-tumor-dcis-jenny-m">us-core-observation-lab-tumor-dcis-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing DCIS diagnosis</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-observation-lab-tumor-grade-jenny-m.html"
+                  title="Observation/us-core-observation-lab-tumor-grade-jenny-m">us-core-observation-lab-tumor-grade-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing DCIS diagnosis</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-observation-lab-tumor-invasion-jenny-m.html"
+                  title="Observation/us-core-observation-lab-tumor-invasion-jenny-m">us-core-observation-lab-tumor-invasion-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing negative invasion for the removed tumor</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-observation-lab-tumor-margins-jenny-m.html"
+                  title="Observation/us-core-observation-lab-tumor-margins-jenny-m">us-core-observation-lab-tumor-margins-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing negative margins for the removed tumor</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-us-core-organization-bedrock-medicine.html"
+                  title="Organization/us-core-organization-bedrock-medicine">us-core-organization-bedrock-medicine</a>
+            </td>
+            <td>
+<p>Example of US Core Organization</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-us-core-organization-physician-services-inc.html"
+                  title="Organization/us-core-organization-physician-services-inc">us-core-organization-physician-services-inc</a>
+            </td>
+            <td>
+<p>Extended example: example organization</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-us-core-practitioner-jane-radiotech.html"
+                  title="Practitioner/us-core-practitioner-jane-radiotech">us-core-practitioner-jane-radiotech</a>
+            </td>
+            <td>
+<p>Extended example: example PCP practitioner</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-us-core-practitioner-kyle-anydoc.html"
+                  title="Practitioner/us-core-practitioner-kyle-anydoc">us-core-practitioner-kyle-anydoc</a>
+            </td>
+            <td>
+<p>Example of Practitioner</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-us-core-practitioner-mary-obgyn.html"
+                  title="Practitioner/us-core-practitioner-mary-obgyn">us-core-practitioner-mary-obgyn</a>
+            </td>
+            <td>
+<p>Extended example: example PCP practitioner</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-us-core-practitioner-nancy-oncology-nurse.html"
+                  title="Practitioner/us-core-practitioner-nancy-oncology-nurse">us-core-practitioner-nancy-oncology-nurse</a>
+            </td>
+            <td>
+<p>Extended example: example RN practitioner</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-us-core-practitioner-owen-oncologist.html"
+                  title="Practitioner/us-core-practitioner-owen-oncologist">us-core-practitioner-owen-oncologist</a>
+            </td>
+            <td>
+<p>Extended example: example practitioner</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-us-core-practitioner-peter-pathologist.html"
+                  title="Practitioner/us-core-practitioner-peter-pathologist">us-core-practitioner-peter-pathologist</a>
+            </td>
+            <td>
+<p>Extended example: example practitioner (pathologist)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-us-core-procedure-biopsy-jenny-m.html"
+                  title="Procedure/us-core-procedure-biopsy-jenny-m">us-core-procedure-biopsy-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example biopsy procedure</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-us-core-procedure-bone-marrow-aspiration-brian-l.html"
+                  title="Procedure/us-core-procedure-bone-marrow-aspiration-brian-l">us-core-procedure-bone-marrow-aspiration-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example bone marrow aspiration</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-us-core-procedure-bone-marrow-biopsy-brian-l.html"
+                  title="Procedure/us-core-procedure-bone-marrow-biopsy-brian-l">us-core-procedure-bone-marrow-biopsy-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example bone marrow biopsy</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-us-core-procedure-lumbar-puncture-brian-l.html"
+                  title="Procedure/us-core-procedure-lumbar-puncture-brian-l">us-core-procedure-lumbar-puncture-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example lumbar puncture</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-us-core-procedure-mammogram-jenny-m.html"
+                  title="Procedure/us-core-procedure-mammogram-jenny-m">us-core-procedure-mammogram-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example mammogram</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-us-core-smokingstatus-jenny-m.html"
+                  title="Observation/us-core-smokingstatus-jenny-m">us-core-smokingstatus-jenny-m</a>
+            </td>
+            <td>
+<p>Extended example: example showing smoking status</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-white-blood-cell-brian-l.html"
+                  title="Observation/white-blood-cell-brian-l">white-blood-cell-brian-l</a>
+            </td>
+            <td>
+<p>Extended pediatric example: example showing white blood cell blood test result</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-wilms-tumor-stage-III.html"
+                  title="Observation/wilms-tumor-stage-III">wilms-tumor-stage-III</a>
+            </td>
+            <td>
+<p>Example of National Wilms Tumor Study Group stage for Wilms Tumor staging.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="8"> </a>
+   <h3>Other </h3>
+    <p>These are resources that are used within this implementation guide that do not fit into one of the other categories.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-ALL-risk-assessment.html"
+                  title="StructureDefinition/mcode-ALL-risk-assessment">ALL Risk Assessment Profile</a>
+            </td>
+            <td>
+<p>Risk assessment for acute lymphoblastic leukemia (ALL).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-body-location-qualifier.html"
+                  title="StructureDefinition/mcode-body-location-qualifier">Body Location Qualifier Extension</a>
+            </td>
+            <td>
+<p>Qualifier to refine an body location. These include qualifiers for relative location, directionality, number, and plane, and exclude qualifiers for laterality.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-body-structure-identifier.html"
+                  title="StructureDefinition/mcode-body-structure-identifier">Body Structure Identifier Profile</a>
+            </td>
+            <td>
+<p>An identifier that designates a body structure such as a tumor and can be used for tracking the structure over time.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-body-surface-area.html"
+                  title="StructureDefinition/mcode-body-surface-area">Body Surface Area</a>
+            </td>
+            <td>
+<p>Entire body surface area, either measured or calculated.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-disease-status-evidence-type.html"
+                  title="StructureDefinition/mcode-cancer-disease-status-evidence-type">Cancer Disease Status Evidence Type Extension</a>
+            </td>
+            <td>
+<p>Categorization of the kind of evidence contributing to a clinical judgment on cancer disease progression.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-disease-status.html"
+                  title="StructureDefinition/mcode-cancer-disease-status">Cancer Disease Status Profile</a>
+            </td>
+            <td>
+<p>A clinician's qualitative judgment on the current trend of the cancer, e.g., whether it is stable, worsening (progressing), or improving (responding). The judgment may be based a single type or multiple kinds of evidence, such as imaging data, assessment of symptoms, tumor markers, laboratory data, etc.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-patient.html"
+                  title="StructureDefinition/mcode-cancer-patient">Cancer Patient Profile</a>
+            </td>
+            <td>
+<p>A patient who has been diagnosed with or is receiving medical treatment for a malignant growth or tumor. The only difference between CancerPatient and <a href="http://hl7.org/fhir/us/core/StructureDefinition-us-core-patient.html">US Core Patient</a> is that Patient.deceased is a <a href="https://www.hl7.org/fhir/profiling.html#mustsupport">must-support</a> element in mCODE. Must-support is an instruction to implementers of FHIR clients and servers, rather than a constraint on data structure. Any Patient resource complying with US Core Patient Profile will also comply with CancerPatient.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-risk-assessment.html"
+                  title="StructureDefinition/mcode-cancer-risk-assessment">Cancer Risk Assessment Profile</a>
+            </td>
+            <td>
+<p>Parent profile for observations regarding cancer risk assessment. Risk assessment is a process used to estimate the risk that a certain event will happen. In medicine, this may include a person’s risk of having a child with a certain condition or disease, such as cancer. It may also be used to estimate the risk of carrying a certain gene mutation (change), or of having an adverse event (unexpected medical problem) in response to certain types of drugs or other substances. A risk assessment may be done by collecting information about a person’s age, sex, personal and family medical history, ethnic background, lifestyle, and other factors and using statistics tools to calculate risk (Definition from: <a href="https://www.cancer.gov/publications/dictionaries/cancer-terms/def/risk-assessment">NCI Dictionary of Cancer Terms</a>).</p>
+
+<p>The key elements are the code, method, value, and optionally, prognostic factors referenced in the hasMember element.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-stage.html"
+                  title="StructureDefinition/mcode-cancer-stage">Cancer Stage Profile</a>
+            </td>
+            <td>
+<p>Profile for observations regarding cancer stage, grade, or classification. The stage is an assessment of the extent of the cancer in the body, according to a given cancer staging classification system. The key elements are the code, method, value, and optionally, prognostic factors referenced in the hasMember (if the prognostic factor is captured in a different profile) or component (if the prognostic factor is not captured in a different profile) element.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-related-medication-administration.html"
+                  title="StructureDefinition/mcode-cancer-related-medication-administration">Cancer-Related Medication Administration Profile</a>
+            </td>
+            <td>
+<p>An episode of medication administration for a patient whose condition is related to a primary or secondary cancer condition. In the context of chemotherapy drugs, the medication administration in most cases is performed and documented by the provider.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-related-medication-request.html"
+                  title="StructureDefinition/mcode-cancer-related-medication-request">Cancer-Related Medication Request Profile</a>
+            </td>
+            <td>
+<p>A record of a medication prescription or consumption associated with cancer treatment. The medication may reported by the prescriber, prescribing organization, or patient. It does not have to be directly observed.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-cancer-related-surgical-procedure.html"
+                  title="StructureDefinition/mcode-cancer-related-surgical-procedure">Cancer-Related Surgical Procedure Profile</a>
+            </td>
+            <td>
+<p>A surgical action addressing a cancer condition. The scope of this profile has been narrowed to cancer-related procedures by constraining the reasonReference and reasonCode to cancer conditions, one of which is required. If a procedure occurs that is NOT a surgical procedure, use the US Core Procedure profile.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-comorbidities.html"
+                  title="StructureDefinition/mcode-comorbidities">Comorbidities Profile</a>
+            </td>
+            <td>
+<p>General structure for capturing comorbid conditions with respect to a primary ('index') condition. The user can use this profile in three ways: (1) free-form, listing any conditions they wish to highlight as significant comorbidities, (2) following a formal paradigm such as the Charlson Comorbidity Index or the NCI Comorbidity Index, or (3) use disease categories defined for registry reporting purposes, such as those defined by Center for International Blood and Marrow Transplant Research (CIBMTR).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-deauville-scale.html"
+                  title="StructureDefinition/mcode-deauville-scale">Deauville Scale Profile</a>
+            </td>
+            <td>
+<p>Profile for Deauville Scale. A 5 point scale devised to assess the response to treatment of Hodgkin and aggressive Non-Hodgkin lymphoma.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-ecog-performance-status.html"
+                  title="StructureDefinition/mcode-ecog-performance-status">ECOG Performance Status Profile</a>
+            </td>
+            <td>
+<p>The Eastern Cooperative Oncology Group (ECOG) Performance Status represents the patient's functional status and is used to determine their ability to tolerate therapies in serious illness, specifically for chemotherapy. (Definition from: <a href="https://loinc.org/89262-0/">LOINC</a>)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-genomic-region-studied.html"
+                  title="StructureDefinition/mcode-genomic-region-studied">Genomic Region Studied Profile</a>
+            </td>
+            <td>
+<p>A subset of genes or genomic regions of interest in a targeted resequencing study.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-genomic-variant.html"
+                  title="StructureDefinition/mcode-genomic-variant">Genomic Variant Profile</a>
+            </td>
+            <td>
+<p>Details about a set of changes in the tested sample compared to a reference sequence. The term variant can be used to describe an alteration that may be benign, pathogenic, or of unknown significance. The term variant is increasingly being used in place of the term mutation. Variants can be computed relative to reference sequence assembly from which it was identified.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-genomics-report.html"
+                  title="StructureDefinition/mcode-genomics-report">Genomics Report Profile</a>
+            </td>
+            <td>
+<p>Genomic analysis summary report. The report may include one or more tests, with two distinct test types. The first type is a targeted mutation test, where a specific mutation on a specific gene is tested for. The result is either positive or negative for that mutation. The second type is a more general test for variants. This type of test returns the identity of variants found in a certain region of the genome.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-histologic-behavior-and-type.html"
+                  title="StructureDefinition/mcode-histologic-behavior-and-type">Histologic Behavior and Type</a>
+            </td>
+            <td>
+<p>Histologic behavior and type determined from examination of tumor sample. ICD-O-3 morphology codes are referenced in the logical definition but not expanded in the value set for intellectual property reasons. For primary cancers, the ICD-O-3 behavior suffix should be /1, /2, or /3. For secondary cancers, the ICD-O-3 behavior suffix should be /6.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-histologic-grade.html"
+                  title="StructureDefinition/mcode-histologic-grade">Histologic Grade</a>
+            </td>
+            <td>
+<p>Histologic grade determined from examination of tumor sample. The grade system should be captured using the method data element.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-histology-morphology-behavior.html"
+                  title="StructureDefinition/mcode-histology-morphology-behavior">Histology-Morphology-Behavior Extension</a>
+            </td>
+            <td>
+<p>An extension describing the morphologic and behavioral characteristics of the cancer.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-history-of-metastatic-cancer.html"
+                  title="StructureDefinition/mcode-history-of-metastatic-cancer">History of Metastatic Cancer</a>
+            </td>
+            <td>
+<p>Records the existence of a past episode of metastatic cancer, for the purpose of long term management and tracking.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-human-specimen.html"
+                  title="StructureDefinition/mcode-human-specimen">Human Specimen Profile</a>
+            </td>
+            <td>
+<p>A specimen taken from a Patient for the purpose of oncology-related testing. The profile includes extensions to specify a more precise body site and an identifier of source body structure at that site (for example, a tumor identifier).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-karnofsky-performance-status.html"
+                  title="StructureDefinition/mcode-karnofsky-performance-status">Karnofsky Performance Status Profile</a>
+            </td>
+            <td>
+<p>The Karnofsky Performance Status (KPS) is a tool used to measure a patient's functional status. It can be used to compare the effectiveness of different therapies and to help assess the prognosis of certain patients, such as those with certain cancers. The KPS score ranges from 0 to 100 in intervals of 10. Higher scores are associated with better functional status, with 100 representing no symptoms or evidence of disease, and 0 representing death.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-lansky-play-performance-status.html"
+                  title="StructureDefinition/mcode-lansky-play-performance-status">Lansky Play Performance Status Profile</a>
+            </td>
+            <td>
+<p>The Lansky Play-Performance Status for children is a parent-rated instrument which records usual play activity as the index of performance. It is similar to the Karnofsky Performance Scale for adults (Definition from: <a href="https://ncithesaurus.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NCI_Thesaurus&amp;code=C38144&amp;ns=ncit">NCI Thesaurus</a>).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-laterality-qualifier.html"
+                  title="StructureDefinition/mcode-laterality-qualifier">Laterality Qualifier Extension</a>
+            </td>
+            <td>
+<p>Qualifier to specify laterality.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-lymphoma-stage.html"
+                  title="StructureDefinition/mcode-lymphoma-stage">Lymphoma Stage Profile</a>
+            </td>
+            <td>
+<p>Staging of lymphoma (both Hodgkins and Non-Hodgkins) by Ann Arbor, Cotswold, or Lugano staging systems. The method (required) indicates which of these related staging systems was used.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-normalization-basis.html"
+                  title="StructureDefinition/mcode-normalization-basis">Normalization Basis Extension</a>
+            </td>
+            <td>
+<p>The method (e.g., body weight, body surface area, flat dose, age) used to normalize the medication dosage.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tnm-category.html"
+                  title="StructureDefinition/mcode-tnm-category">Parent for T, N, and M Categories.</a>
+            </td>
+            <td>
+<p>Parent profile for T, N, and M category profiles.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-primary-cancer-condition.html"
+                  title="StructureDefinition/mcode-primary-cancer-condition">Primary Cancer Condition Profile</a>
+            </td>
+            <td>
+<p>Records the primary cancer condition, the original or first neoplasm in the body (Definition from: <a href="https://www.cancer.gov/publications/dictionaries/cancer-terms/def/primary-tumor">NCI Dictionary of Cancer Terms</a>). Cancers that are not clearly secondary (i.e., of uncertain origin or behavior) should be documented as primary.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-procedure-intent.html"
+                  title="StructureDefinition/mcode-procedure-intent">Procedure Intent Extension</a>
+            </td>
+            <td>
+<p>The purpose of a treatment, medication, or procedure.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-radiotherapy-course-summary.html"
+                  title="StructureDefinition/mcode-radiotherapy-course-summary">Radiotherapy Course Summary Profile</a>
+            </td>
+            <td>
+<p>A summary of a course of radiotherapy delivered to a patient. It records the treatment intent, termination reason, modalities, techniques, number of sessions, and doses delivered to one or more body volumes. Whether the course has been fully delivered or stopped is indicated in the status element.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-radiotherapy-dose-delivered-to-volume.html"
+                  title="StructureDefinition/mcode-radiotherapy-dose-delivered-to-volume">Radiotherapy Dose Delivered To Volume Extension</a>
+            </td>
+            <td>
+<p>Dose delivered to a given radiotherapy volume.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-radiotherapy-modality-and-technique.html"
+                  title="StructureDefinition/mcode-radiotherapy-modality-and-technique">Radiotherapy Modality And Technique Extension</a>
+            </td>
+            <td>
+<p>Extension capturing modality and technique of a given radiotherapy procedure.  The allowed combinations of modality and technique are constrained by invariants, one per modality.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-radiotherapy-modality.html"
+                  title="StructureDefinition/mcode-radiotherapy-modality">Radiotherapy Modality Extension</a>
+            </td>
+            <td>
+<p>Extension capturing a modality of external beam or brachytherapy radiation procedures.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-radiotherapy-sessions.html"
+                  title="StructureDefinition/mcode-radiotherapy-sessions">Radiotherapy Number of Sessions Extension</a>
+            </td>
+            <td>
+<p>The number of sessions in a course of radiotherapy.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-radiotherapy-technique.html"
+                  title="StructureDefinition/mcode-radiotherapy-technique">Radiotherapy Technique Extension</a>
+            </td>
+            <td>
+<p>Extension capturing a technique of external beam or brachytherapy radiation procedures.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-radiotherapy-volume.html"
+                  title="StructureDefinition/mcode-radiotherapy-volume">Radiotherapy Volume Profile</a>
+            </td>
+            <td>
+<p>A volume of the body used in radiotherapy planning or treatment delivery.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-related-condition-absent.html"
+                  title="StructureDefinition/mcode-related-condition-absent">Related Condition Absent Extension</a>
+            </td>
+            <td>
+<p>A condition that is NOT present, related to the resource.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-related-condition.html"
+                  title="StructureDefinition/mcode-related-condition">Related Condition Extension</a>
+            </td>
+            <td>
+<p>A condition that has a relationship with the resource.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-rhabdomyosarcoma-risk-assessment.html"
+                  title="StructureDefinition/mcode-rhabdomyosarcoma-risk-assessment">Rhabdomyocaroma Risk Assessment Profile</a>
+            </td>
+            <td>
+<p>Risk assessment for rhabdomyocaroma. The assessment is based on three things - TNM stage, clinical group, and whether cancer cells have a PAX/FOX01 fusion gene.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-secondary-cancer-condition.html"
+                  title="StructureDefinition/mcode-secondary-cancer-condition">Secondary Cancer Condition Profile</a>
+            </td>
+            <td>
+<p>Records the history of secondary neoplasms, including location(s) and the date of onset of metastases. A secondary cancer results from the spread (metastasization) of cancer from its original site (Definition from: NCI Dictionary of Cancer Terms).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tnm-distant-metastases-category.html"
+                  title="StructureDefinition/mcode-tnm-distant-metastases-category">TNM Distant Metastases Category Profile</a>
+            </td>
+            <td>
+<p>Category describing the extent of a tumor metastasis in remote anatomical locations, based on evidence such as physical examination, imaging, and/or biopsy.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tnm-primary-tumor-category.html"
+                  title="StructureDefinition/mcode-tnm-primary-tumor-category">TNM Primary Tumor Category Profile</a>
+            </td>
+            <td>
+<p>Category of the primary tumor, based on its size and extent, based on evidence such as physical examination, imaging, and/or biopsy.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tnm-regional-nodes-category.html"
+                  title="StructureDefinition/mcode-tnm-regional-nodes-category">TNM Regional Nodes Category Profile</a>
+            </td>
+            <td>
+<p>Category of the presence or absence of metastases in regional lymph nodes, based on evidence such as physical examination, imaging, and/or biopsy.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tnm-stage-group.html"
+                  title="StructureDefinition/mcode-tnm-stage-group">TNM Stage Group Profile</a>
+            </td>
+            <td>
+<p>Reporting of the stage group representing the overall extent of a cancer, based on AJCC staging guidelines.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-treatment-termination-reason.html"
+                  title="StructureDefinition/mcode-treatment-termination-reason">Treatment Termination Reason Extension (deprecated)</a>
+            </td>
+            <td>
+<p>A code explaining the unplanned or premature termination, or normal completion, of a plan of treatment, course of medication, or research study.
+This extension is deprecated since it is redundant with the statusReason field.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tumor-marker-test.html"
+                  title="StructureDefinition/mcode-tumor-marker-test">Tumor Marker Test Profile</a>
+            </td>
+            <td>
+<p>The result of a tumor marker test. Tumor marker tests are generally used to guide cancer treatment decisions and monitor treatment, as well as to predict the chance of recovery and cancer recurrence.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tumor-morphology.html"
+                  title="StructureDefinition/mcode-tumor-morphology">Tumor Morphology Report</a>
+            </td>
+            <td>
+<p>Tumor morphology can include information on the type of cell (type), the malignant potential of the tumor (behavior), and the degree of differentiation (grade). For some cancers, the type and behavior are described in the ICD-O-3 code.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tumor.html"
+                  title="StructureDefinition/mcode-tumor">Tumor Profile</a>
+            </td>
+            <td>
+<p>Identifies a tumor that has not been removed from the body. Whenever possible, a single resource conforming to this profile will be used to track a tumor over time (as opposed to creating new Tumor-conforming BodyStructure resources each time that tumor is measured). Use HumanSpecimen to represent the tumor after removal from the body. 
+Note that the required code for morphology used in STU2 is now inactive.  A new code has been specified and SHOULD be used, but the old code remains conformant.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-tumor-size.html"
+                  title="StructureDefinition/mcode-tumor-size">Tumor Size Profile</a>
+            </td>
+            <td>
+<p>Records the dimensions of a tumor</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-patient-bundle.html"
+                  title="StructureDefinition/mcode-patient-bundle">mCODE Patient Bundle Profile</a>
+            </td>
+            <td>
+<p>A collection of data for an mCODE cancer patient.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mcode-patient-group.html"
+                  title="StructureDefinition/mcode-patient-group">mCODE Patient Group Profile</a>
+            </td>
+            <td>
+<p>A group of patients included in the scope of mCODE, whose cancer-related resources conform to mCODE profiles.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

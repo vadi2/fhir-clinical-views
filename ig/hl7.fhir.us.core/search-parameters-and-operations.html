@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/core/STU9/search-parameters-and-operations.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Search Parameters and Operations - US Core Implementation Guide v9.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of US Core, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/core/STU9/search-parameters-and-operations.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">US Core Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">9.0.0 - STU 9
+
+
+
+  <span title="">US</span>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="general-requirements.html">General Requirements</a>
+      </li>
+      <li>
+        <a href="must-support.html">Must Support</a>
+      </li>
+      <li>
+        <a href="scopes.html">SMART on FHIR Obligations and Capabilities</a>
+      </li>
+      <li>
+        <a href="security.html">Security</a>
+      </li>
+      <li>
+        <a href="requirements.html">Requirements Tables</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="uscdi.html">USCDI</a>
+      </li>
+      <li>
+        <a href="general-guidance.html">General Guidance</a>
+      </li>
+      <li>
+        <a href="clinical-notes.html">Clinical Notes</a>
+      </li>
+      <li>
+        <a href="medication-list.html">Medication List</a>
+      </li>
+      <li>
+        <a href="basic-provenance.html">Basic Provenance</a>
+      </li>
+      <li>
+        <a href="screening-and-assessments.html">Screening and Assessments</a>
+      </li>
+      <li>
+        <a href="relationship-with-other-igs.html">Relationship With Other IGs</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles-and-extensions.html#profiles">Profiles</a>
+      </li>
+      <li>
+        <a href="profiles-and-extensions.html#extensions">Extensions</a>
+      </li>
+      <li>
+        <a href="search-parameters-and-operations.html#search-parameters">Search Parameters</a>
+      </li>
+      <li>
+        <a href="search-parameters-and-operations.html#operations">Operations</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="capability-statements.html#capability-statement">Capability Statements</a>
+      </li>
+      <li>
+        <a href="capability-statements.html#requirements-resource">Requirements</a>
+      </li>
+      <li>
+        <a href="examples.html">Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Version History
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="changes.html">Change Log</a>
+      </li>
+      <li>
+        <a href="changes-between-versions.html">Changes Between Versions</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Looking Ahead
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="us-core-roadmap.html">US Core Roadmap</a>
+      </li>
+      <li>
+        <a href="writing-vital-signs.html">Writing Vital Signs</a>
+      </li>
+      <li>
+        <a href="writing-clinical-notes.html">Writing Clinical Notes</a>
+      </li>
+      <li>
+        <a href="patient-data-feed.html">Patient Data Feed</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Search Parameters and Operations</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Search Parameters and Operations</h2>
+  
+
+
+
+
+
+  <table class="colstu">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standard Status">Trial-use</a>
+        
+      </td>
+  
+  
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#operations" id="markdown-toc-operations">Operations</a></li>
+  <li><a href="#search-parameters" id="markdown-toc-search-parameters">Search Parameters</a></li>
+</ul>
+
+</div>
+<h3 id="operations">Operations</h3>
+
+<p>The following operation has been defined for the US Core Implementation Guide. For more information on <a href="http://hl7.org/fhir/R4/operations.html">FHIR RESTful operations</a>, see the FHIR specification.</p>
+
+<!-- ================================================================
+ The following OperationDefinition list is generated by the ig-publisher.
+====================================================================== -->
+
+<ul>
+ <li><a href="OperationDefinition-docref.html">US Core Fetch DocumentReference</a></li>
+
+</ul>
+
+<p><br /></p>
+
+<h3 id="search-parameters">Search Parameters</h3>
+
+<p>The following search parameters have been defined for the US Core Implementation Guide. The FHIR specification provides more information on the <a href="http://hl7.org/fhir/R4/http.html#search">FHIR RESTful search API</a> and the standard <a href="http://hl7.org/fhir/R4/searchparameter-registry.html">Search Parameter Registry</a>.</p>
+
+<p><strong>SEE IMPLEMENTER NOTES BELOW</strong></p>
+
+<h4 id="optional-search-parameters">Optional Search Parameters</h4>
+
+<p>The following search parameters have been defined as optional search parameters for search.  US Core does not define any Server or Client expectations for their use.</p>
+
+<ul>
+  <li><a href="SearchParameter-us-core-race.html">US Core Race</a></li>
+  <li><a href="SearchParameter-us-core-ethnicity.html">US Core Ethnicity</a></li>
+</ul>
+
+<h4 id="search-parameters-defined-by-this-implementation-guide">Search Parameters defined by this Implementation Guide</h4>
+
+<p>The following search parameters have been defined by US Core. They are defined to be used for search and to document Server and Client expectations. Unlike the search parameter in the next section, they are not derived from the standard FHIR SearchParameters.</p>
+
+<h5 id="careteam">CareTeam</h5>
+<ul>
+  <li><a href="SearchParameter-us-core-careteam-role.html">US Core CareTeam Role</a></li>
+</ul>
+
+<h5 id="condition">Condition</h5>
+<ul>
+  <li><a href="SearchParameter-us-core-condition-asserted-date.html">US Core Condition Asserted Date</a></li>
+</ul>
+
+<h5 id="encounter">Encounter</h5>
+<ul>
+  <li><a href="SearchParameter-us-core-encounter-discharge-disposition.html">US Core Encounter Discharge Disposition</a></li>
+</ul>
+
+<h5 id="goal">Goal</h5>
+<ul>
+  <li><a href="SearchParameter-us-core-goal-description.html">US Core Goal Description</a></li>
+</ul>
+
+<h4 id="search-parameters-derived-from-the-base-fhir-specification">Search Parameters derived from the Base FHIR Specification</h4>
+
+<p>These SearchParameter are used solely to document Server and Client expectations. Their definitions are derived from the standard FHIR SearchParameter and define additional expectations for the following SearchParameter elements:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">multipleAnd</code></li>
+  <li><code class="language-plaintext highlighter-rouge">multipleOr</code></li>
+  <li><code class="language-plaintext highlighter-rouge">comparator</code></li>
+  <li><code class="language-plaintext highlighter-rouge">modifier</code></li>
+  <li><code class="language-plaintext highlighter-rouge">chain</code></li>
+</ul>
+
+<p>They <strong>SHALL NOT</strong> be interpreted as search parameters for search. Servers and Clients <strong>SHOULD</strong> use the standard FHIR SearchParameters.</p>
+
+<!-- ================================================================
+ The following SearchParameter list is generated by the included liquid script below.
+ The source data is at temp/pages/_data/structuredefinitions.json and temp/pages/_data/resources.json
+ which are automatically generated by the build
+
+It groups by type,sorts alphabetically by title, adds relative links, and allows for highlighting new stuff using the input/data/new_stuff.yml data file
+ ====================================================================== -->
+
+<h4 id="allergyintolerance">AllergyIntolerance</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-allergyintolerance-clinical-status.html">US Core Allergyintolerance Clinical Status</a></li>
+  <li><a href="SearchParameter-us-core-allergyintolerance-patient.html">US Core Allergyintolerance Patient</a></li>
+</ul>
+
+<h4 id="careplan">CarePlan</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-careplan-category.html">US Core Careplan Category</a></li>
+  <li><a href="SearchParameter-us-core-careplan-date.html">US Core Careplan Date</a></li>
+  <li><a href="SearchParameter-us-core-careplan-patient.html">US Core Careplan Patient</a></li>
+  <li><a href="SearchParameter-us-core-careplan-status.html">US Core Careplan Status</a></li>
+</ul>
+
+<h4 id="careteam-1">CareTeam</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-careteam-patient.html">US Core Careteam Patient</a></li>
+  <li><a href="SearchParameter-us-core-careteam-status.html">US Core Careteam Status</a></li>
+</ul>
+
+<h4 id="condition-1">Condition</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-condition-abatement-date.html">US Core Condition Abatement Date</a></li>
+  <li><a href="SearchParameter-us-core-condition-category.html">US Core Condition Category</a></li>
+  <li><a href="SearchParameter-us-core-condition-clinical-status.html">US Core Condition Clinical Status</a></li>
+  <li><a href="SearchParameter-us-core-condition-code.html">US Core Condition Code</a></li>
+  <li><a href="SearchParameter-us-core-condition-encounter.html">US Core Condition Encounter</a></li>
+  <li><a href="SearchParameter-us-core-condition-lastupdated.html">US Core Condition Lastupdated</a></li>
+  <li><a href="SearchParameter-us-core-condition-onset-date.html">US Core Condition Onset Date</a></li>
+  <li><a href="SearchParameter-us-core-condition-patient.html">US Core Condition Patient</a></li>
+  <li><a href="SearchParameter-us-core-condition-recorded-date.html">US Core Condition Recorded Date</a></li>
+</ul>
+
+<h4 id="coverage">Coverage</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-coverage-patient.html">US Core Coverage Patient</a></li>
+</ul>
+
+<h4 id="device">Device</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-device-patient.html">US Core Device Patient</a></li>
+  <li><a href="SearchParameter-us-core-device-status.html">US Core Device Status</a></li>
+  <li><a href="SearchParameter-us-core-device-type.html">US Core Device Type</a></li>
+</ul>
+
+<h4 id="diagnosticreport">DiagnosticReport</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-diagnosticreport-category.html">US Core Diagnosticreport Category</a></li>
+  <li><a href="SearchParameter-us-core-diagnosticreport-code.html">US Core Diagnosticreport Code</a></li>
+  <li><a href="SearchParameter-us-core-diagnosticreport-date.html">US Core Diagnosticreport Date</a></li>
+  <li><a href="SearchParameter-us-core-diagnosticreport-lastupdated.html">US Core Diagnosticreport Lastupdated</a></li>
+  <li><a href="SearchParameter-us-core-diagnosticreport-patient.html">US Core Diagnosticreport Patient</a></li>
+  <li><a href="SearchParameter-us-core-diagnosticreport-status.html">US Core Diagnosticreport Status</a></li>
+</ul>
+
+<h4 id="documentreference">DocumentReference</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-documentreference-category.html">US Core Documentreference Category</a></li>
+  <li><a href="SearchParameter-us-core-documentreference-date.html">US Core Documentreference Date</a></li>
+  <li><a href="SearchParameter-us-core-documentreference-id.html">US Core Documentreference Id</a></li>
+  <li><a href="SearchParameter-us-core-documentreference-patient.html">US Core Documentreference Patient</a></li>
+  <li><a href="SearchParameter-us-core-documentreference-period.html">US Core Documentreference Period</a></li>
+  <li><a href="SearchParameter-us-core-documentreference-status.html">US Core Documentreference Status</a></li>
+  <li><a href="SearchParameter-us-core-documentreference-type.html">US Core Documentreference Type</a></li>
+</ul>
+
+<h4 id="encounter-1">Encounter</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-encounter-class.html">US Core Encounter Class</a></li>
+  <li><a href="SearchParameter-us-core-encounter-date.html">US Core Encounter Date</a></li>
+  <li><a href="SearchParameter-us-core-encounter-id.html">US Core Encounter Id</a></li>
+  <li><a href="SearchParameter-us-core-encounter-identifier.html">US Core Encounter Identifier</a></li>
+  <li><a href="SearchParameter-us-core-encounter-lastupdated.html">US Core Encounter Lastupdated</a></li>
+  <li><a href="SearchParameter-us-core-encounter-location.html">US Core Encounter Location</a></li>
+  <li><a href="SearchParameter-us-core-encounter-patient.html">US Core Encounter Patient</a></li>
+  <li><a href="SearchParameter-us-core-encounter-status.html">US Core Encounter Status</a></li>
+  <li><a href="SearchParameter-us-core-encounter-type.html">US Core Encounter Type</a></li>
+</ul>
+
+<h4 id="familymemberhistory">FamilyMemberHistory</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-familymemberhistory-code.html">US Core Familymemberhistory Code</a></li>
+  <li><a href="SearchParameter-us-core-familymemberhistory-patient.html">US Core Familymemberhistory Patient</a></li>
+</ul>
+
+<h4 id="goal-1">Goal</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-goal-lifecycle-status.html">US Core Goal Lifecycle Status</a></li>
+  <li><a href="SearchParameter-us-core-goal-patient.html">US Core Goal Patient</a></li>
+  <li><a href="SearchParameter-us-core-goal-target-date.html">US Core Goal Target Date</a></li>
+</ul>
+
+<h4 id="immunization">Immunization</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-immunization-date.html">US Core Immunization Date</a></li>
+  <li><a href="SearchParameter-us-core-immunization-patient.html">US Core Immunization Patient</a></li>
+  <li><a href="SearchParameter-us-core-immunization-status.html">US Core Immunization Status</a></li>
+</ul>
+
+<h4 id="location">Location</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-location-address-city.html">US Core Location Address City</a></li>
+  <li><a href="SearchParameter-us-core-location-address-postalcode.html">US Core Location Address Postalcode</a></li>
+  <li><a href="SearchParameter-us-core-location-address-state.html">US Core Location Address State</a></li>
+  <li><a href="SearchParameter-us-core-location-address.html">US Core Location Address</a></li>
+  <li><a href="SearchParameter-us-core-location-name.html">US Core Location Name</a></li>
+</ul>
+
+<h4 id="medication">Medication</h4>
+<p>      ⸺</p>
+
+<h4 id="medicationdispense">MedicationDispense</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-medicationdispense-patient.html">US Core Medicationdispense Patient</a></li>
+  <li><a href="SearchParameter-us-core-medicationdispense-status.html">US Core Medicationdispense Status</a></li>
+  <li><a href="SearchParameter-us-core-medicationdispense-type.html">US Core Medicationdispense Type</a></li>
+</ul>
+
+<h4 id="medicationrequest">MedicationRequest</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-medicationrequest-authoredon.html">US Core Medicationrequest Authoredon</a></li>
+  <li><a href="SearchParameter-us-core-medicationrequest-encounter.html">US Core Medicationrequest Encounter</a></li>
+  <li><a href="SearchParameter-us-core-medicationrequest-intent.html">US Core Medicationrequest Intent</a></li>
+  <li><a href="SearchParameter-us-core-medicationrequest-patient.html">US Core Medicationrequest Patient</a></li>
+  <li><a href="SearchParameter-us-core-medicationrequest-status.html">US Core Medicationrequest Status</a></li>
+</ul>
+
+<h4 id="observation">Observation</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-observation-category.html">US Core Observation Category</a></li>
+  <li><a href="SearchParameter-us-core-observation-code.html">US Core Observation Code</a></li>
+  <li><a href="SearchParameter-us-core-observation-date.html">US Core Observation Date</a></li>
+  <li><a href="SearchParameter-us-core-observation-lastupdated.html">US Core Observation Lastupdated</a></li>
+  <li><a href="SearchParameter-us-core-observation-patient.html">US Core Observation Patient</a></li>
+  <li><a href="SearchParameter-us-core-observation-status.html">US Core Observation Status</a></li>
+</ul>
+
+<h4 id="organization">Organization</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-organization-address.html">US Core Organization Address</a></li>
+  <li><a href="SearchParameter-us-core-organization-name.html">US Core Organization Name</a></li>
+</ul>
+
+<h4 id="patient">Patient</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-patient-birthdate.html">US Core Patient Birthdate</a></li>
+  <li><a href="SearchParameter-us-core-patient-death-date.html">US Core Patient Death Date</a></li>
+  <li><a href="SearchParameter-us-core-patient-family.html">US Core Patient Family</a></li>
+  <li><a href="SearchParameter-us-core-patient-given.html">US Core Patient Given</a></li>
+  <li><a href="SearchParameter-us-core-patient-id.html">US Core Patient Id</a></li>
+  <li><a href="SearchParameter-us-core-patient-identifier.html">US Core Patient Identifier</a></li>
+  <li><a href="SearchParameter-us-core-patient-name.html">US Core Patient Name</a></li>
+</ul>
+
+<h4 id="practitioner">Practitioner</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-practitioner-id.html">US Core Practitioner Id</a></li>
+  <li><a href="SearchParameter-us-core-practitioner-identifier.html">US Core Practitioner Identifier</a></li>
+  <li><a href="SearchParameter-us-core-practitioner-name.html">US Core Practitioner Name</a></li>
+</ul>
+
+<h4 id="practitionerrole">PractitionerRole</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-practitionerrole-practitioner.html">US Core Practitionerrole Practitioner</a></li>
+  <li><a href="SearchParameter-us-core-practitionerrole-specialty.html">US Core Practitionerrole Specialty</a></li>
+</ul>
+
+<h4 id="procedure">Procedure</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-procedure-code.html">US Core Procedure Code</a></li>
+  <li><a href="SearchParameter-us-core-procedure-date.html">US Core Procedure Date</a></li>
+  <li><a href="SearchParameter-us-core-procedure-patient.html">US Core Procedure Patient</a></li>
+  <li><a href="SearchParameter-us-core-procedure-status.html">US Core Procedure Status</a></li>
+</ul>
+
+<h4 id="provenance">Provenance</h4>
+<p>      ⸺</p>
+
+<h4 id="questionnaireresponse">QuestionnaireResponse</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-questionnaireresponse-authored.html">US Core Questionnaireresponse Authored</a></li>
+  <li><a href="SearchParameter-us-core-questionnaireresponse-id.html">US Core Questionnaireresponse Id</a></li>
+  <li><a href="SearchParameter-us-core-questionnaireresponse-patient.html">US Core Questionnaireresponse Patient</a></li>
+  <li><a href="SearchParameter-us-core-questionnaireresponse-questionnaire.html">US Core Questionnaireresponse Questionnaire</a></li>
+  <li><a href="SearchParameter-us-core-questionnaireresponse-status.html">US Core Questionnaireresponse Status</a></li>
+</ul>
+
+<h4 id="relatedperson">RelatedPerson</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-relatedperson-id.html">US Core Relatedperson Id</a></li>
+  <li><a href="SearchParameter-us-core-relatedperson-name.html">US Core Relatedperson Name</a></li>
+  <li><a href="SearchParameter-us-core-relatedperson-patient.html">US Core Relatedperson Patient</a></li>
+</ul>
+
+<h4 id="servicerequest">ServiceRequest</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-servicerequest-authored.html">US Core Servicerequest Authored</a></li>
+  <li><a href="SearchParameter-us-core-servicerequest-category.html">US Core Servicerequest Category</a></li>
+  <li><a href="SearchParameter-us-core-servicerequest-code.html">US Core Servicerequest Code</a></li>
+  <li><a href="SearchParameter-us-core-servicerequest-id.html">US Core Servicerequest Id</a></li>
+  <li><a href="SearchParameter-us-core-servicerequest-patient.html">US Core Servicerequest Patient</a></li>
+  <li><a href="SearchParameter-us-core-servicerequest-status.html">US Core Servicerequest Status</a></li>
+</ul>
+
+<h4 id="specimen">Specimen</h4>
+<ul>
+  <li><a href="SearchParameter-us-core-specimen-id.html">US Core Specimen Id</a></li>
+  <li><a href="SearchParameter-us-core-specimen-patient.html">US Core Specimen Patient</a></li>
+</ul>
+
+<!--  ======================== end liquid ================================ -->
+
+<!-- Requirements links -->
+
+<!-- ==================================================================
+This liquid script creates a US Core requirements reference list using input data from input/data/requirements.csv
+which is manually updated when new narrative requirements are added to the guide.  Note that this table is used to create the Requirements Resources as well.
+with the following columns:
+
+- Is_New: Flag for new or updated content for the current version. Default is "FALSE"  or empty and set to "TRUE" for new or updated content for the current version. It is used for QA review and published ballot versions of the guide. It set to empty before publishing new versions of the guide.
+- key: A requirement key that identifies the requirement and links it to the statement in the guide. The format is "CONF-NNN" where NNN is a sequentially increasing zero padded integer.
+- context: The page or section topic that pertains to the requirement, For example, US Core Medication Request Profile, or Clinical Notes.  Usually derived from the source location.
+- actor: The roles to which this requirement applies. The actors are: "Server|Client|Both"
+- certifiers_only: Flag to indicate whether the requirement is an additional USCDI certification requirement.  Default is empty or "FALSE" and set to "TRUE" for additional USCDI certification requirements. This is
+- conformance: Conformance Verb(s) as defined in RFC 2119 that are used in the requirement.  Note that there may be several conformance verbs in a single statement. The format is "<CONF>|<CONF>|etc" where "<CONF>" is on of "SHALL|SHALL-NOT|SHOULD|SHOULD-NOT|MAY"
+- requirement: The actual requirements statement. The format is Markdown and is either a sentence, one of more bullets, or even a paragraph to express a single requirement.
+- source: Url of the page from where the requirements statement came from, this is use to create a link back to the page.
+-
+================================================================== -->
+
+<!-- =============================== end liquid =================================== -->
+
+<!-- FHIR Core Resources -->
+<!-- IG Pages (Including IG Artifacts -->
+<!--
+WARNING: This file is auto-generated by the page-link-list script
+at https://github.com/Healthedata1/Healthedata1-Sandbox/blob/master/publish.sh
+It is created from temp/pages/_data/pages.json using jq to extract page titles and relative URLs
+to create a link-list file.
+DO NOT EDIT THIS FILE MANUALLY, as changes will be overwritten on the next build.
+To update links, modify the source data in the pages and sushi-config.yaml file and rebuild the site.
+-->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cgp">HL7 International / Cross-Group Projects</a>.  Package hl7.fhir.us.core#9.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, May 31, 2026 03:27+1000">2026-05-31</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/core/STU9/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/core/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,808 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-emed/6.0.1/en/changelog.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Change Log - CH EMED (R4) v6.0.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss eMedication, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-emed/6.0.1/en/changelog.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"16"}
+    h3,h4,h5,h6{--heading-prefix:"16"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH EMED (R4)</span>
+            <br/>
+            <span style="display:inline-block;">6.0.1 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Documents
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="medication-treatment-plan-document.html">Medication Treatment Plan document</a>
+      </li>
+      <li>
+        <a href="medication-prescription-document.html">Medication Prescription document</a>
+      </li>
+      <li>
+        <a href="medication-dispense-document.html">Medication Dispense document</a>
+      </li>
+      <li>
+        <a href="pharmaceutical-advice-document.html">Pharmaceutical Advice document</a>
+      </li>
+      <li>
+        <a href="medication-list-document.html">Medication List document</a>
+      </li>
+      <li>
+        <a href="medication-card-document.html">Medication Card document</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Use Case
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usecase-german.html">German</a>
+      </li>
+      <li>
+        <a href="usecase-french.html">French</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dosage.html">Dosage</a>
+      </li>
+      <li>
+        <a href="repeated-dispense.html">Repeated Dispense (Prescription)</a>
+      </li>
+      <li>
+        <a href="authorship.html">Authorship</a>
+      </li>
+      <li>
+        <a href="relationship-between-documents.html">Relationship Between Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Change Log</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Change Log</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#stu-6-sequence---v601-2026-12-18" id="markdown-toc-stu-6-sequence---v601-2026-12-18">STU 6 Sequence - v6.0.1 (2026-12-18)</a></li>
+  <li><a href="#stu-6-sequence---v600-2025-12-16" id="markdown-toc-stu-6-sequence---v600-2025-12-16">STU 6 Sequence - v6.0.0 (2025-12-16)</a></li>
+  <li><a href="#stu-6-sequence---v600-ballot-2025-05-22" id="markdown-toc-stu-6-sequence---v600-ballot-2025-05-22">STU 6 Sequence - v6.0.0-ballot (2025-05-22)</a></li>
+  <li><a href="#stu-5-sequence---v500-2024-12-17" id="markdown-toc-stu-5-sequence---v500-2024-12-17">STU 5 Sequence - v5.0.0 (2024-12-17)</a></li>
+  <li><a href="#stu-5-sequence---v500-ballot-2024-05-16" id="markdown-toc-stu-5-sequence---v500-ballot-2024-05-16">STU 5 Sequence - v5.0.0-ballot (2024-05-16)</a></li>
+  <li><a href="#stu-4-sequence---v401-2023-12-28" id="markdown-toc-stu-4-sequence---v401-2023-12-28">STU 4 Sequence - v4.0.1 (2023-12-28)</a></li>
+  <li><a href="#stu-4-sequence---v400-ballot-2023-06-29" id="markdown-toc-stu-4-sequence---v400-ballot-2023-06-29">STU 4 Sequence - v4.0.0-ballot (2023-06-29)</a></li>
+  <li><a href="#stu-3-sequence---v300-2022-12-21" id="markdown-toc-stu-3-sequence---v300-2022-12-21">STU 3 Sequence - v3.0.0 (2022-12-21)</a></li>
+  <li><a href="#stu-3-sequence---v210-ballot-2022-07-07" id="markdown-toc-stu-3-sequence---v210-ballot-2022-07-07">STU 3 Sequence - v2.1.0-ballot (2022-07-07)</a></li>
+  <li><a href="#stu-2-sequence---v200-2022-02-11" id="markdown-toc-stu-2-sequence---v200-2022-02-11">STU 2 Sequence - v2.0.0 (2022-02-11)</a></li>
+</ul>
+
+</div>
+
+<p>All significant changes to this FHIR implementation guide will be documented on this page.</p>
+
+<h3 id="stu-6-sequence---v601-2026-12-18">STU 6 Sequence - v6.0.1 (2026-12-18)</h3>
+<p>Updated dependencies; applied corresponding IG updates and technical fixes required by the updated HL7 IG Publisher.</p>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/340">#340</a>: Update dependencies
+    <ul>
+      <li>CH Core: 6.0.0 -&gt; 7.0.0</li>
+      <li>CH Term: 3.5.x (new direct dependency)</li>
+      <li>hl7.terminology.r4: 7.0.1 -&gt; 7.5.0</li>
+      <li>hl7.fhir.uv.extensions.r4: 5.2.0 -&gt; 5.4.1</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="stu-6-sequence---v600-2025-12-16">STU 6 Sequence - v6.0.0 (2025-12-16)</h3>
+
+<h4 id="open-issues">Open Issues</h4>
+<p>During the ballot, the following comment came in, which will be taken into account in the further development of CH EMED:</p>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/332">#332</a>: Integration of actor definitions</li>
+</ul>
+
+<p>See also open issues on <a href="https://github.com/hl7ch/ch-emed/issues">GitHub</a>.</p>
+
+<h4 id="added">Added</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/331">#331</a>: Introduction UUID Identifier data type profile to validate identifier requirements as described in the relationship between documents guidance</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/328">#328</a>: Introduction of conformance verbiage with RFC 2119 key words</li>
+</ul>
+
+<h4 id="fixed">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/313">#313</a>: Apply textLink extension in examples (according to guidance in CH Core)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/329">#329</a>: Typo</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/330">#330</a>: Use unique GLN for Practitioner and Organizations</li>
+</ul>
+
+<h3 id="stu-6-sequence---v600-ballot-2025-05-22">STU 6 Sequence - v6.0.0-ballot (2025-05-22)</h3>
+
+<h4 id="changed--updated">Changed / Updated</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/323">#323</a>: Adapt the RelatedPerson references to the new introduced CH Core RelatedPerson</li>
+</ul>
+
+<h4 id="fixed-1">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/309">#309</a>: Correction of the level for the restriction (bounds[x] instead of boundsPeriod)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/314">#314</a>: Add <a href="https://build.fhir.org/codesystem-guide-parameter-code.html#:~:text=expansion%2Dparameter,as%20SNOMED%20CT">expansion-parameter</a> for the usage of SNOMED CT Swiss Extension</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/312">#312</a>: Fix display value for <a href="https://loinc.org/57828-6/">LOINC 57828-6</a> (PRESCRIPTIONS -&gt; Prescription list)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/320">#320</a>: Fix (and update) terminology dependency to avoid version mismatch: hl7.terminology#6.1.0 -&gt; hl7.terminology.r4#6.3.0</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/322">#322</a>: Fix inconsistent MS on slices</li>
+</ul>
+
+<h3 id="stu-5-sequence---v500-2024-12-17">STU 5 Sequence - v5.0.0 (2024-12-17)</h3>
+
+<h4 id="open-issues-1">Open Issues</h4>
+<p>During the ballot, the following comments came in, which will be taken into account in the further development of CH EMED:</p>
+
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/294">#294</a>: CH EMED Organization address</li>
+</ul>
+
+<p>See also open issues on <a href="https://github.com/hl7ch/ch-core/issues">GitHub</a>.</p>
+
+<h4 id="added-1">Added</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/272">#272</a>: Add guidance for 'Relationship between documents'</li>
+</ul>
+
+<h4 id="changed--updated-1">Changed / Updated</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/278">#278</a>: Update the figures of the documents</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/274">#274</a>: Add profiles for Medication List document when the Composition entries come from changed entries (PADV): CHEMEDMedicationStatementChangedList and CHEMEDMedicationRequestChangedList</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/283">#283</a>: Relax min card for doseAndRate from 1 to 0 and fix FHIRPath in ch-dosage-3 constraint (DosageMedicationRequest)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/289">#289</a>: Add extension parentDocument to the entries in 2-1 Medication List document</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/301">#301</a>: Add links to mentioned sections for better navigation</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/298">#298</a>: Update the descriptions for PADV use cases and the according examples</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/297">#297</a>: Update the descriptions of the examples</li>
+</ul>
+
+<h4 id="fixed-2">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/271">#271</a>: Validation issue with display values fixed through new version of the IG publisher</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/275">#275</a>: Fix old link</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/267">#267</a>: Resolving inconsistencies between data set (use case) and PDF</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/285">#285</a>: Update slicing in Medication List document to allow validation of <em>changed</em> entries</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/288">#288</a>: Typo</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/300">#300</a> &amp; <a href="https://github.com/hl7ch/ch-emed/issues/292">#292</a>: Define link from narrative to the binary (original representation)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/307">#307</a>: Replace deprecated discriminator (<code class="language-plaintext highlighter-rouge">pattern</code> -&gt; <code class="language-plaintext highlighter-rouge">value</code>) resp. removal of the redundant slice definition (inherited from parent profile)</li>
+</ul>
+
+<h4 id="issues-resolved-without-amendment-in-ig">Issues resolved without amendment (in IG)</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/295">#295</a>: Typo generated in narrative (tooling side)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/299">#299</a>: Clarification of the links in the generated narrative of the examples</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/279">#279</a>: Publication issue with PlantUML</li>
+</ul>
+
+<h3 id="stu-5-sequence---v500-ballot-2024-05-16">STU 5 Sequence - v5.0.0-ballot (2024-05-16)</h3>
+
+<h4 id="added-2">Added</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/245">#245</a>: Include EDQM Administration Method</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/262">#262</a>: Add extension to include the identifier of the last considered document (CARD)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/250">#250</a>: Add nmol 'nanomole' (UCUM) and 413568008 'Application - unit of product usage (qualifier value)' (SCT) to VS UnitCode</li>
+</ul>
+
+<h4 id="changed--updated-2">Changed / Updated</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/256">#256</a>: Move all terminology to CH Term
+    <ul>
+      <li>Update the canonical URLs in the VS binding in the profiles</li>
+      <li>Fix links from internal (CH EMED) to external (CH Term) artifacts</li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/258">#258</a>: CH Core base profiles as parent</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/252">#252</a>: SCT code 246205007 'Quantity (attribute)' instead of UCUM human annotation {Piece} 'Stk.'</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/263">#263</a>: Add additional constraints beside ch-dosage-1 to check, if the sequence number is present in split dosage elements</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/269">#269</a>: Remove discriminator for slicing Practitioner.identifier (coming from CH Core parent profile)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/268">#268</a>: Relax max card for treatment reason from 1 to * (MedicationStatement, MedicationRequest, MedicationDispense, MedicationAdministration)</li>
+</ul>
+
+<h3 id="stu-4-sequence---v401-2023-12-28">STU 4 Sequence - v4.0.1 (2023-12-28)</h3>
+
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-core/issues/270">#270</a>: 4.0.1 Technical correction for invalid package</li>
+</ul>
+
+<h4 id="open-issues-2">Open Issues</h4>
+<p>During the ballot, the following comments came in, which will be taken into account in the further development of CH EMED:</p>
+
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/252">#252</a>: SCT code for {Piece} (UCUM)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/250">#250</a>: Split up units in 'units of presentation' and 'units of administration'</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/245">#245</a>: Include MOA (method of application)</li>
+</ul>
+
+<p>See also open issues on <a href="https://github.com/hl7ch/ch-emed/issues">GitHub</a>.</p>
+
+<h4 id="added-3">Added</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/248">#248</a>: Add SCT code 106181007 'Immunologic substance (substance)' to ValueSet ActivePharmaceuticalIngredient</li>
+</ul>
+
+<h4 id="changed--updated-3">Changed / Updated</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/234">#234</a>: Replacing UCUM codes with human readable annotations with SCT codes (ValueSet UnitCode)
+    <ul>
+      <li>{Dose} 'Dose' -&gt; 408102007 'Unit dose (qualifier value)'</li>
+      <li>10*6.{Unit} '(the number ten for arbitrary powers ^ 6) * Unit' -&gt; 396186001 'Million unit (qualifier value)'</li>
+      <li>{Package} 'Package' -&gt; 1681000175101 'Package - unit of product usage (qualifier value)'</li>
+      <li>10*3.{Unit} 'Thousand Per * Unit' -&gt; 2011000175108 'Thousand unit (qualifier value)'</li>
+      <li>{Unit} 'Unit' -&gt; 767525000 'Unit (qualifier value)'</li>
+      <li>{Piece} 'Piece' -&gt; not done yet, see <a href="https://github.com/hl7ch/ch-emed/issues/252">#252</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/242">#242</a>: Add MedicationAdministration to Medication Dispense document (DIS)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/241">#241</a>: Add required author and timestamp elements on entry level, see details under 'Guidance - Authorship'</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/233">#233</a>: Remove the version (SCT Swiss extension) for SCT codings, where the code is from the international edition. (Only Composition.type DIS has a SCT code from the Swiss extension.)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/238">#238</a>: List the data type profiles under tab profile</li>
+</ul>
+
+<h4 id="fixed-3">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/231">#231</a>: Correct referenced identifier for Beloc Zok (in 2-7)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/228">#228</a>: Correct the SNOMED CT code for DIS</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/234">#234</a>: Fix rules concerning collection (ch-obs-1 &amp; ch-emed-comp-card/dis/list/pre/mtp/padv)</li>
+</ul>
+
+<h4 id="issues-resolved-without-amendment">Issues resolved without amendment</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/230">#230</a>: Concerning extension from CH Core not CH EMED</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/236">#236</a>: Fix constraint for Composition.type</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/246">#246</a>: Fix typo</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/243">#243</a>: Document names</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/244">#244</a>: CH EMED extensions</li>
+</ul>
+
+<h3 id="stu-4-sequence---v400-ballot-2023-06-29">STU 4 Sequence - v4.0.0-ballot (2023-06-29)</h3>
+
+<h4 id="added-4">Added</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/176">#176</a>: Adding extensions to LIST entries for referencing the parent document.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/177">#177</a>: Adding an annotation section in the <a href="StructureDefinition-ch-emed-composition-medicationlist.html">Medication List Composition</a>, analogous to the other documents.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/210">#210</a>: Clarification of the handling of the changed entries in case of an Observation CHANGE:
+    <ul>
+      <li>Add aggregation type 'referenced/bundled' to the references for the changed MedicationStatement/MedicationRequest.</li>
+      <li>Introducing of separate profiles for changed MedicationStatement/MedicationRequest (based on those used before) with the additional required reference back to the Observation.</li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/224">#224</a>: Add SNOMED CT Swiss extension version.</li>
+</ul>
+
+<h4 id="changed--updated-4">Changed / Updated</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/175">#175</a>: Update Observation (PADV) for 'CHANGE'
+    <ul>
+      <li>Introducing the <a href="StructureDefinition-ch-emed-ext-medicationrequest-changed.html">Extension MedicationRequest Changed</a> to the <a href="StructureDefinition-ch-emed-observation.html">Observation (PADV)</a> to represent the changes in the context of a prescription.</li>
+      <li>Removal of the textually described <a href="pharmaceutical-advice-document.html#modifying-an-existing-medication">use case of a PADV</a> 'CHANGE' in the context of a dispense.</li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/179">#194</a>: Remove display values from patternCodeableConcepts, remove minimum cardinality = 1 for display values, using official display values in examples (valid with http://tx.fhir.org/r4).</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/179">#179</a>: Change the author element for MedicationRequest from 'performer' to 'requester'.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/206">#206</a>: Change required CodeableConcepts of Composition.type from SNOMED CT to LOINC (MTP/DIS/PRE/PADV/LIST) to be able to distinguish all document types.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/156">#156</a>: Set minimum cardinality of MedicationDispense.substitution.type back to 0 and define a ValueSet ActSubstanceAdminSubstitutionCode excluding 'none' to prevent contradictions.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/195">#195</a>: Add additional slice in Composition.author to reference a device (MTP/PRE/DIS/PADV).</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/149">#149</a>: Add ATC-slice for Medication.code</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/200">#200</a>: Relax minimum cardinality of timing in <a href="StructureDefinition-ch-emed-dosage-medicationrequest.html">CH EMED Dosage (MedicationRequest)</a></li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/211">#211</a>: Remove element/entry custodian (was required because of CDA), analog to CH Core EPR</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/214">#214</a>: Require dose/rate and frequency for split dosage</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/215">#215</a>: Clarify usage of <code class="language-plaintext highlighter-rouge">Dosage.patientInstruction</code>: Use it for the patient instructions (e.g. 'take with food'), incl. free text dosage instructions (e.g. for complex dosage). Don't active support <code class="language-plaintext highlighter-rouge">Dosage.text</code> anymore.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/219">#219</a>: Update the examples to be conformant to CH-EMED-EPR.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/140">#140</a>: Add new SNOMED CT document type codes (<code class="language-plaintext highlighter-rouge">Composition.type</code>) and update the profiles to check the correctness of the second provided coding (LOINC):
+    <ul>
+      <li>CARD: SCT#736378000 'Medication management plan (record artifact)'</li>
+      <li>MTP: SCT#761931002 'Medication treatment plan report (record artifact)'</li>
+      <li>DIS: SCT#294121000195110 'Medication dispense document (record artifact)'</li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/226">#226</a>: Added values to examples (MedicationDispense.whenHandedOver, MedicationDispense.quantity.code/unit/system) and corrected identifier of the changed MedicationStatement (added a note to the Observation profile)</li>
+</ul>
+
+<h4 id="fixed-4">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/182">#182</a>: Don't allow nested sections.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/196">#196</a>: No restriction of maximum cardinality of contained resources and adding aggregation type <code class="language-plaintext highlighter-rouge">contained</code> to element 'medicationReference'.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/191">#191</a>: Typos</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/209">#209</a>: Allow Patient and RelatedPerson as reference of MedicationStatement.informationSource (CARD)</li>
+</ul>
+
+<h3 id="stu-3-sequence---v300-2022-12-21">STU 3 Sequence - v3.0.0 (2022-12-21)</h3>
+<h4 id="open-issues-3">Open Issues</h4>
+<p>During the ballot, the following comments came in, which will be taken into account in the further development of CH EMED:</p>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/140">#140</a>: Adding a new code (SCT) for Medication Card document (Composition.type)</li>
+</ul>
+
+<p>See also open issues on <a href="https://github.com/hl7ch/ch-emed/issues">GitHub</a>.</p>
+
+<h4 id="added--updated">Added / Updated</h4>
+<ul>
+  <li>Different authors:
+    <ul>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/113">#113</a>: Mapping of the author of the medical decision and the author of the document for the Medication List document.
+        <ul>
+          <li>Add separate profiles (<a href="StructureDefinition-ch-emed-medicationstatement-list.html">MedicationStatement</a>/<a href="StructureDefinition-ch-emed-medicationdispense-list.html">MedicationDispense</a>/<a href="StructureDefinition-ch-emed-medicationrequest-list.html">MedicationRequest</a>/<a href="StructureDefinition-ch-emed-observation-list.html">Observation</a>) for use in the Medication List document (<a href="https://github.com/hl7ch/ch-emed/issues/114">#114</a>).</li>
+          <li><a href="https://github.com/hl7ch/ch-emed/issues/133">#133</a>: Use case for prescription authors clarified by the separate list profiles and guidance (without additional adaptation needed)</li>
+        </ul>
+      </li>
+      <li>Add description/use cases for the use of the different authors at the different document levels (document/section/entry) under Guidance and update the profiles/examples according to the guidance (<a href="https://github.com/hl7ch/ch-emed/issues/113">#113</a>):
+        <ul>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationtreatmentplan.html">MTP</a>/<a href="StructureDefinition-ch-emed-composition-medicationprescription.html">PRE</a>/<a href="StructureDefinition-ch-emed-composition-medicationdispense.html">DIS</a>/<a href="StructureDefinition-ch-emed-composition-pharmaceuticaladvice.html">PADV</a>:
+            <ul>
+              <li>Composition.author: Reference(CH EMED PractitionerRole | CH Core Patient EPR | RelatedPerson) (<del>CH EMED Practitioner | CH Core Organization EPR | Device</del>)</li>
+              <li>Composition.section.author: dito</li>
+            </ul>
+          </li>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationcard.html">CARD</a>:
+            <ul>
+              <li>Composition.author: Reference(CH EMED PractitionerRole | Device | CH Core Patient EPR | RelatedPerson) (<del>CH EMED Practitioner | CH Core Organization EPR</del>)</li>
+              <li>Composition.section.author: remove this element from differential</li>
+              <li>Entries - Author document: use CH Core Extension (remove ch-emed-ext-documentauthor) (<a href="https://github.com/hl7ch/ch-emed/issues/146">#146</a>, <a href="https://github.com/hl7ch/ch-emed/issues/114">#114</a>)</li>
+              <li>Entries - Author medical decision: only allow PractitionerRole (remove ch-emed-ext-representedorganization) (<a href="https://github.com/hl7ch/ch-emed/issues/114">#114</a>)</li>
+            </ul>
+          </li>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationlist.html">LIST</a>:
+            <ul>
+              <li>Composition.author: Reference(Device) (<del>CH EMED Practitioner | CH EMED PractitionerRole | CH Core Patient EPR | RelatedPerson | CH Core Organization EPR</del>)</li>
+              <li>Composition.section.author: remove this element from differential</li>
+              <li>Entries: add seperate list profiles as mentioned above</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/132">#132</a>, <a href="https://github.com/hl7ch/ch-emed/issues/125">#125</a>: Practitioner and his/her organization (Composition.author) are mapped via PractitionerRole (updated profiles: all Compositions, <a href="StructureDefinition-ch-emed-practitionerrole.html">PractitionerRole</a>, <a href="StructureDefinition-ch-emed-practitioner.html">Practitioner</a>, <a href="StructureDefinition-ch-emed-organization.html">Organization</a>)</li>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/151">#151</a>: Include various inputs on the topic</li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/161">#161</a>: <a href="index.html">Home</a>: Include the new IG fragments (IP Statements/Cross Version Analysis/Dependency Table/Globals Table) and remove Copyright (new included in IP Statements)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/126">#126</a>: Set IG parameter 'allow-extensible-warnings = true' to show the warning when codes are not in extensible bindings</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/141">#141</a>: Add CH EMED examples in the profiles for 'identifier.value' (Bundle, Composition, MedicationDispense, MedicationRequest, MedicationStatement, Observation)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/91">#91</a>: Allow Extension Substitution also in Medication Card document (incl. updating the description of the extension to clarify the usage)</li>
+</ul>
+
+<h4 id="changed--updated-5">Changed / Updated</h4>
+<ul>
+  <li>Update dependency to the current version of CH Core -&gt; STU3 (v3.0.0)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/123">#123</a>: Update of the <a href="index.html#introduction">introduction</a> according to the current status</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/120">#120</a>: Change mapping for patient instruction from '<em>Entry</em>.note' to 'Dosage.patientInstruction' to be able to map the annotation comment in the Medication Card document to '<a href="StructureDefinition-ch-emed-medicationstatement-card.html">MedicationStatemtent.note</a>'
+    <ul>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/116">#116</a>: Update the description of '<a href="StructureDefinition-ch-emed-observation.html">Observation.note</a>'.</li>
+    </ul>
+  </li>
+  <li>Simplification/enhancement of dosing
+    <ul>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/120">#120</a>: Add element 'patientInstruction' -&gt; because the mapping from element '.note' has changed to 'Dosage.patientInstruction'</li>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/117">#117</a>, <a href="https://github.com/hl7ch/ch-emed/issues/72">#72</a>: Add mapping for reserve medication as 'Dosage.asNeededBoolean'</li>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/130">#130</a>, <a href="https://github.com/hl7ch/ch-emed/issues/127">#127</a>: Allow more different cases of dosages</li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/150">#150</a>: Due to the decision that the CDA format will no longer be supported, CDA specific elements have been removed/adapted:
+    <ul>
+      <li>Remove extensions from differential (since they are defined in the underlying CH Core EPR profiles, they can theoretically still be used):
+        <ul>
+          <li>time-extension (http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-epr-time) in author elements (profiles/examples)</li>
+          <li>sectionId-extension (http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-epr-sectionid) in Composition.section (profiles/examples) (<a href="https://github.com/hl7ch/ch-emed/issues/155">#155</a>)</li>
+          <li>dataEnterer-extension in Composition (profiles)</li>
+          <li>versionNumber-extension in Composition (profiles)</li>
+          <li>informationRecipient in Composition (profiles) (note: is still a required element from CH Core EPR)</li>
+        </ul>
+      </li>
+      <li>Remove mapping between CDA and FHIR in profiles (<a href="https://github.com/hl7ch/ch-emed/issues/157">#157</a>)</li>
+      <li>Remove the links to the CDA-CH-EMED documents (in the document tabs)</li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/118">#118</a>: Adaptation of the use case title (de/fr) for PADV document to avoid confusion</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/131">#131</a>: Optimization of the descriptions of the extensions which represent the references to other documents</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/129">#129</a>: Remove additional FHIR validation rules on 'Composition.title' and 'Composition.section.title'</li>
+  <li><a href="https://github.com/hl7ch/hl7ch-cda/issues/24">#24 CDA</a>: Update description of CARD and LIST</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/139">#139</a>: Update description of CARD</li>
+</ul>
+
+<h4 id="fixed-5">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/128">#128</a>: Remove requirement 'fixedValue' for 'MedicationStatement.status' and 'MedicationRequest.status', fixed wrong codes (<del>completed</del>) in examples</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/144">#144</a>: Typo</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/135">#135</a>: Broken link</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/160">#160</a>: Add missing elements 'experimental=false' and 'description' to CodeSystems</li>
+</ul>
+
+<h4 id="issues-resolved-without-amendment-1">Issues resolved without amendment</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/119">#119</a>: Update the mapping to CDA for the Observation is no longer necessary</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/134">#134</a>: Issue was withdrawn</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/124">#124</a>: Due to the simplification of dosing, this request for stricter validation is no longer necessary</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/142">#142</a>: Representation GTIN remains in Medication.code (not identifier)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/143">#143</a>: Currently no representation of the product code</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/136">#136</a>: No update for MTP necessary</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/137">#137</a>: No update for PRE necessary</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/138">#138</a>: Solved with other issue</li>
+</ul>
+
+<h3 id="stu-3-sequence---v210-ballot-2022-07-07">STU 3 Sequence - v2.1.0-ballot (2022-07-07)</h3>
+
+<h4 id="changed--updated-6">Changed / Updated</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/95">#95</a>: Update description of Composition/Bundle.identifier</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/86">#86</a>: Update minimum cardinality of Composition.custodian (due to relaxation in the underlying CH Core profile)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/101">#101</a>: Update profiles -&gt; Composition.author.extension:time (according to update in CH Core)</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/103">#103</a>: Dosage - Do not allow unstructured dosage text when normal/split dosing
+issue90-dosage</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/90">#90</a>: Dosage in Medication Prescription document - Relax minimum cardinality of Dosage.timing.repeat.boundsPeriod to 0</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/106">#106</a>: Improve slicing that info entry[x] warnings are not shown</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/110">#110</a>: Update title of the profiles for a better readability of the references</li>
+  <li>Update value sets
+    <ul>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/89">#89</a>: ActivePharmaceuticalIngredient -&gt; fix typo (Nicotine)</li>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/94">#94</a>: EDQM - RouteOfAdministration -&gt; add EDQM code '20087000' (Extrapleural use)</li>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/93">#93</a>: UnitCode -&gt; add UCUM code 'a' (year)</li>
+      <li>UnitCode -&gt; update the fr-CH display value for '732982009' from 'poche' to 'sac'</li>
+      <li><a href="https://github.com/hl7ch/ch-emed/issues/111">#111</a>: UnitCode -&gt; add UCUM code 'mo' (month)</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="fixed-6">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/97">#97</a>, <a href="https://github.com/hl7ch/ch-emed/issues/92">#92</a>: Typos</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/164">#164</a>: Fix id of the element 'medicationReference' in the differential (profile)</li>
+</ul>
+
+<h3 id="stu-2-sequence---v200-2022-02-11">STU 2 Sequence - v2.0.0 (2022-02-11)</h3>
+<h4 id="open-issues-4">Open Issues</h4>
+<p>During the ballot, the following comments came in, which will be taken into account in the further development of CH EMED:</p>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/72">#72</a> Representation of status "in reserve" (InRes) for a medication is missing.</li>
+</ul>
+
+<p>See also open issues on <a href="https://github.com/hl7ch/ch-emed/issues">GitHub</a>.</p>
+
+<h4 id="added-5">Added</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/73">#73</a>: Add warning if non-recommended timing-event codes are used in the structured dosage.
+    <ul>
+      <li><a href="https://fhir.ch/ig/ch-emed/2.0.0/StructureDefinition-ch-emed-dosage-structured.html">CH EMED Dosage Structured Profile</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/76">#76</a>: Elaboration of the repeated dispense.
+    <ul>
+      <li><a href="repeated-dispense.html">Additional tab with detailed description</a></li>
+      <li>Add element <code class="language-plaintext highlighter-rouge">MedicationRequest.dispenseRequest.validityPeriod</code> to be able to represent possible use cases (<a href="StructureDefinition-ch-emed-medicationrequest.html">profile</a>, <a href="https://fhir.ch/ig/ch-emed/2.0.0/StructureDefinition-ch-emed-medicationrequest-mappings.html#mappings-for-cda-r2-http-hl7-org-v3-cda">mapping to CDA</a>)</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="changed--updated-7">Changed / Updated</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/64">#64</a>: Dosage.timing.repeat.bounds[x] restricted to Period (start/end) instead of Duration, Range, Period to be equivalent to CDA.
+    <ul>
+      <li><a href="https://fhir.ch/ig/ch-emed/2.0.0/StructureDefinition-ch-emed-dosage-structured.html">CH EMED Dosage Structured Profile</a></li>
+      <li><a href="https://fhir.ch/ig/ch-emed/2.0.0/StructureDefinition-ch-emed-dosage-structured-normal-medicationrequest.html">CH EMED Dosage Structured Profile Normal Dosing (MedicationRequest)</a></li>
+      <li><a href="https://fhir.ch/ig/ch-emed/2.0.0/StructureDefinition-ch-emed-dosage-structured-split-medicationrequest.html">CH EMED Dosage Structured Profile Split Dosing (MedicationRequest)</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/75">#75</a>: Set mustSupport = true for patient (Composition.subject) and author (Composition.author) of the Medication Card document, because they belong to the minimal data set of IPAG.
+    <ul>
+      <li><a href="StructureDefinition-ch-emed-composition-medicationcard.html">CH EMED Medication Card Composition Profile</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/74">#74</a>: Change the description of the identifiers of MedicationStatement, MedicationRequest, MedicationDispense and Observation (clear naming without relation to the naming of the equivalent CDA element).
+    <ul>
+      <li><a href="StructureDefinition-ch-emed-medicationstatement.html">CH EMED MedicationStatement Profile</a></li>
+      <li><a href="StructureDefinition-ch-emed-medicationrequest.html">CH EMED MedicationRequest Profile</a></li>
+      <li><a href="StructureDefinition-ch-emed-medicationdispense.html">CH EMED MedicationDispense Profile</a></li>
+      <li><a href="StructureDefinition-ch-emed-observation.html">CH EMED Observation Profile</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/62">#62</a>: Provide a <a href="index.html#mustsupport">separate paragraph</a> on the flag mustSupport on the front page of the IG.</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/62">#76</a>: Set minimum cardinality for element <code class="language-plaintext highlighter-rouge">MedicationRequest.dispenseRequest.numberOfRepeatsAllowed</code> (and <code class="language-plaintext highlighter-rouge">MedicationRequest.dispenseRequest</code>) back to 0, according to changes in CDA.
+    <ul>
+      <li><a href="StructureDefinition-ch-emed-medicationrequest.html">CH EMED MedicationRequest Profile</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/80">#80</a>: Update references for the document author (Composition.author)
+    <ul>
+      <li>Change references for Composition.author from 'CH Core Practitioner Profile EPR' to 'CH EMED Practitioner Profile' and from 'CH Core Practitioner Role Profile' to 'CH EMED PractitionerRole Profile'.
+        <ul>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationcard.html">CH EMED Medication Card Composition Profile</a></li>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationdispense.html">CH EMED Medication Dispense Composition Profile</a></li>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationlist.html">CH EMED Medication List Composition Profile</a></li>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationprescription.html">CH EMED Medication Prescription Composition Profile</a></li>
+          <li><a href="StructureDefinition-ch-emed-composition-medicationtreatmentplan.html">CH EMED Medication Treatment Plan Composition Profile</a></li>
+          <li><a href="StructureDefinition-ch-emed-composition-pharmaceuticaladvice.html">CH EMED Pharmaceutical Advice Composition Profile</a></li>
+        </ul>
+      </li>
+      <li>Add profiles (derived from CH Core EPR profiles)
+        <ul>
+          <li><a href="StructureDefinition-ch-emed-practitioner.html">CH EMED Practitioner Profile</a>: Practitioner.address 1..*, set MS</li>
+          <li><a href="StructureDefinition-ch-emed-practitionerrole.html">CH EMED PractitionerRole Profile</a>: PractitionerRole.practitioner 1..1</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="fixed-7">Fixed</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/63">#63</a>: Typo in constraint "ch-emed-sect-annot"
+    <ul>
+      <li><a href="StructureDefinition-ch-emed-composition-medicationprescription.html">CH EMED Medication Prescription Composition Profile</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/66">#66</a>: Removed element Organization.telecom with the value 'nullFlavor' (extension), if no value is set, the element will not be represented.
+    <ul>
+      <li><a href="Organization-Hausarzt.html">Organization Hausarzt</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/71">#71</a>: Typo in constraint "ch-emed-sect-padv"
+    <ul>
+      <li><a href="StructureDefinition-ch-emed-composition-pharmaceuticaladvice.html">CH EMED Pharmaceutical Advice Composition Profile</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/63">#69</a>: Wrong data in example 2-6 Medication Prescription document (base64 pdf, MedicationRequest.dispenseRequest)
+    <ul>
+      <li><a href="Bundle-2-6-MedicationPrescription.html">2-6 Medication Prescription document</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="issues-resolved-without-amendment-2">Issues resolved without amendment</h4>
+<ul>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/70">#70</a> Remove language requirements of titles</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/68">#68</a> MedicationDispense: languageCode fr-CH not accepted</li>
+  <li><a href="https://github.com/hl7ch/ch-emed/issues/65">#65</a> CH EMED Extension Substitution - ValueSets not equal to CDA</li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-emed#6.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-18 06:09:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-emed/6.0.1/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-emed%236.0.1&amp;page=/en/changelog.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

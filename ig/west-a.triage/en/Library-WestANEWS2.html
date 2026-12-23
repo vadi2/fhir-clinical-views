@@ -1,0 +1,1698 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>WEST-A NEWS2 Logic - WEST-A Triage FHIR Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	
+
+<style type="text/css">body h2{--heading-prefix:"8.6"}</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of WEST-A Triage, made to show clinical views in a guide. <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8.6"}
+    h3,h4,h5,h6{--heading-prefix:"8.6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">WEST-A Triage FHIR Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flag" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Mapping
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="west-a-patient-mapping.html">Patient</a>
+      </li>
+      <li>
+        <a href="west-a-triage-mapping.html">Triage</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="west-a-computable-guidelines.html">Computable guidelines</a>
+  </li>
+  <li>
+    <a href="clinical-views.html">Clinical views</a>
+  </li>
+  <li>
+    <a href="west-a-architecture.html">Architecture</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="changelog.html">Changelog</a>
+  </li>
+  <li>
+    <a href="https://vadimperetok.in/west-a-triage-ig/demo/">Demo</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>WEST-A NEWS2 Logic</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-canonical -->
+<div class="col-12">
+  
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">Library: WEST-A NEWS2 Logic
+(Experimental)
+  </h2>
+
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://vadi2.github.io/west-a-triage-ig/Library/WestANEWS2<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://vadi2.github.io/west-a-triage-ig/Library/WestANEWS2"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">0.1.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://vadi2.github.io/west-a-triage-ig/Library/WestANEWS2|0.1.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            as of 
+2026-12-23
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">WestANEWS2</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+<div data-fhir="generated">
+<p>Calculates NEWS2 (National Early Warning Score 2) as WEST-A uses it (p. 6) from the latest final vital sign observations of the patient: the score of each of the seven parameters, the total when all seven are measured, and the clinical risk (low, low-medium, medium or high); and, while parameters are missing, the provisional total and clinical risk of those measured so far, a lower bound, with the names of the missing parameters. The thresholds are those of the Royal College of Physicians NEWS2 chart. The parameter <code class="language-plaintext highlighter-rouge">Use Oxygen Saturation Scale 2</code> selects scale 2 for a patient with known respiratory failure, on a physician's order.</p>
+
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+<!--  <p>
+  Formats: <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.xml.html">XML</a>, <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.json.html">JSON</a>, <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/Library-WestANEWS2.ttl.html">Turtle</a>
+  </p>-->
+
+  
+
+
+  <div xmlns="http://www.w3.org/1999/xhtml">
+  <table class="narrative-table">
+    <tbody>
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="metadata"> </a>Metadata</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">WEST-A NEWS2 Logic</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Version</th>
+
+
+
+<td class="content-container">0.1.0</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Status</th>
+
+
+
+<td class="content-container">Draft</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Experimental</th>
+
+
+
+<td class="content-container">true</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Subject Type</th>
+
+
+
+<td class="content-container">
+    <a href="http://hl7.org/fhir/R4/codesystem-resource-types.html">http://hl7.org/fhir/resource-types</a>#Patient
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Jurisdiction</th>
+
+
+
+<td class="content-container">
+    Sweden
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward (Publisher)</th>
+
+
+
+<td class="content-container">WEST-A FHIR modelling (unofficial draft)</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">WEST-A FHIR modelling (unofficial draft)</td>
+
+
+</tr>
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container"><div><p>Calculates NEWS2 (National Early Warning Score 2) as WEST-A uses it (p. 6) from the latest final vital sign observations of the patient: the score of each of the seven parameters, the total when all seven are measured, and the clinical risk (low, low-medium, medium or high); and, while parameters are missing, the provisional total and clinical risk of those measured so far, a lower bound, with the names of the missing parameters. The thresholds are those of the Royal College of Physicians NEWS2 chart. The parameter <code>Use Oxygen Saturation Scale 2</code> selects scale 2 for a patient with known respiratory failure, on a physician's order.</p>
+</div></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Type</th>
+
+
+
+<td class="content-container">
+    <a href="http://terminology.hl7.org/7.5.0/CodeSystem-library-type.html">http://terminology.hl7.org/CodeSystem/library-type</a>#logic-library
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Patient
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/patient.html">Patient</a>
+    <br/>        
+  
+   
+   
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/9279-1">LOINC: 9279-1</a> (Respiratory rate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/2708-6">LOINC: 2708-6</a> (Oxygen saturation in Arterial blood)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://snomed.info/id/427081008">SNOMED CT: 427081008</a> (Delivered oxygen flow rate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/85354-9">LOINC: 85354-9</a> (Blood pressure panel with all children optional)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/8867-4">LOINC: 8867-4</a> (Heart rate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://snomed.info/id/1104441000000107">SNOMED CT: 1104441000000107</a> (Alert Confusion Voice Pain Unresponsive scale score)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/8310-5">LOINC: 8310-5</a> (Body temperature)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="parameters"> </a>Parameters</th>
+
+
+</tr>
+
+<tr>
+  
+
+<th scope="row" class="row-header"/>
+
+
+  <td class="content-container">
+    <table>
+      <thead>
+        <tr>
+          <td><em>Name</em></td>
+          <td><em>Use</em></td>
+          <td><em>Card.</em></td>
+          <td><em>Type</em></td>
+          <td><em>Documentation</em></td>
+        </tr>
+      </thead>
+      <tbody>
+      
+        <tr>
+          <td>Use Oxygen Saturation Scale 2</td>
+          <td>In</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Patient</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Patient</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Respiration Rate Observation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Observation</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Oxygen Saturation Observation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Observation</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Supplemental Oxygen Observation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Observation</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Blood Pressure Observation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Observation</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Heart Rate Observation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Observation</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Consciousness Observation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Observation</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Body Temperature Observation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>Observation</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Respiration Rate</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>decimal</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Oxygen Saturation</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>decimal</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Oxygen Flow Rate</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>decimal</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>On Supplemental Oxygen</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Systolic Blood Pressure</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>decimal</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Pulse</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>decimal</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Alert</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Temperature</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>decimal</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Respiration Rate Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Oxygen Saturation Scale 1 Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Oxygen Saturation Scale 2 Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Supplemental Oxygen Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Systolic Blood Pressure Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Pulse Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Consciousness Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Temperature Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Oxygen Saturation Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Parameter Scores</td>
+          <td>Out</td>
+          <td>0..*</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Has All Parameters</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>NEWS2 Total Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Any Parameter Scores 3</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>NEWS2 Clinical Risk</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>string</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Provisional NEWS2 Total Score</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>integer</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Provisional NEWS2 Clinical Risk</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>string</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>NEWS2 Missing Parameters</td>
+          <td>Out</td>
+          <td>0..*</td>
+          <td>string</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>NEWS2 Summary</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>string</td>
+          <td/>
+        </tr>
+      
+      </tbody>
+    </table>
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+  <tr>
+
+
+<th colspan="2" scope="row" class="row-header">Library Content</th>
+
+
+</tr>
+  
+    
+    <tr>
+      <th scope="row" class="row-header">CQL Content</th>
+      <td>
+        <a name="cql-content"> </a>
+        <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/*
+@description: NEWS2 (National Early Warning Score 2) as WEST-A uses it (WEST-A VGR 2025, p. 6):
+ the score of each vital parameter, the total score and the clinical risk, calculated from the
+ latest vital sign observations of the WEST-A vital signs profiles; and, while the vital signs
+ are coming in, a provisional total and clinical risk of the parameters measured so far, which
+ are a lower bound, with the parameters still missing. The thresholds are those of the
+ Royal College of Physicians NEWS2 chart, which page 6 of WEST-A reproduces.
+*/
+library WestANEWS2 version '0.1.0'
+
+using FHIR version '4.0.1'
+
+include FHIRHelpers version '4.0.1' called FHIRHelpers
+
+codesystem &quot;LOINC&quot;: 'http://loinc.org'
+codesystem &quot;SNOMED CT&quot;: 'http://snomed.info/sct'
+
+// The codes the WEST-A vital signs profiles require: LOINC for the five that derive from
+// the FHIR core vital signs profiles, SNOMED CT for the other two
+code &quot;Respiratory rate&quot;: '9279-1' from &quot;LOINC&quot; display 'Respiratory rate'
+code &quot;Oxygen saturation&quot;: '2708-6' from &quot;LOINC&quot; display 'Oxygen saturation in Arterial blood'
+code &quot;Blood pressure panel&quot;: '85354-9' from &quot;LOINC&quot; display 'Blood pressure panel with all children optional'
+code &quot;Heart rate&quot;: '8867-4' from &quot;LOINC&quot; display 'Heart rate'
+code &quot;Body temperature&quot;: '8310-5' from &quot;LOINC&quot; display 'Body temperature'
+code &quot;Delivered oxygen flow rate&quot;: '427081008' from &quot;SNOMED CT&quot; display 'Delivered oxygen flow rate'
+code &quot;ACVPU scale score&quot;: '1104441000000107' from &quot;SNOMED CT&quot;
+
+// Scale 2 is for a patient with known respiratory failure (for example severe COPD),
+// on a physician's order; the default is scale 1. A library that includes this one cannot
+// set this parameter, so it passes its own to the &quot;... For&quot; functions below.
+parameter &quot;Use Oxygen Saturation Scale 2&quot; Boolean default false
+
+context Patient
+
+/*
+ * The latest final observation of each vital parameter
+ */
+
+// The time of an observation: effectiveDateTime or effectiveInstant, or the end (else the
+// start) of effectivePeriod
+define function &quot;Effective Time&quot;(observation Observation):
+  Coalesce(
+    (observation.effective as FHIR.dateTime).value,
+    (observation.effective as FHIR.instant).value,
+    (observation.effective as FHIR.Period).&quot;end&quot;.value,
+    (observation.effective as FHIR.Period).start.value
+  )
+
+define function &quot;Latest&quot;(observations List&lt;Observation&gt;):
+  Last(
+    observations O
+      where O.status.value in { 'final', 'amended', 'corrected' }
+      return all Tuple { observation: O, time: &quot;Effective Time&quot;(O) }
+      sort by time
+  ).observation
+
+// The value of a quantity in the given UCUM unit; null in any other unit, so that a value
+// in the wrong unit counts as not measured rather than being scored on the wrong scale
+define function &quot;Value In&quot;(quantity FHIR.Quantity, unit String):
+  if quantity.code.value = unit then quantity.value.value else null
+
+define function &quot;Quantity Value&quot;(observation Observation, unit String):
+  &quot;Value In&quot;(observation.value as FHIR.Quantity, unit)
+
+define &quot;Respiration Rate Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Respiratory rate&quot;])
+
+define &quot;Oxygen Saturation Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Oxygen saturation&quot;])
+
+define &quot;Supplemental Oxygen Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Delivered oxygen flow rate&quot;])
+
+define &quot;Blood Pressure Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Blood pressure panel&quot;])
+
+define &quot;Heart Rate Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Heart rate&quot;])
+
+define &quot;Consciousness Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;ACVPU scale score&quot;])
+
+define &quot;Body Temperature Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Body temperature&quot;])
+
+/*
+ * The measured values, as CQL system types
+ */
+
+// breaths per minute
+define &quot;Respiration Rate&quot;:
+  &quot;Quantity Value&quot;(&quot;Respiration Rate Observation&quot;, '/min')
+
+// percent
+define &quot;Oxygen Saturation&quot;:
+  &quot;Quantity Value&quot;(&quot;Oxygen Saturation Observation&quot;, '%')
+
+// litres per minute, 0 for room air
+define &quot;Oxygen Flow Rate&quot;:
+  &quot;Quantity Value&quot;(&quot;Supplemental Oxygen Observation&quot;, 'L/min')
+
+define &quot;On Supplemental Oxygen&quot;:
+  &quot;Oxygen Flow Rate&quot; &gt; 0
+
+// mmHg, from the systolic component (LOINC 8480-6) of the blood pressure panel
+define &quot;Systolic Blood Pressure&quot;:
+  singleton from (
+    &quot;Blood Pressure Observation&quot;.component C
+      where exists (
+        C.code.coding K
+          where K.system.value = 'http://loinc.org'
+            and K.code.value = '8480-6'
+      )
+      return &quot;Value In&quot;(C.value as FHIR.Quantity, 'mm[Hg]')
+  )
+
+// beats per minute
+define &quot;Pulse&quot;:
+  &quot;Quantity Value&quot;(&quot;Heart Rate Observation&quot;, '/min')
+
+// true for A (SNOMED CT 248234008 Mentally alert), false for C, V, P or U
+define &quot;Alert&quot;:
+  if (&quot;Consciousness Observation&quot;.value as FHIR.CodeableConcept) is null then null
+  else exists (
+    ((&quot;Consciousness Observation&quot;.value as FHIR.CodeableConcept).coding) K
+      where K.system.value = 'http://snomed.info/sct'
+        and K.code.value = '248234008'
+  )
+
+// degrees Celsius
+define &quot;Temperature&quot;:
+  &quot;Quantity Value&quot;(&quot;Body Temperature Observation&quot;, 'Cel')
+
+/*
+ * The NEWS2 chart (WEST-A p. 6): one function per parameter, from a measured value to a score.
+ * Each returns null when the value is missing. The chart gives whole numbers, and tenths of a
+ * degree for temperature, so a value is rounded to that precision before it is scored
+ * (half up): pulse 40.3 scores as 40, temperature 35.04 as 35.0.
+ */
+
+define function &quot;Score Respiration Rate&quot;(rate Decimal):
+  case
+    when rate is null then null
+    when rate &lt;= 8 then 3
+    when rate &lt;= 11 then 1
+    when rate &lt;= 20 then 0
+    when rate &lt;= 24 then 2
+    else 3
+  end
+
+define function &quot;Score Oxygen Saturation Scale 1&quot;(saturation Decimal):
+  case
+    when saturation is null then null
+    when saturation &lt;= 91 then 3
+    when saturation &lt;= 93 then 2
+    when saturation &lt;= 95 then 1
+    else 0
+  end
+
+// Scale 2: 88-92 scores 0, and so does 93 or more on room air; on oxygen, 93 or more scores again
+define function &quot;Score Oxygen Saturation Scale 2&quot;(saturation Decimal, onOxygen Boolean):
+  case
+    when saturation is null then null
+    when saturation &lt;= 83 then 3
+    when saturation &lt;= 85 then 2
+    when saturation &lt;= 87 then 1
+    when saturation &lt;= 92 then 0
+    when onOxygen is null then null
+    when not onOxygen then 0
+    when saturation &lt;= 94 then 1
+    when saturation &lt;= 96 then 2
+    else 3
+  end
+
+define function &quot;Score Supplemental Oxygen&quot;(onOxygen Boolean):
+  case
+    when onOxygen is null then null
+    when onOxygen then 2
+    else 0
+  end
+
+define function &quot;Score Systolic Blood Pressure&quot;(systolic Decimal):
+  case
+    when systolic is null then null
+    when systolic &lt;= 90 then 3
+    when systolic &lt;= 100 then 2
+    when systolic &lt;= 110 then 1
+    when systolic &lt;= 219 then 0
+    else 3
+  end
+
+define function &quot;Score Pulse&quot;(pulse Decimal):
+  case
+    when pulse is null then null
+    when pulse &lt;= 40 then 3
+    when pulse &lt;= 50 then 1
+    when pulse &lt;= 90 then 0
+    when pulse &lt;= 110 then 1
+    when pulse &lt;= 130 then 2
+    else 3
+  end
+
+define function &quot;Score Consciousness&quot;(alert Boolean):
+  case
+    when alert is null then null
+    when alert then 0
+    else 3
+  end
+
+define function &quot;Score Temperature&quot;(temperature Decimal):
+  case
+    when temperature is null then null
+    when temperature &lt;= 35.0 then 3
+    when temperature &lt;= 36.0 then 1
+    when temperature &lt;= 38.0 then 0
+    when temperature &lt;= 39.0 then 1
+    else 2
+  end
+
+/*
+ * The parameter scores, one per component of the WEST-A NEWS2 Observation
+ */
+
+define &quot;Respiration Rate Score&quot;:
+  &quot;Score Respiration Rate&quot;(Round(&quot;Respiration Rate&quot;))
+
+define &quot;Oxygen Saturation Scale 1 Score&quot;:
+  &quot;Score Oxygen Saturation Scale 1&quot;(Round(&quot;Oxygen Saturation&quot;))
+
+define &quot;Oxygen Saturation Scale 2 Score&quot;:
+  &quot;Score Oxygen Saturation Scale 2&quot;(Round(&quot;Oxygen Saturation&quot;), &quot;On Supplemental Oxygen&quot;)
+
+define &quot;Supplemental Oxygen Score&quot;:
+  &quot;Score Supplemental Oxygen&quot;(&quot;On Supplemental Oxygen&quot;)
+
+define &quot;Systolic Blood Pressure Score&quot;:
+  &quot;Score Systolic Blood Pressure&quot;(Round(&quot;Systolic Blood Pressure&quot;))
+
+define &quot;Pulse Score&quot;:
+  &quot;Score Pulse&quot;(Round(&quot;Pulse&quot;))
+
+define &quot;Consciousness Score&quot;:
+  &quot;Score Consciousness&quot;(&quot;Alert&quot;)
+
+define &quot;Temperature Score&quot;:
+  &quot;Score Temperature&quot;(Round(&quot;Temperature&quot;, 1))
+
+/*
+ * The total and the clinical risk, as functions of the oxygen saturation scale, so that a
+ * library that includes this one can choose the scale
+ */
+
+define function &quot;Oxygen Saturation Score For&quot;(scale2 Boolean):
+  if scale2 then &quot;Oxygen Saturation Scale 2 Score&quot; else &quot;Oxygen Saturation Scale 1 Score&quot;
+
+define function &quot;Parameter Scores For&quot;(scale2 Boolean):
+  {
+    &quot;Respiration Rate Score&quot;,
+    &quot;Oxygen Saturation Score For&quot;(scale2),
+    &quot;Supplemental Oxygen Score&quot;,
+    &quot;Systolic Blood Pressure Score&quot;,
+    &quot;Pulse Score&quot;,
+    &quot;Consciousness Score&quot;,
+    &quot;Temperature Score&quot;
+  }
+
+// NEWS2 is only calculated when all seven parameters are measured
+define function &quot;Total Score For&quot;(scale2 Boolean):
+  if Count(&quot;Parameter Scores For&quot;(scale2)) = 7 then Sum(&quot;Parameter Scores For&quot;(scale2)) else null
+
+// WEST-A p. 6: 7 or more high, 5-6 medium, a single parameter scoring 3 low-medium, 0-4 low
+define function &quot;Risk Band&quot;(total Integer, scores List&lt;Integer&gt;):
+  case
+    when total is null then null
+    when total &gt;= 7 then 'high'
+    when total &gt;= 5 then 'medium'
+    when exists (scores S where S = 3) then 'low-medium'
+    else 'low'
+  end
+
+define function &quot;Clinical Risk For&quot;(scale2 Boolean):
+  &quot;Risk Band&quot;(&quot;Total Score For&quot;(scale2), &quot;Parameter Scores For&quot;(scale2))
+
+/*
+ * Provisional NEWS2, while the vital signs are coming in: the scores of the parameters measured
+ * so far. A parameter not yet measured can only add points, never take them away, so the
+ * provisional total and clinical risk are a lower bound of the NEWS2 that the complete
+ * measurements give: they can only rise as the missing parameters come in (a new measurement
+ * of a parameter already scored replaces it, and can change it either way). With all seven
+ * parameters they are the NEWS2 total and clinical risk.
+ */
+
+// The sum of the parameter scores so far; null when no parameter can be scored yet
+define function &quot;Provisional Total Score For&quot;(scale2 Boolean):
+  if Count(&quot;Parameter Scores For&quot;(scale2)) = 0 then null else Sum(&quot;Parameter Scores For&quot;(scale2))
+
+// The clinical risk band of the provisional total, a single parameter scoring 3 included:
+// the least risk the patient has
+define function &quot;Provisional Clinical Risk For&quot;(scale2 Boolean):
+  &quot;Risk Band&quot;(&quot;Provisional Total Score For&quot;(scale2), &quot;Parameter Scores For&quot;(scale2))
+
+// The parameters that cannot be scored yet, in the order of the NEWS2 chart: not measured,
+// measured in another unit, or, on scale 2, an oxygen saturation of 93% or more while it is
+// not known whether the patient is on oxygen. Each is named by its component slice in the
+// WEST-A NEWS2 Observation profile, the oxygen saturation by the slice of its scale.
+define function &quot;Missing Parameters For&quot;(scale2 Boolean):
+  (
+    {
+      Tuple { name: 'respirationRate', score: &quot;Respiration Rate Score&quot; },
+      Tuple { name: if scale2 then 'oxygenSaturationScale2' else 'oxygenSaturationScale1', score: &quot;Oxygen Saturation Score For&quot;(scale2) },
+      Tuple { name: 'airOrOxygen', score: &quot;Supplemental Oxygen Score&quot; },
+      Tuple { name: 'systolicBloodPressure', score: &quot;Systolic Blood Pressure Score&quot; },
+      Tuple { name: 'pulse', score: &quot;Pulse Score&quot; },
+      Tuple { name: 'consciousness', score: &quot;Consciousness Score&quot; },
+      Tuple { name: 'temperature', score: &quot;Temperature Score&quot; }
+    }
+  ) P
+    where P.score is null
+    return P.name
+
+/*
+ * The scores on the scale that the parameter selects: the components of the WEST-A NEWS2
+ * Observation, the total and the clinical risk
+ */
+
+define &quot;Oxygen Saturation Score&quot;:
+  &quot;Oxygen Saturation Score For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;)
+
+define &quot;Parameter Scores&quot;:
+  &quot;Parameter Scores For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;)
+
+define &quot;Has All Parameters&quot;:
+  Count(&quot;Parameter Scores&quot;) = 7
+
+define &quot;NEWS2 Total Score&quot;:
+  &quot;Total Score For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;)
+
+define &quot;Any Parameter Scores 3&quot;:
+  exists (&quot;Parameter Scores&quot; S where S = 3)
+
+define &quot;NEWS2 Clinical Risk&quot;:
+  &quot;Clinical Risk For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;)
+
+// A lower bound of the NEWS2 total until all seven parameters are measured, then the total
+define &quot;Provisional NEWS2 Total Score&quot;:
+  &quot;Provisional Total Score For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;)
+
+// A lower bound of the NEWS2 clinical risk until all seven parameters are measured, then the risk
+define &quot;Provisional NEWS2 Clinical Risk&quot;:
+  &quot;Provisional Clinical Risk For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;)
+
+// The component slice names of the parameters not yet scored; empty when NEWS2 is complete
+define &quot;NEWS2 Missing Parameters&quot;:
+  &quot;Missing Parameters For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;)
+
+// The description of the task that proposes to record the NEWS2 Observation
+define &quot;NEWS2 Summary&quot;:
+  if &quot;NEWS2 Total Score&quot; is null then null
+  else 'NEWS2 ' + ToString(&quot;NEWS2 Total Score&quot;) + ', clinical risk ' + &quot;NEWS2 Clinical Risk&quot;
+</code></pre>
+      </td>
+    </tr>
+    
+  
+    
+    <tr>
+      <th scope="row" class="row-header">ELM XML Content</th>
+      <td>
+        <pre style="border: none;" class="content-container highlight language-cql"><code>Encoded data </code></pre>
+      </td>
+    </tr>
+    
+  
+    
+    <tr>
+      <th scope="row" class="row-header">ELM JSON Content</th>
+      <td>
+        <pre style="border: none;" class="content-container highlight language-cql"><code>Encoded data </code></pre>
+      </td>
+    </tr>
+    
+  
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="related-artifacts"> </a>Citations and References</th>
+
+
+</tr>
+
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Library FHIRHelpers
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <code>https://vadi2.github.io/west-a-triage-ig/Library/FHIRHelpers|4.0.1</code>
+    <br/>
+    <em>Canonical URL</em>: <tt>https://vadi2.github.io/west-a-triage-ig/Library/FHIRHelpers|4.0.1</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code System LOINC
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html">Logical Observation Identifiers, Names and Codes (LOINC)</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://loinc.org</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code System SNOMED CT
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://snomed.info/sct</tt>
+    
+    
+    
+  </td>
+</tr>
+
+
+
+
+<tr>
+  <th colspan="2" scope="row" class="row-header">Generated using version 0.5.8 of the sample-content-ig Liquid templates</th>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/vadi2/west-a-triage-ig">WEST-A FHIR modelling (unofficial draft)</a>.  
+          Package west-a.triage#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-23 13:52:00 +0000">
+    2026-12-23
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

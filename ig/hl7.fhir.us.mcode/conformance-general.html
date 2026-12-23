@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/conformance-general.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Conformance Expectations - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/conformance-general.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Conformance Expectations</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Conformance Expectations</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#mcode-participant-roles" id="markdown-toc-mcode-participant-roles">mCODE Participant Roles</a></li>
+  <li><a href="#shall-requirements-for-conformance" id="markdown-toc-shall-requirements-for-conformance">"SHALL" Requirements for Conformance</a></li>
+  <li><a href="#should-recommendations-for-conformance" id="markdown-toc-should-recommendations-for-conformance">"SHOULD" Recommendations for Conformance</a></li>
+  <li><a href="#capability-statements" id="markdown-toc-capability-statements">Capability Statements</a></li>
+  <li><a href="#operations" id="markdown-toc-operations">Operations</a></li>
+</ul>
+
+</div>
+
+<p>This section outlines requirements and recommendations for mCODE participants. The conformance verbs - SHALL, SHOULD, and MAY - are defined in <a href="http://hl7.org/fhir/R4/conformance-rules.html">FHIR Conformance Rules</a>. MUST, MUST NOT, SHALL NOT, and REQUIRED are to be interpreted as described in <a href="https://tools.ietf.org/html/rfc2119">RFC 2119</a>.</p>
+
+<h3 id="mcode-participant-roles">mCODE Participant Roles</h3>
+
+<p>Two roles for <strong>mCODE Participants</strong> are defined:</p>
+
+<ul>
+  <li><strong>mCODE Data Sender</strong> - a participant in exchange of mCODE data who provides mCODE data in response to a data query or autonomously pushes mCODE data to an mCODE receiver. The Data Sender does not have to be the originator of the data it possesses. The Data Sender role is similar to a <a href="https://www.hl7.org/fhir/us/core/#us-core-actors">US Core Responder</a>, except the data sent is not assumed to be a response to a query.</li>
+  <li><strong>mCODE Data Receiver</strong> - a participant in exchange of mCODE data who accepts mCODE data from an mCODE Data Sender. The Data Receiver may receive data as part of a predetermined workflow, or initiate the exchange via a query or on a regular basis via subscription. The Receiver role is similar to a <a href="https://www.hl7.org/fhir/us/core/#us-core-actors">US Core Requestor</a>, except the data does not have to be explicitly requested.</li>
+</ul>
+
+<p>This IG currently only provides CapabilityStatements and documentation for "pull" (query-response) architectures, however, regardless how exchanges occur, all participants SHALL follow the conformance requirements in this IG, <strong>except</strong> those specifically identified as applying only to pull architectures.</p>
+
+<h3 id="shall-requirements-for-conformance">"SHALL" Requirements for Conformance</h3>
+
+<p>mCODE participants SHALL meet the following requirements for conformance:</p>
+
+<ol>
+  <li><a href="#identify-in-scope-patients">Identify in-scope patients</a></li>
+  <li><a href="#follow-conformance-requirements-for-supported-profiles">Follow conformance requirements for supported profiles</a></li>
+  <li><a href="#populate-and-meaningfully-process-mcode-resources">Populate and meaningfully process mCODE resources</a></li>
+  <li><a href="#support-querying-mcode-conforming-resources">Support querying mCODE-conforming resources</a></li>
+  <li><a href="#publish-a-capabilitystatement-identifying-supported-profiles-and-operations">Publish a CapabilityStatement identifying supported profiles and operations</a></li>
+  <li><a href="#support-us-core-conformance-requirements">Support US Core conformance requirements</a></li>
+</ol>
+
+<h4 id="identify-in-scope-patients">Identify In-Scope Patients</h4>
+
+<p>To facilitate conformance testing, testing software must be able to determine which patients are "in-scope" (meaning cancer patients whose data is presented or exchanged with the intention of conforming to mCODE). In general, all patients with confirmed cancer diagnoses SHOULD be covered by mCODE, but mCODE provides several ways to identify this group of in-scope patients. See the <a href="conformance-patients.html">Identifying In-Scope Patients</a> page for details.</p>
+
+<h4 id="follow-conformance-requirements-for-supported-profiles">Follow Conformance Requirements for Supported Profiles</h4>
+
+<p>The information produced and consumed by mCODE participants is defined by a set of profiles. Both Senders and Receivers must conform to the expectations set by these profiles. See the <a href="conformance-profiles.html">Profile Conformance</a> page for details.</p>
+
+<h4 id="populate-and-meaningfully-process-mcode-resources">Populate and Meaningfully Process mCODE Resources</h4>
+
+<p>mCODE Senders MUST be able to populate data elements Must-Support (MS) obligations, for all profiles they support (as declared in their CapabilityStatement). Receivers MUST be able to meaningfully process elements with MS obligations for each of the profiles they support (as declared in their CapabilityStatement). "Able to Populate" and "Meaningfully Process" have particular meanings, as discussed on the <a href="conformance-profiles.html">Profile Conformance</a> page.</p>
+
+<h4 id="support-querying-mcode-conforming-resources">Support Querying mCODE-Conforming Resources</h4>
+
+<p>mCODE defines operations that Senders and Receivers use to exchange mCODE information. In a "pull" (query-response) architecture, Senders SHALL support the requests below for retrieving all resources conforming to a given mCODE Profile, UNLESS they do not support the profile at all (see <a href="#support-all-mcode-profiles">"Support All mCODE Profiles"</a> below). For more details on the conformance requirements for Senders and Receivers, see <a href="conformance-profiles.html">Profile Conformance</a>.</p>
+
+<p>Note that the requests below may return resources associated with patients who are not <a href="conformance-patients.html">in-scope patients</a>. These resources MAY not conform to mCODE profiles.</p>
+
+<ul>
+  <li>Patient
+    <ul>
+      <li><a href="StructureDefinition-mcode-cancer-patient.html">CancerPatient</a>: see <a href="conformance-patients.html">Identifying In-Scope Patients</a> for the options to retrieve all conforming resources</li>
+      <li><a href="StructureDefinition-mcode-human-specimen.html">HumanSpecimen</a>: Depends on type, for example: <code class="highlighter-rouge">GET [base]/Specimen?type=http://terminology.hl7.org/CodeSystem/v2-0487|TUMOR</code> (note that <code class="highlighter-rouge">TUMOR</code> must be capitalized)</li>
+      <li><a href="StructureDefinition-mcode-patient-bundle.html">MCODEPatientBundle</a>: see <a href="#support-the-mcode-patient-bundle">Support the mCODE Bundle</a></li>
+      <li><a href="StructureDefinition-mcode-patient-group.html">MCODEPatientGroup</a>: n/a</li>
+    </ul>
+  </li>
+  <li>Disease
+    <ul>
+      <li>Diagnosis
+        <ul>
+          <li><a href="StructureDefinition-mcode-primary-cancer-condition.html">PrimaryCancerCondition</a>: <code class="highlighter-rouge">GET [base]/Condition?category=http://snomed.info/sct|372087000</code> (preferred form)</li>
+          <li><a href="StructureDefinition-mcode-primary-cancer-condition.html">PrimaryCancerCondition</a>: <code class="highlighter-rouge">GET [base]/Condition?code:in=http://hl7.org/fhir/us/mcode/ValueSet/mcode-primary-or-uncertain-behavior-cancer-disorder-vs</code> (alternate form)</li>
+          <li><a href="StructureDefinition-mcode-secondary-cancer-condition.html">SecondaryCancerCondition</a>: <code class="highlighter-rouge">GET [base]/Condition?category=http://snomed.info/sct|128462008</code> (preferred form)</li>
+          <li><a href="StructureDefinition-mcode-secondary-cancer-condition.html">SecondaryCancerCondition</a>: <code class="highlighter-rouge">GET [base]/Condition?code:in=http://hl7.org/fhir/us/mcode/ValueSet/CancerStageTypeVS</code> (alternate form)</li>
+        </ul>
+      </li>
+      <li>Staging
+        <ul>
+          <li>Note: This single query returns all resources compliant with the profiles <a href="StructureDefinition-mcode-cancer-stage.html">CancerStage</a>, <a href="StructureDefinition-mcode-tnm-stage-group.html">TNMStageGroup</a>, <a href="StructureDefinition-mcode-tnm-primary-tumor-category.html">TNMPrimaryTumorCategory</a>, <a href="StructureDefinition-mcode-tnm-regional-nodes-category.html">TNMRegionalNodesCategory</a>, and <a href="StructureDefinition-mcode-tnm-distant-metastases-category.html">TNMDistantMetastasesCategory</a>:</li>
+          <li><a href="StructureDefinition-mcode-cancer-stage.html">CancerStage</a>: <code class="highlighter-rouge">GET [base]/Observation?category= http://snomed.info/sct|385356007</code> (preferred form)</li>
+          <li><a href="StructureDefinition-mcode-cancer-stage.html">CancerStage</a>: <code class="highlighter-rouge">GET [base]/Observation?code:in=http://hl7.org/fhir/us/mcode/ValueSet/mcode-cancer-stage-type-vs</code> (alternate form)</li>
+        </ul>
+      </li>
+      <li>Characterization
+        <ul>
+          <li><a href="StructureDefinition-mcode-tumor-marker-test.html">TumorMarkerTest</a>: <code class="highlighter-rouge">GET [base]/Observation?category=http://snomed.info/sct|250724005</code> (preferred form)</li>
+          <li><a href="StructureDefinition-mcode-tumor-marker-test.html">TumorMarkerTest</a>: <code class="highlighter-rouge">GET [base]/Observation?code:in=http://hl7.org/fhir/us/mcode/ValueSet/mcode-tumor-marker-test-vs</code> (alternate form)</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>Assessment
+    <ul>
+      <li><a href="StructureDefinition-mcode-comorbidities.html">Comorbidities</a>: <code class="highlighter-rouge">GET [base]/Observation?code=http://snomed.info/sct|398192003</code></li>
+      <li><a href="StructureDefinition-mcode-ecog-performance-status.html">ECOGPerformanceStatus</a>: <code class="highlighter-rouge">GET [base]/Observation?code=http://loinc.org|89247-1</code></li>
+      <li><a href="StructureDefinition-mcode-karnofsky-performance-status.html">KarnofskyPerformanceStatus</a>: <code class="highlighter-rouge">GET [base]/Observation?code=http://loinc.org|89243-0</code></li>
+      <li><a href="https://www.hl7.org/fhir/observation-vitalsigns.html">FHIR Vital Signs</a> and <a href="https://hl7.org/fhir/us/core/3.2.0/StructureDefinition-us-core-vital-signs.html">US Core Vital Signs</a>: <code class="highlighter-rouge">GET [base]/Observation?category=vital-signs</code></li>
+      <li><a href="http://hl7.org/fhir/us/core/StructureDefinition-us-core-diagnosticreport-lab.html">US Core DiagnosticReport Profile for Laboratory Results Reporting</a>: <code class="highlighter-rouge">GET [base]/DiagnosticReport?category=LAB</code> (note that <code class="highlighter-rouge">LAB</code> must be capitalized)</li>
+      <li><a href="http://hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab.html">US Core Laboratory Result Profile</a>: <code class="highlighter-rouge">GET [base]/Observation?category=laboratory</code></li>
+    </ul>
+  </li>
+  <li>Genomics
+    <ul>
+      <li><a href="StructureDefinition-mcode-genomic-variant.html">GenomicVariant</a>: <code class="highlighter-rouge">GET [base]/Observation?code=http://loinc.org|69548-6</code></li>
+      <li><a href="StructureDefinition-mcode-human-specimen.html">HumanSpecimen</a>: Resources referenced in the <code class="highlighter-rouge">specimen</code> element in resources conforming to <a href="StructureDefinition-mcode-genomic-variant.html">GenomicVariant</a> or <a href="StructureDefinition-mcode-genomics-report.html">GenomicsReport</a></li>
+      <li><a href="StructureDefinition-mcode-genomics-report.html">GenomicsReport</a>: <code class="highlighter-rouge">GET [base]/DiagnosticReport?code=http://loinc.org|81247-9</code></li>
+      <li><a href="StructureDefinition-mcode-genomic-region-studied.html">GenomicRegionStudied</a>: <code class="highlighter-rouge">GET [base]/Observation?code=http://loinc.org|53041-0</code></li>
+    </ul>
+  </li>
+  <li>Treatment
+    <ul>
+      <li>Medication
+        <ul>
+          <li><a href="StructureDefinition-mcode-cancer-related-medication-request.html">CancerRelatedMedicationRequest</a>: Resources conforming to this profile MAY be identified by (1) a code from <a href="ValueSet-mcode-cancer-disorder-vs.html">CancerDisorderVS</a> in the <code class="highlighter-rouge">reasonCode</code> element, and/or (2) a reference to a resource conforming to <a href="StructureDefinition-mcode-primary-cancer-condition.html">PrimaryCancerCondition</a> or <a href="StructureDefinition-mcode-secondary-cancer-condition.html">SecondaryCancerCondition</a> in the <code class="highlighter-rouge">reasonReference</code> element. Because these elements are not required, these criteria may not identify all conforming resources.</li>
+          <li><a href="StructureDefinition-mcode-cancer-related-medication-administration.html">CancerRelatedMedicationAdministration</a>: Same as <a href="StructureDefinition-mcode-cancer-related-medication-request.html">CancerRelatedMedicationRequest</a> as described above.</li>
+        </ul>
+      </li>
+      <li>Surgery
+        <ul>
+          <li><a href="StructureDefinition-mcode-cancer-related-surgical-procedure.html">CancerRelatedSurgicalProcedure</a>: <code class="highlighter-rouge">GET [base]/Procedure?code=http://snomed.info/sct|387713003</code> will identify all surgical procedures. <code class="highlighter-rouge">Procedure.code</code> is extensibly bound to <a href="ValueSet-mcode-cancer-related-surgical-procedure-vs.html">CancerRelatedSurgicalProcedureVS</a>, so further filtering to include only Procedures with <code class="highlighter-rouge">code</code> in this value set will identify some but not necessarily all cancer-related surgical procedures.</li>
+        </ul>
+      </li>
+      <li>Radiotherapy
+        <ul>
+          <li><a href="StructureDefinition-mcode-radiotherapy-course-summary.html">RadiotherapyCourseSummary</a>: <code class="highlighter-rouge">GET [base]/Procedure?code=mcode-radiotherapy-course-summary</code></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>Outcome
+    <ul>
+      <li><a href="StructureDefinition-mcode-cancer-disease-status.html">CancerDiseaseStatus</a>: <code class="highlighter-rouge">GET [base]/Observation?code=http://loinc.org|88040-1</code></li>
+      <li><a href="StructureDefinition-mcode-tumor.html">Tumor</a>: Not identifiable as there are no required elements with fixed values or required value sets in this profile. Note that <code class="highlighter-rouge">BodyStructure.morphology</code> is fixed to <code class="highlighter-rouge">http://snomed.info/sct|367651003</code>, but this is not a required element. This may therefore be used to identify some but not all BodyStructure resources conforming to this profile.</li>
+      <li><a href="StructureDefinition-mcode-tumor-size.html">TumorSize</a>: <code class="highlighter-rouge">GET [base]/Observation?code=http://loinc.org|21889-1</code></li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="publish-a-capabilitystatement-identifying-supported-profiles-and-operations">Publish a CapabilityStatement Identifying Supported Profiles and Operations</h4>
+
+<p>Each mCODE participant SHALL publish a FHIR CapabilityStatement listing their supported profiles, by declaring the profile in <code class="highlighter-rouge">CapabilityStatement.rest.resource.supportedProfile</code>. The CapabilityStatement SHALL be returned in response to a <code class="highlighter-rouge">GET [base]/metadata</code> request.</p>
+
+<p>ALL mCODE participants SHALL at minimum support the <a href="StructureDefinition-mcode-cancer-patient.html">CancerPatient</a> and <a href="StructureDefinition-mcode-primary-cancer-condition.html">PrimaryCancerCondition</a> profiles.</p>
+
+<h4 id="support-us-core-conformance-requirements">Support US Core Conformance Requirements</h4>
+
+<p>Additional <a href="https://hl7.org/fhir/us/core/general-requirements.html">conformance requirements from US Core</a> apply to RESTful interactions, searches, and resource formats in mCODE. mCODE "inherits" all US Core conformance requirements. US Core provides base profiles for many (but not all) mCODE profiles, outlines expectations for handling of missing or unknown data elements, and outlines how to associate provenance information associated with collection, transfer, and updating clinical information.</p>
+
+<p>International users of mCODE may find US Core an impediment to implementation. Application of mCODE to other countries is open to further discussion.</p>
+
+<h3 id="should-recommendations-for-conformance">"SHOULD" Recommendations for Conformance</h3>
+
+<p>mCODE participants SHOULD meet the following requirements for conformance:</p>
+
+<ol>
+  <li><a href="#support-all-mcode-profiles">Support all mCODE Profiles</a></li>
+  <li><a href="#support-the-mcode-patient-bundle">Support the mCODE Patient Bundle</a></li>
+</ol>
+
+<h4 id="support-all-mcode-profiles">Support All mCODE Profiles</h4>
+
+<p>In addition to supporting the core profiles as described above, mCODE participants SHOULD support all profiles defined in mCODE UNLESS the participant does not anticipate supplying or consuming a certain type of data, usually by virtue of playing a limited or specialized role in clinical or information workflows. For example, a genomics laboratory may support <a href="StructureDefinition-mcode-genomics-report.html">GenomicsReport</a>, but not vital signs or staging.</p>
+
+<p>Participants SHOULD also support the non-mCODE-specific profiles that are considered part of an <a href="StructureDefinition-mcode-patient-bundle.html">mCODE Patient Bundle</a>, such as <a href="http://hl7.org/fhir/StructureDefinition/bp">blood pressure</a>.</p>
+
+<h4 id="support-the-mcode-patient-bundle">Support the mCODE Patient Bundle</h4>
+
+<p>The <a href="StructureDefinition-mcode-patient-bundle.html">mCODE Patient Bundle</a> provides a mechanism to retrieve cancer-related resources for an in-scope Patient. Participants SHOULD support this CapabilityStatement (<a href="CapabilityStatement-mcode-sender-patient-bundle.html">sender</a>/<a href="CapabilityStatement-mcode-receiver-patient-bundle.html">receiver</a>) for the <a href="OperationDefinition-mcode-patient-everything.html">mcode-patient-everything</a> operation, which retrieves an mCODE Patient Bundle for a given Patient ID.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Patient/[id]/$mcode-everything
+</code></pre></div></div>
+
+<p>This endpoint SHALL support <code class="highlighter-rouge">start</code> and <code class="highlighter-rouge">end</code> parameters and MAY support the <code class="highlighter-rouge">_since</code>, <code class="highlighter-rouge">_type</code>, and <code class="highlighter-rouge">_count</code> parameters, which operate the same as in the <a href="https://www.hl7.org/fhir/operation-patient-everything.html"><code class="highlighter-rouge">Patient/[id]/$everything</code> operation</a>. The _since parameter is provided to support periodic queries to obtain additional information that has changed about the patient since the last query.</p>
+
+<p>For some types of resources, such as vital signs, a large number of resources may exist. Senders may use their discretion to select the resources that are most relevant, e.g., a subset of the vital signs that were recorded. Alternatively, servers may refuse to serve the request and indicate that the client asked for too much data (see <a href="https://www.hl7.org/fhir/operationoutcome.html">OperationOutcome</a>). To limit the number of included resources, callers MAY specify a <code class="highlighter-rouge">_count</code> parameter that pages through the results.</p>
+
+<!-- If the image below is not wrapped in a div tag, the publisher tries to wrap text around the image, which is not desired. -->
+<div style="text-align: center;"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="160px" preserveAspectRatio="none" style="width:517px;height:160px;background:#FFFFFF;" version="1.1" viewBox="0 0 517 160" width="517px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="258" x="128.5" y="28.1318">Retrieving an mCODE Patient Bundle</text><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="84" x2="84" y1="73.1973" y2="153.1196" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="436" x2="436" y1="73.1973" y2="153.1196" /><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="159" x="5" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="145" x="12" y="62.2305">mCODE Data Receiver</text><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="149" x="362" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="135" x="369" y="62.2305">mCODE Data Sender</text><polygon fill="#181818" points="424.5,102.1709,434.5,106.1709,424.5,110.1709,428.5,106.1709" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;" x1="84.5" x2="430.5" y1="106.1709" y2="106.1709" /><text fill="#000000" font-family="monospace" font-size="13" lengthAdjust="spacing" textLength="328" x="91.5" y="100.2671">GET&#160;[base]/Patient/[id]/$mcode-everything</text><polygon fill="#181818" points="95.5,131.1196,85.5,135.1196,95.5,139.1196,91.5,135.1196" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="89.5" x2="435.5" y1="135.1196" y2="135.1196" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="293" x="101.5" y="130.3647">HTTP response containing mCODE Patient Bundle</text></g></svg></div>
+
+<p>mCODE Patient Bundles SHALL be identified by an <code class="highlighter-rouge">id</code> value that matches the <code class="highlighter-rouge">id</code> in the contained CancerPatient-conforming resource.</p>
+
+<h4 id="use-metaprofile-to-signal-conformance">Use <code class="highlighter-rouge">meta.profile</code> to Signal Conformance</h4>
+
+<p>Participants SHOULD populate <code class="highlighter-rouge">meta.profile</code> elements for all resources to indicate which profiles the resources claim to conform to. Servers SHOULD also implement <a href="https://www.hl7.org/fhir/search.html#profile">profile search</a>, which allows participants to query using the <code class="highlighter-rouge">_profile</code> parameter to return resources conforming to the profiles declared in <code class="highlighter-rouge">meta.profile</code>.</p>
+
+<p>Profile search and population of <code class="highlighter-rouge">meta.profile</code> originate as "SHALL" requirements in the base FHIR specification; they are not  additional requirements imposed by mCODE. However, in practice, few implementations have followed these requirements. Refer to the <a href="https://www.hl7.org/fhir/profiling.html#CapabilityStatement.rest.resource.supportedProfile">FHIR Documentation on supported profiles</a> for details.</p>
+
+<h3 id="capability-statements">Capability Statements</h3>
+
+<ul>
+  <li><strong>Receiver</strong>
+    <ul>
+      <li><a href="CapabilityStatement-mcode-receiver-patient-bundle.html">mcode-receiver-patient-bundle</a></li>
+    </ul>
+  </li>
+  <li><strong>Sender</strong>
+    <ul>
+      <li><a href="CapabilityStatement-mcode-sender-patient-bundle.html">mcode-sender-patient-bundle</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="operations">Operations</h3>
+
+<ul>
+  <li><a href="OperationDefinition-mcode-patient-everything.html">mcode-patient-everything</a></li>
+</ul>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

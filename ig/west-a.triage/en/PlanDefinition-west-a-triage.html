@@ -1,0 +1,4890 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>WEST-A Triage - WEST-A Triage FHIR Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	
+
+<style type="text/css">body h2{--heading-prefix:"8.4"}</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of WEST-A Triage, made to show clinical views in a guide. <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8.4"}
+    h3,h4,h5,h6{--heading-prefix:"8.4"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">WEST-A Triage FHIR Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flag" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Mapping
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="west-a-patient-mapping.html">Patient</a>
+      </li>
+      <li>
+        <a href="west-a-triage-mapping.html">Triage</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="west-a-computable-guidelines.html">Computable guidelines</a>
+  </li>
+  <li>
+    <a href="clinical-views.html">Clinical views</a>
+  </li>
+  <li>
+    <a href="west-a-architecture.html">Architecture</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="changelog.html">Changelog</a>
+  </li>
+  <li>
+    <a href="https://vadimperetok.in/west-a-triage-ig/demo/">Demo</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>WEST-A Triage</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-canonical -->
+<div class="col-12">
+  
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">PlanDefinition: WEST-A Triage
+(Experimental)
+  </h2>
+
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://vadi2.github.io/west-a-triage-ig/PlanDefinition/west-a-triage<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://vadi2.github.io/west-a-triage-ig/PlanDefinition/west-a-triage"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">0.1.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://vadi2.github.io/west-a-triage-ig/PlanDefinition/west-a-triage|0.1.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            as of 
+2026-12-23
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">WestATriage</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+<div data-fhir="generated">
+<p>The calculable part of a WEST-A triage. First NEWS2 is calculated from the vital signs; then, once the nurse has assessed the warning symptoms of the chief complaint, a triage priority is proposed, which is the most urgent of the colour of the NEWS2 clinical risk, the priority of the warning symptoms, and yellow for the needs and processes that give yellow as the lowest priority. The triage nurse records the final priority as a WEST-A Triage Observation.</p>
+
+</div>
+
+
+<div data-fhir="generated">
+
+
+</div>
+
+  <!-- insert intro if present -->
+  
+
+
+
+<!--  <p>
+  Formats: <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.xml.html">XML</a>, <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.json.html">JSON</a>, <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/PlanDefinition-west-a-triage.ttl.html">Turtle</a>
+  </p>-->
+
+  
+
+
+  <div xmlns="http://www.w3.org/1999/xhtml">
+  <table class="narrative-table">
+    <tbody>
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="metadata"> </a>Metadata</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">WEST-A Triage</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Version</th>
+
+
+
+<td class="content-container">0.1.0</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Status</th>
+
+
+
+<td class="content-container">Draft</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Experimental</th>
+
+
+
+<td class="content-container">true</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Subject Type</th>
+
+
+
+<td class="content-container">
+    <a href="http://hl7.org/fhir/R4/codesystem-resource-types.html">http://hl7.org/fhir/resource-types</a>#Patient
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Jurisdiction</th>
+
+
+
+<td class="content-container">
+    Sweden
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward (Publisher)</th>
+
+
+
+<td class="content-container">WEST-A FHIR modelling (unofficial draft)</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">WEST-A FHIR modelling (unofficial draft)</td>
+
+
+</tr>
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container"><div><p>The calculable part of a WEST-A triage. First NEWS2 is calculated from the vital signs; then, once the nurse has assessed the warning symptoms of the chief complaint, a triage priority is proposed, which is the most urgent of the colour of the NEWS2 clinical risk, the priority of the warning symptoms, and yellow for the needs and processes that give yellow as the lowest priority. The triage nurse records the final priority as a WEST-A Triage Observation.</p>
+</div></td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Purpose</th>
+
+
+
+<td class="content-container"><div><p>Source: the WEST-A triage manual for adults without referral support (WEST A utan hänvisningsstöd), Västra Götalandsregionen, version 2025:02:01</p>
+</div></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Type</th>
+
+
+
+<td class="content-container">
+    <a href="http://terminology.hl7.org/7.5.0/CodeSystem-plan-definition-type.html">http://terminology.hl7.org/CodeSystem/plan-definition-type</a>#clinical-protocol
+
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Id</th>
+
+
+
+<td class="content-container">calculate-news2</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Calculate NEWS2</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">Calculate NEWS2 from the vital signs measured at triage</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="PlanDefinition-west-a-news2-calculation.html">WEST-A NEWS2 Calculation</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Id</th>
+
+
+
+<td class="content-container">propose-priority</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Propose the triage priority</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">When NEWS2 has been calculated and the warning symptoms of the chief complaint have been assessed, propose the most urgent of the priority from the vital parameters, the priority of the warning symptoms, and yellow for frail elderly, likely admission, or violence or sexual assault</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Trigger Type</th>
+
+
+
+<td class="content-container">Data Added</td>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-has-proposed-priority">Has Proposed Priority</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Selection Behavior</th>
+
+
+
+<td class="content-container">Exactly One</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+      
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action (Parent Action ID: propose-priority)</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Röd</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">NEWS2 7 or more (high clinical risk), or a red warning symptom</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Red
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-red">Proposed Priority Is Red</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+    
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Röd</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">NEWS2 7 or more (high clinical risk), or a red warning symptom</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Red
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-red">Proposed Priority Is Red</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+  
+    
+      
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action (Parent Action ID: propose-priority)</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Orange</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">NEWS2 5-6 (medium clinical risk), or an orange warning symptom</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Orange
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-orange">Proposed Priority Is Orange</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+    
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Orange</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">NEWS2 5-6 (medium clinical risk), or an orange warning symptom</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Orange
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-orange">Proposed Priority Is Orange</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+  
+    
+      
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action (Parent Action ID: propose-priority)</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Gul</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">A single NEWS2 parameter scoring 3 (low-medium clinical risk), a yellow warning symptom, or a need that gives yellow as the lowest priority</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Yellow
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-yellow">Proposed Priority Is Yellow</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+    
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Gul</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">A single NEWS2 parameter scoring 3 (low-medium clinical risk), a yellow warning symptom, or a need that gives yellow as the lowest priority</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Yellow
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-yellow">Proposed Priority Is Yellow</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+  
+    
+      
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action (Parent Action ID: propose-priority)</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Grön</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">NEWS2 0-4 (low clinical risk) and nothing more urgent</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Green
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-green">Proposed Priority Is Green</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+    
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Grön</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">NEWS2 0-4 (low clinical risk) and nothing more urgent</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    Green
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#westatriage-proposed-priority-is-green">Proposed Priority Is Green</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-west-a-record-triage-priority.html">WEST-A Record Triage Priority</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+  
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Logic</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Primary Library</th>
+
+
+
+<td class="content-container"><a href="Library-WestATriage.html">WEST-A Triage Logic</a></td>
+
+
+</tr>
+
+
+
+
+  
+  
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Library NEWS2
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="Library-WestANEWS2.html">WEST-A NEWS2 Logic</a> version: 0.1.0
+    <br/>
+    <em>Canonical URL</em>: <tt>https://vadi2.github.io/west-a-triage-ig/Library/WestANEWS2|0.1.0</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system WEST-A Triage Priority
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="CodeSystem-west-a-triage-priority-cs.html">WEST-A triage priority</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system LOINC
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html">Logical Observation Identifiers, Names and Codes (LOINC)</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://loinc.org</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system SNOMED CT
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://snomed.info/sct</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system WEST-A Triage Criterion
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="CodeSystem-west-a-triage-criterion-cs.html">WEST-A triage criterion</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs</tt>
+    
+    
+    
+  </td>
+</tr>
+
+
+  
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Red
+        <br/>
+      
+      <em>Code</em>: 1
+      <br/>
+      <em>System</em>: <tt>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Orange
+        <br/>
+      
+      <em>Code</em>: 2
+      <br/>
+      <em>System</em>: <tt>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Yellow
+        <br/>
+      
+      <em>Code</em>: 3
+      <br/>
+      <em>System</em>: <tt>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Green
+        <br/>
+      
+      <em>Code</em>: 4
+      <br/>
+      <em>System</em>: <tt>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Respiratory rate
+        <br/>
+      
+      <em>Code</em>: 9279-1
+      <br/>
+      <em>System</em>: <tt>http://loinc.org</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Oxygen saturation in Arterial blood
+        <br/>
+      
+      <em>Code</em>: 2708-6
+      <br/>
+      <em>System</em>: <tt>http://loinc.org</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Delivered oxygen flow rate
+        <br/>
+      
+      <em>Code</em>: 427081008
+      <br/>
+      <em>System</em>: <tt>http://snomed.info/sct</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Blood pressure panel with all children optional
+        <br/>
+      
+      <em>Code</em>: 85354-9
+      <br/>
+      <em>System</em>: <tt>http://loinc.org</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Heart rate
+        <br/>
+      
+      <em>Code</em>: 8867-4
+      <br/>
+      <em>System</em>: <tt>http://loinc.org</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+      <em>Code</em>: 1104441000000107
+      <br/>
+      <em>System</em>: <tt>http://snomed.info/sct</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Body temperature
+        <br/>
+      
+      <em>Code</em>: 8310-5
+      <br/>
+      <em>System</em>: <tt>http://loinc.org</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: No warning symptoms
+        <br/>
+      
+      <em>Code</em>: 163
+      <br/>
+      <em>System</em>: <tt>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs</tt>
+    </td>
+  </tr>
+
+  
+  <tr>
+  
+
+<th scope="row" class="row-header">Parameter</th>
+
+
+  <td class="content-container">
+    <table>
+      <thead>
+        <tr>
+          <td><em>Name</em></td>
+          <td><em>Use</em></td>
+          <td><em>Card.</em></td>
+          <td><em>Type</em></td>
+          <td><em>Documentation</em></td>
+        </tr>
+      </thead>
+      <tbody>
+      
+        <tr>
+          <td>Use Oxygen Saturation Scale 2</td>
+          <td>In</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Complaint Priority</td>
+          <td>In</td>
+          <td>0..1</td>
+          <td>Coding</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Triage Criteria</td>
+          <td>In</td>
+          <td>0..*</td>
+          <td>Coding</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Yellow As Lowest Priority</td>
+          <td>In</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Proposed Priority Is Yellow</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Has Proposed Priority</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Proposed Priority Is Green</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Proposed Priority Is Red</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>Proposed Priority Is Orange</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+      </tbody>
+    </table>
+  </td>
+</tr>
+
+  
+  
+  <tr>
+    <th colspan="2" scope="row" class="section-header"><a name="effective-data-requirements"> </a>PlanDefinition Logic Data Requirements</th>
+  </tr>
+  
+  
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/9279-1">LOINC: 9279-1</a> (Respiratory rate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/2708-6">LOINC: 2708-6</a> (Oxygen saturation in Arterial blood)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://snomed.info/id/427081008">SNOMED CT: 427081008</a> (Delivered oxygen flow rate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/85354-9">LOINC: 85354-9</a> (Blood pressure panel with all children optional)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/8867-4">LOINC: 8867-4</a> (Heart rate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://snomed.info/id/1104441000000107">SNOMED CT: 1104441000000107</a> (Alert Confusion Voice Pain Unresponsive scale score)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/8310-5">LOINC: 8310-5</a> (Body temperature)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+  
+          
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-respiration-rate-observation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Respiration Rate Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Respiratory rate&quot;])</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-respiration-rate"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/*
+ * The measured values, as CQL system types
+ */
+
+// breaths per minute
+define &quot;Respiration Rate&quot;:
+  &quot;Quantity Value&quot;(&quot;Respiration Rate Observation&quot;, '/min')</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-respiration-rate-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/*
+ * The parameter scores, one per component of the WEST-A NEWS2 Observation
+ */
+
+define &quot;Respiration Rate Score&quot;:
+  &quot;Score Respiration Rate&quot;(Round(&quot;Respiration Rate&quot;))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-oxygen-saturation-observation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Oxygen Saturation Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Oxygen saturation&quot;])</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-oxygen-saturation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// percent
+define &quot;Oxygen Saturation&quot;:
+  &quot;Quantity Value&quot;(&quot;Oxygen Saturation Observation&quot;, '%')</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-supplemental-oxygen-observation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Supplemental Oxygen Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Delivered oxygen flow rate&quot;])</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-oxygen-flow-rate"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// litres per minute, 0 for room air
+define &quot;Oxygen Flow Rate&quot;:
+  &quot;Quantity Value&quot;(&quot;Supplemental Oxygen Observation&quot;, 'L/min')</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-on-supplemental-oxygen"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;On Supplemental Oxygen&quot;:
+  &quot;Oxygen Flow Rate&quot; &gt; 0</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-oxygen-saturation-scale-2-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Oxygen Saturation Scale 2 Score&quot;:
+  &quot;Score Oxygen Saturation Scale 2&quot;(Round(&quot;Oxygen Saturation&quot;), &quot;On Supplemental Oxygen&quot;)</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-oxygen-saturation-scale-1-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Oxygen Saturation Scale 1 Score&quot;:
+  &quot;Score Oxygen Saturation Scale 1&quot;(Round(&quot;Oxygen Saturation&quot;))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-supplemental-oxygen-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Supplemental Oxygen Score&quot;:
+  &quot;Score Supplemental Oxygen&quot;(&quot;On Supplemental Oxygen&quot;)</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-blood-pressure-observation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Blood Pressure Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Blood pressure panel&quot;])</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-systolic-blood-pressure"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// mmHg, from the systolic component (LOINC 8480-6) of the blood pressure panel
+define &quot;Systolic Blood Pressure&quot;:
+  singleton from (
+    &quot;Blood Pressure Observation&quot;.component C
+      where exists (
+        C.code.coding K
+          where K.system.value = 'http://loinc.org'
+            and K.code.value = '8480-6'
+      )
+      return &quot;Value In&quot;(C.value as FHIR.Quantity, 'mm[Hg]')
+  )</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-systolic-blood-pressure-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Systolic Blood Pressure Score&quot;:
+  &quot;Score Systolic Blood Pressure&quot;(Round(&quot;Systolic Blood Pressure&quot;))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-heart-rate-observation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Heart Rate Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Heart rate&quot;])</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-pulse"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// beats per minute
+define &quot;Pulse&quot;:
+  &quot;Quantity Value&quot;(&quot;Heart Rate Observation&quot;, '/min')</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-pulse-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Pulse Score&quot;:
+  &quot;Score Pulse&quot;(Round(&quot;Pulse&quot;))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-consciousness-observation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Consciousness Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;ACVPU scale score&quot;])</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-alert"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// true for A (SNOMED CT 248234008 Mentally alert), false for C, V, P or U
+define &quot;Alert&quot;:
+  if (&quot;Consciousness Observation&quot;.value as FHIR.CodeableConcept) is null then null
+  else exists (
+    ((&quot;Consciousness Observation&quot;.value as FHIR.CodeableConcept).coding) K
+      where K.system.value = 'http://snomed.info/sct'
+        and K.code.value = '248234008'
+  )</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-consciousness-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Consciousness Score&quot;:
+  &quot;Score Consciousness&quot;(&quot;Alert&quot;)</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-body-temperature-observation"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Body Temperature Observation&quot;:
+  &quot;Latest&quot;([Observation: &quot;Body temperature&quot;])</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-temperature"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// degrees Celsius
+define &quot;Temperature&quot;:
+  &quot;Quantity Value&quot;(&quot;Body Temperature Observation&quot;, 'Cel')</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westanews2-temperature-score"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Temperature Score&quot;:
+  &quot;Score Temperature&quot;(Round(&quot;Temperature&quot;, 1))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-clinical-risk-for-40"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Clinical Risk For&quot;(scale2 Boolean):
+  &quot;Risk Band&quot;(&quot;Total Score For&quot;(scale2), &quot;Parameter Scores For&quot;(scale2))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-risk-band-41"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// WEST-A p. 6: 7 or more high, 5-6 medium, a single parameter scoring 3 low-medium, 0-4 low
+define function &quot;Risk Band&quot;(total Integer, scores List&lt;Integer&gt;):
+  case
+    when total is null then null
+    when total &gt;= 7 then 'high'
+    when total &gt;= 5 then 'medium'
+    when exists (scores S where S = 3) then 'low-medium'
+    else 'low'
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-total-score-for-42"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// NEWS2 is only calculated when all seven parameters are measured
+define function &quot;Total Score For&quot;(scale2 Boolean):
+  if Count(&quot;Parameter Scores For&quot;(scale2)) = 7 then Sum(&quot;Parameter Scores For&quot;(scale2)) else null</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-parameter-scores-for-43"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Parameter Scores For&quot;(scale2 Boolean):
+  {
+    &quot;Respiration Rate Score&quot;,
+    &quot;Oxygen Saturation Score For&quot;(scale2),
+    &quot;Supplemental Oxygen Score&quot;,
+    &quot;Systolic Blood Pressure Score&quot;,
+    &quot;Pulse Score&quot;,
+    &quot;Consciousness Score&quot;,
+    &quot;Temperature Score&quot;
+  }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-respiration-rate-44"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/*
+ * The NEWS2 chart (WEST-A p. 6): one function per parameter, from a measured value to a score.
+ * Each returns null when the value is missing. The chart gives whole numbers, and tenths of a
+ * degree for temperature, so a value is rounded to that precision before it is scored
+ * (half up): pulse 40.3 scores as 40, temperature 35.04 as 35.0.
+ */
+
+define function &quot;Score Respiration Rate&quot;(rate Decimal):
+  case
+    when rate is null then null
+    when rate &lt;= 8 then 3
+    when rate &lt;= 11 then 1
+    when rate &lt;= 20 then 0
+    when rate &lt;= 24 then 2
+    else 3
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-quantity-value-45"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Quantity Value&quot;(observation Observation, unit String):
+  &quot;Value In&quot;(observation.value as FHIR.Quantity, unit)</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-value-in-46"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// The value of a quantity in the given UCUM unit; null in any other unit, so that a value
+// in the wrong unit counts as not measured rather than being scored on the wrong scale
+define function &quot;Value In&quot;(quantity FHIR.Quantity, unit String):
+  if quantity.code.value = unit then quantity.value.value else null</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-latest-47"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Latest&quot;(observations List&lt;Observation&gt;):
+  Last(
+    observations O
+      where O.status.value in { 'final', 'amended', 'corrected' }
+      return all Tuple { observation: O, time: &quot;Effective Time&quot;(O) }
+      sort by time
+  ).observation</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-effective-time-48"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/*
+ * The latest final observation of each vital parameter
+ */
+
+// The time of an observation: effectiveDateTime or effectiveInstant, or the end (else the
+// start) of effectivePeriod
+define function &quot;Effective Time&quot;(observation Observation):
+  Coalesce(
+    (observation.effective as FHIR.dateTime).value,
+    (observation.effective as FHIR.instant).value,
+    (observation.effective as FHIR.Period).&quot;end&quot;.value,
+    (observation.effective as FHIR.Period).start.value
+  )</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-oxygen-saturation-score-for-49"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/*
+ * The total and the clinical risk, as functions of the oxygen saturation scale, so that a
+ * library that includes this one can choose the scale
+ */
+
+define function &quot;Oxygen Saturation Score For&quot;(scale2 Boolean):
+  if scale2 then &quot;Oxygen Saturation Scale 2 Score&quot; else &quot;Oxygen Saturation Scale 1 Score&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-oxygen-saturation-scale-2-50"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// Scale 2: 88-92 scores 0, and so does 93 or more on room air; on oxygen, 93 or more scores again
+define function &quot;Score Oxygen Saturation Scale 2&quot;(saturation Decimal, onOxygen Boolean):
+  case
+    when saturation is null then null
+    when saturation &lt;= 83 then 3
+    when saturation &lt;= 85 then 2
+    when saturation &lt;= 87 then 1
+    when saturation &lt;= 92 then 0
+    when onOxygen is null then null
+    when not onOxygen then 0
+    when saturation &lt;= 94 then 1
+    when saturation &lt;= 96 then 2
+    else 3
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-oxygen-saturation-scale-1-51"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Score Oxygen Saturation Scale 1&quot;(saturation Decimal):
+  case
+    when saturation is null then null
+    when saturation &lt;= 91 then 3
+    when saturation &lt;= 93 then 2
+    when saturation &lt;= 95 then 1
+    else 0
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-supplemental-oxygen-52"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Score Supplemental Oxygen&quot;(onOxygen Boolean):
+  case
+    when onOxygen is null then null
+    when onOxygen then 2
+    else 0
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-systolic-blood-pressure-53"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Score Systolic Blood Pressure&quot;(systolic Decimal):
+  case
+    when systolic is null then null
+    when systolic &lt;= 90 then 3
+    when systolic &lt;= 100 then 2
+    when systolic &lt;= 110 then 1
+    when systolic &lt;= 219 then 0
+    else 3
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-pulse-54"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Score Pulse&quot;(pulse Decimal):
+  case
+    when pulse is null then null
+    when pulse &lt;= 40 then 3
+    when pulse &lt;= 50 then 1
+    when pulse &lt;= 90 then 0
+    when pulse &lt;= 110 then 1
+    when pulse &lt;= 130 then 2
+    else 3
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-consciousness-55"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Score Consciousness&quot;(alert Boolean):
+  case
+    when alert is null then null
+    when alert then 0
+    else 3
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestANEWS2</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westanews2-score-temperature-56"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function &quot;Score Temperature&quot;(temperature Decimal):
+  case
+    when temperature is null then null
+    when temperature &lt;= 35.0 then 3
+    when temperature &lt;= 36.0 then 1
+    when temperature &lt;= 38.0 then 0
+    when temperature &lt;= 39.0 then 1
+    else 2
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+
+        
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-vital-parameter-priority"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Vital Parameter Priority&quot;:
+  &quot;Priority For Risk&quot;(NEWS2.&quot;Clinical Risk For&quot;(&quot;Use Oxygen Saturation Scale 2&quot;))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-red-warning-symptom-codes"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// The codes of the WEST-A triage criterion code system by the priority they give; the
+// build's tests check them against the priority property of every concept of the code system.
+// Green criteria apply from 07:00 to 16:00 (gynecology, p. 22); the logic does not check the time.
+define &quot;Red Warning Symptom Codes&quot;:
+  { '1', '4', '7', '11', '14', '18', '21', '23', '25', '30', '32', '35', '37', '40', '53', '72',
+    '74', '76', '80', '84', '86', '88', '90', '93', '95', '96', '97', '115', '116', '117', '118',
+    '119', '120', '121', '122', '123', '124', '125', '126', '127', '128', '129', '130', '131',
+    '132', '133', '139', '140', '141', '142', '143', '144', '145', '156' }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-orange-warning-symptom-codes"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Orange Warning Symptom Codes&quot;:
+  { '2', '5', '8', '10', '12', '15', '19', '22', '24', '26', '27', '31', '33', '36', '38', '39',
+    '41', '42', '54', '63', '64', '71', '73', '75', '77', '78', '81', '82', '83', '94', '98', '99',
+    '100', '101', '102', '111', '112', '113', '146', '147', '148', '149', '150', '157' }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-yellow-warning-symptom-codes"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Yellow Warning Symptom Codes&quot;:
+  { '3', '6', '9', '13', '16', '17', '20', '28', '29', '34', '43', '44', '45', '46', '51', '55',
+    '56', '59', '60', '61', '65', '67', '68', '79', '85', '87', '89', '91', '92', '103', '104',
+    '105', '106', '107', '108', '109', '110', '114', '134', '135', '136', '137', '138', '151',
+    '152', '153', '154', '155', '158' }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-green-warning-symptom-codes"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Green Warning Symptom Codes&quot;:
+  { '47', '48', '49', '50', '52', '57', '58', '62', '66', '69', '70' }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-warning-symptom-priority"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// The most urgent priority of the warning symptoms found; null when none was passed
+define &quot;Warning Symptom Priority&quot;:
+  &quot;Most Urgent&quot;((&quot;Triage Criteria&quot;) C return &quot;Warning Symptom Priority Of&quot;(C))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-assessed-complaint-priority"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// The warning symptoms are assessed when the nurse passed a warning symptom, &quot;No Warning
+// Symptoms&quot;, or a Complaint Priority
+define &quot;Assessed Complaint Priority&quot;:
+  &quot;Most Urgent&quot;({ &quot;Priority Code&quot;(&quot;Complaint Priority&quot;), &quot;Warning Symptom Priority&quot; })</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-need-codes"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Need Codes&quot;:
+  { '159', '160', '161', '162' }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-needs-found"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Needs Found&quot;:
+  (&quot;Triage Criteria&quot;) C
+    where C.system = 'https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs'
+      and C.code in &quot;Need Codes&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-lowest-priority-from-needs"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// A need from the triage criteria, or the parameter for a client that does not code them
+define &quot;Lowest Priority From Needs&quot;:
+  if &quot;Yellow As Lowest Priority&quot; or exists &quot;Needs Found&quot; then &quot;Yellow&quot; else null</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-proposed-priority"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// Proposed only when NEWS2 is calculated and the warning symptoms are assessed: without
+// either, the logic cannot know that nothing more urgent applies
+define &quot;Proposed Priority&quot;:
+  if &quot;Vital Parameter Priority&quot; is null or &quot;Assessed Complaint Priority&quot; is null then null
+  else &quot;Most Urgent&quot;({ &quot;Vital Parameter Priority&quot;, &quot;Assessed Complaint Priority&quot;, &quot;Lowest Priority From Needs&quot; })</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-proposed-priority-is-yellow"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Proposed Priority Is Yellow&quot;:
+  &quot;Proposed Priority&quot; ~ &quot;Yellow&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-has-proposed-priority"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Has Proposed Priority&quot;:
+  &quot;Proposed Priority&quot; is not null</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-proposed-priority-is-green"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Proposed Priority Is Green&quot;:
+  &quot;Proposed Priority&quot; ~ &quot;Green&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-proposed-priority-is-red"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Proposed Priority Is Red&quot;:
+  &quot;Proposed Priority&quot; ~ &quot;Red&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+    
+      <a name="westatriage-proposed-priority-is-orange"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Proposed Priority Is Orange&quot;:
+  &quot;Proposed Priority&quot; ~ &quot;Orange&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westatriage-priority-for-risk-39"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// WEST-A p. 6: the colour of each NEWS2 clinical risk band
+define function &quot;Priority For Risk&quot;(risk String):
+  case risk
+    when 'high' then &quot;Red&quot;
+    when 'medium' then &quot;Orange&quot;
+    when 'low-medium' then &quot;Yellow&quot;
+    when 'low' then &quot;Green&quot;
+    else null
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westatriage-most-urgent-57"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// The codes of the triage priority code system sort from most urgent (1) to least urgent (4)
+define function &quot;Most Urgent&quot;(priorities List&lt;System.Code&gt;):
+  First(
+    priorities P
+      where P is not null
+      sort by code
+  )</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westatriage-priority-code-58"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// This library's code for a priority code from a client, which may lack the display or
+// carry another one; null for a code that is not a WEST-A triage priority
+define function &quot;Priority Code&quot;(priority System.Code):
+  if priority.system != 'https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs' then null
+  else case priority.code
+    when '1' then &quot;Red&quot;
+    when '2' then &quot;Orange&quot;
+    when '3' then &quot;Yellow&quot;
+    when '4' then &quot;Green&quot;
+    else null
+  end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> WestATriage</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+    
+      
+    
+    
+      <a name="westatriage-warning-symptom-priority-of-59"> </a>
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// The priority of a warning symptom, Green for &quot;No Warning Symptoms&quot;; null for a need, a group
+// of criteria, or a code that is not a WEST-A triage criterion
+define function &quot;Warning Symptom Priority Of&quot;(criterion System.Code):
+  if criterion.system != 'https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs' then null
+  else if criterion.code in &quot;Red Warning Symptom Codes&quot; then &quot;Red&quot;
+  else if criterion.code in &quot;Orange Warning Symptom Codes&quot; then &quot;Orange&quot;
+  else if criterion.code in &quot;Yellow Warning Symptom Codes&quot; then &quot;Yellow&quot;
+  else if criterion.code in &quot;Green Warning Symptom Codes&quot; or criterion.code = &quot;No Warning Symptoms&quot;.code then &quot;Green&quot;
+  else null</code></pre>
+  </td>
+
+</tr>
+
+
+
+
+
+  
+  
+
+
+
+
+<tr>
+  <th colspan="2" scope="row" class="row-header">Generated using version 0.5.8 of the sample-content-ig Liquid templates</th>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/vadi2/west-a-triage-ig">WEST-A FHIR modelling (unofficial draft)</a>.  
+          Package west-a.triage#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-23 13:52:00 +0000">
+    2026-12-23
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

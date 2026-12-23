@@ -1,0 +1,813 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/conformance-profiles.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Profile Conformance - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/conformance-profiles.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"10"}
+    h3,h4,h5,h6{--heading-prefix:"10"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Profile Conformance</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Profile Conformance</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#profile-base" id="markdown-toc-profile-base">Profile Base</a></li>
+  <li><a href="#profile-level-conformance-expectations" id="markdown-toc-profile-level-conformance-expectations">Profile-Level Conformance Expectations</a></li>
+  <li><a href="#element-level-conformance-expectations" id="markdown-toc-element-level-conformance-expectations">Element-Level Conformance Expectations</a></li>
+  <li><a href="#must-implement-summary" id="markdown-toc-must-implement-summary">Must-Implement Summary</a></li>
+</ul>
+
+</div>
+<h3 id="profile-base">Profile Base</h3>
+
+<p>Most mCODE profiles are based on US Core profiles defined in the <a href="http://hl7.org/fhir/us/core/index.html">US Core Implementation Guide (v6.1.0)</a>. For example, <a href="StructureDefinition-mcode-cancer-patient.html">CancerPatient</a> is based on the <a href="http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html">US Core Patient</a> profile. Because of the way profiles work in FHIR, any resource that validates against an mCODE profile that is based a US Core profile will automatically be in compliance with the US Core profile.</p>
+
+<p>Where US Core does not provide an appropriate base profile, mCODE profiles FHIR resources. An example is <a href="StructureDefinition-mcode-cancer-disease-status.html">CancerDiseaseStatus</a>, based on Observation because US Core does not provide a profile for non-laboratory observations.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Profile</th>
+      <th>Based on US Core?</th>
+      <th>Immediate Parent Profile</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="StructureDefinition-mcode-ALL-risk-assessment.html">ALL Risk Assessment</a></td>
+      <td>no</td>
+      <td>CancerRiskAssessment</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-body-structure-identifier.html">Body Structure Identifier</a></td>
+      <td>no</td>
+      <td>Identifier</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-body-surface-area.html">Body Surface Area</a></td>
+      <td>yes</td>
+      <td>US Core Vital Signs</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-cancer-disease-status.html">Cancer Disease Status</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-cancer-patient.html">Cancer Patient</a></td>
+      <td>yes</td>
+      <td>US Core Patient</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-cancer-related-medication-administration.html">Cancer-Related Medication Administration</a></td>
+      <td>no</td>
+      <td>Medication Administration</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-cancer-related-medication-request.html">Cancer-Related Medication Request</a></td>
+      <td>yes</td>
+      <td>US Core Medication Request</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-cancer-related-surgical-procedure.html">Cancer-Related Surgical Procedure</a></td>
+      <td>yes</td>
+      <td>US Core Procedure</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-cancer-risk-assessment.html">Cancer Risk Assessment</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-cancer-stage.html">Cancer Stage</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td>[CLL Binet Stage Profile][CLLBinetStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td>[CLL Rai Stage Profile][CLLRaiStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-comorbidities.html">Comorbidities</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-deauville-scale.html">Deauville Scale</a></td>
+      <td>yes</td>
+      <td>US Core Observation Imaging Result</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-ecog-performance-status.html">ECOG Performance Status</a></td>
+      <td>yes</td>
+      <td>US Core Observation Clinical Test Result</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-genomic-region-studied.html">Genomic Region Studied</a></td>
+      <td>no</td>
+      <td>Genomics Reporting IG RegionStudied</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-genomics-report.html">Genomics Report</a></td>
+      <td>no</td>
+      <td>Genomics Reporting IG GenomicsReport</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-genomic-variant.html">Genomic Variant</a></td>
+      <td>no</td>
+      <td>Genomics Reporting IG Variant</td>
+    </tr>
+    <tr>
+      <td>[Gynecologic Tumor FIGO Stage][GynecologicTumorFigoStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-histologic-behavior-and-type.html">Histologic Behavior and Type</a></td>
+      <td>yes</td>
+      <td>US Core Laboratory Result Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-histologic-grade.html">Histologic Grade</a></td>
+      <td>yes</td>
+      <td>US Core Laboratory Result Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-history-of-metastatic-cancer.html">History of Metastatic Cancer</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-human-specimen.html">Human Specimen</a></td>
+      <td>no</td>
+      <td>Specimen</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-karnofsky-performance-status.html">Karnofsky Performance Status</a></td>
+      <td>yes</td>
+      <td>US Core Observation Clinical Test Result</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-lansky-play-performance-status.html">Lansky Play Performance Status</a></td>
+      <td>yes</td>
+      <td>US Core Observation Clinical Test Result</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-lymphoma-stage.html">Lymphoma Stage Profile</a></td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-patient-bundle.html">mCODE Patient Bundle</a></td>
+      <td>no</td>
+      <td>Bundle</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-patient-group.html">mCODE Patient Group</a></td>
+      <td>no</td>
+      <td>Group</td>
+    </tr>
+    <tr>
+      <td>[Melanoma Breslow Depth Stage][MelanomaBreslowDepthStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td>[Melanoma Clark Level][MelanomaClarkLevel]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td>[Myeloma ISS Stage][MyelomaISSStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td>[Myeloma RISS Stage][MyelomaRISSStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td>[Neuroblastoma INRGSS Stage][NeuroblastomaINRGSSStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td>[Neuroblastoma INSS Stage][NeuroblastomaINSSStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-primary-cancer-condition.html">Primary Cancer Condition</a></td>
+      <td>yes</td>
+      <td>US Core Condition Problems Health Concerns</td>
+    </tr>
+    <tr>
+      <td>[Prostate Gleason Grade Group][ProstateGleasonGradeGroup]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-radiotherapy-course-summary.html">Radiotherapy Course Summary</a></td>
+      <td>yes</td>
+      <td>US Core Procedure</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-radiotherapy-volume.html">Radiotherapy Volume</a></td>
+      <td>no</td>
+      <td>BodyStructure</td>
+    </tr>
+    <tr>
+      <td>[Rhabdomyosarcoma Clinical Group][RhabdomyosarcomaClinicalGroupStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-rhabdomyosarcoma-risk-assessment.html">Rhabdomyosarcoma Risk Assessment</a></td>
+      <td>no</td>
+      <td>CancerRiskAssessment</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-secondary-cancer-condition.html">Secondary Cancer Condition</a></td>
+      <td>yes</td>
+      <td>US Core Condition Problems Health Concerns</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tnm-distant-metastases-category.html">TNM Distant Metastases Category</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tnm-primary-tumor-category.html">TNM Primary Tumor Category</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tnm-regional-nodes-category.html">TNM Regional Nodes Category</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tnm-stage-group.html">TNM Stage Group TNM</a></td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tumor.html">Tumor</a></td>
+      <td>no</td>
+      <td>BodyStructure</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tumor-marker-test.html">Tumor Marker Test</a></td>
+      <td>yes</td>
+      <td>US Core Laboratory Result Observation</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tumor-morphology.html">Tumor Morphology</a></td>
+      <td>yes</td>
+      <td>US Core Diagnostic Report Profile Laboratory Reporting</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mcode-tumor-size.html">Tumor Size</a></td>
+      <td>no</td>
+      <td>Observation</td>
+    </tr>
+    <tr>
+      <td>[Wilms Tumor Stage][WilmsTumorStage]</td>
+      <td>no</td>
+      <td>CancerStage</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="profile-level-conformance-expectations">Profile-Level Conformance Expectations</h3>
+
+<p>mCODE expresses requirements and expectations for implementers on the level of entire profiles and individual data elements within those profiles. The conformance rules concerning profiles are as follows:</p>
+
+<ol>
+  <li>All mCODE profiles that have a top-level Must-Support (MS) flag SHALL be implemented<sup id="fnref:1"><a href="#fn:1" class="footnote">1</a></sup>.</li>
+  <li>All profiles defined in mCODE SHOULD be implemented UNLESS the participant does not anticipate supplying or consuming a certain type of data, usually by virtue of playing a limited or specialized role in clinical or information workflows.</li>
+  <li>The list of implemented profiles SHALL be published in a CapabilityStatement.</li>
+  <li>For each implemented profile, a Data Sender SHALL follow that profile's conformance statement describing what data SHALL or SHOULD conform to that profile<sup id="fnref:2"><a href="#fn:2" class="footnote">2</a></sup>.</li>
+  <li>Support of data elements that <a href="https://www.hl7.org/fhir/references.html">reference</a> other profiles MAY require implementers to support additional profiles.</li>
+  <li>A Sender has the responsibility for creating instances that conform to the target profile. All such instances must pass <a href="https://www.hl7.org/fhir/validation.html">validation</a> against the selected profile.</li>
+  <li>A Receiver SHOULD perform validation on instances it receives. If an instance fails validation, the Receiver MAY reject the instance.</li>
+</ol>
+
+<p>Regarding #7, there are several ways the Receiver can identify the correct profile to use for validation:</p>
+
+<ul>
+  <li>The instance is received in response to a <a href="https://www.hl7.org/fhir/search.html#profile">profile search</a>, so the validating profile is known in advance.</li>
+  <li>The instance self-identifies an mCODE profile using <code class="highlighter-rouge">meta.profile</code>. Every Data Sender SHOULD populate this element.</li>
+  <li>The Data Receiver examines the contents of the instance to associate it with a profile. Often, there is an identifying code or category that can be used to associate an instance with a profile.</li>
+  <li>The Data Receiver iteratively tries to validate against each of its supported profiles applicable to the instance's resource type. This is typically a means of last resort.</li>
+</ul>
+
+<h3 id="element-level-conformance-expectations">Element-Level Conformance Expectations</h3>
+
+<h4 id="implementing-a-data-element">Implementing a Data Element</h4>
+
+<p>Implementing an mCODE data element means:</p>
+
+<ol>
+  <li>A Data Sender SHALL be capable of populating the element, UNLESS the sender does not anticipate supplying or consuming the element, usually by virtue of playing a limited or specialized role in clinical or information workflows.</li>
+  <li>If the element's minimum cardinality is greater than zero, and the Sender lacks the data necessary to populate the element, then the <a href="http://hl7.org/fhir/us/core/general-guidance.html#missing-data">US Core rules on missing data</a> SHALL be followed.</li>
+  <li>If the element's minimum cardinality is zero and the Sender lacks the data necessary to populate the element, the element SHOULD be entirely omitted. If there is a specific reason the data is missing, a data absent reason (described in the <a href="http://hl7.org/fhir/us/core/general-guidance.html#missing-data">US Core rules on missing data</a>) MAY be substituted.</li>
+  <li>Senders SHALL NOT substitute nonsense or filler values for missing values.</li>
+  <li>Receivers SHALL be capable of meaningfully processing the element. Depending on context, "meaningful processing" might mean displaying the data element for human use, reacting to it, or storing it for other purposes.</li>
+</ol>
+
+<h4 id="must-implement-versus-must-support">Must-Implement (Versus "Must-Support")</h4>
+
+<p>An implementer SHALL implement certain data elements. These are not necessarily the ones labeled "Must-Support" in the specification. Must-Support elements (marked with the <span style="padding-left: 3px; padding-right: 3px; color: white; background-color: red">S</span> flag in IG profile pages) do not <em>necessarily</em> need to be implemented, and certain elements that lack MS flags <em>may have to be</em> implemented.</p>
+
+<p>To see which elements have MS flags, consult the "Snapshot Table" or "Snapshot Table (Must-Support)" views of a profile. The "Snapshot Table" view shows <em>all</em> elements, with flags (<span style="padding-left: 3px; padding-right: 3px; color: white; background-color: red">S</span>) identifying the subset of these elements that are MS. The "Snapshot Table (Must-Support)" view shows <em>only</em> MS elements and therefore does not display MS flags. Note that the "Differential Table" profile view hides MS flags inherited from the parent profile, and is therefore not appropriate for identifying MS elements in a profile.</p>
+
+<p>Outside of data elements that must be implemented, additional data elements MAY be implemented. If a data element is implemented, the profile must be interpreted as if an MS flag were present on that element.</p>
+
+<h4 id="must-implement-rules">Must-Implement Rules</h4>
+
+<p>The following rules determine which data elements must be implemented:</p>
+
+<ol>
+  <li>Only data elements in implemented profiles (as declared in the Sender or Receiver's CapabilityStatement) can be designated as Must-Implement (MI). In other words, if a profile is not implemented, then none of the elements of that profile must be implemented, regardless of MS flags<sup id="fnref:3"><a href="#fn:3" class="footnote">3</a></sup>. <em>This rule takes precedence over subsequent rules.</em></li>
+  <li>A top-level element with an MS flag SHALL be implemented.</li>
+  <li>A nested element (at the second-level or below) with MS flag whose parents all are implemented SHALL be implemented. Note that this includes parent elements that have been implemented electively.</li>
+  <li>An element whose cardinality is 0..0 does NOT need to be implemented, regardless of MS flag<sup id="fnref:4"><a href="#fn:4" class="footnote">4</a></sup>.</li>
+  <li>For Data Senders, a <a href="#definition-of-required">required element</a> SHALL be implemented, regardless of whether that element has an MS flag. This is because Data Senders must populate required elements.</li>
+  <li>For Data Receivers, a <a href="#definition-of-required">required element</a> without an MS flag does NOT have to be implemented<sup id="fnref:5"><a href="#fn:5" class="footnote">5</a></sup>. This is because Receivers have the option of ignoring an element passed to them if they have elected to not support that element.</li>
+</ol>
+
+<p>More complex cases involving references, sliced arrays, and choice types are outlined in the <a href="#must-implement-summary">Must-Implement Summary</a>.</p>
+
+<h4 id="definition-of-required">Definition of "Required"</h4>
+
+<p>An mCODE data element is <strong>required</strong> if any of the following criteria are met:</p>
+
+<ul>
+  <li>The element is a top-level element (a first-level property of the resource) and its minimum cardinality is &gt; 0 in the profile.</li>
+  <li>The element is not a top-level element (a second-level property or below), its minimum cardinality is &gt; 0, and all elements directly containing that element have minimum cardinality &gt; 0 in the profile.</li>
+</ul>
+
+<p>In terms of instances, if profile P has an optional element A whose child element B has minimum cardinality &gt; 0, then any instance where element A is present will only conform to P if element B is present.</p>
+
+<h3 id="must-implement-summary">Must-Implement Summary</h3>
+
+<p>The following table summarizes how Must-Implement (MI) requirements derive from Must-Support (MS) flags. For the sake of completeness, this table covers certain cases not seen in mCODE.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>MS-Flagged Element</th>
+      <th>Data Sender (Server) Must Implement?</th>
+      <th>Data Receiver (Client) Must Implement?</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Top level element, or nested element whose parents are all MS</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td><a href="StructureDefinition-mcode-cancer-disease-status.html"><code class="highlighter-rouge">CancerDiseaseStatus.focus</code></a> or <a href="StructureDefinition-mcode-cancer-related-medication-request.html"><code class="highlighter-rouge">CancerRelatedMedicationRequest.dosageInstruction.text</code></a></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Element is a nested (child) element and there is no MS flag on its parent element</td>
+      <td>MI only if the Sender elects to implement the parent element</td>
+      <td>MI only if the Receiver elects to implement the parent element</td>
+      <td><a href="https://bit.ly/us-core-2021Jan-StructureDefinition-us-core-patient">US Core Patient version 3.2</a> <code class="highlighter-rouge">Patient.telecom.system</code></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Element is a <a href="https://www.hl7.org/fhir/datatypes.html#complex">complex data type</a> (such as CodeableConcept) with no MS flag on any immediate sub-element</td>
+      <td>MI <a href="https://bit.ly/us-core-2021Jan-conformance-expectations-must-support">at least one sub-element</a>, and SHOULD implement every sub-element for which the server might possess data</td>
+      <td>MI every sub-element (since the Receiver cannot anticipate which sub-elements might be populated)</td>
+      <td><a href="StructureDefinition-mcode-primary-cancer-condition.html"><code class="highlighter-rouge">PrimaryCancerCondition.code</code></a></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Element is a <a href="https://www.hl7.org/fhir/datatypes.html#complex">complex data type</a> with an MS flag on one or more immediate sub-elements</td>
+      <td>MI <a href="https://bit.ly/us-core-2021Jan-conformance-expectations-must-support">only the sub-elements that are explicitly flagged</a></td>
+      <td>same</td>
+      <td><a href="StructureDefinition-mcode-cancer-patient.html"><code class="highlighter-rouge">CancerPatient.name</code></a></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Element is a <a href="https://www.hl7.org/fhir/stu3/formats.html#choice">choice [x] type</a> with no MS flag on any choice</td>
+      <td>MI at least one datatype choice, and SHOULD implement every datatype for which the server might possess data</td>
+      <td>MI <strong>all</strong> datatype choices (since the Receiver cannot anticipate which sub-elements might be populated)</td>
+      <td><a href="StructureDefinition-mcode-cancer-patient.html"><code class="highlighter-rouge">CancerPatient.deceased[x]</code></a></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Element is a <a href="https://www.hl7.org/fhir/stu3/formats.html#choice">choice [x] type</a> with an MS flag on one or more choice</td>
+      <td>MI only on the datatype choice(s) that are explicitly flagged</td>
+      <td>same</td>
+      <td><a href="https://bit.ly/us-core-2021Jan-StructureDefinition-us-core-observation-lab">US Core Laboratory Result Observation Profile version 3.2</a> <code class="highlighter-rouge">Observation.value[x]</code></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Element is a <a href="https://www.hl7.org/fhir/references.html#2.3.0">Reference() data type</a> with no MS flag on any referenced resource or profile</td>
+      <td>MI all resources or profiles in the reference that are in Sender's capability statement</td>
+      <td>MI all resources or profiles in the reference unless they are outside the scope of the Receiver's capability statement</td>
+      <td><a href="StructureDefinition-mcode-tumor.html"><code class="highlighter-rouge">Tumor.extension[mcode-related-condition].value[x]</code></a></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Element is a <a href="https://www.hl7.org/fhir/references.html#2.3.0">Reference() data type</a> with an MS flag on one or more of the referenced types</td>
+      <td>MI only on the resources or profiles in the reference that are explicitly MS-flagged, and only if they are in the Sender's capability statement</td>
+      <td>MI only on the resources or profiles in the reference that are explicitly MS-flagged, and only if they are in the Receiver's capability statement</td>
+      <td><a href="https://bit.ly/us-core-2021Jan-StructureDefinition-us-core-documentreference">US Core DocumentReference Profile version 3.2</a> <code class="highlighter-rouge">DocumentReference.author</code></td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Element is a <a href="https://www.hl7.org/fhir/backboneelement.html#2.29.0">backbone data type</a></td>
+      <td>No implementation requirement on sub-elements unless they are explicitly MS-flagged</td>
+      <td>same</td>
+      <td><a href="https://hl7.org/fhir/uv/sdc/2019May/sdc-questionnaireresponse.html"><code class="highlighter-rouge">SDC QuestionnaireResponse.item</code></a> (subelement <code class="highlighter-rouge">QuestionResponse.item.definition</code> is not MS)</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Element is an <a href="https://www.hl7.org/fhir/profiling.html#slicing">array that is sliced</a>, with no MS flag on any slice</td>
+      <td>SHALL be able to populate the array, but <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=35718826#GuidetoDesigningResources-HowdoIinterpret'MustSupport'withrespecttoslicing?">no implementation requirement any particular slice</a></td>
+      <td>MI array and its contents, including any or all defined slices</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Element is an <a href="https://www.hl7.org/fhir/profiling.html#slicing">array that is sliced</a>, with MS flags on one or more slices</td>
+      <td>MI only on the slices that have MS flags</td>
+      <td>same</td>
+      <td><a href="StructureDefinition-mcode-tnm-stage-group.html"><code class="highlighter-rouge">TNMStageGroup.hasMember</code></a></td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Element that has MS flag is a slice and the containing array does not have an MS flag</td>
+      <td>No implementation requirement on the slice</td>
+      <td>same</td>
+      <td><a href="http://hl7.org/fhir/us/core/StructureDefinition-us-core-patient.html">US Core Patient Profile version 3.1.1</a> <code class="highlighter-rouge">Patient.extension:us-core-race</code> (because <code class="highlighter-rouge">Patient.extension</code> is not MS)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Footnotes:</p>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+<div class="footnotes">
+  <ol>
+    <li id="fn:1">
+      <p>Although not common practice, profiles can have MS flags at the very top level (see <a href="StructureDefinition-mcode-cancer-patient.html">CancerPatient</a> for example). <a href="#fnref:1" class="reversefootnote">&#8617;</a></p>
+    </li>
+    <li id="fn:2">
+      <p>Typically, data reasonably expected to conform to an mCODE profile SHOULD conform to that profile. This rule is intended to discourage an mCODE Data Sender from creating different representations for data that <em>should</em> fall into the scope of mCODE. Compliance to this kind of condition is difficult to enforce, so it is expressed as a SHOULD. <a href="#fnref:2" class="reversefootnote">&#8617;</a></p>
+    </li>
+    <li id="fn:3">
+      <p>However, in FHIR, when exchanging ANY resources, systems SHOULD retain unknown extensions when they are capable of doing so, and they SHOULD retain core elements when they are capable of doing so (see <a href="https://www.hl7.org/fhir/extensibility.html#exchange">https://www.hl7.org/fhir/extensibility.html#exchange</a>) <a href="#fnref:3" class="reversefootnote">&#8617;</a></p>
+    </li>
+    <li id="fn:4">
+      <p>When inheriting from another profile, it is possible to set the upper cardinality to zero on an element that was MS in the parent profile. For example, you could inherit from US Core Patient, but forbid the patient’s name for privacy reasons.  In this case, neither Sender nor Receiver are expected to populate or support the element – in fact, it would be an error if the element were present. <a href="#fnref:4" class="reversefootnote">&#8617;</a></p>
+    </li>
+    <li id="fn:5">
+      <p>An example is a Receiver that does not meaningfully process a required element even though it was populated by the Sender. <a href="#fnref:5" class="reversefootnote">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

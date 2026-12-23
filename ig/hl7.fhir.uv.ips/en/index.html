@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/uv/ips/2.0.1/en/index.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Home - International Patient Summary Implementation Guide v2.0.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of International Patient Summary, made to show clinical views in a guide. <a href="http://hl7.org/fhir/uv/ips/2.0.1/en/index.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"1"}
+    h3,h4,h5,h6{--heading-prefix:"1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">International Patient Summary Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">2.0.1 - STU 2
+
+
+
+  <img alt="International flag" src="../assets/images/001.svg" height="16" title="International"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="toc.html">Table of Contents</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">General Principles and Design
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="General-Principles.html">General Principles</a>
+      </li>
+      <li>
+        <a href="Design-Conventions.html">Design Conventions</a>
+      </li>
+      <li>
+        <a href="Must-Support-and-Obligations.html">Must Support and Obligations</a>
+      </li>
+      <li>
+        <a href="Empty-Sections-and-Missing-Data.html">Empty Sections &amp; Missing Data</a>
+      </li>
+      <li>
+        <a href="Generation-and-Data-Inclusion.html">Generation and Data Inclusion</a>
+      </li>
+      <li>
+        <a href="Privacy-and-Security-Considerations.html">Privacy and Security Considerations</a>
+      </li>
+      <li>
+        <a href="Known-Issues-and-Future-Development.html">Known Issues and Future Development</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="Structure-of-the-International-Patient-Summary.html">The &quot;IPS&quot;</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="StructureDefinition-Composition-uv-ips.html">IPS Composition</a>
+      </li>
+      <li>
+        <a href="profiles.html">IPS Library (Profiles)</a>
+      </li>
+      <li>
+        <a href="actors.html">Actors</a>
+      </li>
+      <li>
+        <a href="CapabilityStatement-ips-server.html">CapabilityStatement</a>
+      </li>
+      <li>
+        <a href="OperationDefinition-summary.html">Operations</a>
+      </li>
+      <li>
+        <a href="Data-Types-Defined-in-this-Guide.html">Datatypes</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="StructureDefinition-IPSSectionsLM-mappings.html">Model</a>
+      </li>
+      <li>
+        <a href="examples.html">Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="About.html">About</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="copyrights.html">Copyrights</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changes.html">Change Log</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Home</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Home</h2>
+  
+
+
+
+
+  <table class="colstu" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://hl7.org/fhir/uv/ips/ImplementationGuide/hl7.fhir.uv.ips<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/uv/ips/ImplementationGuide/hl7.fhir.uv.ips"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.0.1<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/uv/ips/ImplementationGuide/hl7.fhir.uv.ips|2.0.1"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="4">
+        
+          <i>
+            
+              IG
+            
+            Standards status:
+          </i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Trial-use</a>
+          
+          
+        
+      </td>
+
+      <td>
+        <a href="http://hl7.org/fhir/versions.html#maturity">Maturity Level</a>: 3
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">InternationalPatientSummaryIG</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#purpose" id="markdown-toc-purpose">Purpose</a></li>
+  <li><a href="#project-background" id="markdown-toc-project-background">Project Background</a></li>
+  <li><a href="#project-scope" id="markdown-toc-project-scope">Project Scope</a></li>
+  <li><a href="#relationships-with-other-projects-and-guidelines" id="markdown-toc-relationships-with-other-projects-and-guidelines">Relationships with Other Projects and Guidelines</a></li>
+  <li><a href="#authors-and-contributors" id="markdown-toc-authors-and-contributors">Authors and Contributors</a></li>
+</ul>
+
+</div>
+<p>An <strong>International Patient Summary (IPS) document</strong> is an electronic health record extract containing essential healthcare information about a subject of care.
+As specified in <a href="https://www.iso.org/standard/84639.html">ISO 27269</a>, it is designed for supporting the use case scenario for ‘unplanned, cross border care’, but it is not limited to it.</p>
+
+<p>It is intended to be international, i.e., to provide generic solutions for global application beyond a particular region or country.</p>
+
+<p>The IPS dataset is <strong>minimal and non-exhaustive; specialty-agnostic and condition-independent; but still clinically relevant</strong>.</p>
+
+<p>The IPS document is composed by a set of robust, well-defined and potentially reusable sets of core data items (indicated as IPS library in the figure below). The tight focus of the IPS on unplanned care is in this case not a limitation, but, on the contrary, facilitates its potential re-use beyond the IPS scope.</p>
+
+<p><strong>Figure 1: The IPS product and by-products</strong></p>
+<p><img src="IPS_doc_library.png" class="figure-img img-responsive img-rounded center-block" alt="Figure 1: The IPS product and by-products" style="width:70%" /></p>
+<div style="clear:both;"></div>
+
+<h3 id="purpose">Purpose</h3>
+
+<p>The goal of this Implementation Guide is to specify how to represent in HL7 FHIR the IPS. An alternative representation as templated HL7 CDA R2 is also provided ( see the <a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=483">hl7.org site</a> or the <a href="https://art-decor.org/art-decor/decor-project--hl7ips-">ART DECOR</a> repository). 
+The initial focus of the IPS was the unplanned care across national borders. This specification can also be useful in local applications and supportive of planned care.</p>
+
+<h3 id="project-background">Project Background</h3>
+
+<p>Details on the project background are available in the <a href="https://international-patient-summary.net/ips-links-to-standards-and-specifications/">IPS Website</a>.</p>
+
+<h3 id="project-scope">Project Scope</h3>
+
+<p>As specified in ISO 27269, the IPS dataset is a <b><i>"minimal, non-exhaustive set of data elements required for the international patient summary"</i></b>. A Patient Summary is defined by ISO/TR 12773-1:2009 as a <i>"Health record extract comprising a standardized collection of clinical and contextual information (retrospective, concurrent, prospective) that provides a snapshot in time of a subject of care’s health information and healthcare."</i></p>
+
+<p>As a further definition of terms in ISO 27269, <i>"'Minimal' reflects the ideas of 'summary' and the need to be concise, but also alludes to the existence of a core set of data elements that all health care professionals can use; it is intended to be a speciality agnostic and condition independent set. It does not imply that all the items in the data set will be used in every summary. It is also possible to refine the extract from a record such that the content of the summary is more relevant to a particular condition (e.g. asthma) but no asthma-specific elements will be specified in this standard. The IPS Document or IPS can be extended by non-IPS standard condition-specific data.</i></p>
+
+<p><i>'Non-exhaustive' recognizes that the ideal data set is not closed, and is likely to be extended, not just in terms of requirement evolution, but also pragmatically in instances of use."</i></p>
+
+<p>Furthermore, the scope of the IPS is global. Although this is a major challenge, this implementation guide takes various experiences and newer developments (e.g. <a href="http://hl7.org/fhir/us/core/history.html">US Core Implementation Guide (FHIR IG)</a>) into account to address, as far as possible, global feasibility.</p>
+
+<p>The following picture provides an overview of the current IPS content.</p>
+
+<p><strong>Figure 2: The IPS composition</strong></p>
+<p><img src="IPS_composition.png" class="figure-img img-responsive img-rounded center-block" alt="Figure 2: The IPS composition" style="width:70%" /></p>
+<div style="clear:both;"></div>
+
+<h3 id="relationships-with-other-projects-and-guidelines">Relationships with Other Projects and Guidelines</h3>
+
+<p>We anticipate that jurisdictions will profile based on the IPS Implementation Guide. Those guides should state if their profiles conform to IPS <strong>OR</strong> if any jurisdictional profile requirements conflict with the IPS. Differences in requirements should be described with respect to document constraints and actor obligations. Jurisdictional adaptations of the IPS may introduce additional profile and conformance constraints (i.e. every document that conforms to the jurisdictional profile will inherently conform to IPS, but IPS documents from another region may not conform to that jurisdictional profile).</p>
+
+<p>Alignments of IPS to other FHIR guides are discussed in the <a href="./About.html#dependencies-and-related-guides">Dependencies and Related Guides</a>. Further details on the IPS project relationships with other projects and guidelines are available in the <a href="https://international-patient-summary.net/">IPS Website</a>.</p>
+
+<h3 id="authors-and-contributors">Authors and Contributors</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th>Name</th>
+      <th>Organization</th>
+      <th>Contact</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Primary Editor</strong></td>
+      <td>Rob Hausam</td>
+      <td>Hausam Consulting LLC</td>
+      <td>rob@hausamconsulting.com</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Editor</strong></td>
+      <td>John D'Amore</td>
+      <td>More Informatics</td>
+      <td>johnd@moreinformatics.com</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Editor</strong></td>
+      <td>Giorgio Cangioli</td>
+      <td>Consultant, HL7 Italy</td>
+      <td>giorgio.cangioli@gmail.com</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>Catherine Chronaki</td>
+      <td>HL7 International Foundation</td>
+      <td>chronaki@gmail.com</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>Dr Christof Geßner</td>
+      <td>Gematik</td>
+      <td>christof.gessner@gematik.de</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>François Macary</td>
+      <td>Phast</td>
+      <td>francois.macary@phast.fr</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>Gary Dickinson</td>
+      <td>CentriHealth</td>
+      <td>gary.dickinson@ehr-standards.com</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>George Dixon</td>
+      <td>Allscripts</td>
+      <td>george.dixon@allscripts.com</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>John Moehrke</td>
+      <td>Moehrke Research</td>
+      <td>JohnMoehrke@gmail.com</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>Dr Kai U. Heitmann</td>
+      <td>Heitmann Consulting and Services, ART-DECOR Open Tools GmbH, HL7 Germany</td>
+      <td>info@kheitmann.de</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>Kenneth Sinn</td>
+      <td>Canada Health Infoway</td>
+      <td>ksinn@infoway-inforoute.ca</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>Sheridan Cook</td>
+      <td>Accenture</td>
+      <td>sheridan.cook@accenture.com</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>Heath Frankel</td>
+      <td>Intervise</td>
+      <td>heath@intervise.com.au</td>
+    </tr>
+    <tr>
+      <td><strong>Contributor</strong></td>
+      <td>James Jahns</td>
+      <td>Epic</td>
+      <td>jjahns@epic.com</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/patientcare">HL7 International / Patient Care</a>.  
+          Package hl7.fhir.uv.ips#2.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-06-19 00:59:00 +1000">
+    2026-06-19
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/uv/ips/2.0.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/uv/ips/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

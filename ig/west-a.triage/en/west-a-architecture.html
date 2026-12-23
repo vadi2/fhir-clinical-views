@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/west-a-architecture.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>WEST-A Architecture - WEST-A Triage FHIR Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	
+
+<style type="text/css">body h2{--heading-prefix:"6"}</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of WEST-A Triage, made to show clinical views in a guide. <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/west-a-architecture.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">WEST-A Triage FHIR Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flag" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Mapping
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="west-a-patient-mapping.html">Patient</a>
+      </li>
+      <li>
+        <a href="west-a-triage-mapping.html">Triage</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="west-a-computable-guidelines.html">Computable guidelines</a>
+  </li>
+  <li>
+    <a href="clinical-views.html">Clinical views</a>
+  </li>
+  <li>
+    <a href="west-a-architecture.html">Architecture</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="changelog.html">Changelog</a>
+  </li>
+  <li>
+    <a href="https://vadimperetok.in/west-a-triage-ig/demo/">Demo</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>WEST-A Architecture</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>WEST-A Architecture</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
+  <li><a href="#a-triage-in-the-demo" id="markdown-toc-a-triage-in-the-demo">A triage in the demo</a></li>
+</ul>
+
+</div>
+<h3 id="overview">Overview</h3>
+
+<p>This guide and its <a href="https://vadimperetok.in/west-a-triage-ig/demo/">demo</a> are put together from parts that already exist and are open:</p>
+
+<ul>
+  <li>a public source, the WEST-A triage manual;</li>
+  <li>open HL7 standards;</li>
+  <li>published Swedish FHIR profiles;</li>
+  <li>open source tools;</li>
+  <li>free public services.</li>
+</ul>
+
+<div class="westa-arch-wrap" style="max-width: 960px; margin: 1em 0 1.5em">
+<svg class="westa-arch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="100%" role="img" aria-labelledby="westa-arch-title">
+<title id="westa-arch-title">How the WEST-A guide and its demo are put together from open sources, open standards and open source tools</title>
+<defs>
+<marker id="westa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b7083" /></marker>
+<marker id="westa-arrow-up" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5b7083" /></marker>
+<style>
+.westa-arch text{font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+.westa-arch .band{fill:#f3f6f9;stroke:#c8d3de}
+.westa-arch .num{fill:#1f4e79}
+.westa-arch .numt{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
+.westa-arch .bt{fill:#16324f;font-size:14px;font-weight:700}
+.westa-arch .try{fill:#1a6dc1;font-size:13px;font-weight:700;text-anchor:end}
+.westa-arch .box{fill:#fff;stroke:#9fb1c3}
+.westa-arch a:hover .box,.westa-arch a:focus .box{stroke:#1a6dc1;stroke-width:2}
+.westa-arch a:hover .bt,.westa-arch a:hover .try{text-decoration:underline}
+.westa-arch .h{fill:#10273d;font-size:13px;font-weight:700}
+.westa-arch .s{fill:#3e5368;font-size:11.5px}
+.westa-arch .tag{fill:#2b7a3d;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.westa-arch .ar{stroke:#5b7083;stroke-width:2}
+.westa-arch .al{fill:#3e5368;font-size:12px;font-style:italic}
+</style>
+</defs>
+<rect class="band" x="16" y="8" width="928" height="136" rx="10" />
+<circle class="num" cx="38" cy="30" r="11" /><text class="numt" x="38" y="34">1</text>
+<text class="bt" x="58" y="35">What it builds on</text>
+<a href="https://mellanarkiv-offentlig.vgregion.se/alfresco/s/archive/stream/public/v1/source/available/sofia/su1226-506079272-668/surrogate/WEST%20A%202025%20%C3%96stra.pdf" target="_blank"><g><rect class="box ln" x="28.0" y="50" width="171.2" height="82" rx="6" /><text class="h" x="38.0" y="70">WEST-A manual</text><text class="s" x="38.0" y="88">VGR's triage manual,</text><text class="s" x="38.0" y="103">version 2025:02:01</text><text class="tag" x="38.0" y="122">public document</text></g></a>
+<a href="https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/" target="_blank"><g><rect class="box ln" x="211.2" y="50" width="171.2" height="82" rx="6" /><text class="h" x="221.2" y="70">NEWS2</text><text class="s" x="221.2" y="88">Royal College of</text><text class="s" x="221.2" y="103">Physicians' score chart</text><text class="tag" x="221.2" y="122">published score</text></g></a>
+<a href="https://www.socialstyrelsen.se/kunskapsstod-och-regler/omraden/e-halsa/snomed-ct/" target="_blank"><g><rect class="box ln" x="394.4" y="50" width="171.2" height="82" rx="6" /><text class="h" x="404.4" y="70">Terminology</text><text class="s" x="404.4" y="88">SNOMED CT (Swedish),</text><text class="s" x="404.4" y="103">LOINC, UCUM</text><text class="tag" x="404.4" y="122">free to use in Sweden</text></g></a>
+<a href="https://hl7.org/fhir/R4/" target="_blank"><g><rect class="box ln" x="577.6" y="50" width="171.2" height="82" rx="6" /><text class="h" x="587.6" y="70">HL7 standards</text><text class="s" x="587.6" y="88">FHIR R4, CQL, CPG, SDC,</text><text class="s" x="587.6" y="103">CRMI, Europe HDR</text><text class="tag" x="587.6" y="122">open standards</text></g></a>
+<a href="https://fhir.vgregion.se/ig/base/" target="_blank"><g><rect class="box ln" x="760.8" y="50" width="171.2" height="82" rx="6" /><text class="h" x="770.8" y="70">Swedish profiles</text><text class="s" x="770.8" y="88">HL7 Sweden SE Base,</text><text class="s" x="770.8" y="103">VGR Base</text><text class="tag" x="770.8" y="122">public FHIR packages</text></g></a>
+<line class="ar" x1="480" y1="148" x2="480" y2="182" marker-end="url(#westa-arrow)" />
+<text class="al" x="492" y="170">turned into</text>
+<rect class="band" x="16" y="188" width="928" height="136" rx="10" />
+<circle class="num" cx="38" cy="210" r="11" /><text class="numt" x="38" y="214">2</text>
+<a href="https://github.com/vadi2/west-a-triage-ig" target="_blank"><text class="bt" x="58" y="215">The guide</text></a>
+<a href="artifacts.html"><g><rect class="box ln" x="28.0" y="230" width="217.0" height="82" rx="6" /><text class="h" x="38.0" y="250">Profiles and codes</text><text class="s" x="38.0" y="268">patient, vital signs, NEWS2,</text><text class="s" x="38.0" y="283">triage, Swedish code systems</text><text class="tag" x="38.0" y="302">FHIR Shorthand</text></g></a>
+<a href="Questionnaire-west-a-triage-questionnaire.html"><g><rect class="box ln" x="257.0" y="230" width="217.0" height="82" rx="6" /><text class="h" x="267.0" y="250">Triage form</text><text class="s" x="267.0" y="268">a Questionnaire that extracts</text><text class="s" x="267.0" y="283">its own Observations</text><text class="tag" x="267.0" y="302">SDC 4.0.0</text></g></a>
+<a href="west-a-computable-guidelines.html"><g><rect class="box ln" x="486.0" y="230" width="217.0" height="82" rx="6" /><text class="h" x="496.0" y="250">Triage logic</text><text class="s" x="496.0" y="268">NEWS2 and the priority in CQL,</text><text class="s" x="496.0" y="283">as CPG PlanDefinitions</text><text class="tag" x="496.0" y="302">CPG 2.0.0, CQL</text></g></a>
+<a href="artifacts.html"><g><rect class="box ln" x="715.0" y="230" width="217.0" height="82" rx="6" /><text class="h" x="725.0" y="250">Examples and tests</text><text class="s" x="725.0" y="268">synthetic patients, and the</text><text class="s" x="725.0" y="283">NEWS2 chart as test cases</text><text class="tag" x="725.0" y="302">synthetic data only</text></g></a>
+<line class="ar" x1="480" y1="328" x2="480" y2="362" marker-end="url(#westa-arrow)" />
+<text class="al" x="492" y="350">used by</text>
+<rect class="band" x="16" y="368" width="928" height="136" rx="10" />
+<circle class="num" cx="38" cy="390" r="11" /><text class="numt" x="38" y="394">3</text>
+<text class="bt" x="58" y="395">The demo, in your browser</text>
+<a href="https://vadimperetok.in/west-a-triage-ig/demo/" target="_blank"><text class="try" x="928" y="395">Try it →</text></a>
+<a href="https://github.com/aehrc/smart-forms" target="_blank"><g><rect class="box ln" x="28.0" y="410" width="217.0" height="82" rx="6" /><text class="h" x="38.0" y="430">Smart Forms</text><text class="s" x="38.0" y="448">CSIRO AEHRC, draws the</text><text class="s" x="38.0" y="463">triage form from the guide</text><text class="tag" x="38.0" y="482">Apache 2.0</text></g></a>
+<a href="https://github.com/aehrc/smart-forms" target="_blank"><g><rect class="box ln" x="257.0" y="410" width="217.0" height="82" rx="6" /><text class="h" x="267.0" y="430">Form to data</text><text class="s" x="267.0" y="448">the answers become</text><text class="s" x="267.0" y="463">vital sign Observations</text><text class="tag" x="267.0" y="482">Apache 2.0</text></g></a>
+<a href="https://github.com/cqframework/cql-execution" target="_blank"><g><rect class="box ln" x="486.0" y="410" width="217.0" height="82" rx="6" /><text class="h" x="496.0" y="430">CQL engine</text><text class="s" x="496.0" y="448">cql-execution runs the guide's</text><text class="s" x="496.0" y="463">own ELM, as $apply would</text><text class="tag" x="496.0" y="482">Apache 2.0</text></g></a>
+<a href="https://hl7.eu/fhir/hdr/" target="_blank"><g><rect class="box ln" x="715.0" y="410" width="217.0" height="82" rx="6" /><text class="h" x="725.0" y="430">Discharge report</text><text class="s" x="725.0" y="448">HL7 Europe Hospital</text><text class="s" x="725.0" y="463">Discharge Report, for EHDS</text><text class="tag" x="725.0" y="482">HDR 1.0.0</text></g></a>
+<line class="ar" x1="480" y1="508" x2="480" y2="542" marker-end="url(#westa-arrow)" marker-start="url(#westa-arrow-up)" />
+<text class="al" x="492" y="530">saved and read with FHIR</text>
+<rect class="band" x="16" y="548" width="928" height="104" rx="10" />
+<circle class="num" cx="38" cy="570" r="11" /><text class="numt" x="38" y="574">4</text>
+<a href="https://hapi.fhir.org/" target="_blank"><text class="bt" x="58" y="575">Where the data lives</text></a>
+<rect class="box" x="28" y="590" width="904" height="50" rx="6" />
+<text class="h" x="40" y="611">hapi.fhir.org/baseR4</text>
+<text class="tag" x="920" y="611" text-anchor="end">HAPI FHIR, Apache 2.0</text>
+<text class="s" x="40" y="629">An open FHIR server that anyone can use: patients, visits, Observations and discharge reports, tagged as the demo’s. No server of our own.</text>
+</svg>
+
+</div>
+
+<h3 id="a-triage-in-the-demo">A triage in the demo</h3>
+
+<ol>
+  <li>The nurse fills in the guide's <a href="Questionnaire-west-a-triage-questionnaire.html">WEST-A Triage Questionnaire</a>. The CSIRO AEHRC Smart Forms renderer draws it from the Questionnaire itself, with no form code of its own.</li>
+  <li>SDC template-based extraction turns the answers into this guide's vital sign Observations. The extraction templates are in the Questionnaire, so the guide, not the app, decides what is recorded.</li>
+  <li>The app reads the <a href="PlanDefinition-west-a-triage.html">WEST-A Triage</a> PlanDefinition the way <code class="language-plaintext highlighter-rouge">$apply</code> does. It runs the <a href="Library-WestANEWS2.html">WEST-A NEWS2 Logic</a> and <a href="Library-WestATriage.html">WEST-A Triage Logic</a> CQL in the browser with <code class="language-plaintext highlighter-rouge">cql-execution</code>, using the ELM that the IG Publisher translated in the build. The result is a proposed NEWS2 and triage priority.</li>
+  <li>The nurse confirms the priority or changes it. The app records the NEWS2 and triage Observations on the public HAPI FHIR sandbox, using plain FHIR REST.</li>
+  <li>When the patient leaves, the stay becomes an HL7 Europe Hospital Discharge Report, a FHIR document for the European Health Data Space.</li>
+</ol>
+
+<p>The same CQL also runs on a FHIR server: HAPI FHIR with clinical reasoning applies the PlanDefinitions with <code class="language-plaintext highlighter-rouge">$apply</code>. Every build runs the demo end to end that way. The demo can use such a server too (<em>Where the data lives</em> in the demo).</p>
+
+<p>The demo is for showing how the parts fit. It uses synthetic data only, and anyone can read and change what is on the public sandbox. Like the rest of this guide, it is not for patient care (see <a href="index.html">Home</a>).</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/vadi2/west-a-triage-ig">WEST-A FHIR modelling (unofficial draft)</a>.  
+          Package west-a.triage#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-23 13:52:00 +0000">
+    2026-12-23
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

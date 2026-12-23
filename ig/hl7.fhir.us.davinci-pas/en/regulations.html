@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/regulations.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>HIPAA Regulations - Da Vinci Prior Authorization Support (PAS) FHIR IG v2.2.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Da Vinci Prior Authorization, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/regulations.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"9"}
+    h3,h4,h5,h6{--heading-prefix:"9"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+        <div id="project-nav">
+          <a id="project-logo" data-no-external="true" href="http://hl7.org/about/davinci"><img height="55" alt="Visit the Da Vinci website" src="assets/images/da-vinci_logo.jpg"/> </a>
+        </div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Da Vinci Prior Authorization Support (PAS) FHIR IG</span>
+            <br/>
+            <span style="display:inline-block;">2.2.1 - STU 2.2
+
+
+
+  <img alt="United States of America flag" src="../assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">IG Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="background.html">Reading this IG</a>
+      </li>
+      <li>
+        <a href="usecases.html">Use Cases</a>
+      </li>
+      <li>
+        <a href="credits.html">Project and Participants</a>
+      </li>
+      <li>
+        <a href="epaWorkflow.html">ePA Coordinator</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Specification
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance.html">Conformance Expectations</a>
+      </li>
+      <li>
+        <a href="conformancedetails.html">Conformance Details</a>
+      </li>
+      <li>
+        <a href="specification.html">Technical Specification</a>
+      </li>
+      <li>
+        <a href="additionalinfo.html">Request for Additional Info</a>
+      </li>
+      <li>
+        <a href="regulations.html">HIPAA Regulations</a>
+      </li>
+      <li>
+        <a href="privacy.html">Privacy, Safety, and Security</a>
+      </li>
+      <li>
+        <a href="metrics.html">Metrics</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="fhirArtifacts.html">Overview</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Artifact List</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Base Specs
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/R4/">FHIR R4 Spec</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU3.1.1">US Core 3.1.1</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU6.1">US Core 6.1.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU7">US Core 7.0.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-hrex/1.2.0">HRex 1.2.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-crd/2.2.1">CRD</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-cdex/STU2.1">CDex</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/uv/subscriptions-backport/STU1.1">Subscription Backport</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/208874-Da-Vinci-PAS">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=42993876">Project Page</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/display/DVP/PAS+Implementer+Support">Implementer Support</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/Dashboard.jspa?selectPageId=17320">Specification Dashboard</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&amp;issuetype=10600&amp;customfield_11302=FHIR-us-davinci-pas">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changelog.html">Change Log</a>
+  </li>
+  <li>
+    <a href="http://hl7.org/fhir/us/davinci-pas/history.html">History</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>HIPAA Regulations</b></li>
+
+          <span style="float: var(--ig-right);">
+
+            <a href="additionalinfo.html">&lt; prev</a> | 
+
+            <a href="#bottom">bottom</a>
+
+          | <a href="privacy.html">next &gt;</a>
+
+          </span>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>HIPAA Regulations</h2>
+  
+
+
+
+  <table class="colsi" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Informative</a>
+        
+      </td>
+  
+  
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" checked="checked" onchange="toggleChanges()"/>
+  
+      </td>
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#administrative-simplification-requirements-of-hipaa" id="markdown-toc-administrative-simplification-requirements-of-hipaa">Administrative Simplification Requirements of HIPAA</a></li>
+  <li><a href="#general-summary-of-requirements" id="markdown-toc-general-summary-of-requirements">General Summary of Requirements</a></li>
+  <li><a href="#hipaa-regulations" id="markdown-toc-hipaa-regulations">HIPAA Regulations</a></li>
+</ul>
+
+</div>
+<p>The Health Insurance Portability and Accountability Act (HIPAA) of 1996 contains the following three major provisions:</p>
+<ul>
+  <li>Portability</li>
+  <li>Medicaid Integrity Program/Fraud and Abuse</li>
+  <li>Administrative Simplification</li>
+</ul>
+
+<p>This page summarizes the administrative simplification provision that implemented standard transaction and code sets, identifiers, security, and privacy rules across the healthcare industry. This page is informative and implementers ought to always consult the full regulations if they have questions/concerns.</p>
+
+<h3 id="administrative-simplification-requirements-of-hipaa">Administrative Simplification Requirements of HIPAA</h3>
+<p>The major requirements of administrative simplification affect:</p>
+<ul>
+  <li>Transactions and code sets - establishes standards for electronic transactions and external medical data code sets</li>
+  <li>Identifiers - establishes a standard for a unique employer identifier and a standard for National Provider Identifiers (NPIs)</li>
+  <li>Security - specifies the administrative, technical, and physical requirements for covered entities to use in safeguarding protected health information</li>
+  <li>Privacy - establishes a set of national standards for the protection of certain health information; addresses standards for the use and disclosure of individuals' health information (called "protected health information"); outlines standards for individuals' privacy rights, as well as individuals' rights to understand and control how their health information is used</li>
+</ul>
+
+<p>The complete suite of <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/combined-regulation-text/index.html">HIPAA Administrative Simplification Regulations</a> can be found on the Health and Human Services (HHS) website at hhs.gov.</p>
+
+<p>The following entities are affected by the HIPAA administration simplification requirements:</p>
+<ul>
+  <li>All health plans, including Medicaid, Medicare, and commercial plans</li>
+  <li>Healthcare Providers who choose to transmit any information in an electronic form in connection with a transaction for which HHS has adopted a standard</li>
+  <li>Healthcare clearinghouses</li>
+</ul>
+
+<h3 id="general-summary-of-requirements">General Summary of Requirements</h3>
+<p>The following are general requirements under the administrative simplification of the HIPAA regulations.</p>
+
+<p>Health Plans (including CMS)</p>
+<ul>
+  <li>May not refuse to conduct a standard transaction</li>
+  <li>May not delay, adversely impact, or attempt to adversely affect a standard transaction or a person using standard transaction</li>
+  <li>Can require standard data elements within a standard transaction</li>
+  <li>May use a business associate or clearinghouse as an intermediary to achieve compliance</li>
+</ul>
+
+<p>Providers</p>
+<ul>
+  <li>Compliance required by any "health care provider who transmits any health information in electronic form in connection with a transaction referred to" in the Act</li>
+  <li>May use a business associate or clearinghouse as an intermediary to achieve compliance</li>
+</ul>
+
+<h3 id="hipaa-regulations">HIPAA Regulations</h3>
+<p>As of the publication of this implementation guide, the following are references to the applicable federal regulations regarding the use of specific transactions for prior authorization:</p>
+
+<ul>
+  <li>Title II, Subtitle F – Administrative Simplification of the Health Insurance Portability and Accountability Act of 1996 (HIPAA) (Public Law 104-191, H. R. 3103, Kennedy-Kassebaum Bill) which amends Part C of Title XI of the Social Security Act, and is codified starting at 42 U.S.C. §1320d</li>
+  <li>45 CFR Part 162 Subpart M - Referral Certification and Authorization</li>
+</ul>
+
+<p>The following is an excerpt from the CFR for referral certification and authorization (relevant sections bolded).</p>
+<blockquote>
+  <p>§ 162.1302   Standards for referral certification and authorization transaction. 
+The Secretary adopts the following standards for the referral certification and authorization transaction:</p>
+  <blockquote>
+    <p>(b) For the period from March 17, 2009 through December 31, 2011 both—</p>
+    <blockquote>
+      <p>(1) The standards identified in paragraph (a) of this section; and 
+(2)(i) Retail pharmacy drugs. The Telecommunication Standard Implementation Guide Version D, Release 0 (Version D.0), August 2007, and equivalent Batch Standard Implementation Guide, Version 1, Release 2 (Version 1.2), National Council for Prescription Drug Programs. (Incorporated by reference in § 162.920.)</p>
+      <blockquote>
+        <p><strong>(ii) Dental, professional, and institutional request for review and response. The ASC X12 Standards for Electronic Data Interchange Technical Report Type 3—Health Care Services Review—Request for Review and Response (278), May 2006, ASC X12N/005010X217, and Errata to Health Care Services Review-—Request for Review and Response (278), ASC X12 Standards for Electronic Data Interchange Technical Report Type 3, April 2008, ASC X12N/005010X217E1. (Incorporated by reference in § 162.920.)</strong>
+<strong>(c) For the period on and after January 1, 2012, the standards identified in paragraph (b)(2) of this section.</strong></p>
+      </blockquote>
+    </blockquote>
+  </blockquote>
+</blockquote>
+
+<p>Note: defines the use of the ASC X12 5010 278/217 for referral certification and authorization</p>
+
+<hr />
+
+<p>The following is an excerpt from the CFR restricting trading partner agreements (relevant sections bolded).</p>
+<blockquote>
+  <p>§ 162.915   Trading partner agreements. 
+<strong>A covered entity must not enter into a trading partner agreement that would do any of the following:</strong></p>
+  <blockquote>
+    <p>(a) <strong>Change the definition, data condition, or use of a data element or segment in a standard or operating rule</strong>, except where necessary to implement State or Federal law, or to protect against fraud and abuse. 
+(b) <strong>Add any data elements or segments</strong> to the maximum defined data set. 
+(c) <strong>Use any code or data elements that are either marked "not used"</strong> in the standard's implementation specification or are not in the standard's implementation specification(s). 
+(d) <strong>Change the meaning or intent of the standard's implementation specification(s)</strong>. [65 FR 50367, Aug. 17, 2000, as amended at 76 FR 40495, July 8, 2011]</p>
+  </blockquote>
+</blockquote>
+
+<p>Note: trading partner agreements cannot modify the standard</p>
+
+<hr />
+
+<p>The following is an excerpt from the CFR requiring the use of the standard transaction (relevant sections bolded).</p>
+<blockquote>
+  <p>§ 162.923   Requirements for covered entities.</p>
+  <blockquote>
+    <p>(a) General rule. <strong>Except as otherwise provided in this part</strong>, if a covered entity conducts, with another covered entity that is <strong>required to comply with a transaction standard adopted under this part (or within the same covered entity)</strong>, using electronic media, a transaction for which the Secretary has adopted a standard under this part, the covered entity must conduct the transaction as a standard transaction.</p>
+  </blockquote>
+</blockquote>
+
+<p>Note: requires the use of the standard within the same covered entity (e.g. within a clearinghouse)</p>
+
+<hr />
+
+<p>The following is an excerpt from the CFR providing an exception for "direct data entry transactions" (relevant sections bolded).</p>
+<blockquote>
+  <p>§ 162.923   Requirements for covered entities.</p>
+  <blockquote>
+    <p>(b) <strong>Exception for direct data entry transactions.  A health care provider electing to use direct data entry offered by a health plan to conduct a transaction for which a standard has been adopted under this part must use the applicable data content and data condition requirements of the standard when conducting the transaction. The health care provider is not required to use the format requirements of the standard.</strong></p>
+  </blockquote>
+</blockquote>
+
+<blockquote>
+  <p>§ 162.103 Definitions  Defines Direct data entry as “means the direct entry of data (for example, using dumb terminals or web browsers) that is immediately transmitted into a health plan's computer.”</p>
+</blockquote>
+
+<p>Note: allows the use of an alternative transaction as long as it uses the “applicable” data content and data condition requirements of the standard – intended to support organization that cannot perform the standard transaction</p>
+
+<hr />
+
+<p>The following is an excerpt from the CFR providing the use a business associate (relevant sections bolded).</p>
+
+<blockquote>
+  <p>§ 162.923   Requirements for covered entities.</p>
+  <blockquote>
+    <p>(c) Use of a business associate. <strong>A covered entity may use a business associate, including a health care clearinghouse, to conduct a transaction covered by this part.</strong> If a covered entity chooses to use a business associate to conduct all or part of a transaction on behalf of the covered entity, the covered entity must require the business associate to do the following:</p>
+    <blockquote>
+      <p>(1) Comply with all applicable requirements of this part. 
+(2) Require any agent or subcontractor to comply with all applicable requirements of this part.</p>
+    </blockquote>
+  </blockquote>
+</blockquote>
+
+<p>Note: Covered entity may satisfy the transaction requirements through the use of business associate or clearing house that then has the obligation to use the standard</p>
+
+<hr />
+
+<p>The following is an excerpt from the CFR defining additional rules for clearinghouses (relevant sections bolded).</p>
+<blockquote>
+  <p>§ 162.930   <strong>Additional rules for health care clearinghouses.</strong> 
+When acting as a business associate for another covered entity, a health care <strong>clearinghouse may perform the following functions</strong>:</p>
+  <blockquote>
+    <p>(a) <strong>Receive a standard transaction</strong> on behalf of the covered entity and translate it into a nonstandard transaction (for example, nonstandard format and/or nonstandard data content) for transmission to the covered entity. 
+(b) <strong>Receive a nonstandard transaction</strong> (for example, nonstandard format and/or nonstandard data content) from the covered entity <strong>and translate it into a standard transaction</strong> for transmission on behalf of the covered entity.</p>
+  </blockquote>
+</blockquote>
+
+<p>Note: clearinghouses can convert non-standard transactions to and from standard transactions</p>
+
+<p>The following is an excerpt from the CFR defining additional rules for health plans.</p>
+<blockquote>
+  <p>§ 162.925 <strong>Additional requirements for health plans</strong></p>
+  <blockquote>
+    <p>a) General rules. (1) If an entity requests a health plan to conduct a transaction as a standard transaction, the health plan must do so.</p>
+    <blockquote>
+      <p>(2) A health plan may not delay or reject a transaction, or attempt to adversely affect the other entity or the transaction, because the transaction is a standard transaction.
+(3) A health plan may not reject a standard transaction on the basis that it contains data elements not needed or used by the health plan (for example, coordination of benefits information).
+(4) A health plan may not offer an incentive for a health care provider to conduct a transaction covered by this part as a transaction described under the exception provided for in § 162.923(b).
+(5) A health plan that operates as a health care clearinghouse, or requires an entity to use a health care clearinghouse to receive, process, or transmit a standard transaction may not charge fees or costs in excess of the fees or costs for normal telecommunications that the entity incurs when it directly transmits, or receives, a standard transaction to, or from, a health plan.
+(6) During the period from March 17, 2009 through December 31, 2011, a health plan may not delay or reject a standard transaction, or attempt to adversely affect the other entity or the transaction, on the basis that it does not comply with another adopted standard for the same period.
+(b) Coordination of benefits. If a health plan receives a standard transaction and coordinates benefits with another health plan (or another payer), it must store the coordination of benefits data it needs to forward the standard transaction to the other health plan (or other payer).
+(c) Code sets. A health plan must meet each of the following requirements:
+(1) Accept and promptly process any standard transaction that contains codes that are valid, as provided in subpart J of this part.
+(2) Keep code sets for the current billing period and appeals periods still open to processing under the terms of the health plan's coverage.</p>
+    </blockquote>
+  </blockquote>
+</blockquote>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div style="background-color:var(--footer-nav-bg-color)">
+        <table style="width:100%">
+          <tbody>
+            <tr>
+              <td style="text-align:var(--ig-left);">&#xA0;
+
+                <a href="additionalinfo.html">&lt; prev</a>
+
+              </td>
+              <td style="text-align:center">
+                <a href="#top">top</a>
+              </td>
+              <td style="text-align:var(--ig-right);">&#xA0;
+
+                <a href="privacy.html">next ></a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.davinci-pas#2.2.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 13:58:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/davinci-pas/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

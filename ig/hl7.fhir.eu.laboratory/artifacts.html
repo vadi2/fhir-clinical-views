@@ -1,0 +1,1138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://hl7.eu/fhir/laboratory/2.1.0/artifacts.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Artifacts Summary - HL7 Europe Laboratory Report v2.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+<!-- <link href="assets/css/hl7.css" rel="stylesheet"/> -->
+<link href="assets/css/hl7eu.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of HL7 Europe Laboratory Report, made to show clinical views in a guide. <a href="https://hl7.eu/fhir/laboratory/2.1.0/artifacts.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"20"}
+    h3,h4,h5,h6{--heading-prefix:"20.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Left logo - typically the publisher's logo - project or affiliate -->
+        <!-- <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://hl7.it">
+            <img height="61" alt="Project home" src="assets/images/hl7-eu-logo.png"/>
+          </a>
+        </div> -->
+        <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://hl7europe.org"><img height="60" alt="HL7 Europe website" src="assets/images/hl7-eu-logo.png"/> </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="45" alt="HL7 Europe website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>      
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">HL7 Europe Laboratory Report</span>
+            <br/>
+            <span style="display:inline-block;">2.1.0 - trial-use
+
+
+
+  <span title="">150</span>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Introduction
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="background.html">Background</a>
+      </li>
+      <li>
+        <a href="challenges.html">Challenges</a>
+      </li>
+      <li>
+        <a href="design-choice.html">Design Choices</a>
+      </li>
+      <li>
+        <a href="crm.html">Certified reference material</a>
+      </li>
+      <li>
+        <a href="https://hl7.eu/fhir/base/missing-data.html">Handling Missing Data</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Functional
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="scenarios.html">Scenarios</a>
+      </li>
+      <li>
+        <a href="status-mgmt.html">Managing statuses</a>
+      </li>
+      <li>
+        <a href="logicalmodels.html">Logical Models</a>
+      </li>
+      <li>
+        <a href="obligations.html">Obligations</a>
+      </li>
+      <li>
+        <a href="notes.html">Implementation notes</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Implementation
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="modelmap.html">Mapping to Profiles</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">About
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="contributors.html">Authors and Contributors</a>
+      </li>
+      <li>
+        <a href="knownIssues.html">Known/Open Issues</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download</a>
+      </li>
+      <li>
+        <a href="dependencies.html">Dependencies</a>
+      </li>
+      <li>
+        <a href="expansion-params.html">Expansion parameters</a>
+      </li>
+      <li>
+        <a href="changes.html">Change Log</a>
+      </li>
+      <li>
+        <a href="copyright.html">Copyright</a>
+      </li>
+      <li>
+        <a href="crossversionanalysis.html">Cross-version Analysis</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Artifacts Summary</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Artifacts Summary</h2>
+  
+  
+  
+  <!--DO NOT EDIT THIS FILE - It is generated by https://github.com/HL7/ig-template-base/blob/master/scripts/createArtifactSummary.xslt and any changes made will be overwritten--><div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     class="markdown-toc">
+   <p>Contents:</p>
+   <ul>
+      <li>
+         <a href="#1">Structures: Resource Profiles</a>
+      </li>
+      <li>
+         <a href="#2">Structures: Data Type Profiles</a>
+      </li>
+      <li>
+         <a href="#3">Structures: Extension Definitions</a>
+      </li>
+      <li>
+         <a href="#4">Terminology: Value Sets</a>
+      </li>
+      <li>
+         <a href="#5">Example: Example Instances</a>
+      </li>
+      <li>
+         <a href="#6">Other</a>
+      </li>
+   </ul>
+</div>
+<div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml">
+   <p>This page provides a list of the FHIR artifacts defined as part of this implementation guide.</p>
+   <a name="1"> </a>
+   <h3>Structures: Resource Profiles </h3>
+    <p>These define constraints on FHIR resources for systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Bundle-eu-lab.html"
+                  title="StructureDefinition/Bundle-eu-lab">Bundle: Laboratory Report</a>
+            </td>
+            <td>
+<p>Clinical document used to represent a Laboratory Report for the scope of the HL7 Europe project.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Composition-eu-lab.html"
+                  title="StructureDefinition/Composition-eu-lab">Composition: Laboratory Report</a>
+            </td>
+            <td>
+<p>Clinical document used to represent a Laboratory Report for the scope of the HL7 Europe project.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Device-measuring-eu-lab.html"
+                  title="StructureDefinition/Device-measuring-eu-lab">Device: Measuring</a>
+            </td>
+            <td>
+<p>This profile defines how to represent a measuring Device in HL7 FHIR for the purpose of this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Device-specimen-eu-lab.html"
+                  title="StructureDefinition/Device-specimen-eu-lab">Device: Specimen</a>
+            </td>
+            <td>
+<p>This profile defines how to represent a device in HL7 FHIR, when used as specimen subject, for the purpose of this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-DiagnosticReport-eu-lab.html"
+                  title="StructureDefinition/DiagnosticReport-eu-lab">DiagnosticReport: Laboratory Report</a>
+            </td>
+            <td>
+<p>DiagnosticReport used to represent an entry of a Laboratory Report, including its context, for the scope of the HL7 Europe project.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-resultslab-eu-lab.html"
+                  title="StructureDefinition/Observation-resultslab-eu-lab">Observation Results: laboratory</a>
+            </td>
+            <td>
+<p>This profile constrains the Observation resource to represent results produced by laboratory tests or panels/studies for the  HL7 Europe project.
+This observation may represent the result of a simple laboratory test such as hematocrit or it may group the set of results produced by a multi-test study or panel such as a complete blood count, a dynamic function test, a urine specimen study. In the latter case, the observation carries the overall conclusion of the study and or a global interpretation by the producer of the study, in the comment element; and references the atomic results of the study as "has-member" child observations.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Patient-animal-eu-lab.html"
+                  title="StructureDefinition/Patient-animal-eu-lab">Patient: Animal</a>
+            </td>
+            <td>
+<p>This profile defines how to represent an Animal as subject of care in FHIR for the purpose of this guide.
+This profile SHALL NOT be used to identify the species when a specimen is collected from an animal. Animal Specimen are represented by AnimalSpecimenEuLab.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-animal-specimen-eu-lab.html"
+                  title="StructureDefinition/animal-specimen-eu-lab">RelatedPerson: AnimalSpecimen</a>
+            </td>
+            <td>
+<p>This profile defines how to represent an Animal as source of a specimen or focus of the observation in FHIR for the purpose of this guide.
+This is used to identify the species when a specimen is collected from an animal and observation made on this specimen. It can also be used to identify the species when an observation is focused directly on the animal, without a specimen being collected.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-ServiceRequest-eu-lab.html"
+                  title="StructureDefinition/ServiceRequest-eu-lab">ServiceRequest: Laboratory Order</a>
+            </td>
+            <td>
+<p>This profile defines how to represent an laboratory orders using the HL7 FHIR ServiceRequest for the purpose of this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Specimen-eu-lab.html"
+                  title="StructureDefinition/Specimen-eu-lab">Specimen: Laboratory</a>
+            </td>
+            <td>
+<p>This profile defines how to represent Specimens in HL7 FHIR for the purpose of this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Substance-additive-eu-lab.html"
+                  title="StructureDefinition/Substance-additive-eu-lab">Substance: Specimen Additive Substance</a>
+            </td>
+            <td>
+<p>This profile defines how to represent Specimen Additive Substances in HL7 FHIR for the purpose of this guide.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="2"> </a>
+   <h3>Structures: Data Type Profiles </h3>
+    <p>These define constraints on FHIR data types for systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Quantity-eu-lab.html"
+                  title="StructureDefinition/Quantity-eu-lab">Quantity (Eu Lab)</a>
+            </td>
+            <td>
+<p>This profile constrains the Quantity data type to use UCUM for units.
+When using the Quantity datatype, the unit is represented using a coded form with UCUM as the system in the code element. The human-readable textual representation is is captured in the unit element.
+If no suitable UCUM code exists, the code is set to “1”, and the textual unit representation is used.
+If both coded and textual representations are present, they need to be semantically consistent.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Range-eu-lab.html"
+                  title="StructureDefinition/Range-eu-lab">Range (Eu Lab)</a>
+            </td>
+            <td>
+<p>This profile constrains the Range data type to use UCUM as the code system for units and optionally share measurement uncertainty</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Ratio-eu-lab.html"
+                  title="StructureDefinition/Ratio-eu-lab">Ratio (Eu Lab)</a>
+            </td>
+            <td>
+<p>This profile constrains the Ratio data type to use UCUM as the code system for units and optionally share measurement uncertainty</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="3"> </a>
+   <h3>Structures: Extension Definitions </h3>
+    <p>These define constraints on FHIR data types for systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-observation-certifiedRefMaterialCodeable.html"
+                  title="StructureDefinition/observation-certifiedRefMaterialCodeable">Certified Reference Material: CodeableConcept</a>
+            </td>
+            <td>
+<p>This extension links this observation with the certified reference material used for the calibration.
+The certified reference material is identified by using a CodeableConcept.
+This extension should be used when the unit is UCUM [IU].</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-observation-certifiedRefMaterialIdentifer.html"
+                  title="StructureDefinition/observation-certifiedRefMaterialIdentifer">Certified Reference Material: Identifier</a>
+            </td>
+            <td>
+<p>This extension links this observation with the certified reference material used for the calibration.
+The certified reference material is identified by using an Identifier.
+This extension should be used when the unit is UCUM [IU].</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-observation-deviceLabTestKit.html"
+                  title="StructureDefinition/observation-deviceLabTestKit">Device Laboratory Test Kit</a>
+            </td>
+            <td>
+<p>This extension links this observation with the laboratory test kit used for this test.
+ Usually only one laboratory test kit is referred</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-observation-reference-range-high-comparator.html"
+                  title="StructureDefinition/observation-reference-range-high-comparator">Observation Reference Range High Comparator</a>
+            </td>
+            <td>
+<p>The comparator for Observation.referenceRange.high. This modifier extension pre-adopts the R6 comparator on the high reference-range bound.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-observation-reference-range-low-comparator.html"
+                  title="StructureDefinition/observation-reference-range-low-comparator">Observation Reference Range Low Comparator</a>
+            </td>
+            <td>
+<p>The comparator for Observation.referenceRange.low. This modifier extension pre-adopts the R6 comparator on the low reference-range bound.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-specimen-focus.html"
+                  title="StructureDefinition/specimen-focus">Specimen Focus</a>
+            </td>
+            <td>
+<p>Specimen focus, Extension to represent the entity from which the specimen is collected when it is not the subject of record.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="4"> </a>
+   <h3>Terminology: Value Sets </h3>
+    <p>These define sets of codes used by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-certifiedRefMaterial-eu-lab.html"
+                  title="ValueSet/lab-certifiedRefMaterial-eu-lab">Laboratory Certified Reference Material</a>
+            </td>
+            <td>
+<p>List of the coded concepts describing the certified reference material used for the calibration, typically used when the unit of the result is UCUM [IU].</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-obsCode-eu-lab.html"
+                  title="ValueSet/lab-obsCode-eu-lab">Laboratory Code</a>
+            </td>
+            <td>
+<p>Laboratory observation codes. List of Laboratory observation codes derived from the LOINC and NPU code systems.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-obsCode-loinc-eu-lab.html"
+                  title="ValueSet/lab-obsCode-loinc-eu-lab">Laboratory Code: LOINC</a>
+            </td>
+            <td>
+<p>Laboratory observation codes based on the LOINC code system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-obsCode-npu-eu-lab.html"
+                  title="ValueSet/lab-obsCode-npu-eu-lab">Laboratory Code: NPU</a>
+            </td>
+            <td>
+<p>Laboratory observation codes based on the NPU code system.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-orderCodes-eu-lab.html"
+                  title="ValueSet/lab-orderCodes-eu-lab">Laboratory Order</a>
+            </td>
+            <td>
+<p>List of LOINC Laboratory codes of type 'Order' or 'Both. This value set is built upon the IPS value set 'Results Laboratory Observation - IPS'</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-presenceAbsence-eu-lab.html"
+                  title="ValueSet/lab-presenceAbsence-eu-lab">Laboratory Presence and Absence Findings</a>
+            </td>
+            <td>
+<p>Laboratory result qualifier values expressing presence, absence, and related ordinal findings (e.g. detected/not detected, positive/negative, reactive/non-reactive, ordinal "+" gradings).
+This value set is aligned with the eHDSI PresenceAbsence value set adopted by the eEHMSEG (https://fhir.ehdsi.eu/laboratory/ValueSet-eHDSIPresenceAbsence.html).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-reportType-eu-lab.html"
+                  title="ValueSet/lab-reportType-eu-lab">Laboratory Report Types</a>
+            </td>
+            <td>
+<p>Laboratory Report Types.
+This version includes only one code as suggested by the eHN guideline.
+Category can be used for filtering per study type or specialty.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-specialty-eu-lab.html"
+                  title="ValueSet/lab-specialty-eu-lab">Laboratory Specialty</a>
+            </td>
+            <td>
+<p>Laboratory Specialties.
+Notes:
+Note 1: This value set is based on analysis of national coding practices in 8 European countries (AT, CZ, DE, FR, IE, IT, PT, SE) and agreed by involved lab experts as a common lab specialty value set.
+Note 2: Many European countries are using additional laboratory specialty types, which should be mapped towards this value set.
+Note 3: In case of documented need, this value set could be extended.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-studyType-eu-lab.html"
+                  title="ValueSet/lab-studyType-eu-lab">Laboratory Study Types</a>
+            </td>
+            <td>
+<p>Laboratory Study Types</p>
+
+<p><strong>Notes:</strong></p>
+
+<ol>
+  <li>26436-6 (Laboratory studies) enables issuing a report putting together observations from multiple specialties (disciplines) in the same text block, allowing delivery of a global interpretation comment at the end of the text block that will be rendered at the end of the report.</li>
+  <li>Mycology, parasitology, bacteriology and virology are part of the 18725-2 (Microbiology studies (set)) studies.</li>
+</ol>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-technique-eu-lab.html"
+                  title="ValueSet/lab-technique-eu-lab">Laboratory Techniques</a>
+            </td>
+            <td>
+<p>Laboratory technique (method of measurement) used for the result measurement (based on SNOMED CT).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-medicalDevice-eu-lab.html"
+                  title="ValueSet/lab-medicalDevice-eu-lab">Medical Device</a>
+            </td>
+            <td>
+<p>Medical Device</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-reference-range-high-comparator.html"
+                  title="ValueSet/reference-range-high-comparator">Reference Range High Comparator</a>
+            </td>
+            <td>
+<p>Comparators permitted for the high bound of an Observation reference range.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-reference-range-low-comparator.html"
+                  title="ValueSet/reference-range-low-comparator">Reference Range Low Comparator</a>
+            </td>
+            <td>
+<p>Comparators permitted for the low bound of an Observation reference range.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-specimenAdditive-eu-lab.html"
+                  title="ValueSet/lab-specimenAdditive-eu-lab">Specimen Additive</a>
+            </td>
+            <td>
+<p>List of the specimen additives. Additives are commonly added to the vacutainer tubes to preserve the specimen for laboratory analysis</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-specimenContainer-eu-lab.html"
+                  title="ValueSet/lab-specimenContainer-eu-lab">Specimen Container</a>
+            </td>
+            <td>
+<p>List of the containers commonly used to collect specimens (e.g. urine, blood,..).</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-specimenType-eu-lab.html"
+                  title="ValueSet/lab-specimenType-eu-lab">Specimen Types</a>
+            </td>
+            <td>
+<p>Laboratory Specimen Types</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-lab-speciesType-eu-vs.html"
+                  title="ValueSet/lab-speciesType-eu-vs">Types of species</a>
+            </td>
+            <td>
+<p>Types of animal species for non-human subjects</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="5"> </a>
+   <h3>Example: Example Instances </h3>
+    <p>These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ActorDefinition-actor-consumer-eu-lab.html"
+                  title="ActorDefinition/actor-consumer-eu-lab">Actor Laboratory Report Consumer</a>
+            </td>
+            <td>
+<p>Laboratory Report Report Consumer: a system receiving/querying and using a Laboratory Report.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ActorDefinition-actor-creator-eu-lab.html"
+                  title="ActorDefinition/actor-creator-eu-lab">Actor Laboratory Report Creator</a>
+            </td>
+            <td>
+<p>Laboratory Report Creator: a system generating and sending/providing a Laboratory Report to a Consumer or to a Repository for report storage and sharing.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ActorDefinition-actor-repos-eu-lab.html"
+                  title="ActorDefinition/actor-repos-eu-lab">Actor Laboratory Report Repository</a>
+            </td>
+            <td>
+<p>Laboratory Report Report Repository: a system maintaining a copy of the received Laboratory Report, to store and make it available for the consumers.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-BundleHepatitisPanel.html"
+                  title="Bundle/BundleHepatitisPanel">Bundle: Hepatitis Panel</a>
+            </td>
+            <td>
+<p>Example of Laboratory Report (Bundle) including a Hepatitis Panel</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-BundleLabResultMicroCultureSusc.html"
+                  title="Bundle/BundleLabResultMicroCultureSusc">Bundle: Microbiology Culture + Susceptibility</a>
+            </td>
+            <td>
+<p>Example of Laboratory Report (Bundle) with Microbiology Culture plus Susceptibility Results</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-BundleLabResultReportPOC.html"
+                  title="Bundle/BundleLabResultReportPOC">Bundle: MyHealth@EU Proof Of Concept</a>
+            </td>
+            <td>
+<p>Example of Laboratory Report (Bundle) used in the MyHealth@EU Proof Of Concept.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883.html"
+                  title="Bundle/IT-CDA2FHIR-17e2cad1-c3e3-4901-adb1-c35a0b82b883">Bundle: converted from CDA</a>
+            </td>
+            <td>
+<p>Example of Laboratory Report (Bundle) converted from a CDA report</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-SimpleChemistryResultReport.html"
+                  title="Bundle/SimpleChemistryResultReport">Bundle: two sections</a>
+            </td>
+            <td>
+<p>Example of Laboratory Report (Bundle) including two sections with a single observations expressed in LOINC and with Czech national codes.
+Note: this example merges results from a Czech report example with header information from an Italian one, please do not focus on possible inconsistencies between these two parts.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Composition-comp-lab-example.html"
+                  title="Composition/comp-lab-example">Composition: example</a>
+            </td>
+            <td>
+<p>Example of Composition conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-dr-status-reason-media-example.html"
+                  title="DiagnosticReport/dr-status-reason-media-example">DiagnosticReport: corrected report with a status reason and additional data</a>
+            </td>
+            <td>
+<p>Example of a corrected report carrying the reason for that status in the <code class="language-plaintext highlighter-rouge">statusReason</code> extension and the additional data in <code class="language-plaintext highlighter-rouge">DiagnosticReport.media</code>.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-dr-lab-example.html"
+                  title="DiagnosticReport/dr-lab-example">DiagnosticReport: example</a>
+            </td>
+            <td>
+<p>Example of DiagnosticReport conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-focus-bdp-example.html"
+                  title="Observation/obs-focus-bdp-example">Observation: ABO group of a blood unit</a>
+            </td>
+            <td>
+<p>Example of a laboratory result whose <code class="language-plaintext highlighter-rouge">focus</code> is a BiologicallyDerivedProduct rather than the subject of record.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-aerobic-culture.html"
+                  title="Observation/obs-aerobic-culture">Observation: Aerobic Culture example</a>
+            </td>
+            <td>
+<p>Example of Aerobic Culture Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-anaerobic-culture.html"
+                  title="Observation/obs-anaerobic-culture">Observation: Anaerobic Culture example</a>
+            </td>
+            <td>
+<p>Example of Anaerobic Culture Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-gram-stain.html"
+                  title="Observation/obs-gram-stain">Observation: Gram Staining example</a>
+            </td>
+            <td>
+<p>Example of Gram Staining result Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-gs-org1.html" title="Observation/obs-gs-org1">Observation: Gram-positive cocci example</a>
+            </td>
+            <td>
+<p>Example of Gram-positive cocci in clusters by gram staining  Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-gs-org1-quant.html"
+                  title="Observation/obs-gs-org1-quant">Observation: Gram-positive cocci, observed quantity, example</a>
+            </td>
+            <td>
+<p>Example of Gram-positive cocci in clusters by gram staining, observed quantity, Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-wbc.html" title="Observation/obs-wbc">Observation: Leukocytes Presence example</a>
+            </td>
+            <td>
+<p>Example of Leukocytes Presence by gram staining  Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-org-id1-susc-1.html"
+                  title="Observation/obs-org-id1-susc-1">Observation: Staphylococcus aureus Cephalothin susceptibility example</a>
+            </td>
+            <td>
+<p>Example of Staphylococcus aureus Cephalothin susceptibility Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-org-id1-growth.html"
+                  title="Observation/obs-org-id1-growth">Observation: Staphylococcus aureus Growth example</a>
+            </td>
+            <td>
+<p>Example of Staphylococcus aureus Growth Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-org-id1-susc-3.html"
+                  title="Observation/obs-org-id1-susc-3">Observation: Staphylococcus aureus Oxacillin susceptibility example</a>
+            </td>
+            <td>
+<p>Example of Staphylococcus aureus Oxacillin susceptibility Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-org-id1-susc-4.html"
+                  title="Observation/obs-org-id1-susc-4">Observation: Staphylococcus aureus Vancomycin susceptibility example</a>
+            </td>
+            <td>
+<p>Example of Staphylococcus aureus Vancomycin susceptibility Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-org-id1.html" title="Observation/obs-org-id1">Observation: Staphylococcus aureus identified example</a>
+            </td>
+            <td>
+<p>Example of Staphylococcus aureus identified by Aerobe culture Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-org-id1-susc-2.html"
+                  title="Observation/obs-org-id1-susc-2">Observation: Staphylococcus aureus levoFLOXacin susceptibility example</a>
+            </td>
+            <td>
+<p>Example of Staphylococcus aureus levoFLOXacin susceptibility Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-org-id1-susc-panel.html"
+                  title="Observation/obs-org-id1-susc-panel">Observation: Staphylococcus aureus susceptibility panel example</a>
+            </td>
+            <td>
+<p>Example of Staphylococcus aureus susceptibility panel Observation conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-status-reason-example.html"
+                  title="Observation/obs-status-reason-example">Observation: cancelled result with a status reason</a>
+            </td>
+            <td>
+<p>Example of a cancelled laboratory result carrying the reason for that status in the <code class="language-plaintext highlighter-rouge">statusReason</code> extension.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-4335db48-7090-45b3-a2c2-45b45f94a67c.html"
+                  title="Observation/4335db48-7090-45b3-a2c2-45b45f94a67c">Observation: certified reference material</a>
+            </td>
+            <td>
+<p>Example of Observation with a concentration of insulin of 50 mIU/L, using as certified reference material https://www.nibsc.org/documents/ifu/66-304.pdf</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-corrected-glucose-example.html"
+                  title="Observation/obs-corrected-glucose-example">Observation: corrected glucose result</a>
+            </td>
+            <td>
+<p>Example of the result the corrected report is issued for.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-focus-substance-example.html"
+                  title="Observation/obs-focus-substance-example">Observation: potassium concentration of an infusion solution</a>
+            </td>
+            <td>
+<p>Example of a laboratory result whose <code class="language-plaintext highlighter-rouge">focus</code> is a Substance prepared for the subject of record.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-d29b286d-b99c-410f-af4e-9455ea49d0af.html"
+                  title="Observation/d29b286d-b99c-410f-af4e-9455ea49d0af">Observation: ratio example</a>
+            </td>
+            <td>
+<p>Example of Observation with ratio result</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-a9d31b0d-a2e2-4dd8-95c3-1b99f6c13d11.html"
+                  title="Observation/a9d31b0d-a2e2-4dd8-95c3-1b99f6c13d11">Observation: urinalysis panel reported as an attachment</a>
+            </td>
+            <td>
+<p>Urinalysis macro (dipstick) panel whose result is a plain text attachment. Since Observation.value[x] cannot carry an Attachment in R4, the value is conveyed through the R5 <code class="language-plaintext highlighter-rouge">value[x]</code> extension.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-a84be3b7-c986-4fdf-9ec5-bbe5f7f8de9e.html"
+                  title="Observation/a84be3b7-c986-4fdf-9ec5-bbe5f7f8de9e">Observation: urinalysis with a component reported as an attachment</a>
+            </td>
+            <td>
+<p>Urinalysis macro (dipstick) panel whose colour component is reported as a plain text attachment, conveyed through the R5 <code class="language-plaintext highlighter-rouge">component.value[x]</code> extension.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-60e4df2e-0a92-4474-8e24-27de6bc0e654.html"
+                  title="Observation/60e4df2e-0a92-4474-8e24-27de6bc0e654">Observation: urinalysis with a component without a result</a>
+            </td>
+            <td>
+<p>Urinalysis macro (dipstick) panel whose colour component carries no result. The reason is stated in <code class="language-plaintext highlighter-rouge">component.dataAbsentReason</code>.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-56efe2cc-8eee-4c72-96d0-382507b3cfb3.html"
+                  title="Observation/56efe2cc-8eee-4c72-96d0-382507b3cfb3">Observation: urinalysis with differently reported components</a>
+            </td>
+            <td>
+<p>Urinalysis macro (dipstick) panel showing the three ways a component result may be reported: a plain <code class="language-plaintext highlighter-rouge">value[x]</code>, an attachment conveyed through the R5 <code class="language-plaintext highlighter-rouge">component.value[x]</code> extension, and a <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> where no result is available.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-Patient-animal-example.html"
+                  title="Patient/Patient-animal-example">Patient: Animal example</a>
+            </td>
+            <td>
+<p>Example of a non-human patient represented with the PatientAnimalEu profile.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-nl-core-NameInformation-complete.html"
+                  title="Patient/nl-core-NameInformation-complete">Patient: Dutch complete name</a>
+            </td>
+            <td>
+<p>Example of Patient including a complete Dutch name.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-pat-lab-example.html" title="Patient/pat-lab-example">Patient: example</a>
+            </td>
+            <td>
+<p>Example of Patient conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-pr-lab-example.html"
+                  title="Practitioner/pr-lab-example">Practitioner: example</a>
+            </td>
+            <td>
+<p>Example of Practitioner conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="PractitionerRole-prrole-lab-example.html"
+                  title="PractitionerRole/prrole-lab-example">PractitionerRole: example</a>
+            </td>
+            <td>
+<p>Example of PractitionerRole conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="RelatedPerson-RelatedPerson-animal-example.html"
+                  title="RelatedPerson/RelatedPerson-animal-example">RelatedPerson: animal example</a>
+            </td>
+            <td>
+<p>Example of RelatedPerson resource used for indicating an animal (cat) as the specimen source, conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ServiceRequest-srv-request-example.html"
+                  title="ServiceRequest/srv-request-example">ServiceRequest: example</a>
+            </td>
+            <td>
+<p>Example of ServiceRequest conforming this guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-Specimen-animal-example.html"
+                  title="Specimen/Specimen-animal-example">Specimen: animal example</a>
+            </td>
+            <td>
+<p>Example of Specimen collected from an animal.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-Specimen-container-device-example.html"
+                  title="Specimen/Specimen-container-device-example">Specimen: container device example</a>
+            </td>
+            <td>
+<p>Example of Specimen whose container is described by a Device resource, referenced through the R5 <code class="language-plaintext highlighter-rouge">Specimen.container.device</code> extension.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-Specimen-focus-bdp-example.html"
+                  title="Specimen/Specimen-focus-bdp-example">Specimen: sample taken from a blood unit</a>
+            </td>
+            <td>
+<p>Example of Specimen collected from a BiologicallyDerivedProduct rather than from the subject of record, conveyed through the <code class="language-plaintext highlighter-rouge">SpecimenFocus</code> extension.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-Specimen-collection-example.html"
+                  title="Specimen/Specimen-collection-example">Specimen: self collected capillary blood with a body site</a>
+            </td>
+            <td>
+<p>Example of Specimen whose collection body site is conveyed through the R5 <code class="language-plaintext highlighter-rouge">Specimen.collection.bodySite</code> extension and whose collector is the patient, conveyed through the <code class="language-plaintext highlighter-rouge">alternate-reference</code> extension.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="6"> </a>
+   <h3>Other </h3>
+    <p>These are resources that are used within this implementation guide that do not fit into one of the other categories.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Parameters-exp-params.html" title="Parameters/exp-params">Parameters for Terminology expansion using Snomed-CT international edition</a>
+            </td>
+            <td>
+<p>This parameter resource is used to specify the system version of international SNOMED CT to be used in the terminology service.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2023+ <a style="color:var(--footer-hyperlink-text-color)" href="http://hl7.eu">HL7 Europe</a>.  Package hl7.fhir.eu.laboratory#2.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Fri, Oct 16, 2026 11:48+0200">2026-10-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333">
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="https://hl7.eu/fhir/laboratory/2.1.0/qa.html">QA Report</a>
+  <!--
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.eu/fhir/laboratory/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> |
+-->
+  <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;"
+      alt="CC0" src="cc0.png" /></a>
+  <!--<a style="color: #81BEF7" href="https://hl7.eu/fhir/laboratory/2.1.0/todo.html">Search</a> | -->
+  <a style="color: #81BEF7" target="_blank" href="http://jira.hl7.org">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="external.png" /></a>
+  <div>
+  </div>
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

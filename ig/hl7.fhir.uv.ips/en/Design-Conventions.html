@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/uv/ips/2.0.1/en/Design-Conventions.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Design Conventions - International Patient Summary Implementation Guide v2.0.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of International Patient Summary, made to show clinical views in a guide. <a href="http://hl7.org/fhir/uv/ips/2.0.1/en/Design-Conventions.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"7"}
+    h3,h4,h5,h6{--heading-prefix:"7"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">International Patient Summary Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">2.0.1 - STU 2
+
+
+
+  <img alt="International flag" src="../assets/images/001.svg" height="16" title="International"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="toc.html">Table of Contents</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">General Principles and Design
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="General-Principles.html">General Principles</a>
+      </li>
+      <li>
+        <a href="Design-Conventions.html">Design Conventions</a>
+      </li>
+      <li>
+        <a href="Must-Support-and-Obligations.html">Must Support and Obligations</a>
+      </li>
+      <li>
+        <a href="Empty-Sections-and-Missing-Data.html">Empty Sections &amp; Missing Data</a>
+      </li>
+      <li>
+        <a href="Generation-and-Data-Inclusion.html">Generation and Data Inclusion</a>
+      </li>
+      <li>
+        <a href="Privacy-and-Security-Considerations.html">Privacy and Security Considerations</a>
+      </li>
+      <li>
+        <a href="Known-Issues-and-Future-Development.html">Known Issues and Future Development</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="Structure-of-the-International-Patient-Summary.html">The &quot;IPS&quot;</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="StructureDefinition-Composition-uv-ips.html">IPS Composition</a>
+      </li>
+      <li>
+        <a href="profiles.html">IPS Library (Profiles)</a>
+      </li>
+      <li>
+        <a href="actors.html">Actors</a>
+      </li>
+      <li>
+        <a href="CapabilityStatement-ips-server.html">CapabilityStatement</a>
+      </li>
+      <li>
+        <a href="OperationDefinition-summary.html">Operations</a>
+      </li>
+      <li>
+        <a href="Data-Types-Defined-in-this-Guide.html">Datatypes</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="StructureDefinition-IPSSectionsLM-mappings.html">Model</a>
+      </li>
+      <li>
+        <a href="examples.html">Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="About.html">About</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="copyrights.html">Copyrights</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changes.html">Change Log</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Design Conventions</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Design Conventions</h2>
+  
+
+
+
+  <table class="colsi" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Informative</a>
+        
+      </td>
+  
+  
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </td>
+    </tr>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#profiling-approach" id="markdown-toc-profiling-approach">Profiling Approach</a></li>
+  <li><a href="#open-slicing-in-the-ips" id="markdown-toc-open-slicing-in-the-ips">Open Slicing in the IPS</a></li>
+  <li><a href="#narrative-and-language-translation" id="markdown-toc-narrative-and-language-translation">Narrative and Language Translation</a></li>
+  <li><a href="#representation-of-person-names" id="markdown-toc-representation-of-person-names">Representation of Person Names</a></li>
+  <li><a href="#relationship-to-gender-harmony" id="markdown-toc-relationship-to-gender-harmony">Relationship to Gender Harmony</a></li>
+  <li><a href="#medication-lists-in-the-ips" id="markdown-toc-medication-lists-in-the-ips">Medication Lists in the IPS</a></li>
+  <li><a href="#medicinal-product-identification" id="markdown-toc-medicinal-product-identification">Medicinal Product Identification</a></li>
+  <li><a href="#provenance" id="markdown-toc-provenance">Provenance</a></li>
+  <li><a href="#use-of-persistent-identifiers-in-ips" id="markdown-toc-use-of-persistent-identifiers-in-ips">Use of Persistent Identifiers in IPS</a></li>
+</ul>
+
+</div>
+<h3 id="profiling-approach">Profiling Approach</h3>
+
+<p>By design, the IPS dataset is a "minimal and non-exhaustive patient summary dataset, specialty-agnostic, condition-independent, but readily usable by clinicians for the cross-border unscheduled care of a patient".</p>
+
+<p>Two options were therefore available for the IPS <a href="http://hl7.org/fhir/profiling.html">profiles</a>:</p>
+
+<ul>
+  <li>constraining the resources to this dataset</li>
+  <li>flag the items that have to be supported to comply with the minimal data set, unconstraining all the others.</li>
+</ul>
+
+<p>The second has been finally chosen for the following reasons:</p>
+
+<ul>
+  <li>facilitate the reuse of the IPS profiles in sibling use cases.</li>
+  <li>enable a progressive access to additional information beyond the minimal one, if available and relevant for the care provisioning.</li>
+</ul>
+
+<h3 id="open-slicing-in-the-ips">Open Slicing in the IPS</h3>
+
+<p>One of the important and useful capabilities of FHIR profiling is <a href="http://hl7.org/fhir/profiling.html#slicing">slicing</a>, where multiple sets of constraints for a specific use case can be defined for a resource element or a complex element group (slicing can be used with repeating, type choice or non-repeating elements). Most of the slices specified in this guide are <em>open</em> (i.e. <code class="language-plaintext highlighter-rouge">slicing.rules</code> is not <code class="language-plaintext highlighter-rouge">closed</code>), which means that it is possible for resource instances with elements that do not match any of the defined slices to still be conformant with the profile as long as they satisfy the remaining profile constraints.</p>
+
+<p>Having this clear is important for correctly understanding the published profiles. For example, the optional section of <a href="./StructureDefinition-Composition-uv-ips-definitions.html#Composition.section:sectionSocialHistory.entry">Social History</a> has open slicing on the entry element allowing for the use of the <a href="./StructureDefinition-Observation-tobaccouse-uv-ips.html">IPS Tobacco Use profile</a>, the <a href="./StructureDefinition-Observation-alcoholuse-uv-ips.html">IPS Alcohol Use profile</a>, or any other Observation or DocumentReference. Therefore, while specific IPS profiles are described in this guide, other profiles may also be included as well.</p>
+
+<h3 id="narrative-and-language-translation">Narrative and Language Translation</h3>
+
+<h4 id="rationale-for-narrative-requirements-in-ips">Rationale for Narrative Requirements in IPS</h4>
+
+<p>When an <a href="./StructureDefinition-Composition-uv-ips.html">IPS Composition</a> is generated, the resulting document may be viewed in many different ways (e.g. rendered by a viewer application, converted into a printable document, etc.). The IPS Composition includes a <a href="./StructureDefinition-Composition-uv-ips-definitions.html#Composition.section.text">requirement</a> for each section to have human-readable narrative text. This includes the 16 clinical sections profiled in the <a href="./StructureDefinition-Composition-uv-ips.html">IPS Composition</a> as well as any other section included in the patient summary. This aligns with the principles of <a href="https://hl7.org/FHIR/documents.html">FHIR Documents</a> and has importance in the context of cross-border IPS exchange. Specifically:</p>
+
+<ul>
+  <li>
+    <p>The intent of IPS documents is to share a patient’s pertinent health information across borders where different languages may be used. Human-readable narrative renders the document with the provenance of the originating system's language (i.e. before language translation). This rendering provides a source of truth and comparison for any subsequent translation. While the IPS standard allows for language translations to be included, both in coded display and narrative, no expectation can be reliably made by downstream consumers (e.g. another system in cross-border exchange) that local language translations or local codes will be present.</p>
+  </li>
+  <li>
+    <p>Support for this requirement is found in international standards. As stated in <a href="https://www.iso.org/standard/84639.html">ISO 27269</a>, IPS documents have the ability for attestation. While IPS documents need not be signed in all cases, the inclusion of human-readable narrative is necessary for attestation and legal authentication since that represents a presented form of the document.</p>
+  </li>
+  <li>
+    <p>While the <a href="https://hl7.org/FHIR/narrative.html">FHIR Narrative guidance</a> specifies that in strictly managed trading systems narrative may be omitted, the IPS is primarily intended for cross-border use, which is not tightly coupled. Human-readable narrative provides a fallback for patient safety when two systems may not be able to process all machine readable content during exchange and when the source system might not be available to the receiver for consultation and clarification. Further, the patient and the receiving provider may be multilingual and able to read both the original language and any translation to the receiving jurisdiction language, supporting meaningful conversations at the point of care.</p>
+  </li>
+  <li>
+    <p>While the IPS guide strongly encourages the encoding of patient information using FHIR resources and structured terminology whenever possible, some systems may not be able to encode or consume all relevant information for all patients. Having each section in an IPS document contain human-readable narrative ensures a consistent place where receiving systems will be able to display narrative information generated from the source system.</p>
+  </li>
+  <li>
+    <p>The functional requirement of supporting coded translations has been addressed in this guide by extending the <a href="./StructureDefinition-CodeableConcept-uv-ips.html">CodeableConcept datatype</a> and <a href="./StructureDefinition-Coding-uv-ips.html">Coding datatype</a>. In addition, the use of <a href="./General-Principles.html#structuring-terminology-choices">SNOMED as a primary IPS terminology</a> facilitates translation capabilities based on coded data. For other details about the support of narrative translations, please refer to <a href="https://hl7.org/fhir/R4/narrative.html#lang">Multi-Language support in FHIR</a>.</p>
+  </li>
+</ul>
+
+<p>The rationale above provides context for why narrative is important in the context of IPS document exchange. Since human-readable content is required in the Composition resource, this IPS guide does not require narrative text for other resources included in an IPS document. If individual resources profiled in this guide are planned for use outside of a document context, implementers can refer to the base <a href="https://hl7.org/FHIR/narrative.html">FHIR Narrative guidance</a> for perspective on when to include human-readable text on those resources .</p>
+
+<h4 id="narrative-content-guidance">Narrative Content Guidance</h4>
+
+<p>Granular requirements regarding what is considered clinically relevant for inclusion in the narrative of each section are not currently defined in <a href="https://www.iso.org/standard/84639.html">ISO 27269</a> and are subsequently not defined or enforced in this guide.</p>
+
+<blockquote class="stu-note">
+	<p>While a globally consistent practice has not been identified, IPS encourages implementers to review emerging best practices and guidelines regarding narrative text that are being implemented in participating nations (e.g., <a href="https://informatiestandaarden.nictiz.nl/wiki/FHIR:V1.0_FHIR_IG_STU3#Resource.text_or_.22the_narrative.22">The Netherlands</a>) and discussed in the <a href="https://chat.fhir.org/#narrow/stream/207835-IPS/topic/generation.20of.20narrative">FHIR Community</a>. 
+  </p>
+  <p>
+  Ongoing FHIR implementations will influence future guidance, such as the FHIR Clinical Document Implementation Guide, about the content and display of narrative content, which is required in the IPS Composition. We encourage implementers to monitor this topic and provide feedback through HL7 engagement, issue logging and community discussion.
+  </p>
+</blockquote>
+
+<p>This specification does not dictate the conditions under which narrative is generated and acknowledges the wide range of implementing workflows and systems, some of which may use human manual intervention or automatic generation using resource content to generate the narrative or other means. While no constraints are implemented, early implementers have recommended that IPS documents not duplicate the content contained in <code class="language-plaintext highlighter-rouge">Composition.section.text</code> (which is required) in the <code class="language-plaintext highlighter-rouge">Composition.text</code>. This may lead to validation issues with duplicate ids and also excess document size. In addition, implementers may consider the following principles:</p>
+
+<ul>
+  <li>Consumer friendly terms when available and appropriate</li>
+  <li>Consistent ordering of tables (and explanation of how ordered when appropriate)</li>
+  <li>Inclusion of multiple language narrative (with appropriate tags) when available and appropriate</li>
+  <li>Consider information currency in narrative and encourage renderers and viewers to display <code class="language-plaintext highlighter-rouge">meta.lastUpdated</code> when available and appropriate</li>
+</ul>
+
+<p>Additional perspective on the alignment of IPS to broader guidance around clinical documents in FHIR are included in the <a href="./About.html#alignment-to-fhir-clinical-documents">Alignment to FHIR Clinical Documents</a> section.</p>
+
+<h4 id="linking-narrative-to-discrete-fhir-resources">Linking Narrative to Discrete FHIR Resources</h4>
+
+<p>Since the IPS Composition requires each section to have human-readable narrative text as XHTML, we encourage implementers to reference individual discrete entries in the XHTML using the id attribute and an accompanying <a href="https://build.fhir.org/ig/HL7/fhir-extensions/StructureDefinition-textLink.html">"textLink"</a> extension that links this id to the resource. This practice provides value when text from IPS documents becomes translated from the originating system language and also in debugging the presented form of a clinical document from its structured content. Linking narrative content is well established in CDA documents and provides value in other FHIR clinical documents as well.</p>
+
+<p>The following illustrative example shows how this could be accomplished within an IPS <code class="language-plaintext highlighter-rouge">Composition.section</code>. Note that id attributes within the XHTML example below share the same id of the structured resources for the following example but can be unique when needed. To see a full example with all required elements and structured data, refer to examples included in this guide:</p>
+
+<p><strong>Figure 4: Example of Using textLink extension</strong></p>
+<p><img src="textLink.png" class="figure-img img-responsive img-rounded center-block" alt="Figure 4: Example of Using textLink extension" style="width:100%" /></p>
+<div style="clear:both;"></div>
+
+<blockquote class="stu-note">
+	<p>The extension registry that includes the <a href="https://build.fhir.org/ig/HL7/fhir-extensions/StructureDefinition-textLink.html">textLink</a> extension shown above has not been officially published as of the current IPS publication. Implementations can proactively adhere to the resolution of JIRA ticket <a href="https://jira.hl7.org/browse/FHIR-43316">FHIR-43316</a> , and a reference to the published textLink extension will be incorporated into the next version of this IG.
+  </p>
+</blockquote>
+
+<h3 id="representation-of-person-names">Representation of Person Names</h3>
+
+<p>This specification requires that any Person Name is represented including at least one of the following components: given, family or text. Although it is recognized that there is not the concept of "family name" in all cultures, when the name of a person is provided it SHOULD be provided as a list of parts, such as given, family, prefix and suffix.</p>
+
+<h3 id="relationship-to-gender-harmony">Relationship to Gender Harmony</h3>
+
+<p>This specification includes some extensions from the universal realm <a href="https://hl7.org/xprod/ig/uv/gender-harmony/">Cross-Paradigm Implementation Guide of Gender Harmony</a>. While not required, this guide encourages implementers to adopt patterns from Gender Harmony, which is intended to provide definitive guidance on how to exchange clinical sex and gender affirming information using HL7 models. This guide directly references a set of the <a href="https://hl7.org/xprod/ig/uv/gender-harmony/fhirgenderharmony.html">Gender Harmony FHIR extensions</a> in the <a href="./StructureDefinition-Patient-uv-ips.html">IPS Patient profile</a>. The <a href="http://hl7.org/fhir/StructureDefinition/patient-sexParameterForClinicalUse">Sex Parameter for Clinical Use</a> extension may be used in any IPS resource. While not directly referenced in IPS profiles, implementers are encouraged to review and consider this extension for use as appropriate.</p>
+
+<h3 id="medication-lists-in-the-ips">Medication Lists in the IPS</h3>
+
+<p>Medication lists may vary significantly depending on the context of use (e.g. support for prescription, dispensing, medication reconciliation, etc.) and the type of information reported (e.g. patient-reported medication, prescribed, dispensed or administered medications, or active or past medications, etc.). This is also true for the medication summary in a Patient Summary. It could be, for instance, a list of "Relevant prescribed medicines whose period of time indicated for the treatment has not yet expired whether it has been dispensed or not" (European guidelines on Patient Summary); a list of actually dispensed medications; or a list of relevant medications for the patient (IHE PCC). Conversely, it could be a complete history including the full patient's prescription and dispensing history and information about intended drug monitoring (HL7 C-CDA).</p>
+
+<p>For the scope of the IPS, it is important to know what medications are being taken by, or have been given to a patient, without necessarily providing all the details about the medication order, supply, administration or monitoring. This information need can be met with either the <a href="./StructureDefinition-MedicationStatement-uv-ips.html">MedicationStatement</a> or <a href="./StructureDefinition-MedicationRequest-uv-ips.html">MedicationRequest</a> profiles, both of which are included in this Implementation Guide.</p>
+
+<p>The IPS medication summary is therefore a list of relevant medications, possibly built from either a prescription list or a dispensing list. In fact, in many practical cases data included in a Patient Summary are derived from the list of the medicines prescribed by a general practitioner and recorded in the electronic health record, or extracted from regional/national prescribing and/or dispensing systems.</p>
+
+<h3 id="medicinal-product-identification">Medicinal Product Identification</h3>
+
+<p>A general introduction to the problem of cross-jurisdictional identification of medicinal product is provided in the <a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=483">IPS CDA implementation guide</a></p>
+
+<p>The solution proposed for the FHIR IPS IG is slightly different from that adopted in the CDA IG and follows the current indications of the FHIR community: all the relevant product codes are represented in fact as one of the possible Codings of the product CodeableConcept, rather than being expressed as distinct attributes/resources (which is a possible approach). The same approach is followed for the vaccines.</p>
+
+<h3 id="provenance">Provenance</h3>
+
+<p>While not profiled in this guide, <a href="https://hl7.org/fhir/R4/provenance.html">Provenance</a> resources may be used throughout to add contextual information to any resource included in the document bundle. In addition, this guide adopts and adapts these principles described in the <a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=483">IPS CDA implementation guide</a>, as follows:</p>
+
+<ul>
+  <li>The IPS document may be constructed by a human or an automated process, regardless of whether the IPS contains some content of both kinds. In all instances, document level authorship information is required.</li>
+  <li>Additional provenance information below the document level is optional. The current guide does not rely on any nationally defined Provenance profile.</li>
+  <li>Provenance can be used to emphasize patient generated health data from clinician authored data.</li>
+  <li>Provenance can be used to distinguish subsets of data in the IPS assembled from different sources.</li>
+</ul>
+
+<h3 id="use-of-persistent-identifiers-in-ips">Use of Persistent Identifiers in IPS</h3>
+
+<p>Business identifiers on resource instances are encouraged in IPS to aid with consumers being able to reconcile and deduplicate information.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/patientcare">HL7 International / Patient Care</a>.  
+          Package hl7.fhir.uv.ips#2.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-06-19 00:59:00 +1000">
+    2026-06-19
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/uv/ips/2.0.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/uv/ips/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

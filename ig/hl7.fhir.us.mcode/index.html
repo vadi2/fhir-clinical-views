@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/index.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Home - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/index.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"1"}
+    h3,h4,h5,h6{--heading-prefix:"1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Home</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Home</h2>
+  
+
+
+
+
+
+
+  <table class="colsi">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://hl7.org/fhir/us/mcode/ImplementationGuide/hl7.fhir.us.mcode<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/mcode/ImplementationGuide/hl7.fhir.us.mcode"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">4.0.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/mcode/ImplementationGuide/hl7.fhir.us.mcode|4.0.0"/></span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="4">
+        
+          Active
+          
+            as of 2025-02-16
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">MinimalCommonOncologyDataElements</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="5">
+        <i>Other Identifiers:</i> OID:2.16.840.1.113883.4.642.40.15
+      </td>
+    </tr>
+
+
+
+
+  </table>
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#background" id="markdown-toc-background">Background</a></li>
+  <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
+  <li><a href="#data-dictionary" id="markdown-toc-data-dictionary">Data Dictionary</a></li>
+  <li><a href="#development-history" id="markdown-toc-development-history">Development History</a></li>
+  <li><a href="#sources" id="markdown-toc-sources">Sources</a></li>
+  <li><a href="#understanding-this-guide" id="markdown-toc-understanding-this-guide">Understanding this Guide</a></li>
+  <li><a href="#credits" id="markdown-toc-credits">Credits</a></li>
+  <li><a href="#contact-information" id="markdown-toc-contact-information">Contact Information</a></li>
+</ul>
+
+</div>
+
+<h3 id="background">Background</h3>
+
+<p>Cancer is among the leading causes of death worldwide. According to the National Cancer Institute, in the United States, 39.5 percent of men and women will be diagnosed with cancer at some point during their lifetimes. In 2020, an estimated 1,806,590 new cases of cancer will be diagnosed in the United States and 606,520 people will die from the disease. While these numbers are staggering, the silver lining in the wide prevalence of cancer is the potential to learn from the treatment of millions of patients. If we had research-quality data from all cancer patients, it would enable better health outcomes. Today, we lack the data models, technologies, and methods to capture that data.</p>
+
+<p><a href="https://mcodeinitiative.org/">mCODE®</a> (short for Minimal Common Oncology Data Elements) is an initiative intended to increase interoperability by assembling a core set of structured data elements for oncology electronic health records (EHRs). mCODE® is a trademark owned by the American Society of Clinical Oncology and is used with permission herein. mCODE is a step towards capturing research-quality data from the treatment of all cancer patients. This would enable the treatment of every cancer patient to contribute to <a href="https://en.wikipedia.org/wiki/Comparative_effectiveness_research">comparative effectiveness analysis (CEA)</a> of cancer treatments by allowing for easier methods of data exchange between health systems.</p>
+
+<h3 id="overview">Overview</h3>
+
+<p>mCODE consists of approximately 40 FHIR profiles organized into six thematic groups. Groups are introduced for pedagogical purposes only and have no other meaning or consequence:</p>
+
+<ul>
+  <li><a href="group-patient.html">Patient Information Group</a></li>
+  <li><a href="group-disease.html">Disease Characterization Group</a></li>
+  <li><a href="group-assessment.html">Health Assessment Group</a></li>
+  <li><a href="group-genomics.html">Genomics Group</a></li>
+  <li><a href="group-treatment.html">Cancer Treatments Group</a></li>
+  <li><a href="group-outcome.html">Outcomes Group</a></li>
+</ul>
+
+<p>The overall scope of mCODE and the relationships between mCODE profiles is shown in the following diagram (not all details are shown). Click on items to see their underlying definitions. When viewing the diagram, please note:</p>
+
+<ol>
+  <li>
+    <p>mCODE does not define a specific set of information that must be collected for each cancer patient. Instead, mCODE presents a set of patterns or templates, including controlled terminologies, to be used when certain data in the above groups are shared. <em><strong>Example:</strong> mCODE includes a FHIR profile for ECOG performance status, but not every cancer patient undergoes such an evaluation. However, if a patient DOES have an ECOG performance evaluation, that information must conform to mCODE's ECOG profile when shared.</em></p>
+  </li>
+  <li>
+    <p>If mCODE does not have a profile for a certain type of data, that data still can always be included with mCODE data using an appropriate resource or profile. The lack of an mCODE profile only means that mCODE does not impose requirements above and beyond the base FHIR specifications or US Core. <em><strong>Example:</strong> mCODE does not include a profile for care teams. However, users can share care team information using <a href="https://hl7.org/fhir/R4B/careteam.html">FHIR's CareTeam resource</a>, using a profile such as <a href="http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-careteam.html">US Core CareTeam</a>.</em></p>
+  </li>
+  <li>
+    <p>Additional profiles can be derived from mCODE profiles. It is expected that mCODE will serve as the basis for future implementation guides dealing with new use cases, particular types of cancer, or specific demographic groups using mCODE as a base. <em><strong>Example:</strong> Radiation oncologists and vendors collaborated on a <a href="https://hl7.org/fhir/us/codex-radiation-therapy">radiation therapy implementation guide</a> that extends mCODE and facilitates structured data sharing between radiation oncology information systems and other health information systems.</em></p>
+  </li>
+</ol>
+
+<p><br /></p>
+<object data="mCodeDiagram.svg" type="image/svg+xml"></object>
+<p><br /></p>
+
+<h3 id="data-dictionary">Data Dictionary</h3>
+
+<p>Readers should take note of the <a href="dictionary.html">Data Dictionary</a>, a flattened list of data elements in mCODE in Microsoft Excel format. There is also a <a href="dictionary.html#data-dictionary-differential">Data Dictionary Differential</a> that compares STU 4 with STU 3 on an element-by-element basis.</p>
+
+<p>The Data Dictionary comes with several caveats:</p>
+
+<ul>
+  <li>Only <a href="https://www.hl7.org/fhir/conformance-rules.html#mustSupport">must-support (MS)</a> data elements are included. These are elements that implementers could be expected to provide meaningful support for (see <a href="conformance-profiles.html">Profile Conformance</a> for details).</li>
+  <li>Profiles defined externally to mCODE, such as vital signs defined in base FHIR or US Core, are not included.</li>
+  <li>Sub-elements of complex types such as CodeableConcept and Period are not explicitly included.</li>
+</ul>
+
+<p>The actual number of data elements in a resource can vary widely. For example, there are 16 MS data elements in the <a href="StructureDefinition-mcode-cancer-patient.html">CancerPatient</a> profile, but the full resource defines more than 60 elements. Of these, only four are <a href="conformance-profiles.html#definition-of-required">required</a> (namely <code class="highlighter-rouge">identifier.system</code>, <code class="highlighter-rouge">identifier.value</code>, <code class="highlighter-rouge">name.family</code> or <code class="highlighter-rouge">name.given</code>, and <code class="highlighter-rouge">gender</code>). Moreover, different systems can implement different subsets of profiles, depending on their role in information workflows (see <a href="conformance-profiles.html">Profile Conformance</a> for details). Therefore, not every mCODE-compliant system will support the same set of data elements. However, whatever portion of this specification is implemented will be compatible with other systems, wherever the implementations overlap.</p>
+
+<h3 id="development-history">Development History</h3>
+
+<p>In late 2018, the <a href="https://www.asco.org/">American Society of Clinical Oncology (ASCO®)</a>, with the assistance of MITRE Corporation, convened a committee of twenty leading clinical experts in oncology, radiology, surgery, and public health. This group developed two use cases that drove the initial clinical data requirements for mCODE:</p>
+
+<ul>
+  <li><strong>Use Case 1</strong>: <a href="http://hl7.org/fhir/us/mcode/STU4/mCODE-UseCase-RCC.docx">Comparative Effectiveness Analysis and Cooperative Decision Making</a></li>
+  <li><strong>Use Case 2</strong>: <a href="http://hl7.org/fhir/us/mcode/STU4/mCODE-UseCase-NGS.docx">Comparative Effectiveness Analysis with Next Generation Sequencing (NGS)</a></li>
+</ul>
+
+<p>After the initial analysis, an open survey was conducted to validate and prioritize the data elements from these use cases. Down-scoping was conducted based on the likelihood the data elements would be found in current EHRs, and if collecting the data would place undue burden on clinicians. In 2019, mCODE was balloted and approved as an HL7 Standard for Trial Use (STU 1). In the ensuing period, mCODE was piloted at a number of clinical sites, facilitated by the <a href="https://confluence.hl7.org/display/COD/CodeX+Home">CodeX FHIR Accelerator</a>. Use cases are tracked <a href="https://confluence.hl7.org/display/COD/CodeX+Use+Cases">here</a>. Incorporating that experience, the second trial use publication (STU 2) was balloted in May 2021, and published in January 2022. A non-balloted update containing terminology updates, version 2.1, was published in March 2023. STU 3 was balloted in April-May 2023. In <a href="https://www.whitehouse.gov/briefing-room/statements-releases/2023/02/02/fact-sheet-on-one-year-anniversary-of-reignited-cancer-moonshot-biden-harris-administration-announces-new-actions-to-end-cancer-as-we-know-it/">February 2023</a>, the National Cancer Institute launched the Childhood Cancer – Data Integration for Research, Education, Care, and Clinical Trials (CC-DIRECT) project to support children, Adolescents and Young Adults (AYAs) with cancer throughout their cancer journey; provide patient navigation support to families seeking information and optimal care; facilitate research participation; and establish a portable, shareable, standardized cancer health record. CC-DIRECT launched a Standards Task Team that identified high-priority information for pediatric and AYA oncology, which was incorporated in STU 4 and balloted in April – May 2024.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>In addition to information obtained from subject matter experts, several existing standards, nomenclatures, and guidelines were consulted during the development of this specification. These include:</p>
+
+<ul>
+  <li><a href="https://www.aapm.org/pubs/reports/RPT_263.pdf">American Association of Physicists in Medicine (AAPM): Task Group 263 Final Report</a></li>
+  <li><a href="https://www.facs.org/-/media/files/quality-programs/cancer/ncdb/store_manual_2021.ashx">American College of Surgeons (ACS): Standards for Registry Entry (STORE)</a></li>
+  <li><a href="https://www.practicalradonc.org/article/S1879-8500(19)30232-2/fulltext">American Society for Radiation Oncology (ASTRO): Minimum Data Elements for Radiation Oncology</a></li>
+  <li><a href="https://www.practicalradonc.org/article/S1879-8500(20)30002-3/fulltext">American Society for Radiation Oncology (ASTRO) Commission on Cancer Workgroup: A Multidisciplinary Consensus Recommendation on a Synoptic Radiation Treatment Summary</a></li>
+  <li><a href="https://www.facs.org/quality-programs/cancer-programs/american-joint-committee-on-cancer/">American Joint Committee on Cancer (AJCC): Staging Manual (8th Edition)</a></li>
+  <li><a href="https://www.cdisc.org/standards/therapeutic-areas/disease-area">Clinical Data Interchange Standards Consortium (CDISC): Therapeutic Area User Guides (TAUG)</a></li>
+  <li><a href="https://www.cap.org/protocols-and-guidelines">College of American Pathologists (CAP): Cancer Protocols</a></li>
+  <li><a href="https://commons.cri.uchicago.edu/pcdc/">Data for the Common Good, Pediatric Cancer Data Commons</a></li>
+  <li><a href="https://www.dicomstandard.org/">The DICOM Standard</a></li>
+  <li><a href="http://www.hl7.org/implement/standards/product_brief.cfm?product_id=383">HL7 CDA R2 IG: Reporting to Public Health Cancer Registries from Ambulatory Healthcare Providers</a></li>
+  <li><a href="http://hl7.org/fhir/uv/genomics-reporting/index.html">HL7 FHIR Genomics Reporting Implementation Guidance (STU1)</a></li>
+  <li><a href="https://www.genenames.org/">Human Genome Organization (HUGO): Gene Nomenclature Committee</a></li>
+  <li><a href="https://varnomen.hgvs.org/">Human Genome Variation Society: Nomenclature for defining genomic variants</a>.</li>
+  <li><a href="https://www.ncbi.nlm.nih.gov/gtr">National Center for Biotechnology Genomic Test Registry (GTR)</a></li>
+  <li><a href="https://www.nccn.org/professionals/physician_gls/default.aspx#site">National Comprehensive Cancer Network (NCCN) Clinical Practice Guidelines in Oncology</a></li>
+  <li><a href="https://www.naaccr.org/SSDI/SSDI-Manual.pdf?v=1531675132">North American Association of Central Cancer Registries (NAACCR): 2018 Site-Specific Data Items Manual</a></li>
+  <li><a href="https://www.naaccr.org/data-standards-data-dictionary/">North American Association of Central Cancer Registries (NAACCR): Standards for Cancer Registries</a></li>
+  <li><a href="https://project.eortc.org/recist/wp-content/uploads/sites/4/2015/03/RECISTGuidelines.pdf">RECIST Guidelines v1.1</a></li>
+  <li><a href="https://www.stjude.org/content/dam/en_US/shared/www/clinical/no-index/sjcares-data-dictionary.pdf">SJCARES Hospital-Based Cancer Registry</a></li>
+</ul>
+
+<p>In addition, material was drawn from the <a href="http://hl7.org/fhir/us/core/STU6.1">US Core Implementation Guide</a> and the <a href="http://hl7.org/fhir/uv/genomics-reporting/">Genomics Reporting Implementation Guide</a>.</p>
+
+<h3 id="understanding-this-guide">Understanding this Guide</h3>
+
+<p>mCODE is a "Domain of Knowledge" implementation guide (IG). The purpose is to show how to represent clinical concepts generally, not to have a complete set of agreements for interoperable exchanges.</p>
+
+<p>The page layouts and symbols are explained <a href="https://www.hl7.org/fhir/formats.html">in the FHIR documentation</a>. In viewing a profile page, note that there are multiple views. The "Differential Table" view represents the difference between the current profile and its base resource or profile. When interpreting this view, bear in mind that the immediate parent may not be a base FHIR resource, but could be a US Core profile or another profile in this guide. The "Snapshot Table" represents the entire profile, with all elements.</p>
+
+<p>In the event there are differences between the page renderings in this IG and the associated FHIR artifacts, the FHIR artifacts should be taken as the source of truth. In the event that an artifact's snapshot is inconsistent with its differential, the differential should be taken as the source of truth.</p>
+
+<h3 id="credits">Credits</h3>
+
+<p>The authors gratefully acknowledge the leadership of Dr. Monica Bertagnolli, former ASCO President and NCI Director (currently NIH Director) and Dr. Jay Schnitzer, MITRE's Chief Medical Officer and Corporate Chief Engineer. The ASCO/CancerLinQ team was led by Dr. Robert Miller. Dr. Travis Osterman of Vanderbilt University leads the CodeX Executive Committee. Dr. Sanjay Aneja leads the mCODE Technical Review Group. Dr. Charles Mayo of University of Michigan, Randi Kudner of ASTRO, and Martin von Siebenthal of Varian made significant contributions to the much improved radiotherapy portion of this IG. Wendy J. Blumenthal and Wendy Sharber of CDC provided essential input helping align mCODE with cancer registry reporting requirements.</p>
+
+<p>The authors recognize HL7 sponsorship and input from <a href="http://www.hl7.org/Special/committees/cic/index.cfm">Clinical Interoperability Council</a>, with special thanks to Laura Heermann Langford, Russell Leftwich, and James McClay. The <a href="https://confluence.hl7.org/display/CGW">HL7 Clinical Genomics Work Group</a> has been a consistent and constructive partner during this project. Lloyd McKenzie and Grahame Grieve contributed to mCODE in countless ways with their outstanding energy and dedication.</p>
+
+<p>Andre Quina and Nicole Ng guide the overall mCODE effort at MITRE. Key MITRE contributors include Su Chen, Anthony DiDonato, Dave Hill, Mark Kramer, Saul Kravitz, Rute Martins, Max Masnick, Chris Moesel, Caroline Potteiger, Sharon Sebastian, and May Terry. Saneel Vasram leads the <a href="https://confluence.hl7.org/display/COD/CodeX+Home">CodeX FHIR Accelerator</a>, a member-driven community accelerating implementation around the mCODE standard. Capability statements were rendered with tools developed by Eric Haas and modified by Corey Spears. Max Masnick wrote the <a href="https://github.com/HL7/fhir-mCODE-ig/tree/master/data-dictionary">Data Dictionary generator</a> (now known as the IG Summary Tool).</p>
+
+<h3 id="contact-information">Contact Information</h3>
+
+<p>If you have questions or comments about this guide, you can join the conversation on <a href="https://chat.fhir.org/#narrow/stream/179234-Cancer-Interoperability/topic/mCODE">chat.fhir.org</a>, create an issue in the <a href="https://jira.hl7.org/issues/?filter=13361">HL7 Jira</a>, or reach out to any of the following individuals:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Who</th>
+      <th>Role</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CodeX Leadership</td>
+      <td>Saneel Vasram</td>
+      <td>CodeX Accelerator Program Manager</td>
+      <td>codex@hl7.org</td>
+    </tr>
+    <tr>
+      <td>mCODE Leadership</td>
+      <td>Dr. Travis Osterman</td>
+      <td>Chair, mCODE Executive Committee</td>
+      <td>travis.osterman@vumc.org</td>
+    </tr>
+    <tr>
+      <td>Oncology Domain Content</td>
+      <td>Dr. Sanjay Aneja</td>
+      <td>Chair, mCODE Technical Review Group</td>
+      <td>sanjay.aneja@yale.edu</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>mCODE is an open source project and welcomes all contributors. The source code for this IG is maintained in the <a href="https://github.com/HL7/fhir-mCODE-ig">HL7 Github</a>. All of the profiling work is done using <a href="http://hl7.org/fhir/uv/shorthand/">FHIR Shorthand</a> and <a href="https://fshschool.org">SUSHI</a>.</p>
+
+<p>MITRE: Approved for Public Release. Distribution Unlimited. Case Number 16-1988</p>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

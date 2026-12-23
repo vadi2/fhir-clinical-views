@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/glossary.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Glossary - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/glossary.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"25"}
+    h3,h4,h5,h6{--heading-prefix:"25"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Glossary</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Glossary</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#basic-definitions" id="markdown-toc-basic-definitions">Basic Definitions</a></li>
+  <li><a href="#treatment-delivery-concepts" id="markdown-toc-treatment-delivery-concepts">Treatment Delivery Concepts</a></li>
+  <li><a href="#example" id="markdown-toc-example">Example</a></li>
+</ul>
+
+</div>
+<h3 id="basic-definitions">Basic Definitions</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Concept</th>
+      <th>Definition</th>
+      <th>Additional Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Radiation Therapy (Radiotherapy)</td>
+      <td>Radiation therapy, or radiotherapy, is a treatment that uses doses of radiation to kill cells and shrink tumors.</td>
+      <td>Radiation therapy is generally divided into two classes, teleradiotherapy and brachytherapy.</td>
+    </tr>
+    <tr>
+      <td>Teleradiotherapy</td>
+      <td>Radiation therapy in which high-energy beams are delivered from outside of the body.</td>
+      <td>Also known as <a href="https://ncithesaurus.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NCI_Thesaurus&amp;ns=ncit&amp;code=C15751">External Beam Radiation Therapy</a>.</td>
+    </tr>
+    <tr>
+      <td>Brachytherapy</td>
+      <td>A type of radiation therapy in which radioactive material is placed inside the body, in a tumor or body cavity, or on the surface of the body.</td>
+      <td><a href="https://ncithesaurus.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NCI_Thesaurus&amp;ns=ncit&amp;code=C15195">Reference</a></td>
+    </tr>
+    <tr>
+      <td>Modality</td>
+      <td>The main type of radiation delivery such as photons, protons, or high dose rate brachytherapy.</td>
+      <td>Modalities are not strictly differentiated along a single physical property, but in a way that makes sense in practical categorization. For teleradiotherapy, modality refers to the type of particle used, while for brachytherapy, modality generally refers to the type of dose rate and placement.</td>
+    </tr>
+    <tr>
+      <td>Technique</td>
+      <td>The treatment delivery method such as Volumetric Modulated Arc Therapy or Particle Spot Scanning.</td>
+      <td>The technique defines how a certain modality is applied, enabling a more granular categorization of the treatment approach for a given modality.</td>
+    </tr>
+    <tr>
+      <td>Radiotherapy Volume</td>
+      <td>A volume of the body used in radiotherapy planning or treatment delivery.</td>
+      <td>Each volume can be further characterized by a type such as gross tumor volume (GTV) or planning target volume (PTV).  Radiotherapy Volumes may be subvolumes of anatomical structures, cover multiple anatomical structures fully or partly, or represent an anatomical structure plus a margin <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1434601/">Reference</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="treatment-delivery-concepts">Treatment Delivery Concepts</h3>
+
+<p>Radiotherapy delivery typically involves multiple sessions that can be conceptually divided into phases and fractions, following one or more treatment plans, each plan focused on achieving a certain clinical effect contributing to the overall treatment outcome. See the example provided below for more information.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Concept</th>
+      <th>Definition</th>
+      <th>Additional Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Course</td>
+      <td>A course of treatment is a grouping that collects all radiation therapy treatments needed to treat a specific illness. A course is conceptually divided into one or more phases.</td>
+      <td>A course includes treatments from first delivery of radiation until the physician believes all body sites in need of radiation therapy have been treated, which can last for several months. For example, if radiotherapy is applied to the liver with one month between sessions, these are all part of the same course. If treatment is started for one body site (e.g., left breast) and subsequently another body site (e.g., right breast) is treated, the course includes both.</td>
+    </tr>
+    <tr>
+      <td>Phase</td>
+      <td>A phase is a conceptual series of treatments, comprised of one or more related treatment plans that focus on one set of target volumes with the same modality and technique. One or more related phases constitute a single course of treatment.</td>
+      <td>Phase is an abstraction from treatment plans to allow for continuous counting of phase fractions and dose tracking across multiple treatment plans. In the simplest case, a phase corresponds 1:1 to a treatment plan. Often phases within a course are sequential in time, but they may occur in parallel, overlapping, or in alternating temporal patterns.</td>
+    </tr>
+    <tr>
+      <td>Treatment Plan</td>
+      <td>A plan for radiation therapy using appropriate teleradiotherapy or brachytherapy treatment modalities, techniques, and doses for treating a patient. A treatment plan consists of a series of identical fractions.</td>
+      <td>The treatment plan is developed by a team consisting of radiation oncologists, radiation therapist, medical physicists and medical dosimetrists. The parameters of a treatment plan include the dose to be delivered to volumes, the number of fractions into which the treatment is subdivided, the modality, the technique, and the detailed device parameters required by a treatment device. Examples of device parameters are dose rate, field size, or irradiation angles. To vary any parameter between radiotherapy treatments, different treatment plans must be created and scheduled during a course of treatment to achieve the expected pattern.</td>
+    </tr>
+    <tr>
+      <td>Phase Fraction</td>
+      <td>Given one or more treatment plans belonging to a phase, a phase fraction is the combination of plan fractions delivered during a given session.</td>
+      <td>If a phase has only one plan, then the fractions of a phase and the fractions of a treatment plan are identical (in such a case, the term "fraction" can be used without qualification). When multiple plans are part of one phase, then a fraction of the phase contains the fractions of all those treatment plans during the session.</td>
+    </tr>
+    <tr>
+      <td>Treatment Plan Fraction</td>
+      <td>A portion of a treatment plan, delivered during a single session.</td>
+      <td>Each treatment plan is treated as a series of equivalent plan fractions, each fraction consisting of the same nominal dose to the same set of target volumes with the same modality, technique, and device parameters. The term "fraction" is also commonly used in the context of a phase, but here the concept of plan fraction is used for clarity when referring to subdivisions of a plan.</td>
+    </tr>
+    <tr>
+      <td>Session</td>
+      <td>A session is the period between when the patient enters the treatment room and when they leave it. A course consists of a series of sessions.</td>
+      <td>In one session, a fraction of one treatment plan or fractions from different treatment plans may be executed, depending on how the treatments of multiple phases and their specific treatment plans are assigned to sessions. For example, the first fraction of the right breast may be treated in the same session as the fifth fraction of the left breast. The actual number of sessions required to deliver a course may exceed the number of sessions originally scheduled. This is the case if the treatment in one session cannot be completed due to medical or technical issues and has to be continued in another session.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="example">Example</h3>
+
+<p>The following figures illustrate two different views of the treatment delivery concepts defined above. Here, one course of treatment is divided into three phases. The first of these phases is implemented by two plans, the second plan being a revision (adaptation) of the original plan after the first three sessions. The second and third phases are each implemented by a single treatment plan. The phases partially overlap and some sessions involve delivering fractions from two plans. For example, session 7 delivers the seventh fraction of the first (left breast tangents) phase (which is the fourth fraction of the adapted second plan of the first phase) and the third fraction of the third (right breast tangents) phase.</p>
+
+<p><img src="BreastTreatmentPlan.png" alt="Breast Treatment Plan" width="1000px" style="float:none; margin: 0px 0px 0px 0px;" /></p>
+
+<p><br />
+Here is a hierarchical view of the same course of treatment:
+<br /></p>
+
+<p><img src="BreastTreatmentSummary.png" alt="Relationship of Plans, Phases, and Course" width="1000px" style="float:none; margin: 0px 0px 0px 0px;" /></p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

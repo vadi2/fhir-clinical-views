@@ -1,0 +1,749 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-emed/6.0.1/en/usecase-german.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Anwendungsfälle - CH EMED (R4) v6.0.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss eMedication, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-emed/6.0.1/en/usecase-german.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH EMED (R4)</span>
+            <br/>
+            <span style="display:inline-block;">6.0.1 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Documents
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="medication-treatment-plan-document.html">Medication Treatment Plan document</a>
+      </li>
+      <li>
+        <a href="medication-prescription-document.html">Medication Prescription document</a>
+      </li>
+      <li>
+        <a href="medication-dispense-document.html">Medication Dispense document</a>
+      </li>
+      <li>
+        <a href="pharmaceutical-advice-document.html">Pharmaceutical Advice document</a>
+      </li>
+      <li>
+        <a href="medication-list-document.html">Medication List document</a>
+      </li>
+      <li>
+        <a href="medication-card-document.html">Medication Card document</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Use Case
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usecase-german.html">German</a>
+      </li>
+      <li>
+        <a href="usecase-french.html">French</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dosage.html">Dosage</a>
+      </li>
+      <li>
+        <a href="repeated-dispense.html">Repeated Dispense (Prescription)</a>
+      </li>
+      <li>
+        <a href="authorship.html">Authorship</a>
+      </li>
+      <li>
+        <a href="relationship-between-documents.html">Relationship Between Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Anwendungsfälle</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Anwendungsfälle</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#ipag-fallbeispiel" id="markdown-toc-ipag-fallbeispiel">IPAG Fallbeispiel</a></li>
+  <li><a href="#weiteres-fallbeispiel" id="markdown-toc-weiteres-fallbeispiel">Weiteres Fallbeispiel</a></li>
+</ul>
+
+</div>
+<p>Die hier skizzierten Anwendungsfälle (UC = Use Case) beziehen sich auf Beispiele, wie sie heute bei den verschiedenen Akteuren im Schweizer Gesundheitswesen vorkommen, die mit dem vorliegenden Thema zu tun haben. Einige Anwendungsfälle werden erst möglich, wenn durch Import/Export-Mechanismen alle relevanten Informationen interoperabel fliessen können.</p>
+
+<p>Ziel ist einerseits die Bereitstellung von Informationen zum Gesundheitszustand des Patienten in einer menschlich lesbaren Form für die am Behandlungspfad beteiligten Personen. Andererseits sollen durch die elektronische Verarbeitung der Informationen Prozesse in den ICT-Systemen optimiert werden können.<br />
+Nachfolgend beschriebene Anwendungsfälle verdeutlichen diese Zusammenhänge im vorliegenden Kontext.</p>
+
+<h3 id="ipag-fallbeispiel">IPAG Fallbeispiel</h3>
+<p>Die IPAG hat in ihrem Bericht ein Use Case erarbeitet für die Illustration der interprofessionellen Prozesse und Kommunikation in der eMedikation. Im Fallbeispiel werden Situationen geschildert, mit welchen die verschiedenen, an der medikamentösen Behandlung eines Patienten beteiligten Gesundheitsfachpersonen im Alltag konfrontiert werden können. Dieses Fallbeispiel beschreibt die ersten 2 Schritte des Use Case des <a href="https://www.e-health-suisse.ch/fileadmin/user_upload/Dokumente/2017/D/170607_Bericht_eMedikation_IPAG.pdf">IPAG Bericht eMedikation</a> im Kapitel 6 Appendix II: Use Case Frau Wegmüller.</p>
+
+<p><em>Im folgenden Text werden Tabellen dargestellt, welche die Empfehlungen der IPAG aufnehmen und anwenden. Diese Tabellen sollen exemplarisch die Anwendbarkeit der eDokumente darstellen. Die dargestellten Medikationslisten wurden inhaltlich und klinisch noch nicht validiert.</em></p>
+
+<h4 id="erstbesuch-beim-hausarzt">Erstbesuch beim Hausarzt</h4>
+
+<p><strong>Arztbesuch vom 29. November 2011</strong></p>
+
+<p>Frau Wegmüller Monika (Name geändert), geboren am 15. Mai 1943 (Datum geändert), kommt mit Beschwerden zu ihrem Hausarzt. Dieser diagnostiziert eine Hypertonie und verordnet eine medikamentöse Behandlung mit Ramipril 1.25mg 1x täglich morgens. Er gibt Frau Wegmüller hierfür eine Packung Triatec 2.5mg Tabletten mit der Dosierung „Morgens 1⁄2 Tablette einnehmen“ ab. Auf Wunsch von Frau Wegmüller eröffnet er in der Folge für seine Patientin ein elektronisches Patientendossier (EPD) und dokumentiert dort seinen Therapieentscheid und die Abgabe des Arzneimittels.</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Triatec</td>
+      <td style="text-align: left">Ramipril</td>
+      <td style="text-align: left">Tbl</td>
+      <td style="text-align: left">2.5 mg / Tbl</td>
+      <td style="text-align: left">Morgens 1/2 Tablette einnehmen</td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Therapieentscheid Medikation</em>: <a href="Bundle-1-1-MedicationTreatmentPlan.html">1-1 Medication Treatment Plan document</a></p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Anzahl Packungen</th>
+      <th style="text-align: left">Packungs- grösse</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+      <th style="text-align: left">Datum/Zeit der Abgabe/Anwendung</th>
+      <th style="text-align: left">Identifikation des Empfängers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Triatec</td>
+      <td style="text-align: left">Ramipril</td>
+      <td style="text-align: left">Tbl</td>
+      <td style="text-align: left">2.5 mg / Tbl</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">20 Stk.</td>
+      <td style="text-align: left">Morgens 1/2 Tablette einnehmen</td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Abgabe</em>: <a href="Bundle-1-2-MedicationDispense.html">1-2 Medication Dispense document</a></p>
+
+<h4 id="kontrolle-hausarzt">Kontrolle Hausarzt</h4>
+
+<p><strong>Arztbesuch vom 4. Februar 2012</strong></p>
+
+<p>Anlässlich einer Nachkontrolle der Hypertonie klagt Frau Wegmüller über einen trockenen Husten. Sie vermutete eine Erkältung. Der Hausarzt verschafft sich einen Überblick über die aktuelle Medikation von Frau Wegmüller indem er die Medikationsliste abruft.</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Triatec</td>
+      <td style="text-align: left">Ramipril</td>
+      <td style="text-align: left">Tbl</td>
+      <td style="text-align: left">2.5 mg / Tbl</td>
+      <td style="text-align: left">Morgens 1/2 Tablette einnehmen</td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Medikationsliste</em>: <a href="Bundle-2-1-MedicationList.html">2-1 Medication List document</a></p>
+
+<p>Er vermutet eine bekannte unerwünschte Arzneimittelnebenwirkung (UAW) für Ramipril und setzt diese medikamentöse Therapie ab.</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+      <th style="text-align: left">Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Triatec</td>
+      <td style="text-align: left">Ramipril</td>
+      <td style="text-align: left">Tbl</td>
+      <td style="text-align: left">2.5 mg / Tbl</td>
+      <td style="text-align: left">Morgens 1/2 Tablette einnehmen</td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+      <td style="text-align: left">Abgesetzt aufgrund UAW trockener Husten</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Pharmazeutischer Ratschlag</em>: <a href="Bundle-2-2-PharmaceuticalAdvice.html">2-2 Pharmaceutical Advice document (CANCEL)</a></p>
+
+<p>Da sich gleichzeitig die Blutdruckwerte verschlechtert haben, verordnet der Arzt eine Kombinationstherapie mit Amlodipin 10mg 2x täglich und Metoprolol 50mg in der Dosierung 1-0-0.5-0. Er gibt der Patientin Beloc Zok (Metoprolol) mit und verschreibt ihr Norvasc mit einem elektronischen Rezept.</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Beloc Zok</td>
+      <td style="text-align: left">Metoprolol</td>
+      <td style="text-align: left">Ret Tbl</td>
+      <td style="text-align: left">50 mg / Tbl</td>
+      <td style="text-align: left">Morgens 1 und abends 1/2 Tablette einnehmen</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Therapieentscheid Medikation</em>: <a href="Bundle-2-3-MedicationTreatmentPlan.html">2-3 Medication Treatment Plan document</a></p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Anzahl Packungen</th>
+      <th style="text-align: left">Packungs- grösse</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+      <th style="text-align: left">Datum/Zeit der Abgabe/Anwendung</th>
+      <th style="text-align: left">Identifikation des Empfängers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Beloc Zok</td>
+      <td style="text-align: left">Metoprolol</td>
+      <td style="text-align: left">Ret Tbl</td>
+      <td style="text-align: left">50 mg / Tbl</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">30 Stk</td>
+      <td style="text-align: left">Morgens 1 und abends 1/2 Tablette einnehmen</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Abgabe</em>: <a href="Bundle-2-4-MedicationDispense.html">2-4 Medication Dispense document</a></p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Norvasc</td>
+      <td style="text-align: left">Amlodipin</td>
+      <td style="text-align: left">Tbl</td>
+      <td style="text-align: left">10 mg / Tbl</td>
+      <td style="text-align: left">Morgens und abends je 1 Tablette einnehmen</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Therapieentscheid Medikation</em>: <a href="Bundle-2-5-MedicationTreatmentPlan.html">2-5 Medication Treatment Plan document</a></p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Wiederholter Bezug pro Arzneimittel</th>
+      <th style="text-align: left">GTIN</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Substituier- barkeit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Norvasc</td>
+      <td style="text-align: left">Amlodipin</td>
+      <td style="text-align: left">Tbl</td>
+      <td style="text-align: left">10 mg / Tbl</td>
+      <td style="text-align: left">Dauerrezept für 3 Monate</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Morgens und abends je 1 Tablette einnehmen</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Rezept</em>: <a href="Bundle-2-6-MedicationPrescription.html">2-6 Medication Prescription document</a></p>
+
+<h4 id="medikationsplan">Medikationsplan</h4>
+<p>Zusätzlich zum IPAG Anwendungsfall erstellt der Hausarzt einen Medikationsplan für die Patientin und stellt das Dokument in das Elektronische Patientendossier.</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="text-align: left">Präparate- name</th>
+      <th style="text-align: left">Wirkstoff- name</th>
+      <th style="text-align: left">Galenische Form</th>
+      <th style="text-align: left">Dosis pro Einheit</th>
+      <th style="text-align: left">Dosierung</th>
+      <th style="text-align: left">Dos. Morgen</th>
+      <th style="text-align: left">Dos. Mittag</th>
+      <th style="text-align: left">Dos. Abend</th>
+      <th style="text-align: left">Dos. Nacht</th>
+      <th style="text-align: left">Verabreichungs- weg</th>
+      <th style="text-align: left">Kommentar</th>
+      <th style="text-align: left">Anwendungs- dauer</th>
+      <th style="text-align: left">Behandlungs- grund</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Beloc Zok</td>
+      <td style="text-align: left">Metoprolol</td>
+      <td style="text-align: left">Ret Tbl</td>
+      <td style="text-align: left">50 mg / Tbl</td>
+      <td style="text-align: left">Morgens 1 und abends 1/2 Tablette einnehmen</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Norvasc</td>
+      <td style="text-align: left">Amlodipin</td>
+      <td style="text-align: left">Tbl</td>
+      <td style="text-align: left">10 mg / Tbl</td>
+      <td style="text-align: left">Morgens und abends je 1 Tablette einnehmen</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">oral</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">Bluthochdruck</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Medikationsplan</em>: <a href="Bundle-2-7-MedicationCard.html">2-7 Medication Card document</a></p>
+
+<h3 id="weiteres-fallbeispiel">Weiteres Fallbeispiel</h3>
+
+<h4 id="unfall-mit-medikation-durch-den-rettungsdienst">Unfall mit Medikation durch den Rettungsdienst</h4>
+
+<p><strong>Unfall vom 3. Februar 2020</strong></p>
+
+<p>Herr Max Moser (Name geändert), geboren am 27.11.1988 (Datum geändert), Inhaber eines EPD, spaziert am 3. Februar 2020 (eisiger Wintertag mit Glatteis) in Bern. Auf einer Treppe rutscht er aus und verletzt sich so stark, dass er selbst nicht mehr weitergehen kann. Herr Moser hat starke Schmerzen. <br />
+Der herbeigerufene Rettungsdienst vermutet einen Bruch des Unterschenkels, der im Spital behandelt werden muss. Um Herrn Moser transportfähig zu machen, werden ihm von Rettungssanitäterin Priska Huber (Name geändert) um 14:32 eine Infusion mit NaCL 0.9% gesteckt und zur Schmerzbehandlung 0.05 mg Fentanyl i.v. verabreicht.  <br />
+Die Medikation wird vom Team des Rettungsdienstes im elektronischen Einsatzprotokoll erfasst. Herr Moser wird nun ins Spital gebracht. Bei der Patientenübergabe wird das Team in der Notfallstation neben der Verdachtsdiagnose auch über die verabreichte Medikation informiert. Die Medikationsanwendung wird durch den Rettungsdienst im Elektronischen Patientendossier von Herrn Moser abgelegt.</p>
+
+<p><em>Anwendung</em>: <a href="Bundle-3-1-MedicationDispense.html">3-1 Medication Dispense document (NaCL)</a> &amp; <a href="Bundle-3-2-MedicationDispense.html">3-2 Medication Dispense document (Fentanyl)</a></p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-emed#6.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-18 06:09:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-emed/6.0.1/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-emed%236.0.1&amp;page=/en/usecase-german.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

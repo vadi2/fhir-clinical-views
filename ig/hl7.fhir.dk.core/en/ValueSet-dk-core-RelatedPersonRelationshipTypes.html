@@ -1,0 +1,380 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://hl7.dk/fhir/core/3.8.0/en/ValueSet-dk-core-RelatedPersonRelationshipTypes.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>DK Related Person Relationship Types - HL7 FHIR Implementation Guide: DK Core v3.8.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7-dk.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Danish Core, made to show clinical views in a guide. <a href="https://hl7.dk/fhir/core/3.8.0/en/ValueSet-dk-core-RelatedPersonRelationshipTypes.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"7.66"}
+    h3,h4,h5,h6{--heading-prefix:"7.66"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="https://www.hl7.dk">
+            <img height="50" alt="Visit the HL7 Danish website" src="assets/images/HL7_Denmark.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>        
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">HL7 FHIR Implementation Guide: DK Core</span>
+            <br/>
+            <span style="display:inline-block;">3.8.0 - release
+
+
+
+  <img alt="Denmark flag" src="../assets/images/dnk.svg" height="16" title="Denmark"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="toc.html">Table of Contents</a>
+  </li>
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="guidance.html">Guidance</a>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="terminology.html">Terminology</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>DK Related Person Relationship Types</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-valueset -->
+<div class="col-12">
+  
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="https://hl7.dk/fhir/core/3.8.0/en/ValueSet-dk-core-RelatedPersonRelationshipTypes.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://hl7.dk/fhir/core/3.8.0/en/ValueSet-dk-core-RelatedPersonRelationshipTypes.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://hl7.dk/fhir/core/3.8.0/en/ValueSet-dk-core-RelatedPersonRelationshipTypes.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+  <h2 id="root">ValueSet: DK Related Person Relationship Types
+
+  </h2>
+  <table class="colsi" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://hl7.dk/fhir/core/ValueSet/dk-core-RelatedPersonRelationshipTypes<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://hl7.dk/fhir/core/ValueSet/dk-core-RelatedPersonRelationshipTypes"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">3.8.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://hl7.dk/fhir/core/ValueSet/dk-core-RelatedPersonRelationshipTypes|3.8.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Active
+          
+
+            as of 
+2026-12-09
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">RelatedPersonRelationshipTypes</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+<div data-fhir="generated">
+<p>DK Related Person Relationship Types</p>
+
+</div>
+
+
+  <p>
+    <b>References</b>
+  </p>
+  
+<ul>
+ <li>Included into <a href="ValueSet-extended-patient-contactrelationship.html">DK Extended Patient Contact Relationship</a></li>
+ <li><a href="StructureDefinition-dk-core-related-person.html">Danish Core Related Person Profile</a></li>
+</ul>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <a name="definition"> </a>
+
+<!-- Content Logical Definition heading in the fragment -->
+  <h3>Logical Definition (CLD)</h3>
+<div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="dk-core-RelatedPersonRelationshipTypes"> </a><a name="hcdk-core-RelatedPersonRelationshipTypes"> </a><p>This ValueSet requires the Code system Supplement <a href="CodeSystem-role-code-dk-supplement.html">DK Role Code Supplement</a>.</p><p>This value set includes codes based on the following rules:</p>
+<ul><li>Include these codes as defined in <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html"><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></a><span title="Version is explicitly stated to be 4.0.0"> version &#x1F4CD;4.0.0</span><table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-FAMMEMB">FAMMEMB</a></td><td style="color: #cccccc">family member</td><td>A relationship between two people characterizing their "familial" relationship</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-CHILD">CHILD</a></td><td style="color: #cccccc">child</td><td>The player of the role is a child of the scoping entity.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-DAUC">DAUC</a></td><td style="color: #cccccc">daughter</td><td>**Description:** The player of the role is a female child (of any type) of scoping entity (parent)</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-SONC">SONC</a></td><td style="color: #cccccc">son</td><td>**Description:** The player of the role is a male child (of any type) of scoping entity (parent)</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-GRNDCHILD">GRNDCHILD</a></td><td style="color: #cccccc">grandchild</td><td>The player of the role is a child of the scoping person's son or daughter.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-GRPRN">GRPRN</a></td><td style="color: #cccccc">grandparent</td><td>The player of the role is a parent of the scoping person's mother or father.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-CHLDINLAW">CHLDINLAW</a></td><td style="color: #cccccc">child-in-law</td><td>The player of the role is the spouse of scoping person's child.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-PRN">PRN</a></td><td style="color: #cccccc">parent</td><td>The player of the role is one who begets, gives birth to, or nurtures and raises the scoping entity (child).</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-FTH">FTH</a></td><td style="color: #cccccc">father</td><td>The player of the role is a male who begets or raises or nurtures the scoping entity (child).</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-MTH">MTH</a></td><td style="color: #cccccc">mother</td><td>The player of the role is a female who conceives, gives birth to, or raises and nurtures the scoping entity (child).</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-SIB">SIB</a></td><td style="color: #cccccc">sibling</td><td>The player of the role shares one or both parents in common with the scoping entity.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-DOMPART">DOMPART</a></td><td style="color: #cccccc">domestic partner</td><td>The player of the role cohabits with the scoping person but is not the scoping person's spouse.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-SPS">SPS</a></td><td style="color: #cccccc">spouse</td><td>The player of the role is a marriage partner of the scoping person.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-FRND">FRND</a></td><td style="color: #cccccc">unrelated friend</td><td>The player of the role is a person who is known, liked, and trusted by the scoping person.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-NBOR">NBOR</a></td><td style="color: #cccccc">neighbor</td><td>The player of the role lives near or next to the scoping person.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-ROOM">ROOM</a></td><td style="color: #cccccc">Roommate</td><td>One who shares living quarters with the subject.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-GUARD">GUARD</a></td><td style="color: #cccccc">guardian</td><td>The role played by a person or institution legally empowered with responsibility for the care of a ward.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-NOK">NOK</a></td><td style="color: #cccccc">next of kin</td><td>Played by an individual who is designated as the next of kin for another individual which scopes the role.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-POWATT">POWATT</a></td><td style="color: #cccccc">power of attorney</td><td>A relationship between two people in which one person authorizes another to act for him in a manner which is a legally binding upon the person giving such authority as if he or she personally were to do the acts.</td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-ECON">ECON</a></td><td style="color: #cccccc">emergency contact</td><td>A contact designated for contact in emergent situations.</td></tr></table></li>
+<li>Include all codes defined in <a href="CodeSystem-dk-relatedperson-relationshipcodes.html"><code>http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;3.8.0</span></li></ul></div>
+
+  <p>&#160;</p>
+  <a name="expansion"> </a>
+  <h3 id="expansion">Expansion</h3>
+
+  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"/><div style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px"><p>Expansion performed internally based on:</p><ul><li><a href="CodeSystem-dk-relatedperson-relationshipcodes.html">codesystem DK Related Person Relationship Codes v3.8.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes|3.8.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html">codesystem RoleCode v4.0.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://terminology.hl7.org/CodeSystem/v3-RoleCode|4.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li><a href="CodeSystem-role-code-dk-supplement.html">supplement DK Role Code Supplement v3.8.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://hl7.dk/fhir/core/CodeSystem/role-code-dk-supplement|3.8.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li></ul></div><p>This value set contains 23 concepts</p><table class="codes" data-fhir="generated"><tr><td><b>System</b></td><td style="white-space:nowrap"><b>Code</b></td><td><b>Display (en)</b></td><td><b>Definition</b></td><td><b>JSON</b></td><td><b>XML</b></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-FAMMEMB"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-FAMMEMB">FAMMEMB</a></td><td>family member</td><td><div><p>A relationship between two people characterizing their &quot;familial&quot; relationship</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;FAMMEMB&quot;, &quot;display&quot;: &quot;family member&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;FAMMEMB&quot;/&gt;&lt;display value=&quot;family member&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-CHILD"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-CHILD">CHILD</a></td><td>child</td><td><div><p>The player of the role is a child of the scoping entity.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;CHILD&quot;, &quot;display&quot;: &quot;child&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;CHILD&quot;/&gt;&lt;display value=&quot;child&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-DAUC"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-DAUC">DAUC</a></td><td>daughter</td><td><div><p><strong>Description:</strong> The player of the role is a female child (of any type) of scoping entity (parent)</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;DAUC&quot;, &quot;display&quot;: &quot;daughter&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;DAUC&quot;/&gt;&lt;display value=&quot;daughter&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-SONC"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-SONC">SONC</a></td><td>son</td><td><div><p><strong>Description:</strong> The player of the role is a male child (of any type) of scoping entity (parent)</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;SONC&quot;, &quot;display&quot;: &quot;son&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;SONC&quot;/&gt;&lt;display value=&quot;son&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-GRNDCHILD"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-GRNDCHILD">GRNDCHILD</a></td><td>grandchild</td><td><div><p>The player of the role is a child of the scoping person's son or daughter.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;GRNDCHILD&quot;, &quot;display&quot;: &quot;grandchild&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;GRNDCHILD&quot;/&gt;&lt;display value=&quot;grandchild&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-GRPRN"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-GRPRN">GRPRN</a></td><td>grandparent</td><td><div><p>The player of the role is a parent of the scoping person's mother or father.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;GRPRN&quot;, &quot;display&quot;: &quot;grandparent&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;GRPRN&quot;/&gt;&lt;display value=&quot;grandparent&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-CHLDINLAW"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-CHLDINLAW">CHLDINLAW</a></td><td>child-in-law</td><td><div><p>The player of the role is the spouse of scoping person's child.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;CHLDINLAW&quot;, &quot;display&quot;: &quot;child-in-law&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;CHLDINLAW&quot;/&gt;&lt;display value=&quot;child-in-law&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-PRN"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-PRN">PRN</a></td><td>parent</td><td><div><p>The player of the role is one who begets, gives birth to, or nurtures and raises the scoping entity (child).</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;PRN&quot;, &quot;display&quot;: &quot;parent&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;PRN&quot;/&gt;&lt;display value=&quot;parent&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-FTH"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-FTH">FTH</a></td><td>father</td><td><div><p>The player of the role is a male who begets or raises or nurtures the scoping entity (child).</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;FTH&quot;, &quot;display&quot;: &quot;father&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;FTH&quot;/&gt;&lt;display value=&quot;father&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-MTH"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-MTH">MTH</a></td><td>mother</td><td><div><p>The player of the role is a female who conceives, gives birth to, or raises and nurtures the scoping entity (child).</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;MTH&quot;, &quot;display&quot;: &quot;mother&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;MTH&quot;/&gt;&lt;display value=&quot;mother&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-SIB"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-SIB">SIB</a></td><td>sibling</td><td><div><p>The player of the role shares one or both parents in common with the scoping entity.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;SIB&quot;, &quot;display&quot;: &quot;sibling&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;SIB&quot;/&gt;&lt;display value=&quot;sibling&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-DOMPART"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-DOMPART">DOMPART</a></td><td>domestic partner</td><td><div><p>The player of the role cohabits with the scoping person but is not the scoping person's spouse.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;DOMPART&quot;, &quot;display&quot;: &quot;domestic partner&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;DOMPART&quot;/&gt;&lt;display value=&quot;domestic partner&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-SPS"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-SPS">SPS</a></td><td>spouse</td><td><div><p>The player of the role is a marriage partner of the scoping person.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;SPS&quot;, &quot;display&quot;: &quot;spouse&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;SPS&quot;/&gt;&lt;display value=&quot;spouse&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-FRND"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-FRND">FRND</a></td><td>unrelated friend</td><td><div><p>The player of the role is a person who is known, liked, and trusted by the scoping person.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;FRND&quot;, &quot;display&quot;: &quot;unrelated friend&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;FRND&quot;/&gt;&lt;display value=&quot;unrelated friend&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-NBOR"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-NBOR">NBOR</a></td><td>neighbor</td><td><div><p>The player of the role lives near or next to the scoping person.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;NBOR&quot;, &quot;display&quot;: &quot;neighbor&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;NBOR&quot;/&gt;&lt;display value=&quot;neighbor&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-ROOM"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-ROOM">ROOM</a></td><td>Roommate</td><td><div><p>One who shares living quarters with the subject.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;ROOM&quot;, &quot;display&quot;: &quot;Roommate&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;ROOM&quot;/&gt;&lt;display value=&quot;Roommate&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-GUARD"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-GUARD">GUARD</a></td><td>guardian</td><td><div><p>The role played by a person or institution legally empowered with responsibility for the care of a ward.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;GUARD&quot;, &quot;display&quot;: &quot;guardian&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;GUARD&quot;/&gt;&lt;display value=&quot;guardian&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-NOK"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-NOK">NOK</a></td><td>next of kin</td><td><div><p>Played by an individual who is designated as the next of kin for another individual which scopes the role.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;NOK&quot;, &quot;display&quot;: &quot;next of kin&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;NOK&quot;/&gt;&lt;display value=&quot;next of kin&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-POWATT"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-POWATT">POWATT</a></td><td>power of attorney</td><td><div><p>A relationship between two people in which one person authorizes another to act for him in a manner which is a legally binding upon the person giving such authority as if he or she personally were to do the acts.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;POWATT&quot;, &quot;display&quot;: &quot;power of attorney&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;POWATT&quot;/&gt;&lt;display value=&quot;power of attorney&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-RoleCode-ECON"> </a><code>http://terminology.hl7.org/CodeSystem/v3-RoleCode</code></td><td style="white-space:nowrap">  <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-RoleCode.html#v3-RoleCode-ECON">ECON</a></td><td>emergency contact</td><td><div><p>A contact designated for contact in emergent situations.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;ECON&quot;, &quot;display&quot;: &quot;emergency contact&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-RoleCode&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;ECON&quot;/&gt;&lt;display value=&quot;emergency contact&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes-PARAUTH"> </a><code>http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes</code></td><td style="white-space:nowrap">  <a href="CodeSystem-dk-relatedperson-relationshipcodes.html#dk-relatedperson-relationshipcodes-PARAUTH">PARAUTH</a></td><td>Parental authority</td><td>The player of the role holds parental authority over the scoping person.</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes&quot;, &quot;version&quot;: &quot;3.8.0&quot;, &quot;code&quot;: &quot;PARAUTH&quot;, &quot;display&quot;: &quot;Parental authority&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes&quot;/&gt;&lt;version value=&quot;3.8.0&quot;/&gt;&lt;code value=&quot;PARAUTH&quot;/&gt;&lt;display value=&quot;Parental authority&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes-PRICARE"> </a><code>http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes</code></td><td style="white-space:nowrap">  <a href="CodeSystem-dk-relatedperson-relationshipcodes.html#dk-relatedperson-relationshipcodes-PRICARE">PRICARE</a></td><td>Primary caretaker</td><td>The player of the role is the primary caretaker of the scoping person.</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes&quot;, &quot;version&quot;: &quot;3.8.0&quot;, &quot;code&quot;: &quot;PRICARE&quot;, &quot;display&quot;: &quot;Primary caretaker&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes&quot;/&gt;&lt;version value=&quot;3.8.0&quot;/&gt;&lt;code value=&quot;PRICARE&quot;/&gt;&lt;display value=&quot;Primary caretaker&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes-PROCON"> </a><code>http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes</code></td><td style="white-space:nowrap">  <a href="CodeSystem-dk-relatedperson-relationshipcodes.html#dk-relatedperson-relationshipcodes-PROCON">PROCON</a></td><td>Professional contact</td><td>A professional acting as a contact of the scoping person.</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes&quot;, &quot;version&quot;: &quot;3.8.0&quot;, &quot;code&quot;: &quot;PROCON&quot;, &quot;display&quot;: &quot;Professional contact&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes&quot;/&gt;&lt;version value=&quot;3.8.0&quot;/&gt;&lt;code value=&quot;PROCON&quot;/&gt;&lt;display value=&quot;Professional contact&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr></table><p><b>Additional Language Displays</b></p><table class="codes" data-fhir="generated"><tr><td><b>Code</b></td><td><b>Dansk (Danish, da)</b></td></tr><tr><td>FAMMEMB</td><td>Familiemedlem</td></tr><tr><td>CHILD</td><td>Barn</td></tr><tr><td>DAUC</td><td>Datter</td></tr><tr><td>SONC</td><td>Søn</td></tr><tr><td>GRNDCHILD</td><td>Barnebarn</td></tr><tr><td>GRPRN</td><td></td></tr><tr><td>CHLDINLAW</td><td>Svigerbarn</td></tr><tr><td>PRN</td><td>Forælder</td></tr><tr><td>FTH</td><td>Far</td></tr><tr><td>MTH</td><td>Mor</td></tr><tr><td>SIB</td><td>Søskende</td></tr><tr><td>DOMPART</td><td>Registreret partner</td></tr><tr><td>SPS</td><td>Ægtefælle</td></tr><tr><td>FRND</td><td>Ven (ikke-beslægtet)</td></tr><tr><td>NBOR</td><td>Nabo</td></tr><tr><td>ROOM</td><td>Samboende</td></tr><tr><td>GUARD</td><td>Værge</td></tr><tr><td>NOK</td><td>Pårørende</td></tr><tr><td>POWATT</td><td>Fuldmagtshaver</td></tr><tr><td>ECON</td><td>Primær kontakt</td></tr><tr><td>PARAUTH</td><td>Forældremyndighedsindehaver</td></tr><tr><td>PRICARE</td><td>Primær omsorgsperson</td></tr><tr><td>PROCON</td><td>Professionel kontakt</td></tr></table></div>
+
+  <hr/>
+  <p>
+    <a href="http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology">Description of the above table(s)</a>.
+  </p>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2021+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.dk">HL7 Denmark</a>.  
+          Package hl7.fhir.dk.core#3.8.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-09 19:38:00 +0100">
+    2026-12-09
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://hl7.dk/fhir/core/3.8.0/qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

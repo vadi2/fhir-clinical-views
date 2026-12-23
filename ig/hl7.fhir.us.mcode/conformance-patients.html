@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/mcode/STU4/conformance-patients.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Identifying In-Scope Patients - minimal Common Oncology Data Elements (mCODE) Implementation Guide v4.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+    <link href="assets/css/fix-fonts.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of mCODE, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/mcode/STU4/conformance-patients.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"9"}
+    h3,h4,h5,h6{--heading-prefix:"9"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">minimal Common Oncology Data Elements (mCODE) Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">4.0.0 - STU4
+
+
+
+  <img alt="United States of America flag" src="assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Content by Group
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="group-patient.html">Patient</a>
+      </li>
+      <li>
+        <a href="group-disease.html">Disease</a>
+      </li>
+      <li>
+        <a href="group-assessment.html">Assessment</a>
+      </li>
+      <li>
+        <a href="group-genomics.html">Genomics</a>
+      </li>
+      <li>
+        <a href="group-treatment.html">Treatment</a>
+      </li>
+      <li>
+        <a href="group-outcome.html">Outcome</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Conformance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance-general.html">General Expectations</a>
+      </li>
+      <li>
+        <a href="conformance-patients.html">Identifying mCODE Patients</a>
+      </li>
+      <li>
+        <a href="conformance-profiles.html">Profile Conformance</a>
+      </li>
+      <li>
+        <a href="conformance-uscdi-plus.html">USCDI+ Cancer Conformance</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profiles</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="valuesets.html">Value Sets</a>
+      </li>
+      <li>
+        <a href="codesystems.html">Code Systems</a>
+      </li>
+      <li>
+        <a href="capabilitystatements.html">Capability Statements</a>
+      </li>
+      <li>
+        <a href="artifacts.html#terminology-concept-maps">Concept Maps</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Complete Listing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Examples
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="basic_examples.html">Basic Examples</a>
+      </li>
+      <li>
+        <a href="examples.html">Extended Example</a>
+      </li>
+      <li>
+        <a href="examples_pediatric.html">Extended Pediatric Example</a>
+      </li>
+      <li>
+        <a href="examples_genomics.html">Genomics Examples</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_log.html">Release Notes</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">More
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="glossary.html">Radiotherapy Glossary</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download Specification</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/us/mcode/history.html">Other Versions</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Identifying In-Scope Patients</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Identifying In-Scope Patients</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#patients-in-group-approach" id="markdown-toc-patients-in-group-approach">Patients-in-Group Approach</a></li>
+  <li><a href="#patients-with-cancer-condition-approach" id="markdown-toc-patients-with-cancer-condition-approach">Patients-With-Cancer-Condition Approach</a></li>
+  <li><a href="#patient-then-cancer-conditions-approach" id="markdown-toc-patient-then-cancer-conditions-approach">Patient-Then-Cancer-Conditions Approach</a></li>
+  <li><a href="#conditions-then-patients-approach" id="markdown-toc-conditions-then-patients-approach">Conditions-Then-Patients Approach</a></li>
+</ul>
+
+</div>
+<p>To facilitate conformance testing, testing software must be able to determine which patients are "in-scope" (meaning cancer patients whose data is presented or exchanged with the intention of conforming to mCODE). In FHIR terms, these are patients who have a Condition where <code class="highlighter-rouge">Condition.code</code> is a member of the value set <a href="ValueSet-mcode-primary-cancer-disorder-vs.html">PrimaryCancerDisorderVS</a> and <code class="highlighter-rouge">Condition.verificationStatus</code> is confirmed.</p>
+
+<p>However, due to technical, organizational, or legal reasons, mCODE Data Senders MAY exclude some cancer patients from mCODE. In that case, the mCODE Data Sender SHALL define a Group resource to identify ALL in-scope patients in their system. This Group resource SHALL set <code class="highlighter-rouge">Group.code</code> to <code class="highlighter-rouge">C19700</code> with code system <code class="highlighter-rouge">http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl</code> (this is the NCI code for concept "Cancer Patient"). Data Senders that do not exclude any cancer patients from mCODE MAY still populate a Group resource.</p>
+
+<p>All mCODE Data Senders SHALL respond to <code class="highlighter-rouge">GET [base]/Group?code=C19700</code> with either zero or one Group resource. If no Group resource is returned, all patients with cancer diagnoses (as defined above) will be considered to be in-scope. If a Group resource is returned, patients not referenced in the Group resource are assumed to be out of scope, independent of any cancer diagnosis. This requirement is reflected in ALL CapabilityStatements referenced in this section.</p>
+
+<p>The following CapabilityStatements define the various methods participants can use to identify in-scope Patients. Participants implementing a pull architecture SHALL support at least one of the CapabilityStatements listed from <strong>most to least preferable</strong>, below.</p>
+
+<h3 id="patients-in-group-approach">Patients-in-Group Approach</h3>
+
+<p>In this approach, Senders respond to the following request with a Group resource referencing the Patient resources for all in-scope Patients, AND allow the Receiver to retrieve a Bundle of the Patient resources referenced in the first response using <a href="https://www.hl7.org/fhir/search.html#combining">composite search parameters</a>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Group?code=C19700
+
+GET [base]/Patient?_id=some_patient_id_1,some_patient_id_2,...,some_patient_id_n
+</code></pre></div></div>
+
+<p><strong>CapabilityStatements:</strong></p>
+<ul>
+  <li>Sender: <a href="CapabilityStatement-mcode-sender-patients-in-group.html">mcode-sender-patients-in-group</a></li>
+  <li>Receiver: <a href="CapabilityStatement-mcode-receiver-patients-in-group.html">mcode-receiver-patients-in-group</a></li>
+</ul>
+
+<!-- If the image below is not wrapped in a div tag, the publisher tries to wrap text around the image, which is not desired. -->
+<div style="text-align: center;"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="345px" preserveAspectRatio="none" style="width:585px;height:345px;background:#FFFFFF;" version="1.1" viewBox="0 0 585 345" width="585px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="389" x="99.5" y="28.1318">Identifying mCODE Patients: Patients-in-group approach</text><rect fill="none" height="231.6646" style="stroke:#000000;stroke-width:1.5;" width="569" x="10" y="90.1973" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="112" x2="112" y1="73.1973" y2="169.0933" /><line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:1.0,4.0;" x1="112" x2="112" y1="169.0933" y2="197.0933" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="112" x2="112" y1="197.0933" y2="338.8618" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="494" x2="494" y1="73.1973" y2="169.0933" /><line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:1.0,4.0;" x1="494" x2="494" y1="169.0933" y2="197.0933" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="494" x2="494" y1="197.0933" y2="338.8618" /><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="159" x="33" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="145" x="40" y="62.2305">mCODE Data Receiver</text><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="149" x="420" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="135" x="427" y="62.2305">mCODE Data Sender</text><path d="M10,90.1973 L223,90.1973 L223,99.1709 L213,109.1709 L10,109.1709 L10,90.1973 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.5;" /><rect fill="none" height="231.6646" style="stroke:#000000;stroke-width:1.5;" width="569" x="10" y="90.1973" /><text fill="#000000" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="100" x="25" y="105.416">Get Patients via</text><text fill="#000000" font-family="monospace" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="64" x="129" y="104.2671">_profile</text><polygon fill="#181818" points="482.5,128.1445,492.5,132.1445,482.5,136.1445,486.5,132.1445" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;" x1="112.5" x2="488.5" y1="132.1445" y2="132.1445" /><text fill="#000000" font-family="monospace" font-size="13" lengthAdjust="spacing" textLength="248" x="119.5" y="126.2407">GET&#160;[base]/Group/mcode-patients</text><polygon fill="#181818" points="123.5,157.0933,113.5,161.0933,123.5,165.0933,119.5,161.0933" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="117.5" x2="493.5" y1="161.0933" y2="161.0933" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="358" x="129.5" y="156.3384">HTTP response containing Group referencing relevant Patients</text><path d="M20,202.0933 L20,256.0933 L205,256.0933 L205,212.0933 L195,202.0933 L20,202.0933 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" /><path d="M195,202.0933 L195,212.0933 L205,212.0933 L195,202.0933 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="164" x="26" y="219.2871">Receiver extracts references</text><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="146" x="26" y="234.2358">to Patients from Group to</text><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="158" x="26" y="249.1846">generate a second request:</text><polygon fill="#181818" points="482.5,280.9131,492.5,284.9131,482.5,288.9131,486.5,284.9131" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;" x1="112.5" x2="488.5" y1="284.9131" y2="284.9131" /><text fill="#000000" font-family="monospace" font-size="13" lengthAdjust="spacing" textLength="328" x="119.5" y="279.0093">GET&#160;[base]/Patient?_id=id_1,id_2,...,id_n</text><polygon fill="#181818" points="123.5,309.8618,113.5,313.8618,123.5,317.8618,119.5,313.8618" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="117.5" x2="493.5" y1="313.8618" y2="313.8618" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="262" x="129.5" y="309.1069">HTTP response containing Bundle of Patients</text></g></svg></div>
+
+<h3 id="patients-with-cancer-condition-approach">Patients-With-Cancer-Condition Approach</h3>
+
+<p>In this approach, Senders respond to the following request with a FHIR Bundle of Patient resources for all in-scope Patients. This method is preferred over the approaches below UNLESS <a href="https://www.hl7.org/fhir/search.html#has">reverse chaining</a> is entirely unsupported on the system.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Patient?_has:Condition:subject:code:in=http://hl7.org/fhir/us/mcode/ValueSet/mcode-primary-or-uncertain-behavior-cancer-disorder-vs
+</code></pre></div></div>
+
+<p><strong>Capability Statements:</strong></p>
+
+<ul>
+  <li>Sender: <a href="CapabilityStatement-mcode-sender-patients-with-cancer-condition.html">mcode-sender-patients-with-cancer-condition</a></li>
+  <li>Receiver: <a href="CapabilityStatement-mcode-receiver-patients-with-cancer-condition.html">mcode-receiver-patients-with-cancer-condition</a></li>
+</ul>
+
+<!-- If the image below is not wrapped in a div tag, the publisher tries to wrap text around the image, which is not desired. -->
+<div style="text-align: center;"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="191px" preserveAspectRatio="none" style="width:638px;height:191px;background:#FFFFFF;" version="1.1" viewBox="0 0 638 191" width="638px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="481" x="80" y="28.1318">Identifying mCODE Patients: Patients-with-cancer-condition approach</text><rect fill="none" height="76.8711" style="stroke:#000000;stroke-width:1.5;" width="622" x="10" y="90.1973" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="99" x2="99" y1="73.1973" y2="184.0684" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="547" x2="547" y1="73.1973" y2="184.0684" /><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="159" x="20" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="145" x="27" y="62.2305">mCODE Data Receiver</text><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="149" x="473" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="135" x="480" y="62.2305">mCODE Data Sender</text><path d="M10,90.1973 L265,90.1973 L265,97.146 L255,107.146 L10,107.146 L10,90.1973 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.5;" /><rect fill="none" height="76.8711" style="stroke:#000000;stroke-width:1.5;" width="622" x="10" y="90.1973" /><text fill="#000000" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="210" x="25" y="103.3911">Get Patients via reverse chaining</text><polygon fill="#181818" points="535.5,126.1196,545.5,130.1196,535.5,134.1196,539.5,130.1196" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;" x1="99.5" x2="541.5" y1="130.1196" y2="130.1196" /><text fill="#000000" font-family="monospace" font-size="13" lengthAdjust="spacing" textLength="424" x="106.5" y="124.2158">GET&#160;[base]/Patient?_has:Condition:subject:code:in=...</text><polygon fill="#181818" points="110.5,155.0684,100.5,159.0684,110.5,163.0684,106.5,159.0684" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="104.5" x2="546.5" y1="159.0684" y2="159.0684" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="310" x="116.5" y="154.3135">HTTP response containing Bundle of relevant Patients</text></g></svg></div>
+
+<h3 id="patient-then-cancer-conditions-approach">Patient-Then-Cancer-Conditions Approach</h3>
+
+<p>In this approach, Senders can respond to a request using <a href="https://www.hl7.org/fhir/search.html#revinclude"><code class="highlighter-rouge">_include</code></a> to get a Bundle of the relevant Patient resources along with the subset of Condition resources with <code class="highlighter-rouge">Condition.code</code> in <a href="ValueSet-mcode-primary-cancer-disorder-vs.html">Primary Cancer Disorder Value Set</a> in a single request. Preferred over the approach below UNLESS <code class="highlighter-rouge">_include</code> is entirely unsupported on the system.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Condition?code:in=http://hl7.org/fhir/us/mcode/ValueSet/mcode-primary-or-uncertain-behavior-cancer-disorder-vs&amp;_include=Condition:subject
+</code></pre></div></div>
+
+<p><strong>Capability Statements:</strong></p>
+
+<ul>
+  <li>Sender: <a href="CapabilityStatement-mcode-sender-patients-and-cancer-conditions.html">mcode-sender-patients-and-cancer-conditions</a></li>
+  <li>Receiver: <a href="CapabilityStatement-mcode-receiver-patients-and-cancer-conditions.html">mcode-receiver-patients-and-cancer-conditions</a></li>
+</ul>
+
+<!-- If the image below is not wrapped in a div tag, the publisher tries to wrap text around the image, which is not desired. -->
+<div style="text-align: center;"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="191px" preserveAspectRatio="none" style="width:654px;height:191px;background:#FFFFFF;" version="1.1" viewBox="0 0 654 191" width="654px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="486" x="85.5" y="28.1318">Identifying mCODE Patients: Patients-and-cancer-conditions approach</text><rect fill="none" height="76.8711" style="stroke:#000000;stroke-width:1.5;" width="638" x="10" y="90.1973" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="99" x2="99" y1="73.1973" y2="184.0684" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="563" x2="563" y1="73.1973" y2="184.0684" /><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="159" x="20" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="145" x="27" y="62.2305">mCODE Data Receiver</text><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="149" x="489" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="135" x="496" y="62.2305">mCODE Data Sender</text><path d="M10,90.1973 L265,90.1973 L265,97.146 L255,107.146 L10,107.146 L10,90.1973 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.5;" /><rect fill="none" height="76.8711" style="stroke:#000000;stroke-width:1.5;" width="638" x="10" y="90.1973" /><text fill="#000000" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="210" x="25" y="103.3911">Get Patients via reverse chaining</text><polygon fill="#181818" points="551.5,126.1196,561.5,130.1196,551.5,134.1196,555.5,130.1196" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;" x1="99.5" x2="557.5" y1="130.1196" y2="130.1196" /><text fill="#000000" font-family="monospace" font-size="13" lengthAdjust="spacing" textLength="440" x="106.5" y="124.2158">GET&#160;[base]/Condition?_has:Condition:subject:code:in=...</text><polygon fill="#181818" points="110.5,155.0684,100.5,159.0684,110.5,163.0684,106.5,159.0684" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="104.5" x2="562.5" y1="159.0684" y2="159.0684" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="310" x="116.5" y="154.3135">HTTP response containing Bundle of relevant Patients</text></g></svg></div>
+
+<h3 id="conditions-then-patients-approach">Conditions-Then-Patients Approach</h3>
+
+<p>In this approach, Senders will return a Bundle with the subset of Condition resources with a <code class="highlighter-rouge">code</code> in the <a href="ValueSet-mcode-primary-cancer-disorder-vs.html">Primary Cancer Disorder Value Set</a> in a single request, AND allow the Receiver to retrieve a Bundle of the Patient resources referenced in the first response using <a href="https://www.hl7.org/fhir/search.html#combining">composite search parameters</a>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Condition?code:in=http://hl7.org/fhir/us/mcode/ValueSet/mcode-primary-or-uncertain-behavior-cancer-disorder-vs
+
+GET [base]/Patient?_id=some_patient_id_1,some_patient_id_2,...,some_patient_id_n
+</code></pre></div></div>
+
+<p><strong>Capability Statements:</strong></p>
+
+<ul>
+  <li>Sender: <a href="CapabilityStatement-mcode-sender-cancer-conditions-then-patients.html">mcode-sender-cancer-conditions-then-patients</a></li>
+  <li>Receiver: <a href="CapabilityStatement-mcode-receiver-cancer-conditions-then-patients.html">mcode-receiver-cancer-conditions-then-patients</a></li>
+</ul>
+
+<!-- If the image below is not wrapped in a div tag, the publisher tries to wrap text around the image, which is not desired. -->
+<div style="text-align: center;"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="343px" preserveAspectRatio="none" style="width:558px;height:343px;background:#FFFFFF;" version="1.1" viewBox="0 0 558 343" width="558px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="442" x="59.5" y="28.1318">Identifying mCODE Patients: Conditions-then-patients approach</text><rect fill="none" height="229.6396" style="stroke:#000000;stroke-width:1.5;" width="543" x="9" y="90.1973" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="115" x2="115" y1="73.1973" y2="167.0684" /><line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:1.0,4.0;" x1="115" x2="115" y1="167.0684" y2="195.0684" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="115" x2="115" y1="195.0684" y2="336.8369" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="467" x2="467" y1="73.1973" y2="167.0684" /><line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:1.0,4.0;" x1="467" x2="467" y1="167.0684" y2="195.0684" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="467" x2="467" y1="195.0684" y2="336.8369" /><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="159" x="36" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="145" x="43" y="62.2305">mCODE Data Receiver</text><rect fill="#E2E2F0" height="30.0986" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="149" x="393" y="42.0986" /><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacing" textLength="135" x="400" y="62.2305">mCODE Data Sender</text><path d="M9,90.1973 L238,90.1973 L238,97.146 L228,107.146 L9,107.146 L9,90.1973 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.5;" /><rect fill="none" height="229.6396" style="stroke:#000000;stroke-width:1.5;" width="543" x="9" y="90.1973" /><text fill="#000000" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="184" x="24" y="103.3911">Get Conditions, then Patients</text><polygon fill="#181818" points="455.5,126.1196,465.5,130.1196,455.5,134.1196,459.5,130.1196" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;" x1="115.5" x2="461.5" y1="130.1196" y2="130.1196" /><text fill="#000000" font-family="monospace" font-size="13" lengthAdjust="spacing" textLength="256" x="122.5" y="124.2158">GET&#160;[base]/Condition?code:in=...</text><polygon fill="#181818" points="126.5,155.0684,116.5,159.0684,126.5,163.0684,122.5,159.0684" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="120.5" x2="466.5" y1="159.0684" y2="159.0684" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="323" x="132.5" y="154.3135">HTTP response containing Bundle of relevant Conditions</text><path d="M19,200.0684 L19,254.0684 L211,254.0684 L211,210.0684 L201,200.0684 L19,200.0684 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" /><path d="M201,200.0684 L201,210.0684 L211,210.0684 L201,200.0684 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="142" x="25" y="217.2622">Receiver extracts unique</text><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="171" x="25" y="232.2109">patient IDs from Conditions to</text><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="158" x="25" y="247.1597">generate a second request:</text><polygon fill="#181818" points="455.5,278.8882,465.5,282.8882,455.5,286.8882,459.5,282.8882" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;" x1="115.5" x2="461.5" y1="282.8882" y2="282.8882" /><text fill="#000000" font-family="monospace" font-size="13" lengthAdjust="spacing" textLength="328" x="122.5" y="276.9844">GET&#160;[base]/Patient?_id=id_1,id_2,...,id_n</text><polygon fill="#181818" points="126.5,307.8369,116.5,311.8369,126.5,315.8369,122.5,311.8369" style="stroke:#181818;stroke-width:1.0;" /><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="120.5" x2="466.5" y1="311.8369" y2="311.8369" /><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="262" x="132.5" y="307.082">HTTP response containing Bundle of Patients</text></g></svg></div>
+
+<!-- Temporary changes to fix formatting for changelog -->
+<style>
+  ul.new-content {
+    padding-left: 25px !important;
+  }
+</style>
+
+<!-- links to all mCODE resources are generated by Sushi and included here. -->
+
+<!-- AAPM -->
+
+<!-- US Core -->
+
+<!-- R4 -->
+
+<!-- Genomics -->
+
+<!-- Other links -->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2019+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/cic">HL7 International / Clinical Interoperability Council</a>.  Package hl7.fhir.us.mcode#4.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Sun, Feb 16, 2025 19:15+0000">2025-02-16</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/mcode/STU4/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/us/mcode/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="http://hl7.org/fhir/us/mcode/STU4/todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

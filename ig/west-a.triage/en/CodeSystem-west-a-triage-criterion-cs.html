@@ -1,0 +1,1946 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/CodeSystem-west-a-triage-criterion-cs.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>WEST-A triage criterion - WEST-A Triage FHIR Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	
+
+<style type="text/css">body h2{--heading-prefix:"8.25"}</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of WEST-A Triage, made to show clinical views in a guide. <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/CodeSystem-west-a-triage-criterion-cs.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8.25"}
+    h3,h4,h5,h6{--heading-prefix:"8.25"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">WEST-A Triage FHIR Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flag" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Mapping
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="west-a-patient-mapping.html">Patient</a>
+      </li>
+      <li>
+        <a href="west-a-triage-mapping.html">Triage</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="west-a-computable-guidelines.html">Computable guidelines</a>
+  </li>
+  <li>
+    <a href="clinical-views.html">Clinical views</a>
+  </li>
+  <li>
+    <a href="west-a-architecture.html">Architecture</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="changelog.html">Changelog</a>
+  </li>
+  <li>
+    <a href="https://vadimperetok.in/west-a-triage-ig/demo/">Demo</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>WEST-A triage criterion</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-codesystem -->
+<div class="col-12">
+  
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/CodeSystem-west-a-triage-criterion-cs.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/CodeSystem-west-a-triage-criterion-cs.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/CodeSystem-west-a-triage-criterion-cs.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+  <h2 id="root">CodeSystem: WEST-A triage criterion
+(Experimental)
+  </h2>
+
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">0.1.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs|0.1.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            as of 
+2026-12-23
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">TriageCriterionCS</span></td>
+    </tr>
+
+
+
+
+
+    <tr>
+      <td colspan="6" data-fhir="generated"><p><em>Copyright/Legal</em>: WEST-A is developed by Västra Götalandsregionen. This code system is an unofficial representation of its warning symptoms and needs. Its structure was checked against the WEST-A 2025 decision support definition of the open-triage project.</p>
+</td>
+    </tr>
+
+  </table>
+
+<div data-fhir="generated">
+<p>Triage criteria of WEST-A: the warning symptoms (varningssymtom) of each complaint algorithm, and the needs and processes that give yellow as the lowest priority. Each criterion names the chief complaint whose algorithm lists it and the triage priority it gives. Grouping concepts, which cannot be selected, hold the gynecology and trauma subgroups and the needs.</p>
+
+</div>
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <p>This Code system is referenced in the definition of the following value sets:</p>
+
+  
+<ul>
+ <li><a href="ValueSet-west-a-triage-criterion-vs.html">WEST-A triage criterion value set</a></li>
+</ul>
+
+
+  <div xmlns="http://www.w3.org/1999/xhtml" xml:lang="sv" lang="sv" data-fhir="generated"><p class="res-header-id"></p><a name="west-a-triage-criterion-cs"> </a><a name="hcwest-a-triage-criterion-cs"> </a>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: sv</p></div><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p>
+<table class="grid" data-fhir="generated"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr>
+<tr><td>Parent</td>
+<td>parent</td>
+<td>http://hl7.org/fhir/concept-properties#parent</td>
+<td>code</td>
+<td>The group the criterion belongs to</td></tr>
+<tr><td>Not Selectable</td>
+<td>notSelectable</td>
+<td>http://hl7.org/fhir/concept-properties#notSelectable</td>
+<td>boolean</td>
+<td>A group of criteria, which cannot be recorded itself</td></tr>
+<tr><td>complaint</td>
+<td>complaint</td>
+<td></td>
+<td>Coding</td>
+<td>The chief complaint (WEST-A chief complaint code system) whose complaint algorithm lists the criterion</td></tr>
+<tr><td>priority</td>
+<td>priority</td>
+<td></td>
+<td>Coding</td>
+<td>The triage priority (WEST-A triage priority code system) that the criterion gives</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-criterion-cs</code> defines the following codes in a Grouped By hierarchy:</p>
+<table class="codes" data-fhir="generated"><tr><td><b>Lvl</b></td><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>Parent</b></td><td><b>Not Selectable</b></td><td><b>complaint</b></td><td><b>priority</b></td><td><b>English (English, en)</b></td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAA<a name="west-a-triage-criterion-cs-AAA"> </a></td>
+<td>Gyn: gravid t.o.m. vecka 17+6</td>
+<td>Group of the gynecological criteria for a patient who is pregnant up to week 17+6 (WEST-A pages 21-22).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td></td>
+<td>Gynecology: pregnant up to week 17+6</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;40<a name="west-a-triage-criterion-cs-40"> </a></td>
+<td>Plötsligt påkommen lågt sittande buksmärta och chock med/utan större vaginal blödning</td>
+<td>Red warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Sudden low abdominal pain and shock, with or without major vaginal bleeding</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;41<a name="west-a-triage-criterion-cs-41"> </a></td>
+<td>Lågt sittande svår buksmärta och puls &gt;120 trots given smärtlindring (med/utan större vaginal blödning)</td>
+<td>Orange warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Severe low abdominal pain and pulse &gt;120 despite pain relief (with or without major vaginal bleeding)</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;42<a name="west-a-triage-criterion-cs-42"> </a></td>
+<td>Feber med frossa</td>
+<td>Orange warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Fever with chills</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;43<a name="west-a-triage-criterion-cs-43"> </a></td>
+<td>Lågt sittande buksmärta</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Low abdominal pain</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;44<a name="west-a-triage-criterion-cs-44"> </a></td>
+<td>Pågående missfall &gt;v 10 enl. ultraljud</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Ongoing miscarriage beyond week 10 by ultrasound</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;45<a name="west-a-triage-criterion-cs-45"> </a></td>
+<td>Feber/CRP och lågt sittande buksmärta/blödning</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Fever/raised CRP and low abdominal pain/bleeding</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;46<a name="west-a-triage-criterion-cs-46"> </a></td>
+<td>Buksvullnad, buksmärta och ökad AF i samband med inledd IVF-behandling</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21). Suspected ovarian hyperstimulation syndrome (OHSS).</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Abdominal swelling, abdominal pain and raised respiratory rate after starting IVF treatment</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;47<a name="west-a-triage-criterion-cs-47"> </a></td>
+<td>Remiss från gynekolog med misstanke om extrauterin graviditet utan ovanstående symtom</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Referral from a gynecologist for suspected ectopic pregnancy, without the symptoms above</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;48<a name="west-a-triage-criterion-cs-48"> </a></td>
+<td>Lågt sittande, sidoförskjutet bukobehag med eller utan mindre vaginal blödning där intrauterin graviditet ej konstaterats</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Low, one-sided abdominal discomfort with or without minor vaginal bleeding, where intrauterine pregnancy has not been confirmed</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;49<a name="west-a-triage-criterion-cs-49"> </a></td>
+<td>Lågt sittande centralt bukobehag med avtagande graviditetssymtom &gt;v 10</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Low central abdominal discomfort with fading pregnancy symptoms beyond week 10</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;50<a name="west-a-triage-criterion-cs-50"> </a></td>
+<td>Övrig blödning i tidig graviditet</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAA">AAA</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Other bleeding in early pregnancy</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAB<a name="west-a-triage-criterion-cs-AAB"> </a></td>
+<td>Gyn: graviditetsillamående/kräkningar</td>
+<td>Group of the gynecological criteria for nausea and vomiting of pregnancy (WEST-A pages 21-22).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td></td>
+<td>Gynecology: nausea and vomiting of pregnancy</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;51<a name="west-a-triage-criterion-cs-51"> </a></td>
+<td>PUQE-score 13-15 p trots behandling, som ej kan anstå till nästa dag</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAB">AAB</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>PUQE score 13-15 despite treatment, which cannot wait until the next day</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;52<a name="west-a-triage-criterion-cs-52"> </a></td>
+<td>PUQE-score &lt;13 p: råd i triage och hänvisning till vårdcentral</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAB">AAB</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>PUQE score &lt;13: advice at triage and referral to primary care</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAC<a name="west-a-triage-criterion-cs-AAC"> </a></td>
+<td>Gyn: ej gravid, buksmärta/blödning</td>
+<td>Group of the gynecological criteria for abdominal pain or bleeding in a patient who is not pregnant (WEST-A pages 21-22).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td></td>
+<td>Gynecology: not pregnant, abdominal pain/bleeding</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;10<a name="west-a-triage-criterion-cs-10"> </a></td>
+<td>Riklig vaginalblödning: blöder genom flera nattbindor/tim</td>
+<td>Orange warning symptom of the bleeding/anemia and gynecology algorithms (WEST-A pages 12 and 21). Page 21 gives this criterion yellow in the gynecology group for a patient who is not pregnant; page 12 gives it orange. It is orange in both, as the more urgent.</td>
+<td><a href="#west-a-triage-criterion-cs-AAC">AAC</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 3}">Blödning/anemi</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Heavy vaginal bleeding: soaking several night pads an hour</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;53<a name="west-a-triage-criterion-cs-53"> </a></td>
+<td>Blödning och chock</td>
+<td>Red warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAC">AAC</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Bleeding and shock</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;54<a name="west-a-triage-criterion-cs-54"> </a></td>
+<td>Puls &gt;120 eller svår smärta trots given smärtlindring</td>
+<td>Orange warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAC">AAC</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Pulse &gt;120 or severe pain despite pain relief</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;55<a name="west-a-triage-criterion-cs-55"> </a></td>
+<td>Feber och lågt sittande bukbesvär med förhöjt CRP</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAC">AAC</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Fever and low abdominal complaints with raised CRP</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;56<a name="west-a-triage-criterion-cs-56"> </a></td>
+<td>Känd endometrios eller under utredning för svår dysmenorré (när andra orsaker till smärtan är uteslutna) som inte klarar sig på åtgärder patienten har hemma</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAC">AAC</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Known endometriosis, or under investigation for severe dysmenorrhea (other causes of the pain excluded), not managing with the measures available at home</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;57<a name="west-a-triage-criterion-cs-57"> </a></td>
+<td>Några dygns anamnes på lågt sittande buksmärta och flytningar/blödningar</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAC">AAC</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>A few days' history of low abdominal pain and discharge/bleeding</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;58<a name="west-a-triage-criterion-cs-58"> </a></td>
+<td>Prolapsring som trillat ut och orsakar handikappande framfall</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAC">AAC</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Prolapse ring that has fallen out, causing disabling prolapse</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAD<a name="west-a-triage-criterion-cs-AAD"> </a></td>
+<td>Gyn: postoperativt</td>
+<td>Group of the gynecological criteria after a gynecological operation (WEST-A pages 21-22).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td></td>
+<td>Gynecology: postoperative</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;59<a name="west-a-triage-criterion-cs-59"> </a></td>
+<td>Blödning från plats för suturer</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAD">AAD</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Bleeding from the suture site</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;60<a name="west-a-triage-criterion-cs-60"> </a></td>
+<td>Vaginaltoppsruptur</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21). After a hysterectomy the top of the vagina is sutured, and can rupture; it rarely bleeds or hurts, but needs assessment because of the risk of bowel prolapse and infection.</td>
+<td><a href="#west-a-triage-criterion-cs-AAD">AAD</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Vaginal cuff rupture</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;61<a name="west-a-triage-criterion-cs-61"> </a></td>
+<td>Smärta trots smärtlindring som ej kan anstå till nästa dag</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAD">AAD</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Pain despite pain relief that cannot wait until the next day</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;62<a name="west-a-triage-criterion-cs-62"> </a></td>
+<td>Komplikation med obehag, lättare smärta relaterat till operationen</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAD">AAD</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Complication with discomfort or mild pain related to the operation</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAE<a name="west-a-triage-criterion-cs-AAE"> </a></td>
+<td>Gyn: urinstämma</td>
+<td>Group of the gynecological criteria for urinary retention (WEST-A pages 21-22).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td></td>
+<td>Gynecology: urinary retention</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;63<a name="west-a-triage-criterion-cs-63"> </a></td>
+<td>Svår buksmärta</td>
+<td>Orange warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAE">AAE</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Severe abdominal pain</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;64<a name="west-a-triage-criterion-cs-64"> </a></td>
+<td>Ej kissat på 6 timmar</td>
+<td>Orange warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAE">AAE</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Has not passed urine for 6 hours</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;65<a name="west-a-triage-criterion-cs-65"> </a></td>
+<td>Svårighet att tömma blåsan (med eller utan prolapsring)</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAE">AAE</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Difficulty emptying the bladder (with or without a prolapse ring)</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;66<a name="west-a-triage-criterion-cs-66"> </a></td>
+<td>Ring som trillat ut och orsakar funktionshindrande framfall</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAE">AAE</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Ring that has fallen out, causing prolapse that impairs function</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAF<a name="west-a-triage-criterion-cs-AAF"> </a></td>
+<td>Gyn: bartolinit/vulvaabscess och lokal infektion</td>
+<td>Group of the gynecological criteria for bartholinitis, vulvar abscess or another local infection (WEST-A pages 21-22).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td></td>
+<td>Gynecology: bartholinitis/vulvar abscess and local infection</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;67<a name="west-a-triage-criterion-cs-67"> </a></td>
+<td>Uttalad smärta, svårt att sitta/röra sig, feber</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAF">AAF</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Marked pain, difficulty sitting/moving, fever</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;68<a name="west-a-triage-criterion-cs-68"> </a></td>
+<td>Svårt att kissa</td>
+<td>Yellow warning symptom of the gynecology algorithm (WEST-A page 21).</td>
+<td><a href="#west-a-triage-criterion-cs-AAF">AAF</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Difficulty passing urine</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;69<a name="west-a-triage-criterion-cs-69"> </a></td>
+<td>Bartolinit/vulvaabscess utan uttalade besvär enligt ovan</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAF">AAF</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Bartholinitis/vulvar abscess without the marked complaints above</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;70<a name="west-a-triage-criterion-cs-70"> </a></td>
+<td>Wordkateter som trillat ut &lt;6 tim efter insättning</td>
+<td>Green criterion of the gynecology algorithm (WEST-A page 22), which applies from 07:00 to 16:00 ("GRÖN 07-16").</td>
+<td><a href="#west-a-triage-criterion-cs-AAF">AAF</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 11}">Gynekologiska sökorsaker (från 16 år)</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 4}">Grön</a></td>
+<td>Word catheter that has fallen out less than 6 hours after insertion</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAG<a name="west-a-triage-criterion-cs-AAG"> </a></td>
+<td>Traumalarm nivå 1</td>
+<td>Group of the national trauma alert criteria of level 1, which are red (WEST-A page 43).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td></td>
+<td>Trauma alert level 1</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;115<a name="west-a-triage-criterion-cs-115"> </a></td>
+<td>Behov av ventilationsstöd</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Needs ventilatory support</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;116<a name="west-a-triage-criterion-cs-116"> </a></td>
+<td>AF &lt;10 eller &gt;29</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Respiratory rate &lt;10 or &gt;29</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;117<a name="west-a-triage-criterion-cs-117"> </a></td>
+<td>BT &lt;90 eller ej palpabel radialispuls</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Blood pressure &lt;90 or no palpable radial pulse</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;118<a name="west-a-triage-criterion-cs-118"> </a></td>
+<td>RLS ≥3 eller GCS ≤13</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>RLS ≥3 or GCS ≤13</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;119<a name="west-a-triage-criterion-cs-119"> </a></td>
+<td>Penetrerande våld mot huvud, hals, bål, extremiteter ovan armbåge/knä (inte ytliga skärsår)</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Penetrating injury to the head, neck, trunk, or limbs above the elbow/knee (not superficial cuts)</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;120<a name="west-a-triage-criterion-cs-120"> </a></td>
+<td>Öppen skallskada/impressionsfraktur</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Open skull injury/depressed skull fracture</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;121<a name="west-a-triage-criterion-cs-121"> </a></td>
+<td>Ansikts-/halsskada med hotad luftväg</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Face or neck injury with threatened airway</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;122<a name="west-a-triage-criterion-cs-122"> </a></td>
+<td>Instabil/deformerad bröstkorg</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Unstable/deformed chest wall</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;123<a name="west-a-triage-criterion-cs-123"> </a></td>
+<td>Svår smärta i bäckenet (misstänkt bäckenfraktur)</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Severe pelvic pain (suspected pelvic fracture)</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;124<a name="west-a-triage-criterion-cs-124"> </a></td>
+<td>Misstänkt ryggmärgsskada</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Suspected spinal cord injury</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;125<a name="west-a-triage-criterion-cs-125"> </a></td>
+<td>≥2 frakturer på långa rörben</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Fractures of ≥2 long bones</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;126<a name="west-a-triage-criterion-cs-126"> </a></td>
+<td>Amputation ovan hand/fot</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Amputation above the hand/foot</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;127<a name="west-a-triage-criterion-cs-127"> </a></td>
+<td>Stor yttre blödning</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Major external bleeding</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;128<a name="west-a-triage-criterion-cs-128"> </a></td>
+<td>Brännskada ≥18 % eller inhalationsskada</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAG">AAG</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Burn ≥18% or inhalation injury</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAH<a name="west-a-triage-criterion-cs-AAH"> </a></td>
+<td>Traumalarm nivå 2</td>
+<td>Group of the national trauma alert criteria of level 2: the mechanism of injury suggests high-energy trauma to an unprotected patient, with a risk of severe injury despite stable vital parameters. They are red (WEST-A page 43).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td></td>
+<td>Trauma alert level 2</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;129<a name="west-a-triage-criterion-cs-129"> </a></td>
+<td>Bilolycka &gt;50 km/tim utan bilbälte</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAH">AAH</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Car crash &gt;50 km/h without a seat belt</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;130<a name="west-a-triage-criterion-cs-130"> </a></td>
+<td>Utkastad ur fordon</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAH">AAH</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Ejected from a vehicle</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;131<a name="west-a-triage-criterion-cs-131"> </a></td>
+<td>Fastklämd med losstagning &gt;20 min</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAH">AAH</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Trapped, with extrication taking &gt;20 minutes</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;132<a name="west-a-triage-criterion-cs-132"> </a></td>
+<td>MC-olycka (eller motsvarande) &gt;35 km/tim</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAH">AAH</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Motorcycle crash (or similar) &gt;35 km/h</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;133<a name="west-a-triage-criterion-cs-133"> </a></td>
+<td>Fall &gt;5 m</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAH">AAH</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Fall from &gt;5 m</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAI<a name="west-a-triage-criterion-cs-AAI"> </a></td>
+<td>Traumalarm nivå 3</td>
+<td>Group of the national trauma alert criteria of level 3, which are yellow (WEST-A page 43).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td></td>
+<td>Trauma alert level 3</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;134<a name="west-a-triage-criterion-cs-134"> </a></td>
+<td>Fall &gt;3 m</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAI">AAI</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Fall from &gt;3 m</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;135<a name="west-a-triage-criterion-cs-135"> </a></td>
+<td>Trafikolycka med misstanke om högenergivåld</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAI">AAI</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Traffic accident with suspected high-energy trauma</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;136<a name="west-a-triage-criterion-cs-136"> </a></td>
+<td>MC-/mopedolycka &gt;35 km/tim</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAI">AAI</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Motorcycle or moped crash &gt;35 km/h</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;137<a name="west-a-triage-criterion-cs-137"> </a></td>
+<td>Hästolycka</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAI">AAI</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Horse-related accident</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;138<a name="west-a-triage-criterion-cs-138"> </a></td>
+<td>Oskyddad trafikant</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 43).</td>
+<td><a href="#west-a-triage-criterion-cs-AAI">AAI</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Unprotected road user</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAJ<a name="west-a-triage-criterion-cs-AAJ"> </a></td>
+<td>Trauma/skador som inte uppfyller traumalarmskriterierna</td>
+<td>Group of the trauma warning symptoms for a patient who does not meet the trauma alert criteria (WEST-A page 44).</td>
+<td></td>
+<td>true</td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td></td>
+<td>Trauma/injuries not meeting the trauma alert criteria</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;139<a name="west-a-triage-criterion-cs-139"> </a></td>
+<td>Hängning/strypning</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Hanging/strangulation</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;140<a name="west-a-triage-criterion-cs-140"> </a></td>
+<td>Ögonskada: penetrerande eller frätande</td>
+<td>Red warning symptom of the trauma/injuries and eyes and ears algorithms (WEST-A pages 44 and 45).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 31}">Ögon och öron</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Eye injury: penetrating or corrosive</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;141<a name="west-a-triage-criterion-cs-141"> </a></td>
+<td>Buk-/thoraxtrauma med tilltagande smärta/omfång, urostopp eller hematuri</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Abdominal or chest trauma with increasing pain or girth, urinary retention or hematuria</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;142<a name="west-a-triage-criterion-cs-142"> </a></td>
+<td>Fraktur med misstänkt kärlskada (nedsatt cirkulation distalt, blek och kall extremitet) eller nervskada</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Fracture with suspected vascular injury (reduced distal circulation, pale and cold limb) or nerve injury</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;143<a name="west-a-triage-criterion-cs-143"> </a></td>
+<td>Drunkning/dykolycka</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Drowning/diving accident</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;144<a name="west-a-triage-criterion-cs-144"> </a></td>
+<td>Kemolycka/strålskada</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Chemical accident/radiation injury</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;145<a name="west-a-triage-criterion-cs-145"> </a></td>
+<td>Elolycka: högspänning/blixt</td>
+<td>Red warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Electrical injury: high voltage/lightning</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;146<a name="west-a-triage-criterion-cs-146"> </a></td>
+<td>Skalltrauma med GCS ≤14, eller GCS 15 och 1 av: blödningsrisk (Waran/NOAK, dubbel trombocythämmare eller blödarsjuka), krampanfall, neurologiska avvikelser, shuntbehandling</td>
+<td>Orange warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Head injury with GCS ≤14, or GCS 15 and one of: bleeding risk (warfarin/DOAC, dual antiplatelet therapy or bleeding disorder), seizure, neurological abnormality, shunt</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;147<a name="west-a-triage-criterion-cs-147"> </a></td>
+<td>Buk-/thoraxtrauma med vegetativa symtom</td>
+<td>Orange warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Abdominal or chest trauma with autonomic symptoms</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;148<a name="west-a-triage-criterion-cs-148"> </a></td>
+<td>Ledluxation (ej fingrar/tår), protesluxation eller luxationsfraktur</td>
+<td>Orange warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Joint dislocation (not fingers or toes), prosthesis dislocation or fracture-dislocation</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;149<a name="west-a-triage-criterion-cs-149"> </a></td>
+<td>Fraktur: öppen, felställd eller höftnära</td>
+<td>Orange warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Fracture: open, displaced or of the hip</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;150<a name="west-a-triage-criterion-cs-150"> </a></td>
+<td>Brännskada/frätskada 5-18 % eller cirkumferent</td>
+<td>Orange warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Burn or corrosive injury of 5-18%, or circumferential</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;151<a name="west-a-triage-criterion-cs-151"> </a></td>
+<td>Skalltrauma: GCS 15 och varit avsvimmad el. amnesi el. upprepade kräkningar</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Head injury: GCS 15 with loss of consciousness, amnesia or repeated vomiting</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;152<a name="west-a-triage-criterion-cs-152"> </a></td>
+<td>GCS 15 och ≥65 år med trombocythämmare</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>GCS 15, age 65 or more, on antiplatelet therapy</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;153<a name="west-a-triage-criterion-cs-153"> </a></td>
+<td>Nackskada: med palpömhet över kotpelaren</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Neck injury with tenderness over the spine</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;154<a name="west-a-triage-criterion-cs-154"> </a></td>
+<td>Skada: med oproportionerlig smärtnivå</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Injury with disproportionate pain</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;155<a name="west-a-triage-criterion-cs-155"> </a></td>
+<td>Fraktur: stark misstanke, aktuell (&lt;48 tim efter skadetillfället)</td>
+<td>Yellow warning symptom of the trauma/injuries algorithm (WEST-A page 44).</td>
+<td><a href="#west-a-triage-criterion-cs-AAJ">AAJ</a></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 30}">Trauma/skador</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Fracture: strongly suspected, recent (&lt;48 hours after the injury)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">AAK<a name="west-a-triage-criterion-cs-AAK"> </a></td>
+<td>Behov och processer</td>
+<td>Group of the needs and processes that give yellow as the lowest priority, whatever the chief complaint (WEST-A pages 46-48).</td>
+<td></td>
+<td>true</td>
+<td></td>
+<td></td>
+<td>Needs and processes</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;159<a name="west-a-triage-criterion-cs-159"> </a></td>
+<td>Skör äldre enligt screening (FRESH)</td>
+<td>Need or process that gives yellow as the lowest priority (WEST-A page 46). Age 75 or more with 2 or more points on the modified FRESH screening: living in a care home (2 points), reduced endurance, general tiredness for less than 2 months, frequent falls or fear of falling, and needing help with shopping (1 point each). Prioritized first within its colour.</td>
+<td><a href="#west-a-triage-criterion-cs-AAK">AAK</a></td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Frail elderly by screening (FRESH)</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;160<a name="west-a-triage-criterion-cs-160"> </a></td>
+<td>Sannolikt slutenvårdsbehov</td>
+<td>Need or process that gives yellow as the lowest priority (WEST-A page 47).</td>
+<td><a href="#west-a-triage-criterion-cs-AAK">AAK</a></td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Likely to need inpatient care</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;161<a name="west-a-triage-criterion-cs-161"> </a></td>
+<td>Sexuellt övergrepp: påtalat eller misstänkt</td>
+<td>Need or process that gives yellow as the lowest priority (WEST-A page 48).</td>
+<td><a href="#west-a-triage-criterion-cs-AAK">AAK</a></td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Sexual assault: reported or suspected</td></tr>
+<tr><td>2</td>
+<td style="white-space:nowrap">&nbsp;&nbsp;162<a name="west-a-triage-criterion-cs-162"> </a></td>
+<td>Våld i nära relation: påtalat eller misstänkt</td>
+<td>Need or process that gives yellow as the lowest priority (WEST-A page 48).</td>
+<td><a href="#west-a-triage-criterion-cs-AAK">AAK</a></td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Intimate partner violence: reported or suspected</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">1<a name="west-a-triage-criterion-cs-1"> </a></td>
+<td>Luftväg: stridor, hotad eller ofri luftväg, intuberad/larynxmask</td>
+<td>Red warning symptom of the allergy, cardiac arrest/airway obstruction and poisoning algorithms (WEST-A pages 10, 24 and 28).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 1}">Allergi</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 13}">Hjärtstopp/luftvägshinder</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 17}">Intox</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Airway: stridor, threatened or obstructed airway, intubated/laryngeal mask</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">2<a name="west-a-triage-criterion-cs-2"> </a></td>
+<td>Allergisk reaktion: akut och potentiellt allvarlig</td>
+<td>Orange warning symptom of the allergy algorithm (WEST-A page 10).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 1}">Allergi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Allergic reaction: acute and potentially serious</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">3<a name="west-a-triage-criterion-cs-3"> </a></td>
+<td>Bett av giftigt djur</td>
+<td>Yellow warning symptom of the allergy algorithm (WEST-A page 10).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 1}">Allergi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Bite of a venomous animal</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">4<a name="west-a-triage-criterion-cs-4"> </a></td>
+<td>Blödning: stor och okontrollerad</td>
+<td>Red warning symptom of the bleeding/anemia algorithm (WEST-A page 12).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 3}">Blödning/anemi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Bleeding: major and uncontrolled</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">5<a name="west-a-triage-criterion-cs-5"> </a></td>
+<td>Hematemes/pågående melena</td>
+<td>Orange warning symptom of the bleeding/anemia algorithm (WEST-A page 12).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 3}">Blödning/anemi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Hematemesis/ongoing melena</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">6<a name="west-a-triage-criterion-cs-6"> </a></td>
+<td>Blödning: stor men kontrollerad</td>
+<td>Yellow warning symptom of the bleeding/anemia algorithm (WEST-A page 12).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 3}">Blödning/anemi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Bleeding: major but controlled</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">7<a name="west-a-triage-criterion-cs-7"> </a></td>
+<td>Hematemes/pågående melena med puls &gt;120</td>
+<td>Red warning symptom of the bleeding/anemia algorithm (WEST-A page 12).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 3}">Blödning/anemi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Hematemesis/ongoing melena with pulse &gt;120</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">8<a name="west-a-triage-criterion-cs-8"> </a></td>
+<td>Bakre näsblödning/postop tonsillblödning</td>
+<td>Orange warning symptom of the bleeding/anemia algorithm (WEST-A page 12).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 3}">Blödning/anemi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Posterior nosebleed/postoperative tonsil bleeding</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">9<a name="west-a-triage-criterion-cs-9"> </a></td>
+<td>Hb &lt;60 utan pågående blödning</td>
+<td>Yellow warning symptom of the bleeding/anemia algorithm (WEST-A page 12).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 3}">Blödning/anemi</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Hb &lt;60 g/L without ongoing bleeding</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">11<a name="west-a-triage-criterion-cs-11"> </a></td>
+<td>Bröstsmärta med ST-höjning/nytillkommet grenblock</td>
+<td>Red warning symptom of the chest pain algorithm (WEST-A page 13).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 4}">Bröstsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Chest pain with ST elevation/new bundle branch block</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">12<a name="west-a-triage-criterion-cs-12"> </a></td>
+<td>Bröstsmärta med nytillkomna EKG-förändringar</td>
+<td>Orange warning symptom of the chest pain algorithm (WEST-A page 13).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 4}">Bröstsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Chest pain with new ECG changes</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">13<a name="west-a-triage-criterion-cs-13"> </a></td>
+<td>Bröstsmärta pågående men med låg misstanke om allvarlig orsak och utan tydlig palpömhet</td>
+<td>Yellow warning symptom of the chest pain algorithm (WEST-A page 13).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 4}">Bröstsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Ongoing chest pain with low suspicion of a serious cause and without clear tenderness on palpation</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">14<a name="west-a-triage-criterion-cs-14"> </a></td>
+<td>Bröstsmärta med svimning eller pågående vegetativa symtom</td>
+<td>Red warning symptom of the chest pain algorithm (WEST-A page 13).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 4}">Bröstsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Chest pain with fainting or ongoing autonomic symptoms</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">15<a name="west-a-triage-criterion-cs-15"> </a></td>
+<td>Bröstsmärta, pågående med misstanke om AKS eller annan allvarlig orsak</td>
+<td>Orange warning symptom of the chest pain algorithm (WEST-A page 13).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 4}">Bröstsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Ongoing chest pain with suspected acute coronary syndrome or another serious cause</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">16<a name="west-a-triage-criterion-cs-16"> </a></td>
+<td>Bröstsmärta senaste 24 tim, ej pågående men med misstanke om AKS eller annan allvarlig orsak</td>
+<td>Yellow warning symptom of the chest pain algorithm (WEST-A page 13).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 4}">Bröstsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Chest pain in the last 24 hours, not ongoing, with suspected acute coronary syndrome or another serious cause</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">17<a name="west-a-triage-criterion-cs-17"> </a></td>
+<td>Bröstsmärta andningskorrelerad med misstanke om allvarlig orsak</td>
+<td>Yellow warning symptom of the chest pain algorithm (WEST-A page 13).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 4}">Bröstsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Breathing-related chest pain with suspected serious cause</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">18<a name="west-a-triage-criterion-cs-18"> </a></td>
+<td>Buksmärta: plötsligt påkommen, svår (nivå 3) och konstant med SBT &lt;90 och/eller puls &gt;120</td>
+<td>Red warning symptom of the abdominal pain algorithm (WEST-A page 14).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 5}">Buksmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Abdominal pain: sudden, severe (level 3) and constant, with systolic blood pressure &lt;90 and/or pulse &gt;120</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">19<a name="west-a-triage-criterion-cs-19"> </a></td>
+<td>Buksmärta: plötsligt påkommen och svår (nivå 3) eller vegetativa symtom</td>
+<td>Orange warning symptom of the abdominal pain algorithm (WEST-A page 14).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 5}">Buksmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Abdominal pain: sudden and severe (level 3), or autonomic symptoms</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">20<a name="west-a-triage-criterion-cs-20"> </a></td>
+<td>Kräkningar: pågående</td>
+<td>Yellow warning symptom of the abdominal pain and diarrhea/vomiting algorithms (WEST-A pages 14 and 16).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 5}">Buksmärta</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 7}">Diarré/kräkningar</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Vomiting: ongoing</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">21<a name="west-a-triage-criterion-cs-21"> </a></td>
+<td>Hypoglykemi: Glc &lt;2,5</td>
+<td>Red warning symptom of the diabetes algorithm (WEST-A page 15).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 6}">Diabetes</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Hypoglycemia: glucose &lt;2.5 mmol/L</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">22<a name="west-a-triage-criterion-cs-22"> </a></td>
+<td>Hyperglykemi: Glc &gt;11 + AF ≥22 eller metabol acidos</td>
+<td>Orange warning symptom of the diabetes algorithm (WEST-A page 15).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 6}">Diabetes</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Hyperglycemia: glucose &gt;11 mmol/L with respiratory rate ≥22, or metabolic acidosis</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">23<a name="west-a-triage-criterion-cs-23"> </a></td>
+<td>Dyspné med skummande andning</td>
+<td>Red warning symptom of the dyspnea algorithm (WEST-A page 17).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 8}">Dyspné</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Dyspnea with foaming breathing</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">24<a name="west-a-triage-criterion-cs-24"> </a></td>
+<td>Dyspné: akut svår/synligt ansträngd andning/cyanos/utmattad patient</td>
+<td>Orange warning symptom of the dyspnea algorithm (WEST-A page 17).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 8}">Dyspné</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Dyspnea: acute and severe/visibly labored breathing/cyanosis/exhausted patient</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">25<a name="west-a-triage-criterion-cs-25"> </a></td>
+<td>Dyspné: kraftig med ST-höjning/nytillkommet grenblock</td>
+<td>Red warning symptom of the dyspnea algorithm (WEST-A page 17).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 8}">Dyspné</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Dyspnea: severe, with ST elevation/new bundle branch block</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">26<a name="west-a-triage-criterion-cs-26"> </a></td>
+<td>Dyspné: nytillkommen med nytillkomna EKG-förändringar</td>
+<td>Orange warning symptom of the dyspnea algorithm (WEST-A page 17).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 8}">Dyspné</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Dyspnea: new, with new ECG changes</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">27<a name="west-a-triage-criterion-cs-27"> </a></td>
+<td>Akut ischemi (blek och kall extremitet)</td>
+<td>Orange warning symptom of the limb problem algorithm (WEST-A page 18).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 9}">Extremitetsproblem</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Acute ischemia (pale and cold limb)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">28<a name="west-a-triage-criterion-cs-28"> </a></td>
+<td>Extremitetssmärta/-svullnad med nytillkommen dyspné</td>
+<td>Yellow warning symptom of the limb problem algorithm (WEST-A page 18).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 9}">Extremitetsproblem</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Limb pain/swelling with new dyspnea</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">29<a name="west-a-triage-criterion-cs-29"> </a></td>
+<td>Intraartikulär svullnad, rodnad led (en led) med feber/misstänkt infektion</td>
+<td>Yellow warning symptom of the limb problem algorithm (WEST-A page 18).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 9}">Extremitetsproblem</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Intra-articular swelling, red joint (one joint) with fever/suspected infection</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">30<a name="west-a-triage-criterion-cs-30"> </a></td>
+<td>Gravid med kraftig vaginal blödning (blöder genom flera nattbindor/tim)</td>
+<td>Red warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Pregnant with heavy vaginal bleeding (soaking several night pads an hour)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">31<a name="west-a-triage-criterion-cs-31"> </a></td>
+<td>Gravid med måttlig vaginal blödning (mer än kraftig mens)</td>
+<td>Orange warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Pregnant with moderate vaginal bleeding (more than a heavy period)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">32<a name="west-a-triage-criterion-cs-32"> </a></td>
+<td>Gravid med pågående eller genomgånget krampanfall (t.o.m. 2 v efter födsel)</td>
+<td>Red warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Pregnant with an ongoing or past seizure (up to 2 weeks after delivery)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">33<a name="west-a-triage-criterion-cs-33"> </a></td>
+<td>Gravid med kraftig buksmärta, ihållande eller intervallsmärta</td>
+<td>Orange warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Pregnant with severe abdominal pain, constant or intermittent</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">34<a name="west-a-triage-criterion-cs-34"> </a></td>
+<td>Gravid, planerad eller spontan abort med misstänkt infektion, gynkonsult</td>
+<td>Yellow warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Pregnant, planned or spontaneous abortion with suspected infection; gynecology consultation</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">35<a name="west-a-triage-criterion-cs-35"> </a></td>
+<td>Gravid med snabbt insättande starka buksmärtor</td>
+<td>Red warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Pregnant with rapid-onset severe abdominal pain</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">36<a name="west-a-triage-criterion-cs-36"> </a></td>
+<td>Gravid + huvudvärk el. buksmärta el. bröstsmärta el. kräkning + BT &gt;140/90 (preeklampsi)</td>
+<td>Orange warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Pregnant with headache, abdominal pain, chest pain or vomiting, and blood pressure &gt;140/90 (preeclampsia)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">37<a name="west-a-triage-criterion-cs-37"> </a></td>
+<td>Gravid med SBT &gt;160 eller DBT &gt;110</td>
+<td>Red warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Pregnant with systolic blood pressure &gt;160 or diastolic &gt;110</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">38<a name="west-a-triage-criterion-cs-38"> </a></td>
+<td>Postpartum (inom 14 d) med feber &gt;38</td>
+<td>Orange warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Postpartum (within 14 days) with fever &gt;38 °C</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">39<a name="west-a-triage-criterion-cs-39"> </a></td>
+<td>Gravid och trauma mot buken</td>
+<td>Orange warning symptom of the pregnancy from week 18+0/postpartum algorithm (WEST-A page 19).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 10}">Graviditet fr.o.m. 18+0/postpartum</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Pregnant with abdominal trauma</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">71<a name="west-a-triage-criterion-cs-71"> </a></td>
+<td>Takykardi: breddökad (som orsak till vårdtillfället)</td>
+<td>Orange warning symptom of the heart rhythm algorithm (WEST-A page 23).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 12}">Hjärtrytm</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Tachycardia: wide-complex (as the reason for the visit)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">72<a name="west-a-triage-criterion-cs-72"> </a></td>
+<td>Hjärtstopp: pågående/åtgärdat</td>
+<td>Red warning symptom of the cardiac arrest/airway obstruction algorithm (WEST-A page 24).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 13}">Hjärtstopp/luftvägshinder</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Cardiac arrest: ongoing/treated</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">73<a name="west-a-triage-criterion-cs-73"> </a></td>
+<td>Huvudvärk: urakut debut och intensiv</td>
+<td>Orange warning symptom of the headache algorithm (WEST-A page 26).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 15}">Huvudvärk</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Headache: thunderclap onset and intense</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">74<a name="west-a-triage-criterion-cs-74"> </a></td>
+<td>Infektion: misstänkt + NEWS2 ≥7</td>
+<td>Red warning symptom of the infection/fever/sepsis algorithm (WEST-A page 27).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 16}">Infektion/feber/sepsis</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Infection: suspected, with NEWS2 ≥7</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">75<a name="west-a-triage-criterion-cs-75"> </a></td>
+<td>Infektion: misstänkt samt NEWS2 5-6</td>
+<td>Orange warning symptom of the infection/fever/sepsis algorithm (WEST-A page 27).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 16}">Infektion/feber/sepsis</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Infection: suspected, with NEWS2 5-6</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">76<a name="west-a-triage-criterion-cs-76"> </a></td>
+<td>Infektion med feber, påverkad och nackstel/meningism/petekier</td>
+<td>Red warning symptom of the infection/fever/sepsis algorithm (WEST-A page 27).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 16}">Infektion/feber/sepsis</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Infection with fever, affected general condition and neck stiffness/meningism/petechiae</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">77<a name="west-a-triage-criterion-cs-77"> </a></td>
+<td>Infektion: misstänkt med pågående cytostatikabehandling/immunsupprimerad</td>
+<td>Orange warning symptom of the infection/fever/sepsis algorithm (WEST-A page 27).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 16}">Infektion/feber/sepsis</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Infection: suspected, during chemotherapy or immunosuppression</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">78<a name="west-a-triage-criterion-cs-78"> </a></td>
+<td>Intox: akut och allvarlig eller suicidal</td>
+<td>Orange warning symptom of the poisoning algorithm (WEST-A page 28).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 17}">Intox</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Poisoning: acute and serious, or suicidal</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">79<a name="west-a-triage-criterion-cs-79"> </a></td>
+<td>Bett av giftig orm</td>
+<td>Yellow warning symptom of the poisoning algorithm (WEST-A page 28).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 17}">Intox</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Bite of a venomous snake</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">80<a name="west-a-triage-criterion-cs-80"> </a></td>
+<td>Medvetslös</td>
+<td>Red warning symptom of the poisoning and altered consciousness algorithms (WEST-A pages 28 and 32).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 17}">Intox</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 21}">Medvetandepåverkan</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Unconscious</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">81<a name="west-a-triage-criterion-cs-81"> </a></td>
+<td>Sänkt medvetande: nytillkommet</td>
+<td>Orange warning symptom of the poisoning, altered consciousness and neurology/dizziness/seizures algorithms (WEST-A pages 28, 32 and 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 17}">Intox</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 21}">Medvetandepåverkan</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Reduced consciousness: new</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">82<a name="west-a-triage-criterion-cs-82"> </a></td>
+<td>Förvirring: nytillkommen</td>
+<td>Orange warning symptom of the poisoning and altered consciousness algorithms (WEST-A pages 28 and 32).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 17}">Intox</a>, <a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 21}">Medvetandepåverkan</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Confusion: new</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">83<a name="west-a-triage-criterion-cs-83"> </a></td>
+<td>Inklämt ljumskbråck</td>
+<td>Orange warning symptom of the groin algorithm (WEST-A page 31).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 20}">Ljumske</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Incarcerated inguinal hernia</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">84<a name="west-a-triage-criterion-cs-84"> </a></td>
+<td>Strokemisstanke med symtom ≤4,5 tim och mNIHSS ≥1 p</td>
+<td>Red warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Suspected stroke with symptoms for ≤4.5 hours and mNIHSS ≥1</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">85<a name="west-a-triage-criterion-cs-85"> </a></td>
+<td>Strokemisstanke med symtom &gt;24 tim och mNIHSS ≥2 p</td>
+<td>Yellow warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Suspected stroke with symptoms for &gt;24 hours and mNIHSS ≥2</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">86<a name="west-a-triage-criterion-cs-86"> </a></td>
+<td>Strokemisstanke med symtom 4,5-24 tim alt. okänd debut och mNIHSS ≥2 p</td>
+<td>Red warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Suspected stroke with symptoms for 4.5-24 hours or unknown onset, and mNIHSS ≥2</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">87<a name="west-a-triage-criterion-cs-87"> </a></td>
+<td>Strokemisstanke med symtom 4,5-24 tim alt. okänd debut och mNIHSS 1 p</td>
+<td>Yellow warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Suspected stroke with symptoms for 4.5-24 hours or unknown onset, and mNIHSS 1</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">88<a name="west-a-triage-criterion-cs-88"> </a></td>
+<td>Yrsel: akut påkommen med symtom ≤4,5 tim och mNIHSS ≥1 p</td>
+<td>Red warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Dizziness: acute, with symptoms for ≤4.5 hours and mNIHSS ≥1</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">89<a name="west-a-triage-criterion-cs-89"> </a></td>
+<td>Yrsel: akut påkommen med symtom &gt;24 tim och mNIHSS ≥2 p</td>
+<td>Yellow warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Dizziness: acute, with symptoms for &gt;24 hours and mNIHSS ≥2</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">90<a name="west-a-triage-criterion-cs-90"> </a></td>
+<td>Kramper: pågående</td>
+<td>Red warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Seizures: ongoing</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">91<a name="west-a-triage-criterion-cs-91"> </a></td>
+<td>Yrsel: akut påkommen med symtom 4,5-24 tim alt. okänd debut och mNIHSS 1 p</td>
+<td>Yellow warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Dizziness: acute, with symptoms for 4.5-24 hours or unknown onset, and mNIHSS 1</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">92<a name="west-a-triage-criterion-cs-92"> </a></td>
+<td>TIA: senaste 24 tim, nu symtomfri</td>
+<td>Yellow warning symptom of the neurology/dizziness/seizures algorithm (WEST-A page 33).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 22}">Neuro/yrsel/kramper</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>TIA: in the last 24 hours, now symptom-free</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">93<a name="west-a-triage-criterion-cs-93"> </a></td>
+<td>Kalium ≥6,0 och EKG-förändringar</td>
+<td>Red warning symptom of the non-specific illness algorithm (WEST-A page 35).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 23}">Ospecifik sjukdom</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Potassium ≥6.0 mmol/L with ECG changes</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">94<a name="west-a-triage-criterion-cs-94"> </a></td>
+<td>Känd Addisons sjukdom eller binjurebarkssvikt</td>
+<td>Orange warning symptom of the non-specific illness algorithm (WEST-A page 35).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 23}">Ospecifik sjukdom</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Known Addison's disease or adrenal insufficiency</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">95<a name="west-a-triage-criterion-cs-95"> </a></td>
+<td>Pågående suicidförsök eller misstänkt allvarlig kroppsskada, mekanisk skada eller intag av substanser; ska bedömas på somatisk akutmottagning</td>
+<td>Red warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Ongoing suicide attempt, or suspected serious bodily harm from mechanical injury or ingested substances; to be assessed at a somatic emergency department</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">96<a name="west-a-triage-criterion-cs-96"> </a></td>
+<td>Pågående våld eller agerande eller annat beteende som kräver fysiskt ingripande</td>
+<td>Red warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Ongoing violence, or acting out or other behavior that requires physical intervention</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">97<a name="west-a-triage-criterion-cs-97"> </a></td>
+<td>Delirium tremens</td>
+<td>Red warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Delirium tremens</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">98<a name="west-a-triage-criterion-cs-98"> </a></td>
+<td>Överhängande pågående suicidavsikt</td>
+<td>Orange warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Imminent ongoing suicidal intent</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">99<a name="west-a-triage-criterion-cs-99"> </a></td>
+<td>Fysiskt hotfull</td>
+<td>Orange warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Physically threatening</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">100<a name="west-a-triage-criterion-cs-100"> </a></td>
+<td>Ätstörning i verifierat metabolt tillstånd (blodgas pH, BE eller laktat) eller sjunkande medvetande inom de senaste 12 timmarna</td>
+<td>Orange warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Eating disorder with a verified metabolic disturbance (blood gas pH, base excess or lactate), or falling consciousness in the last 12 hours</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">101<a name="west-a-triage-criterion-cs-101"> </a></td>
+<td>Katatoni</td>
+<td>Orange warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Catatonia</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">102<a name="west-a-triage-criterion-cs-102"> </a></td>
+<td>Abstinens med risk för EP och DT (somatisk påverkan)</td>
+<td>Orange warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Withdrawal with risk of seizures and delirium tremens (somatically affected)</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">103<a name="west-a-triage-criterion-cs-103"> </a></td>
+<td>Pågående självskada</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Ongoing self-harm</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">104<a name="west-a-triage-criterion-cs-104"> </a></td>
+<td>Övrig suicidalitet, steg 5 eller mer på suicidstegen</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Other suicidality, step 5 or higher on the suicide ladder</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">105<a name="west-a-triage-criterion-cs-105"> </a></td>
+<td>Verbalt hotfull</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Verbally threatening</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">106<a name="west-a-triage-criterion-cs-106"> </a></td>
+<td>Ätstörning, ny eller försämrad, och inte i stånd att ta hand om sig själv</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Eating disorder, new or worse, and unable to take care of oneself</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">107<a name="west-a-triage-criterion-cs-107"> </a></td>
+<td>Frihetsberövad</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Deprived of liberty</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">108<a name="west-a-triage-criterion-cs-108"> </a></td>
+<td>Nytillkommen avvikande verklighetsuppfattning/beteende</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>New abnormal perception of reality or behavior</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">109<a name="west-a-triage-criterion-cs-109"> </a></td>
+<td>Påtagliga hämningar</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Marked inhibition</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">110<a name="west-a-triage-criterion-cs-110"> </a></td>
+<td>Konfusion/dissociation</td>
+<td>Yellow warning symptom of the mental health problems algorithm (WEST-A page 36).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 24}">Psykiska besvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Confusion/dissociation</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">111<a name="west-a-triage-criterion-cs-111"> </a></td>
+<td>Ryggsmärta med nytillkommen ridbyxanestesi eller inkontinens</td>
+<td>Orange warning symptom of the back pain algorithm (WEST-A page 39).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 26}">Ryggsmärta</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Back pain with new saddle anesthesia or incontinence</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">112<a name="west-a-triage-criterion-cs-112"> </a></td>
+<td>Svimning: helt utan förkänning</td>
+<td>Orange warning symptom of the fainting algorithm (WEST-A page 40).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 27}">Svimning</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Fainting: without any warning</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">113<a name="west-a-triage-criterion-cs-113"> </a></td>
+<td>Underlivssmärtor/skrotumsmärtor: hastigt påkommande, kraftiga och ihållande</td>
+<td>Orange warning symptom of the male genital problems algorithm (WEST-A page 41).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 28}">Underlivsbesvär män</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Genital or scrotal pain: sudden, severe and persistent</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">114<a name="west-a-triage-criterion-cs-114"> </a></td>
+<td>Urostopp</td>
+<td>Yellow warning symptom of the urinary tract problems algorithm (WEST-A page 42).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 29}">Urinvägsbesvär</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Urinary retention</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">156<a name="west-a-triage-criterion-cs-156"> </a></td>
+<td>Ofri eller hotad luftväg</td>
+<td>Red warning symptom of the eyes and ears algorithm (WEST-A page 45). With an injury, see trauma.</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 31}">Ögon och öron</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 1}">Röd</a></td>
+<td>Obstructed or threatened airway</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">157<a name="west-a-triage-criterion-cs-157"> </a></td>
+<td>Svalt knappcellsbatteri eller ≥2 magneter</td>
+<td>Orange warning symptom of the eyes and ears algorithm (WEST-A page 45).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 31}">Ögon och öron</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 2}">Orange</a></td>
+<td>Swallowed button battery or ≥2 magnets</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">158<a name="west-a-triage-criterion-cs-158"> </a></td>
+<td>Stopp i esofagus, kan inte svälja saliv</td>
+<td>Yellow warning symptom of the eyes and ears algorithm (WEST-A page 45).</td>
+<td></td>
+<td></td>
+<td><a href="CodeSystem-west-a-chief-complaint-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-chief-complaint-cs 31}">Ögon och öron</a></td>
+<td><a href="CodeSystem-west-a-triage-priority-cs.html" title="{https://vadi2.github.io/west-a-triage-ig/CodeSystem/west-a-triage-priority-cs 3}">Gul</a></td>
+<td>Esophageal obstruction, cannot swallow saliva</td></tr>
+<tr><td>1</td>
+<td style="white-space:nowrap">163<a name="west-a-triage-criterion-cs-163"> </a></td>
+<td>Inga varningssymtom</td>
+<td>The triage nurse has assessed the warning symptoms of the chief complaint algorithm, and none of them applies.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>No warning symptoms</td></tr></table></div>
+
+  <hr/>
+  <p>
+    <a href="http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology">Description of the above table(s)</a>.
+  </p>
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/vadi2/west-a-triage-ig">WEST-A FHIR modelling (unofficial draft)</a>.  
+          Package west-a.triage#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-23 13:52:00 +0000">
+    2026-12-23
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://build.fhir.org/ig/vadi2/west-a-triage-ig/qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

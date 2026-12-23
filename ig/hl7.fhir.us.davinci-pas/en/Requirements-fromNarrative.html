@@ -1,0 +1,623 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Narrative Conformance Statements - Da Vinci Prior Authorization Support (PAS) FHIR IG v2.2.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Da Vinci Prior Authorization, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"17.3"}
+    h3,h4,h5,h6{--heading-prefix:"17.3"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+        <div id="project-nav">
+          <a id="project-logo" data-no-external="true" href="http://hl7.org/about/davinci"><img height="55" alt="Visit the Da Vinci website" src="assets/images/da-vinci_logo.jpg"/> </a>
+        </div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Da Vinci Prior Authorization Support (PAS) FHIR IG</span>
+            <br/>
+            <span style="display:inline-block;">2.2.1 - STU 2.2
+
+
+
+  <img alt="United States of America flag" src="../assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">IG Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="background.html">Reading this IG</a>
+      </li>
+      <li>
+        <a href="usecases.html">Use Cases</a>
+      </li>
+      <li>
+        <a href="credits.html">Project and Participants</a>
+      </li>
+      <li>
+        <a href="epaWorkflow.html">ePA Coordinator</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Specification
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="conformance.html">Conformance Expectations</a>
+      </li>
+      <li>
+        <a href="conformancedetails.html">Conformance Details</a>
+      </li>
+      <li>
+        <a href="specification.html">Technical Specification</a>
+      </li>
+      <li>
+        <a href="additionalinfo.html">Request for Additional Info</a>
+      </li>
+      <li>
+        <a href="regulations.html">HIPAA Regulations</a>
+      </li>
+      <li>
+        <a href="privacy.html">Privacy, Safety, and Security</a>
+      </li>
+      <li>
+        <a href="metrics.html">Metrics</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="fhirArtifacts.html">Overview</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminology</a>
+      </li>
+      <li>
+        <a href="artifacts.html">Artifact List</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Base Specs
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/R4/">FHIR R4 Spec</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU3.1.1">US Core 3.1.1</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU6.1">US Core 6.1.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/core/STU7">US Core 7.0.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-hrex/1.2.0">HRex 1.2.0</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-crd/2.2.1">CRD</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/us/davinci-cdex/STU2.1">CDex</a>
+      </li>
+      <li>
+        <a target="_blank" href="http://hl7.org/fhir/uv/subscriptions-backport/STU1.1">Subscription Backport</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/208874-Da-Vinci-PAS">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=42993876">Project Page</a>
+      </li>
+      <li>
+        <a href="https://confluence.hl7.org/display/DVP/PAS+Implementer+Support">Implementer Support</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/Dashboard.jspa?selectPageId=17320">Specification Dashboard</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&amp;issuetype=10600&amp;customfield_11302=FHIR-us-davinci-pas">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="changelog.html">Change Log</a>
+  </li>
+  <li>
+    <a href="http://hl7.org/fhir/us/davinci-pas/history.html">History</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Narrative Conformance Statements</b></li>
+
+          <span style="float: var(--ig-right);">
+
+            <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/ActorDefinition-payer.ttl.html">&lt; prev</a> | 
+
+            <a href="#bottom">bottom</a>
+
+          | <a href="Requirements-fromNarrative-testing.html">next &gt;</a>
+
+          </span>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-canonical -->
+<div class="col-12">
+  
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">Requirements: Narrative Conformance Statements
+
+  </h2>
+
+  <table class="colstu" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://hl7.org/fhir/us/davinci-pas/Requirements/fromNarrative<button title="Click to copy URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/davinci-pas/Requirements/fromNarrative"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.2.1<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="http://hl7.org/fhir/us/davinci-pas/Requirements/fromNarrative|2.2.1"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" checked="checked" onchange="toggleChanges()"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="4">
+        
+          <i>
+            
+            Standards status:
+          </i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Trial-use</a>
+          
+          
+          Active
+          
+
+            as of 
+2026-03-27
+
+          
+        
+      </td>
+
+      <td>
+        <a href="http://hl7.org/fhir/versions.html#maturity">Maturity Level</a>: 4
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">FromNarrative</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="6">
+        <i>Other Identifiers:</i> OID:2.16.840.1.113883.4.642.40.24.36.1
+      </td>
+    </tr>
+
+
+
+
+  </table>
+
+
+<p>
+<p>Conformance statements found throughout the narrative of the IG consolidated into this computable resource for traceability purposes</p>
+
+</p>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+<!--  <p>
+  Formats: <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.xml.html">XML</a>, <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.json.html">JSON</a>, <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/Requirements-fromNarrative.ttl.html">Turtle</a>
+  </p>-->
+
+  
+
+
+  <div data-fhir="generated"><p class="res-header-id"/><a name="fromNarrative"> </a><a name="hcfromNarrative"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p>These requirements apply to the following actors: </p><ul><li><a href="ActorDefinition-payer.html">PAS Payer</a></li><li><a href="ActorDefinition-client.html">PAS Client</a></li></ul><table class="grid" data-fhir="generated"><tr><td><b><a name="ainfo-1"> </a></b>ainfo-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Payers <strong>SHOULD</strong> attempt to use the initial DTR invocation to gather all relevant information relevant to the prior authorization request and only use the &quot;additional information&quot; approach when human review or other circumstances not known at the time of the initial DTR call require additional information to be collected.</p>
+</div></td></tr><tr><td><b><a name="ainfo-2"> </a></b>ainfo-2</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>A payer <strong>MAY</strong> request additional information from the provider to support a prior authorization request by responding to the X12 278 Request with an X12 278 Response</p>
+</div></td></tr><tr><td><b><a name="ainfo-3"> </a></b>ainfo-3</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>When a single LOINC code is used, the TRN at the X12 278 header or line level associated with the 102089-0 LOINC code <strong>SHALL</strong> be the DTR context ID used to retrieve the appropriate questionnaire.</p>
+</div></td></tr><tr><td><b><a name="ainfo-4"> </a></b>ainfo-4</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The <a href="StructureDefinition-profile-task.html">PAS task profile</a> <strong>SHALL</strong> be used to convey PAS X12 278 Response information to CDex.</p>
+</div></td></tr><tr><td><b><a name="ainfo-5"> </a></b>ainfo-5</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>All of the additional information request codes <strong>SHOULD</strong> be used as input to a CDex task.</p>
+</div></td></tr><tr><td><b><a name="ainfo-6"> </a></b>ainfo-6</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>When the LOINC code 102089-0 is present, the associated TRNs <strong>SHALL</strong> also be exchange as Task.input.</p>
+</div></td></tr><tr><td><b><a name="ainfo-7"> </a></b>ainfo-7</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>A separate task <strong>SHALL</strong> be created for each of the above attachment request types (PWK01, LOINC, questionnaire).</p>
+</div></td></tr><tr><td><b><a name="conf-1"> </a></b>conf-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Payers <strong>SHALL</strong> have a distinct endpoint for each different supported version (which are not inter-version compatible) of the PAS specification.</p>
+</div></td></tr><tr><td><b><a name="conf-2"> </a></b>conf-2</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>If a payer supports endpoint discovery, they <strong>SHALL</strong> have at most a single endpoint for each combination of version of the specification and coverage (e.g., Medicare, Medicaid, or commercial) they provide coverage under.</p>
+</div></td></tr><tr><td><b><a name="conf-3"> </a></b>conf-3</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>If a payer does not support endpoint discovery, they <strong>SHALL</strong> expose only one PAS endpoint of each supported version capable of handling all coverages.</p>
+</div></td></tr><tr><td><b><a name="conf-4"> </a></b>conf-4</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>PA Intermediary Systems <strong>SHALL</strong> be capable of processing all data elements that are marked as Must Support on the Claim Request and Claim Inquiry.</p>
+</div></td></tr><tr><td><b><a name="conf-5"> </a></b>conf-5</td><td>SHALL NOT</td><td><div><p>They <strong>SHALL NOT</strong> generate an error or cause the application to fail due the presence of any data element marked as Must Support.</p>
+</div></td></tr><tr><td><b><a name="conf-6"> </a></b>conf-6</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>PA Intermediary Systems <strong>SHALL</strong> be capable of returning resource instances containing any of the data elements that are marked as Must Support on the Claim Response and the Claim Inquiry Response.</p>
+</div></td></tr><tr><td><b><a name="conf-7"> </a></b>conf-7</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>PA Client Systems <strong>SHALL</strong> be capable of receiving all data elements that are marked as Must Support on the Claim Response and the Claim Inquiry Response.</p>
+</div></td></tr><tr><td><b><a name="conf-8"> </a></b>conf-8</td><td>SHALL NOT</td><td><div><p>They <strong>SHALL NOT</strong> generate an error or cause the application to fail when receiving any data element that is marked as Must Support.</p>
+</div></td></tr><tr><td><b><a name="conf-9"> </a></b>conf-9</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD-NOT">SHOULD-NOT</a></td><td><div><p>PA Client Systems <strong>SHOULD NOT</strong> send any data elements that are not marked as Must Support.</p>
+</div></td></tr><tr><td><b><a name="conf-10"> </a></b>conf-10</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>If these data elements are included in a Claim Request or Claim Inquiry, the receiving PA Intermediary System <strong>MAY</strong> ignore those elements.</p>
+</div></td></tr><tr><td><b><a name="conf-11"> </a></b>conf-11</td><td>SHALL NOT</td><td><div><p>When processing prior auth requests and additional data submissions, PAS services <strong>SHALL NOT</strong> depend on or set expectations for the inclusion of resource instances not compliant with profiles defined in this guide, CRD, DTR, HRex, or US Core.</p>
+</div></td></tr><tr><td><b><a name="conf-12"> </a></b>conf-12</td><td>SHALL NOT</td><td><div><p>Similarly, they <strong>SHALL NOT</strong> depend on or set expectations for the inclusion of any data elements not marked as mandatory (min cardinality &gt;= 1) or mustSupport in those profiles.</p>
+</div></td></tr><tr><td><b><a name="conf-13"> </a></b>conf-13</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>If the proposed change is adopted and published in the PAS continuous integration build or the CI build of one of its dependencies (e.g. US Core), implementations <strong>MAY</strong>, by mutual agreement, pre-adopt the use of those additional profiles and/or mustSupport data elements and not be considered in violation of #1 above.</p>
+</div></td></tr><tr><td><b><a name="conf-14"> </a></b>conf-14</td><td>SHALL NOT</td><td><div><p>Where cardinality and other constraints present in profiles allow data elements to be omitted, PAS compliant systems <strong>SHALL NOT</strong> treat the omission of those elements as a conformance error.</p>
+</div></td></tr><tr><td><b><a name="conf-15"> </a></b>conf-15</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>PAS clients and services <strong>SHALL</strong> use standard PAS data elements (i.e. elements found within PAS-defined or inherited profiles and marked as mandatory or mustSupport) to communicate needed data if such elements are intended to convey such information.</p>
+</div></td></tr><tr><td><b><a name="conf-16"> </a></b>conf-16</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>PAS implementing organizations <strong>SHALL NOT</strong> publish guidance setting expectations for where certain data elements are conveyed within PAS and inherited data structures, but <strong>MAY</strong> submit change requests to PAS, HRex, or US Core requesting that additional guidance be provided to implementers on data structure usage to increase consistency across implementations.</p>
+</div></td></tr><tr><td><b><a name="metric-1"> </a></b>metric-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a>, <a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>Each of these IGs recommends a set of metrics that <strong>SHOULD</strong> or <strong>MAY</strong> be collected by their respective implementations to facilitate the evaluation of adoption, functionality, processes, and improved outcomes.</p>
+</div></td></tr><tr><td><b><a name="metric-2"> </a></b>metric-2</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>PAS implementers <strong>SHOULD</strong> store information for each PAS call in a manner that would allow them to respond to measures based on this logical model.</p>
+</div></td></tr><tr><td><b><a name="priv-1"> </a></b>priv-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Implementations <strong>SHALL</strong> permit provider review of data prior to transmission, but <strong>SHALL NOT</strong> require such review.</p>
+</div></td></tr><tr><td><b><a name="priv-2"> </a></b>priv-2</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Payers who do not view the FHIR version of the transmitted information <strong>SHOULD</strong> be aware of the possibility of these limitations and ensure they have policies that enforce appropriate sharing constraints on data.</p>
+</div></td></tr><tr><td><b><a name="priv-3"> </a></b>priv-3</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a>, <a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>PAS Servers <strong>SHOULD</strong> support server-server OAuth and <strong>MAY</strong> support mutually authenticated TLS.</p>
+</div></td></tr><tr><td><b><a name="prof-1"> </a></b>prof-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Timings <strong>SHALL</strong> have at least one of: a count, a frequency and period and periodUnit (with optional frequencyMax and periodMax), a calendarPattern, or a deliveryPattern.</p>
+</div></td></tr><tr><td><b><a name="prof-2"> </a></b>prof-2</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Quantities <strong>SHALL</strong> have a value and either a unit or a code</p>
+</div></td></tr><tr><td><b><a name="prof-3"> </a></b>prof-3</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>If a quantity code is present, it <strong>SHALL</strong> use the X12 quantity units.</p>
+</div></td></tr><tr><td><b><a name="prof-4"> </a></b>prof-4</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Claim instance of the <a href="specification.html#updating-authorization-requests">update Bundle</a> <strong>SHALL</strong> reference the updated Claim instance within the <code>Claim.related.claim</code> element. Note that the presence of this reference and the requirement that referenced instances be included in the submitted Bundle implies that the instance representing the prior version of the Claim <strong>SHALL</strong> be included in the update Bundle.</p>
+</div></td></tr><tr><td><b><a name="prof-5"> </a></b>prof-5</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Claim instance of the update Bundle <strong>SHALL</strong> contain within the <code>Claim.item</code> element each item requested in the updated claim and any prior versions of the claim, including requested items that have been added, modified, deleted, or left unchanged during this or previous updates.</p>
+</div></td></tr><tr><td><b><a name="prof-6"> </a></b>prof-6</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Claim instance of the update Bundle <strong>SHALL</strong> contain within the <code>Claim.supportingInfo</code> element each piece of supporting documentation submitted with the updated claim and any prior versions of claim, including supporting documentation that has been added, modified, deleted, or left unchanged during this or previous updates.</p>
+</div></td></tr><tr><td><b><a name="prof-7"> </a></b>prof-7</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Each <code>Claim.item</code> entry that represents an item no longer being requested, whether removed in this update or a previous one, <strong>SHALL</strong> be flagged using the infoCancelledFlag modifierExtension and <strong>SHALL</strong> have the code <code>3</code> (Cancel) in the Certification Type extension.</p>
+</div></td></tr><tr><td><b><a name="prof-8"> </a></b>prof-8</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Each <code>Claim.supportingInfo</code> entry that is no longer to be used when evaluating the request, whether removed in this update or a previous one, <strong>SHALL</strong> be flagged using the infoCancelledFlag modifierExtension.</p>
+</div></td></tr><tr><td><b><a name="prof-9"> </a></b>prof-9</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Each <code>Claim.item</code> and <code>Claim.supportingInfo</code> entry that has been changed as a part of this most recent update, including removal, <strong>SHALL</strong> be flagged using the changed extension with a value of <code>changed</code>.</p>
+</div></td></tr><tr><td><b><a name="prof-10"> </a></b>prof-10</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Each <code>Claim.item</code> and <code>Claim.supportingInfo</code> entry that has been added as a part of this most recent update, <strong>SHALL</strong> be flagged using the changed extension with a value of <code>added</code>.</p>
+</div></td></tr><tr><td><b><a name="prof-ben-1"> </a></b>prof-ben-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>X12 standard requires no dash for ZIP+4 codes and that intermediaries <strong>SHALL</strong> expect the dash to be present and <strong>SHALL</strong> remove the dash, if present, when converting the zip code to meet the X12 standard.</p>
+</div></td></tr><tr><td><b><a name="prof-sub-1"> </a></b>prof-sub-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>X12 standard requires no dash for ZIP+4 codes and that intermediaries <strong>SHALL</strong> expect the dash to be present and <strong>SHALL</strong> remove the dash, if present, when converting the zip code to meet the X12 standard.</p>
+</div></td></tr><tr><td><b><a name="spec-1"> </a></b>spec-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Along with the profiles defined in the PAS implementation guide, implementations <strong>SHALL</strong> also support the relevant US Core profiles for supplementary information.</p>
+</div></td></tr><tr><td><b><a name="spec-2"> </a></b>spec-2</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>They <strong>SHOULD</strong> support any other profiles relevant to the types of prior authorizations they process.</p>
+</div></td></tr><tr><td><b><a name="spec-3"> </a></b>spec-3</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Clients and Servers supporting this implementation guide <strong>SHOULD</strong> also comply with the Da Vinci <a href="http://www.hl7.org/fhir/us/davinci-crd">Coverage Requirements Discovery (CRD)</a> and <a href="http://www.hl7.org/fhir/us/davinci-dtr">Documentation Templates and Rules (DTR)</a> implementation guides.</p>
+</div></td></tr><tr><td><b><a name="spec-4"> </a></b>spec-4</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Every system claiming conformance to this IG <strong>SHALL</strong> comply with the <a href="http://hl7.org/fhir/us/davinci-hrex/security.html">Security and Privacy page in the Da Vinci HRex guide</a>.</p>
+</div></td></tr><tr><td><b><a name="spec-5"> </a></b>spec-5</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>If a payer supports endpoint discovery, they <strong>SHALL</strong> have at most a single endpoint for each coverage (e.g., Medicare, Medicaid, or commercial) they provide coverage under.</p>
+</div></td></tr><tr><td><b><a name="spec-6"> </a></b>spec-6</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>If a payer does not support endpoint discovery, they <strong>SHALL</strong> expose only one PAS endpoint capable of handling all coverages.</p>
+</div></td></tr><tr><td><b><a name="spec-7"> </a></b>spec-7</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>All of this <strong>SHOULD</strong> happen synchronously with a maximum of 15 seconds between the user initiating the prior authorization request and seeing the resulting response - i.e. including network transmission time for request and response.</p>
+</div></td></tr><tr><td><b><a name="spec-8"> </a></b>spec-8</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>A subscription-based mechanism <strong>SHALL</strong> be used by the client to be informed of updates to the authorization.</p>
+</div></td></tr><tr><td><b><a name="spec-9"> </a></b>spec-9</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD-NOT">SHOULD-NOT</a></td><td><div><p><strong>NOTE</strong>: The Claim Inquiry response does not include all of the information that can be returned in a request response, such as any request for additional information, so the inquire operation <strong>SHOULD NOT</strong> be used by the client while waiting for final results.</p>
+</div></td></tr><tr><td><b><a name="spec-10"> </a></b>spec-10</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>Provider and EHR Vendor organizations <strong>MAY</strong> leverage the <a href="https://www.hl7.org/fhir/us/davinci-pdex/payertopayerexchange.html#mtls-endpoint-discovery">payer registry</a> developed by PDex (which will eventually fold into the national directory under FAST) as a means of determining which endpoints exist for which payers as candidates for configuration.</p>
+</div></td></tr><tr><td><b><a name="spec-11"> </a></b>spec-11</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Bundle <strong>SHALL</strong> be encoded in JSON.</p>
+</div></td></tr><tr><td><b><a name="spec-12"> </a></b>spec-12</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The first entry in the Bundle <strong>SHALL</strong> be a Claim resource complying with the <a href="StructureDefinition-profile-claim.html">profile</a> defined in this IG to ensure the content is sufficient to appropriately populate an X12N/005010X217 message.</p>
+</div></td></tr><tr><td><b><a name="spec-13"> </a></b>spec-13</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Additional Bundle entries <strong>SHALL</strong> be populated with any resources referenced by the Claim resource (and any resources referenced by <strong>those</strong> resources, fully traversing all references and complying with all identified profiles).</p>
+</div></td></tr><tr><td><b><a name="spec-14"> </a></b>spec-14</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Each unique resource instance <strong>SHALL</strong> only appear at most once in the Bundle.</p>
+</div></td></tr><tr><td><b><a name="spec-15"> </a></b>spec-15</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Only one unique resource instance <strong>SHOULD</strong> be created to represent the same information. In other words, avoid creating multiple Practitioner instances for the same person.</p>
+</div></td></tr><tr><td><b><a name="spec-16"> </a></b>spec-16</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Bundle.entry.fullUrl values <strong>SHALL</strong> be:</p>
+</div></td></tr><tr><td><b><a name="spec-17"> </a></b>spec-17</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>All GUIDs used <strong>SHALL</strong> be unique, including across independent prior authorization submissions - with the exception that the same resource instance being referenced in distinct prior authorization request Bundles can have the same GUID.</p>
+</div></td></tr><tr><td><b><a name="spec-18"> </a></b>spec-18</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Relevant resources referenced by those &quot;supporting information&quot; resources <strong>SHALL</strong> also be included (e.g. prescriber Practitioner and Medication for a MedicationRequest).</p>
+</div></td></tr><tr><td><b><a name="spec-19"> </a></b>spec-19</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Any such resource that has a US Core profile <strong>SHALL</strong> comply with the relevant US Core profiles.</p>
+</div></td></tr><tr><td><b><a name="spec-20"> </a></b>spec-20</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>All &quot;supporting information&quot; resources included in the Bundle <strong>SHALL</strong> be pointed to by the Claim resource using the Claim.supportingInfo.valueReference element.</p>
+</div></td></tr><tr><td><b><a name="spec-21"> </a></b>spec-21</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>To attach non-FHIR instance data such as PDFs, CDAs, JPGs, a DocumentReference instance <strong>SHOULD</strong> be used.</p>
+</div></td></tr><tr><td><b><a name="spec-22"> </a></b>spec-22</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Claim.supportingInfo.sequence for each entry <strong>SHALL</strong> be unique within the Claim.</p>
+</div></td></tr><tr><td><b><a name="spec-23"> </a></b>spec-23</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>All resources <strong>SHALL</strong> comply with their respective profiles.</p>
+</div></td></tr><tr><td><b><a name="spec-24"> </a></b>spec-24</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a>, <a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>FHIR elements not marked as 'must support' <strong>MAY</strong> be included in resources within the Bundle, but client systems <strong>SHOULD</strong> have no expectation of such elements being processed by the payer unless prior arrangements have been made.</p>
+</div></td></tr><tr><td><b><a name="spec-25"> </a></b>spec-25</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a>, <a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>Systems that do not process such elements <strong>SHALL</strong> ignore unsupported elements unless they are 'modifier' elements, in which case the system <strong>MAY</strong> treat the presence of the element as an error.</p>
+</div></td></tr><tr><td><b><a name="spec-26"> </a></b>spec-26</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>In addition, the system <strong>SHALL</strong> make the entire PAS FHIR Bundle available to the intended payer.</p>
+</div></td></tr><tr><td><b><a name="spec-27"> </a></b>spec-27</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>The method <strong>MAY</strong> be based on the X12 275 or another method that trading partners have agreed to use.</p>
+</div></td></tr><tr><td><b><a name="spec-28"> </a></b>spec-28</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>If the X12 275 is used for this purpose, the 275 BDS01 Filter ID Code element <strong>SHALL</strong> be set to &quot;B64&quot; and the CAT02 Attachment Information Format Code element <strong>SHALL</strong> be sent to &quot;HL&quot;.</p>
+</div></td></tr><tr><td><b><a name="spec-29"> </a></b>spec-29</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Translation/mapping systems <strong>SHOULD</strong> be aware that if the size of the attachments as part of a claims submission would exceed the size limitations of a particular recipient, the intermediary <strong>SHOULD</strong> split the attachments into separate 275s to remain within the overall limit.</p>
+</div></td></tr><tr><td><b><a name="spec-30"> </a></b>spec-30</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Bundle <strong>SHALL</strong> start with a <a href="StructureDefinition-profile-claimresponse-base.html">ClaimResponse</a> entry that contains information mapped from the 278 response.</p>
+</div></td></tr><tr><td><b><a name="spec-31"> </a></b>spec-31</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Each unique resource instance <strong>SHALL</strong> only appear at most once in the Bundle.</p>
+</div></td></tr><tr><td><b><a name="spec-32"> </a></b>spec-32</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Only one unique resource instance <strong>SHOULD</strong> be created to represent the same information. In other words, avoid creating multiple Practitioner instances for the same person.</p>
+</div></td></tr><tr><td><b><a name="spec-33"> </a></b>spec-33</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>When echoing back resources that are the same as were present in the prior authorization request, the system <strong>SHALL</strong> ensure that the same fullUrl and resource identifiers are used in the response as appeared in the request.</p>
+</div></td></tr><tr><td><b><a name="spec-34"> </a></b>spec-34</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Each item returned on the PAS ClaimResponse <strong>SHALL</strong> echo the same item.sequence as that same item had on the Claim. The item.sequence element <strong>SHALL</strong> serve as the main tracing identifier of items throughout requests and responses.</p>
+</div></td></tr><tr><td><b><a name="spec-35"> </a></b>spec-35</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>In the case of an error in an Operation invocation (e.g., 4XX error), the receiving system <strong>SHALL</strong> return a single OperationOutcome that details why the Bundle could not be processed.</p>
+</div></td></tr><tr><td><b><a name="spec-36"> </a></b>spec-36</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>For instances where the authorized item is a modification of the requested item, the requested item details <strong>SHALL</strong> be returned in the ClaimResponse.item with an adjudication status of A6 - 'Modified'.</p>
+</div></td></tr><tr><td><b><a name="spec-37"> </a></b>spec-37</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The details of what was actually item <strong>SHALL</strong> be returned in the ClaimResponse.addItem.</p>
+</div></td></tr><tr><td><b><a name="spec-38"> </a></b>spec-38</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Recipients of the transactions <strong>SHOULD</strong> respond as indicated below and senders of the transaction <strong>SHOULD</strong> look for the following responses and then take appropriate actions.</p>
+</div></td></tr><tr><td><b><a name="spec-39"> </a></b>spec-39</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>All transactions in PAS are synchronous and <strong>SHALL</strong> require one of the following HTTP responses:</p>
+</div></td></tr><tr><td><b><a name="spec-40"> </a></b>spec-40</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>If an OperationOutcome is received, it may have information regarding errors that <strong>SHOULD</strong> be addressed in the future, but did not cause the transaction to fail.</p>
+</div></td></tr><tr><td><b><a name="spec-41"> </a></b>spec-41</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>NOTE: These errors <strong>SHOULD</strong> not be returned to the provider but <strong>SHOULD</strong> be reviewed and addressed by technical staff.</p>
+</div></td></tr><tr><td><b><a name="spec-42"> </a></b>spec-42</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>Although there are no constraints on the frequency of the query, clients <strong>SHOULD</strong> ensure that no repetitive inquiries do not happen so as not to stress payer systems.</p>
+</div></td></tr><tr><td><b><a name="spec-43"> </a></b>spec-43</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Intermediaries <strong>SHALL</strong> interpret the 'not-applicable' code as no product or service code.</p>
+</div></td></tr><tr><td><b><a name="spec-44"> </a></b>spec-44</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>This Claim Inquiry Response <strong>SHALL</strong> either reference a Claim or have a Data Absent Reason indicating why the Claim can not be referenced (eg. original claim received by fax).</p>
+</div></td></tr><tr><td><b><a name="spec-45"> </a></b>spec-45</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>The referenced Claim instance <strong>SHOULD</strong> be returned if there is information in the Response that needs to be present can not be returned in the Claim Response instance.</p>
+</div></td></tr><tr><td><b><a name="spec-46"> </a></b>spec-46</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>the returned ClaimResponse <strong>SHALL</strong> include the current results for all submitted items, including any items changed or canceled since the original authoriation request.</p>
+</div></td></tr><tr><td><b><a name="spec-47"> </a></b>spec-47</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>if a specific reference number (either the REF-NT or REF-BB) is submitted and is not the 'current' number (because subsequent additions/changes/cancellations have been made to the prior authorization request), the returned record <strong>SHALL</strong> be the current authorization response - even though it no longer has the same identifier.</p>
+</div></td></tr><tr><td><b><a name="spec-48"> </a></b>spec-48</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>I.e. If a search is for a 'replaced' prior authorization, the search result <strong>SHALL</strong> include the 'current' prior authorization response for the most recent replacing prior authorization request.</p>
+</div></td></tr><tr><td><b><a name="spec-49"> </a></b>spec-49</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>systems <strong>MAY</strong> withhold information about prior authorizations that are 'open' but are deemed to be not relevant to the provider (eg. prior authorization requests for sensitive care where the requesting provider is neither the ordering nor rendering provider) who is checking for the prior authorization status if not searching by a specific Claim identifier.</p>
+</div></td></tr><tr><td><b><a name="spec-50"> </a></b>spec-50</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>In such situations the response <strong>SHOULD</strong> include an OperationOutcome warning that some prior authorizations have been suppressed and provide an alternative mechanism (e.g. telephone number) to provide further information if needed.</p>
+</div></td></tr><tr><td><b><a name="spec-51"> </a></b>spec-51</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Implementers <strong>SHALL</strong> support subscriptions to provide the final response.</p>
+</div></td></tr><tr><td><b><a name="spec-52"> </a></b>spec-52</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>^payerServers <strong>SHALL</strong> permit access to the prior authorization response to systems other than the original submitter.</p>
+</div></td></tr><tr><td><b><a name="spec-53"> </a></b>spec-53</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>They <strong>SHALL</strong> require a match on the patient member or subscriber id (identifier on the Claim.patient) plus the ordering and/or rendering provider identifier, i.e. the provider's NPI.</p>
+</div></td></tr><tr><td><b><a name="spec-54"> </a></b>spec-54</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Implementers <strong>SHALL</strong> support the R4 Subscriptions referenced in the <a href="http://hl7.org/fhir/uv/subscriptions-backport/">Subscriptions for R5 Backport Implementation Guide</a>.</p>
+</div></td></tr><tr><td><b><a name="spec-55"> </a></b>spec-55</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Servers supporting subscriptions <strong>SHALL</strong> expose this as part of their CapabilityStatement</p>
+</div></td></tr><tr><td><b><a name="spec-56"> </a></b>spec-56</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Servers <strong>SHALL</strong> only support the <a href="https://hl7.org/fhir/uv/subscriptions-backport/channels.html#rest-hook-1">rest-hook channel type</a></p>
+</div></td></tr><tr><td><b><a name="spec-57"> </a></b>spec-57</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>This Subscription <strong>SHALL</strong> conform to the <a href="StructureDefinition-profile-subscription.html">PAS Subscription profile</a>.</p>
+</div></td></tr><tr><td><b><a name="spec-58"> </a></b>spec-58</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Subscription filter criteria <strong>SHALL</strong> be org-identifier = [sending system identifier].</p>
+</div></td></tr><tr><td><b><a name="spec-59"> </a></b>spec-59</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Intermediaries <strong>SHALL</strong> ensure that subscriptions to monitor a particular sending system's prior authorizations are only created or modified by that sending system.</p>
+</div></td></tr><tr><td><b><a name="spec-60"> </a></b>spec-60</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Once the <a href="Subscription-PASSubscriptionExample.html">subscription</a> has been created, the Server <strong>SHALL</strong> send a <a href="Bundle-PASSubscriptionNotification.html">notification</a> over the requested channel indicating that a prior authorization response submitted by the requesting provider organization has changed.</p>
+</div></td></tr><tr><td><b><a name="spec-61"> </a></b>spec-61</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>This notification <strong>SHALL</strong> include a full PAS Response Bundle.</p>
+</div></td></tr><tr><td><b><a name="spec-62"> </a></b>spec-62</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Due to the inquiry not supporting all of the required information needed in a PAS response, PAS Clients and Intermediaries <strong>SHALL</strong> only support subscriptions with content='full-resource'.</p>
+</div></td></tr><tr><td><b><a name="spec-63"> </a></b>spec-63</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>When details of a submitted request change and a provider needs to request prior authorization of a different set of items, clients <strong>SHOULD</strong> submit an update to the previously submitted Claim.</p>
+</div></td></tr><tr><td><b><a name="spec-64"> </a></b>spec-64</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>Servers <strong>MAY</strong> reject updates and require that a new request is made by providing the appropriate X12 error code.</p>
+</div></td></tr><tr><td><b><a name="spec-65"> </a></b>spec-65</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The Claim that is being updated <strong>SHALL</strong> be referenced in the Claim.related.claim element and included in the Bundle.</p>
+</div></td></tr><tr><td><b><a name="spec-66"> </a></b>spec-66</td><td>SHALL NOT</td><td><div><p>If that Claim instance is itself a Claim Update, its referenced Claim <strong>SHALL NOT</strong> be included.</p>
+</div></td></tr><tr><td><b><a name="spec-67"> </a></b>spec-67</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>All other referenced resources <strong>SHALL</strong> be included in the Bundle.</p>
+</div></td></tr><tr><td><b><a name="spec-68"> </a></b>spec-68</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>When changing the details of the request, the Claim instance <strong>SHALL</strong> contain all item and supportingInfo entries from the original Claim and any previous update Claims with <code>sequence</code> values preserved, but with the current request details.</p>
+</div></td></tr><tr><td><b><a name="spec-69"> </a></b>spec-69</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Cancelled entries: item and supportingInfo entries that have been removed from the request <strong>SHALL</strong> include the infoCancelled modifier extension with a valueBoolean of <code>true</code> in the Claim.item.modifierExtension or Claim.supportingInfo.modifierExtension element.</p>
+</div></td></tr><tr><td><b><a name="spec-70"> </a></b>spec-70</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Canceled items <strong>SHALL</strong> additionally contain a certificationType extension with a code of 3 (Cancel) in the Claim.item.extension element.</p>
+</div></td></tr><tr><td><b><a name="spec-71"> </a></b>spec-71</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Entries added, modified, or cancelled compared to the immediately prior version of the Claim referenced in the Claim.related.claim element <strong>SHALL</strong> contain a <a href="StructureDefinition-extension-infoChanged.html">infoChanged extension</a> within the Claim.item or the Claim.supportingInfo element.</p>
+</div></td></tr><tr><td><b><a name="spec-72"> </a></b>spec-72</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The <a href="StructureDefinition-extension-infoChanged.html">infoChanged extension</a> for added entries <strong>SHALL</strong> have a valueCode of <code>changed</code> and those for modified or deleted entries SHALL have a valueCode of <code>changed</code> (newly marking an item as canceled is considered a 'change').</p>
+</div></td></tr><tr><td><b><a name="spec-73"> </a></b>spec-73</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>PAS systems <strong>SHALL</strong> ensure that prior authorizations that were initially pended remain available for query for at least 6 months after the anticipated completion of the services whose authorization was requested.</p>
+</div></td></tr><tr><td><b><a name="use-1"> </a></b>use-1</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The intermediary <strong>SHALL</strong> always exchange a FHIR bundle with the EHR (figure 2.3)</p>
+</div></td></tr><tr><td><b><a name="use-2"> </a></b>use-2</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>The intermediary <strong>SHALL</strong> convert the FHIR bundle to and from an X12 278 (and optionally to an X12 275) if necessary to meet the HIPAA transaction requirements</p>
+</div></td></tr><tr><td><b><a name="use-3"> </a></b>use-3</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-MAY">MAY</a></td><td><div><p>The intermediary <strong>MAY</strong> convert the X12 278 to and from a FHIR bundle and exchange it with a payer as long as the PA request and response are in an X12 278 format at some time between the exchange with the EHR and the payer</p>
+</div></td></tr><tr><td><b><a name="use-4"> </a></b>use-4</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>As well, EHRs <strong>SHOULD</strong> annotate their orders with the decisions contained in the PAS Response.</p>
+</div></td></tr><tr><td><b><a name="use-5"> </a></b>use-5</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHALL">SHALL</a></td><td><div><p>Prior to sending clinical data as part of the PAS exchange, the provider (or their designated agent) <strong>SHALL</strong> have the ability, but not an obligation, to review patient information and where appropriate amend or withhold the submission to comply with current regulations and relevant provider policies. The provider can choose to turn off the ability to review documentation. The vendor must allow them this option.</p>
+</div></td></tr><tr><td><b><a name="use-6"> </a></b>use-6</td><td><a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/CodeSystem-conformance-expectation.html#conformance-expectation-SHOULD">SHOULD</a></td><td><div><p>All exchanges <strong>SHOULD</strong> meet Federal and state regulations, including any HIPAA restrictions and restrictions on sensitive data.</p>
+</div></td></tr></table></div>
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div style="background-color:var(--footer-nav-bg-color)">
+        <table style="width:100%">
+          <tbody>
+            <tr>
+              <td style="text-align:var(--ig-left);">&#xA0;
+
+                <a href="http://hl7.org/fhir/us/davinci-pas/2.2.1/en/ActorDefinition-payer.ttl.html">&lt; prev</a>
+
+              </td>
+              <td style="text-align:center">
+                <a href="#top">top</a>
+              </td>
+              <td style="text-align:var(--ig-right);">&#xA0;
+
+                <a href="Requirements-fromNarrative-testing.html">next ></a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.davinci-pas#2.2.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 13:58:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/davinci-pas/2.2.1/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/davinci-pas/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,2378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="http://hl7.org/fhir/us/carin-bb/STU2.2/en/artifacts.html"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Artifacts Summary - CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®) v2.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'"><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of CARIN Blue Button, made to show clinical views in a guide. <a href="http://hl7.org/fhir/us/carin-bb/STU2.2/en/artifacts.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" data-no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" data-no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" data-no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CARIN Consumer Directed Payer Data Exchange (CARIN IG for Blue Button®)</span>
+            <br/>
+            <span style="display:inline-block;">2.2.0 - STU 2.2
+
+
+
+  <img alt="United States of America flag" src="../assets/images/usa.svg" height="16" title="United States of America"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Background
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Background.html#the-carin-alliance">The CARIN Alliance</a>
+      </li>
+      <li>
+        <a href="Background.html#patient-protection">Patient Protection</a>
+      </li>
+      <li>
+        <a href="Background.html#relation-to-other-IGs">Relation to Other IGs</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Use Cases
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Use_Case.html#terms-and-concepts">Terms and Concepts</a>
+      </li>
+      <li>
+        <a href="Use_Case.html#use-cases">Use Cases</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Conformance_Requirements.html">Conformance Requirements</a>
+      </li>
+      <li>
+        <a href="Common_Payer_Consumer_Data_Set.html">Common Payer Consumer Data Set (CPCDS)</a>
+      </li>
+      <li>
+        <a href="General_Guidance.html">General Guidance</a>
+      </li>
+      <li>
+        <a href="Terminology_Licensure.html">Terminology Licensure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html#3">Profiles</a>
+      </li>
+      <li>
+        <a href="searchparameters.html">Search Parameters</a>
+      </li>
+      <li>
+        <a href="artifacts.html#5">Terminology</a>
+      </li>
+      <li>
+        <a href="CapabilityStatement-c4bb.html">Capability Statement</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Security
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="Security_And_Privacy_Considerations.html#general-considerations">General Considerations</a>
+      </li>
+      <li>
+        <a href="Security_And_Privacy_Considerations.html#security-requirements">Security Requirements</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html#7">Examples</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Support
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=81008633">Project Home</a>
+      </li>
+      <li>
+        <a href="https://chat.fhir.org/#narrow/stream/204607-CARIN-IG-for-Blue-Button.C2.AE">Discussion Forum</a>
+      </li>
+      <li>
+        <a href="https://jira.hl7.org/secure/CreateIssueDetails!init.jspa?pid=10405&customfield_11302=FHIR-us-carin-bb&issuetype=10600">Propose a Change</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="change_notes.html">Change Notes</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Artifacts Summary</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Artifacts Summary</h2>
+  
+  
+  
+  <table class="colsi" data-fhir="generated">
+    <tr>
+  
+      <td>
+        <i>Page standards status:</i> <a href="http://hl7.org/fhir/R4/versions.html#std-process" title="Standards Status">Informative</a>
+        
+      </td>
+  
+  
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </td>
+    </tr>
+  </table>
+
+  
+  <!--DO NOT EDIT THIS FILE - It is generated by https://github.com/HL7/ig-template-base/blob/master/scripts/createArtifactSummary.xslt and any changes made will be overwritten--><div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     class="markdown-toc"
+     data-fhir="generated">
+   <p>Contents:</p>
+   <ul>
+      <li>
+         <a href="#1">Behavior: Capability Statements</a>
+      </li>
+      <li>
+         <a href="#2">Behavior: Search Parameters</a>
+      </li>
+      <li>
+         <a href="#3">Structures: Abstract Profiles</a>
+      </li>
+      <li>
+         <a href="#4">Structures: Explanation of Benefits Basis Profiles</a>
+      </li>
+      <li>
+         <a href="#5">Structures: Resource Profiles</a>
+      </li>
+      <li>
+         <a href="#6">Terminology: Value Sets</a>
+      </li>
+      <li>
+         <a href="#7">Terminology: Code Systems</a>
+      </li>
+      <li>
+         <a href="#8">Example: Example Instances</a>
+      </li>
+   </ul>
+</div>
+<div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     data-fhir="generated">
+   <p>This page provides a list of the FHIR artifacts defined as part of this implementation guide.</p>
+   <a name="1"> </a>
+   <h3>Behavior: Capability Statements </h3>
+    <p>The following artifacts define the specific capabilities that different types of systems are expected to have in order to comply with this implementation guide. Systems conforming to this implementation guide are expected to declare conformance to one or more of the following capability statements.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-c4bb.html" title="CapabilityStatement/c4bb">
+                  <span title="CapabilityStatement/c4bb">C4BB CapabilityStatement
+</span>
+               </a>
+            </td>
+            <td>
+<p>This Section describes the expected capabilities of the C4BB Server actor which is responsible for providing responses to the queries submitted by the C4BB Requestors.</p>
+
+<p>The EOB Resource is the focal Consumer-Directed Payer Data Exchange (CDPDE) Resource. Several Reference Resources are defined directly/indirectly from the EOB: Coverage, Patient, Organization (Payer ID), Practioner, and Organization (Facility).</p>
+
+<p>The Coverage Reference Resource SHALL be returned with data that was effective as of the date of service of the claim; for example, the data will reflect the employer name in effect at that time. However, for other reference resources, payers MAY decide to provide either the data that was in effect as of the date of service or the current data. All reference resources within the EOB will have meta.lastUpdated flagged as must support. Payers SHALL provide the last time the data was updated or the date of creation in the payers system of record, whichever comes last. Apps will use the meta.lastUpdated values to determine if the reference resources are as of the current date or date of service.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="2"> </a>
+   <h3>Behavior: Search Parameters </h3>
+    <p>These define the properties by which a RESTful server can be searched. They can also be used for sorting and including related resources.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-coverage-payor.html"
+                  title="SearchParameter/coverage-payor">
+                  <span title="SearchParameter/coverage-payor">Coverage_Payor
+</span>
+               </a>
+            </td>
+            <td>
+<p>The identity of the insurer or party paying for services</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-billable-period-start.html"
+                  title="SearchParameter/explanationofbenefit-billable-period-start">
+                  <span title="SearchParameter/explanationofbenefit-billable-period-start">ExplanationOfBenefit_BillablePeriodStart
+</span>
+               </a>
+            </td>
+            <td>
+<p>Starting Date of the service for the EOB using billablePeriod.period.start. The billable-period-start search parameter using the billablePeriod.period.start provides results with the earliest billablePeriod.start from a professional and non-clinician EOB or an oral EOB.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-care-team.html"
+                  title="SearchParameter/explanationofbenefit-care-team">
+                  <span title="SearchParameter/explanationofbenefit-care-team">ExplanationOfBenefit_Careteam
+</span>
+               </a>
+            </td>
+            <td>
+<p>Member of the CareTeam</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-coverage.html"
+                  title="SearchParameter/explanationofbenefit-coverage">
+                  <span title="SearchParameter/explanationofbenefit-coverage">ExplanationOfBenefit_Coverage
+</span>
+               </a>
+            </td>
+            <td>
+<p>The plan under which the claim was adjudicated</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-identifier.html"
+                  title="SearchParameter/explanationofbenefit-identifier">
+                  <span title="SearchParameter/explanationofbenefit-identifier">ExplanationOfBenefit_Identifier
+</span>
+               </a>
+            </td>
+            <td>
+<p>The business/claim identifier of the Explanation of Benefit</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-insurer.html"
+                  title="SearchParameter/explanationofbenefit-insurer">
+                  <span title="SearchParameter/explanationofbenefit-insurer">ExplanationOfBenefit_Insurer
+</span>
+               </a>
+            </td>
+            <td>
+<p>The party responsible for the claim</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-practitionerrole-organization.html"
+                  title="SearchParameter/practitionerrole-organization">
+                  <span title="SearchParameter/practitionerrole-organization">ExplanationOfBenefit_Organization
+</span>
+               </a>
+            </td>
+            <td>
+<p>The identity of the organization the practitioner represents / acts on behalf of</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-patient.html"
+                  title="SearchParameter/explanationofbenefit-patient">
+                  <span title="SearchParameter/explanationofbenefit-patient">ExplanationOfBenefit_Patient
+</span>
+               </a>
+            </td>
+            <td>
+<p>The reference to the patient</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-practitionerrole-practitioner.html"
+                  title="SearchParameter/practitionerrole-practitioner">
+                  <span title="SearchParameter/practitionerrole-practitioner">ExplanationOfBenefit_Practitioner
+</span>
+               </a>
+            </td>
+            <td>
+<p>Practitioner that is able to provide the defined services for the organization</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-provider.html"
+                  title="SearchParameter/explanationofbenefit-provider">
+                  <span title="SearchParameter/explanationofbenefit-provider">ExplanationOfBenefit_Provider
+</span>
+               </a>
+            </td>
+            <td>
+<p>The reference to the provider</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-service-date.html"
+                  title="SearchParameter/explanationofbenefit-service-date">
+                  <span title="SearchParameter/explanationofbenefit-service-date">ExplanationOfBenefit_ServiceDate
+</span>
+               </a>
+            </td>
+            <td>
+<p>The service-date search parameter is meant to simplify the search for the client enabling them to use one search parameter across EoB types for the service date. With this parameter. the client doesn't need to know that for inpatient and outpatient institutional EOB dates they need to search by billablePeriod, for a pharmacy EOB by item.servicedDate, for a professional and non-clinician EOB - by item.servicedPeriod and for an oral EOB – by item.servicedPeriod.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-service-start-date.html"
+                  title="SearchParameter/explanationofbenefit-service-start-date">
+                  <span title="SearchParameter/explanationofbenefit-service-start-date">ExplanationOfBenefit_ServiceStartDate
+</span>
+               </a>
+            </td>
+            <td>
+<p>Starting Date of the service for the EOB. The service-start-date search parameter simplifies search, since a client doesn't need to know that for inpatient and outpatient institutional EOB dates they need to search by billablePeriod.start, for a pharmacy EOB by item.servicedDate, for a professional and non-clinician EOB - by item.servicedPeriod.start and for an oral EOB – by item.servicedPeriod.start.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-explanationofbenefit-type.html"
+                  title="SearchParameter/explanationofbenefit-type">
+                  <span title="SearchParameter/explanationofbenefit-type">ExplanationOfBenefit_Type
+</span>
+               </a>
+            </td>
+            <td>
+<p>The type of the ExplanationOfBenefit</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="3"> </a>
+   <h3>Structures: Abstract Profiles </h3>
+    <p>These are profiles on resources or data types that describe patterns used by other profiles, but cannot be instantiated directly. I.e. instances can conform to profiles based on these abstract profiles, but do not declare conformance to the abstract profiles themselves.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit">C4BB Explanation Of Benefit
+</span>
+               </a>
+            </td>
+            <td>
+<p>Abstract parent profile that includes constraints that are common to the four specific ExplanationOfBenefit (EOB) profiles defined in this Implementation Guide.
+All EOB instances should be from one of the four concrete EOB profiles defined in this Implementation Guide:  Inpatient, Outpatient, Pharmacy, and Professional/NonClinician</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="4"> </a>
+   <h3>Structures: Explanation of Benefits Basis Profiles </h3>
+    <p>Basis profiles that define all non-financial element requirements for ExplanationOfBenefit types. These profiles are not expected to be implemented directly within the context of the consumer directed data exchange use case defined by this guide, but rather from within the context in which external guides may define (e.g. Provider Access API of PDEX).</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Inpatient-Institutional-Basis.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional-Basis">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional-Basis">C4BB ExplanationOfBenefit Inpatient Institutional Basis
+</span>
+               </a>
+            </td>
+            <td>
+<p>The basis profile is used for Explanation of Benefits (EOBs) based on claims submitted by clinics, hospitals, skilled nursing facilities and other institutions for inpatient services, which may include the use of equipment and supplies, laboratory services, radiology services and other charges. Inpatient claims are submitted for services rendered at an institution as part of an overnight stay.
+The claims data is based on the institutional claim format UB-04, submission standards adopted by the Department of Health and Human
+Services.
+The basis profile does not have requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Oral-Basis.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Oral-Basis">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Oral-Basis">C4BB ExplanationOfBenefit Oral Basis
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by providers of oral services including Dental, Denture and Hygiene. The ADA Dental Claim Form provides a common format for reporting dental services to a patient's dental benefit plan.
+The basis profile does not have requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Outpatient-Institutional-Basis.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional-Basis">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional-Basis">C4BB ExplanationOfBenefit Outpatient Institutional Basis
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by clinics, hospitals, skilled nursing facilities and other institutions for outpatient services, which may include including the use of equipment and supplies, laboratory services, radiology services and other charges. Outpatient claims are submitted for services rendered at an institution that are not part of an overnight stay.
+The claims data is based on the institutional claim form UB-04, submission standards adopted by the Department of Health and Human Services.
+The basis profile does not have requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Pharmacy-Basis.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy-Basis">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy-Basis">C4BB ExplanationOfBenefit Pharmacy Basis
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by retail pharmacies.
+The claims data is based on submission standards adopted by the Department of Health and Human Services defined by NCPDP (National Council for Prescription Drug Program)
+The basis profile does not have requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Professional-NonClinician-Basis.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician-Basis">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician-Basis">C4BB ExplanationOfBenefit Professional NonClinician Basis
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by physicians, suppliers and other non-institutional providers for professional and vision services. These services may be rendered in inpatient or outpatient, including office locations. The claims data is based on the professional claim form 1500, submission standards adopted by the Department of Health and Human Services as form CMS-1500.
+The basis profile does not have requirements for financial data.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="5"> </a>
+   <h3>Structures: Resource Profiles </h3>
+    <p>These define constraints on FHIR resources for systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-Coverage.html"
+                  title="StructureDefinition/C4BB-Coverage">
+                  <span title="StructureDefinition/C4BB-Coverage">C4BB Coverage
+</span>
+               </a>
+            </td>
+            <td>
+<p>Data that reflect a payer’s coverage that was effective as of the date of service or the date of admission of the claim.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Inpatient-Institutional.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional">C4BB ExplanationOfBenefit Inpatient Institutional
+</span>
+               </a>
+            </td>
+            <td>
+<p>The profile is used for Explanation of Benefits (EOBs) based on claims submitted by clinics, hospitals, skilled nursing facilities and other institutions for inpatient services, which may include the use of equipment and supplies, laboratory services, radiology services and other charges. Inpatient claims are submitted for services rendered at an institution as part of an overnight stay.
+The claims data is based on the institutional claim format UB-04, submission standards adopted by the Department of Health and Human
+Services.
+The profile has requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Oral.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Oral">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Oral">C4BB ExplanationOfBenefit Oral
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by providers of oral services including Dental, Denture and Hygiene. The ADA Dental Claim Form provides a common format for reporting dental services to a patient's dental benefit plan.
+The profile has requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Outpatient-Institutional.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional">C4BB ExplanationOfBenefit Outpatient Institutional
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by clinics, hospitals, skilled nursing facilities and other institutions for outpatient services, which may include including the use of equipment and supplies, laboratory services, radiology services and other charges. Outpatient claims are submitted for services rendered at an institution that are not part of an overnight stay.
+The claims data is based on the institutional claim form UB-04, submission standards adopted by the Department of Health and Human Services.
+The profile has requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Pharmacy.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy">C4BB ExplanationOfBenefit Pharmacy
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by retail pharmacies.
+The claims data is based on submission standards adopted by the Department of Health and Human Services defined by NCPDP (National Council for Prescription Drug Program)
+The profile has requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-ExplanationOfBenefit-Professional-NonClinician.html"
+                  title="StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician">
+                  <span title="StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician">C4BB ExplanationOfBenefit Professional NonClinician
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used for Explanation of Benefits (EOBs) based on claims submitted by physicians, suppliers and other non-institutional providers for professional and vision services. These services may be rendered in inpatient or outpatient, including office locations. The claims data is based on the professional claim form 1500, submission standards adopted by the Department of Health and Human Services as form CMS-1500.
+The profile has requirements for financial data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-Organization.html"
+                  title="StructureDefinition/C4BB-Organization">
+                  <span title="StructureDefinition/C4BB-Organization">C4BB Organization
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile builds upon the US Core Organization profile. It is used to convey a payer, provider, payee or service facility organization.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-Patient.html"
+                  title="StructureDefinition/C4BB-Patient">
+                  <span title="StructureDefinition/C4BB-Patient">C4BB Patient
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile builds upon the US Core Patient profile. It is used to convey information about the patient who received the services described on the claim.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-Practitioner.html"
+                  title="StructureDefinition/C4BB-Practitioner">
+                  <span title="StructureDefinition/C4BB-Practitioner">C4BB Practitioner
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile builds upon the US Core Practitioner profile. It is used to convey information about the practitioner who provided to the patient services described on the claim.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-C4BB-RelatedPerson.html"
+                  title="StructureDefinition/C4BB-RelatedPerson">
+                  <span title="StructureDefinition/C4BB-RelatedPerson">C4BB RelatedPerson
+</span>
+               </a>
+            </td>
+            <td>
+<p>This profile is used to convey basic demographic information about a person related to the claim.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="6"> </a>
+   <h3>Terminology: Value Sets </h3>
+    <p>These define sets of codes used by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-ADADentalProcedureCode.html"
+                  title="ValueSet/ADADentalProcedureCode">
+                  <span title="ValueSet/ADADentalProcedureCode">ADA Code on Dental Procedures and Nomenclature Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The purpose of the CDT Code is to achieve uniformity, consistency and specificity in accurately documenting dental treatment. One use of the CDT Code is to provide for the efficient processing of dental claims, and another is to populate an Electronic Health Record.</p>
+
+<p>On August 17, 2000 the CDT Code was named as a HIPAA standard code set. Any claim submitted on a HIPAA standard electronic dental claim must use dental procedure codes from the version of the CDT Code in effect on the date of service. The CDT Code is also used on paper dental claims, and the ADA's paper claim form data content reflects the HIPAA electronic standard.</p>
+
+<p>CDT is published Annually. Versions should refect the YYYY of the release.</p>
+
+<p>The Council on Dental Benefit Programs (CDBP) has ADA Bylaws responsibility for CDT Code maintenance. To fulfill this obligation CDBP established its Code Maintenance Committee (CMC), a body that includes representatives from various sectors of the dental community (e.g., ADA; dental specialty organizations; third-party payers). CMC members, by their votes, determine which of the requested actions are incorporated into the CDT Code.</p>
+
+<p>Please see Code Maintenance Committee (CMC) page for information about the CMC's members and activities.</p>
+
+<p>To obtain the underlying code systems, please see information <a href="https://www.nubc.org/subscription-information">here</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-ADAUniversalNumberingSystem.html"
+                  title="ValueSet/ADAUniversalNumberingSystem">
+                  <span title="ValueSet/ADAUniversalNumberingSystem">American Dental Association Universal Numbering Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The American Dental Association Universal Numbering System is a tooth notation system primarily used in the United States.</p>
+
+<p>Teeth are numbered from the viewpoint of the dental practitioner looking into the open mouth, clockwise starting from the distalmost right maxillary teeth.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBAdjudicationCategoryDiscriminator.html"
+                  title="ValueSet/C4BBAdjudicationCategoryDiscriminator">
+                  <span title="ValueSet/C4BBAdjudicationCategoryDiscriminator">C4BB Adjudication Category Discriminator Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Used as the discriminator for adjudication.category and item.adjudication.category for the CARIN IG for Blue Button®</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBAdjudication.html" title="ValueSet/C4BBAdjudication">
+                  <span title="ValueSet/C4BBAdjudication">C4BB Adjudication Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Describes the various amount fields used when payers receive and adjudicate a claim.  It includes the values 
+defined in http://terminology.hl7.org/CodeSystem/adjudication, as well as those defined in the C4BB Adjudication CodeSystem.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBAmbulanceTransportReasonCodes.html"
+                  title="ValueSet/C4BBAmbulanceTransportReasonCodes">
+                  <span title="ValueSet/C4BBAmbulanceTransportReasonCodes">C4BB Ambulance Transport Reasons Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Transportation Services Ambulatory Transport Reason Codes</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimIdentifierType.html"
+                  title="ValueSet/C4BBClaimIdentifierType">
+                  <span title="ValueSet/C4BBClaimIdentifierType">C4BB Claim Identifier Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates that the claim identifier is that assigned by a payer for a claim received from a provider or subscriber</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimInpatientInstitutionalDiagnosisType.html"
+                  title="ValueSet/C4BBClaimInpatientInstitutionalDiagnosisType">
+                  <span title="ValueSet/C4BBClaimInpatientInstitutionalDiagnosisType">C4BB Claim Inpatient Institutional Diagnosis Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if the inpatient institutional diagnosis is admitting, principal, other or an external cause of injury.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimInstitutionalCareTeamRole.html"
+                  title="ValueSet/C4BBClaimInstitutionalCareTeamRole">
+                  <span title="ValueSet/C4BBClaimInstitutionalCareTeamRole">C4BB Claim Institutional Care Team Role Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Describes functional roles of the care team members.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimOutpatientInstitutionalDiagnosisType.html"
+                  title="ValueSet/C4BBClaimOutpatientInstitutionalDiagnosisType">
+                  <span title="ValueSet/C4BBClaimOutpatientInstitutionalDiagnosisType">C4BB Claim Outpatient Institutional Diagnosis Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if the outpatient institutional diagnosis is principal, other, an external cause of injury or a patient reason for visit.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimPharmacyTeamRole.html"
+                  title="ValueSet/C4BBClaimPharmacyTeamRole">
+                  <span title="ValueSet/C4BBClaimPharmacyTeamRole">C4BB Claim Pharmacy CareTeam Role Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Describes functional roles of the care team members</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimProcedureType.html"
+                  title="ValueSet/C4BBClaimProcedureType">
+                  <span title="ValueSet/C4BBClaimProcedureType">C4BB Claim Procedure Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if the inpatient institutional procedure (ICD-PCS) is the principal procedure or another procedure</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimProfessionalAndNonClinicianCareTeamRole.html"
+                  title="ValueSet/C4BBClaimProfessionalAndNonClinicianCareTeamRole">
+                  <span title="ValueSet/C4BBClaimProfessionalAndNonClinicianCareTeamRole">C4BB Claim Professional And Non Clinician Care Team Role Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Describes functional roles of the care team members</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBClaimProfessionalAndNonClinicianDiagnosisType.html"
+                  title="ValueSet/C4BBClaimProfessionalAndNonClinicianDiagnosisType">
+                  <span title="ValueSet/C4BBClaimProfessionalAndNonClinicianDiagnosisType">C4BB Claim Professional And Non Clinician Diagnosis Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if the professional and non-clinician diagnosis is principal or secondary</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBInstitutionalClaimSubType.html"
+                  title="ValueSet/C4BBInstitutionalClaimSubType">
+                  <span title="ValueSet/C4BBInstitutionalClaimSubType">C4BB Institutional Claim SubType Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if institutional ExplanationOfBenefit is inpatient or outpatient.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBOrganizationIdentifierType.html"
+                  title="ValueSet/C4BBOrganizationIdentifierType">
+                  <span title="ValueSet/C4BBOrganizationIdentifierType">C4BB Organization Identifier Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Identifies the type of identifiers for organizations</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBPatientIdentifierType.html"
+                  title="ValueSet/C4BBPatientIdentifierType">
+                  <span title="ValueSet/C4BBPatientIdentifierType">C4BB Patient Identifier Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Identifies the type of identifier payers and providers assign to patients</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBPayeeType.html" title="ValueSet/C4BBPayeeType">
+                  <span title="ValueSet/C4BBPayeeType">C4BB Payee Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Identifies the type of recipient of the adjudication amount; i.e., provider, subscriber, beneficiary or another recipient.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBPayerBenefitPaymentStatus.html"
+                  title="ValueSet/C4BBPayerBenefitPaymentStatus">
+                  <span title="ValueSet/C4BBPayerBenefitPaymentStatus">C4BB Payer Benefit Payment Status Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates the in network or out of network payment status of the claim.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBPayerClaimPaymentStatusCode.html"
+                  title="ValueSet/C4BBPayerClaimPaymentStatusCode">
+                  <span title="ValueSet/C4BBPayerClaimPaymentStatusCode">C4BB Payer Claim Payment Status Code Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates whether the claim / item was paid or denied.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBPayerProviderNetworkStatus.html"
+                  title="ValueSet/C4BBPayerProviderNetworkStatus">
+                  <span title="ValueSet/C4BBPayerProviderNetworkStatus">C4BB Payer Provider Network Status Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates the provider network status in relation to a patient's coverage as of the effective date of service or admission.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBPractitionerIdentifierType.html"
+                  title="ValueSet/C4BBPractitionerIdentifierType">
+                  <span title="ValueSet/C4BBPractitionerIdentifierType">C4BB Practitioner Identifier Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Identifies the type of identifiers for practitioners</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBProfessionalAndNonClinicianClaimSubType.html"
+                  title="ValueSet/C4BBProfessionalAndNonClinicianClaimSubType">
+                  <span title="ValueSet/C4BBProfessionalAndNonClinicianClaimSubType">C4BB Professional And Non Clinician Claim SubType Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>This value set includes Professional and Non Clinician Claim SubType codes.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBProfessionalAndNonClinicianClaimType.html"
+                  title="ValueSet/C4BBProfessionalAndNonClinicianClaimType">
+                  <span title="ValueSet/C4BBProfessionalAndNonClinicianClaimType">C4BB Professional And Non Clinician Claim Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>This value set includes Professional and Non Clinician Claim Type codes.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBRelatedClaimRelationshipCodes.html"
+                  title="ValueSet/C4BBRelatedClaimRelationshipCodes">
+                  <span title="ValueSet/C4BBRelatedClaimRelationshipCodes">C4BB Related Claim Relationship Codes Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Identifies if the current claim represents a claim that has been adjusted and was given a prior claim number or if the current claim has been adjusted; i.e., replaced by or merged to another claim number.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBSupportingInfoType.html"
+                  title="ValueSet/C4BBSupportingInfoType">
+                  <span title="ValueSet/C4BBSupportingInfoType">C4BB SupportingInfo Type Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Used as the discriminator for the types of supporting information for the CARIN IG for Blue Button� Implementation Guide.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBTotalCategoryDiscriminator.html"
+                  title="ValueSet/C4BBTotalCategoryDiscriminator">
+                  <span title="ValueSet/C4BBTotalCategoryDiscriminator">C4BB Total Category Discriminator Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Used as the discriminator for total.category for the CARIN IG for Blue Button®</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBTransportationServiceCategories.html"
+                  title="ValueSet/C4BBTransportationServiceCategories">
+                  <span title="ValueSet/C4BBTransportationServiceCategories">C4BB Transportation Services Categories Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Transportation Services Supporting Info Category Codes</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-CMSPlaceofServiceCodes.html"
+                  title="ValueSet/CMSPlaceofServiceCodes">
+                  <span title="ValueSet/CMSPlaceofServiceCodes">CMS Place of Service Codes (POS) Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Place of Service Codes are two-digit codes placed on health care professional claims to indicate the setting in which a service was provided. The Centers for Medicare &amp; Medicaid Services (CMS) maintain POS codes used throughout the health care industry.</p>
+
+<p>This code set is required for use in the implementation guide adopted as the national standard for electronic transmission of professional health care claims under the provisions of the Health Insurance Portability and Accountability Act of 1996 (HIPAA). HIPAA directed the Secretary of HHS to adopt national standards for electronic transactions. These standard transactions require all health plans and providers to use standard code sets to populate data elements in each transaction. The Transaction and Code Set Rule adopted the ASC X12N-837 Health Care Claim: Professional, volumes 1 and 2, as the standard for electronic submission of professional claims. This standard names the POS code set currently maintained by CMS as the code set to be used for describing sites of service in such claims. POS information is often needed to determine the acceptability of direct billing of Medicare, Medicaid and private insurance services provided by a given provider.</p>
+
+<p>Current codes can be obtained <a href="https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set">here</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-CMSPresentOnAdmissionIndicator.html"
+                  title="ValueSet/CMSPresentOnAdmissionIndicator">
+                  <span title="ValueSet/CMSPresentOnAdmissionIndicator">CMS Present On Admission Indicator Codes Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>This code system consists of Present on Admission (POA) indicators which are assigned to the principal and secondary diagnoses (as defined in Section II of the Official Guidelines for Coding and Reporting) and the external cause of injury codes to indicate the presence or absence of the diagnosis at the time of inpatient admission.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-CDCICD910CMDiagnosisCodes.html"
+                  title="ValueSet/CDCICD910CMDiagnosisCodes">
+                  <span title="ValueSet/CDCICD910CMDiagnosisCodes">Diagnosis Codes - International Classification of Diseases, Clinical Modification (ICD-9-CM, ICD-10-CM) Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The Value Set is a combination of values from volume 1 and volume 2 from the Code System International Classification of Diseases, Ninth Revision, Clinical Modification (ICD-9-CM) and values in the Code System International Classification of Diseases, Tenth Revision, Clinical Modification (ICD-10-CM)</p>
+
+<p>The International Classification of Diseases, Ninth Revision, Clinical Modification (ICD-9-CM) is based on the World Health Organization’s Ninth Revision, International Classification of Diseases (ICD-9). ICD-9-CM was the official system of assigning codes to diagnoses and procedures associated with hospital utilization in the United States.</p>
+
+<p>The ICD-9-CM consists of:</p>
+
+<ul>
+  <li>a tabular list containing a numerical list of the disease code numbers in tabular form;</li>
+  <li>an alphabetical index to the disease entries; and</li>
+  <li>a classification system for surgical, diagnostic, and therapeutic procedures (alphabetic index and tabular list).</li>
+</ul>
+
+<p>The National Center for Health Statistics (NCHS) and the <a href="http://www.cms.hhs.gov/">Centers for Medicare and Medicaid Services</a> are the U.S. governmental agencies responsible for overseeing all changes and modifications to the ICD-9-CM.</p>
+
+<p><a href="https://confluence.hl7.org/pages/viewpage.action?pageId=97453674">ICD-10-CM</a> is the replacement for ICD-9-CM, volumes 1 and 2, effective October 1, 2015.</p>
+
+<p>The National Center for Health Statistics (NCHS), the Federal agency responsible for use of the International Statistical Classification of Diseases and Related Health Problems, 10th revision (ICD-10) in the United States, has developed a clinical modification of the classification for morbidity purposes. The ICD-10 is used to code and classify mortality data from death certificates, having replaced ICD-9 for this purpose as of January 1, 1999.</p>
+
+<p>The clinical modification represents a significant improvement over ICD-9-CM and ICD-10. Specific improvements include: the addition of information relevant to ambulatory and managed care encounters; expanded injury codes; the creation of combination diagnosis/symptom codes to reduce the number of codes needed to fully describe a condition; the addition of sixth and seventh characters; incorporation of common 4th and 5th digit subclassifications; laterality; and greater specificity in code assignment. The new structure will allow further expansion than was possible with ICD-9-CM.</p>
+
+<p>Current and previous releases of ICD-9-CM are available here: <a href="https://www.cdc.gov/nchs/icd/icd9cm.htm">https://www.cdc.gov/nchs/icd/icd9cm.htm</a></p>
+
+<p>Current and previous releases of ICD-10-CM are available in PDF and XML format here: <a href="https://www.cdc.gov/nchs/icd/icd10cm.htm">https://www.cdc.gov/nchs/icd/icd10cm.htm</a></p>
+
+<p>Most files are provided in compressed zip format for ease in downloading. These files have been created by the National Center for Health Statistics (NCHS), under authorization by the World Health Organization. Any questions regarding typographical or other errors noted on this release may be reported to nchsicd10cm@cdc.gov.</p>
+
+<p>When using ICD-10-CM codes, only non-header codes shoul be used. Header codes are non-billable organizational categories and should not be used for coding actual patient diagnoses.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-CMSMS3MAPAPRDRG.html" title="ValueSet/CMSMS3MAPAPRDRG">
+                  <span title="ValueSet/CMSMS3MAPAPRDRG">MS-DRGs - AP-DRGs - APR-DRGs Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>This value set defines three sets of DRGs, MS-DRGs (Medicare Severity Diagnosis Related Groups), APR-DRGs (All Patient Refined Diagnosis Related Groups) and AP-DRGs (All Patient Diagnosis Related Groups). Identifying a DRG code requires a version.</p>
+
+<p><strong>MS-DRGs</strong></p>
+
+<p>Section 1886(d) of the Act specifies that the Secretary shall establish a classification system (referred to as DRGs) for inpatient discharges and adjust payments under the IPPS based on appropriate weighting factors assigned to each DRG.  Therefore, under the IPPS, we[CMS] pay for inpatient hospital services on a rate per discharge basis that varies according to the DRG to which a beneficiary's stay is assigned. The formula used to calculate payment for a specific case multiplies an individual hospital's payment rate per case by the weight of the DRG to which the case is assigned.  Each DRG weight represents the average resources required to care for cases in that particular DRG, relative to the average resources used to treat cases in all DRGs.</p>
+
+<p>Congress recognized that it would be necessary to recalculate the DRG relative weights periodically to account for changes in resource consumption.  Accordingly, section 1886(d)(4)(C) of the Act requires that the Secretary adjust the DRG classifications and relative weights at least annually.  These adjustments are made to reflect changes in treatment patterns, technology, and any other factors that may change the relative use of hospital resources.</p>
+
+<p>Currently, cases are classified into Medicare Severity Diagnosis Related Groups (MS-DRGs) for payment under the IPPS based on the following information reported by the hospital: the principal diagnosis, up to 25 additional diagnoses, and up to 25 procedures performed during the stay.  In a small number of MS-DRGs, classification is also based on the age, sex, and discharge status of the patient.  Effective October 1, 2015, the diagnosis and procedure information is reported by the hospital using codes from the International Classification of Diseases, Tenth Revision, Clinical Modification (ICD-10-CM) and the International Classification of Diseases, Tenth Revision, Procedure Coding System (ICD-10-PCS).</p>
+
+<p>Content can be obtained on the CMS hosted page located <a href="https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/AcuteInpatientPPS/MS-DRG-Classifications-and-Software">here</a></p>
+
+<p><strong>APR-DRGs</strong></p>
+
+<p>3M APR DRGs have become the standard across the U.S. for classifying hospital inpatients in non-Medicare populations. As of January 2019, 27 state Medicaid programs use 3M APR DRGs to pay hospitals, as do approximately a dozen commercial payers and Medicaid managed care organizations. Over 2,400 hospitals have licensed 3M APR DRGs to verify payment and analyze their internal operations.</p>
+
+<p>The 3M APR DRG methodology classifies hospital inpatients according to their reason for admission, severity of illness and risk of mortality.</p>
+
+<p>Each year 3M calculates and releases a set of statistics for each 3M APR DRG based on our analysis of large national data sets. These statistics include a relative weight for each 3M APR DRG. The relative weight reflects the average hospital resource use for a patient in that 3M APR DRG relative to the average hospital resource use of all inpatients. Please note that payers and other users of the 3M APR DRG methodology are responsible for ensuring that they use relative weights that are appropriate for their particular populations. The 3M APR DRG statistics also include data for each 3M APR DRG on relative frequency, average length of stay, average charges and incidence of mortality.</p>
+
+<p>3M APR DRGs can be rolled up into broader categories. The 326 base DRGs roll up into 25 major diagnostic categories (MDCs) plus a pre-MDC category. An example is MDC 04, Diseases and Disorders of the Respiratory System. As well, each 3M APR DRG is assigned to a service line that is consistent with the outpatient service lines that are defined by the 3M™ Enhanced Ambulatory Patient Groups (EAPGs).</p>
+
+<p>Link to information about the code system - including how to obtain the content from 3M - is available <a href="https://www.3m.com/3M/en_US/health-information-systems-us/drive-value-based-care/patient-classification-methodologies/apr-drgs/">here.</a>.</p>
+
+<p><strong>AP-DRGs</strong></p>
+
+<p>In 1987, the state of New York passed legislation instituting a DRG-based prospective payment system for all non-Medicare patients. The legislation included a requirement that the New York State Department of Health (NYDH) evaluate the applicability of the DRGs to a non-Medicare population. In particular, the legislation required that the DRGs be evaluated with respect to neonates and patients with Human Immunodeficiency Virus (HIV) infections. NYDH entered into an agreement with 3M HIS to assist with the evaluation of the need for DRG modifications as well as to make the necessary changes in the DRG definitions and software. The DRG definitions developed by NYDH and 3M HIS are referred to as the All Patient DRGs (AP DRGs).</p>
+
+<p>The AP DRG code system is no longer updated as DRG classification system evolved to APR DRG. Evolution of DRG is summarized in the APR DRG methodology overview as well as in various articles.</p>
+
+<p>Goldfield N. The evolution of diagnosis-related groups (DRGs): from its beginnings in case-mix and resource use theory, to its implementation for payment and now for its current utilization for quality within and outside the hospital. Qual Manage Health Care. 2010;19(1)3-16.</p>
+
+<p>Averill RF, Goldfield NI, Muldoon J, Steinbeck BA, Grant TM. A closer look at All-Patient Refined DRGs. J AHIMA. 2002;73(1):46-49.</p>
+
+<p><a href="https://apps.3mhis.com/docs/Groupers/All_Patient_Refined_DRG/Methodology_overview_GRP041/grp041_aprdrg_meth_overview.pdf">https://apps.3mhis.com/docs/Groupers/All_Patient_Refined_DRG/Methodology_overview_GRP041/grp041_aprdrg_meth_overview.pdf</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-NCPDPBrandGenericIndicator.html"
+                  title="ValueSet/NCPDPBrandGenericIndicator">
+                  <span title="ValueSet/NCPDPBrandGenericIndicator">NCPDP Brand Generic Indicator Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Denotes brand or generic drug dispensed. (NCPDP ECL 686)</p>
+
+<p>Link to information about the code system - including how to obtain the content: <a href="https://standards.ncpdp.org/Access-to-Standards.aspx">https://standards.ncpdp.org/Access-to-Standards.aspx</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-NCPDPCompoundCode.html"
+                  title="ValueSet/NCPDPCompoundCode">
+                  <span title="ValueSet/NCPDPCompoundCode">NCPDP Compound Code Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Code indicating whether or not the prescription is a compound. (NCPDP ECL 406-D6)</p>
+
+<p>Link to information about the code system - including how to obtain the content: <a href="https://standards.ncpdp.org/Access-to-Standards.aspx">https://standards.ncpdp.org/Access-to-Standards.aspx</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-NCPDPDispensedAsWrittenOrProductSelectionCode.html"
+                  title="ValueSet/NCPDPDispensedAsWrittenOrProductSelectionCode">
+                  <span title="ValueSet/NCPDPDispensedAsWrittenOrProductSelectionCode">NCPDP Dispense As Written (DAW)/Product Selection Code Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Code indicating whether or not the prescriber's instructions regarding generic substitution were followed. (NCPDP ECL 408-D8)</p>
+
+<p>Link to information about the code system - including how to obtain the content: <a href="https://standards.ncpdp.org/Access-to-Standards.aspx">https://standards.ncpdp.org/Access-to-Standards.aspx</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-NCPDPPrescriptionOriginCode.html"
+                  title="ValueSet/NCPDPPrescriptionOriginCode">
+                  <span title="ValueSet/NCPDPPrescriptionOriginCode">NCPDP Prescription Origin Code Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Code indicating the origin of the prescription. Indicates whether the prescription was transmitted as an electronic prescription, by phone, by fax, or as a written paper copy. (NCPDP ECL 419-DJ)</p>
+
+<p>Link to information about the code system - including how to obtain the content: <a href="https://standards.ncpdp.org/Access-to-Standards.aspx">https://standards.ncpdp.org/Access-to-Standards.aspx</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-NCPDPRejectCode.html" title="ValueSet/NCPDPRejectCode">
+                  <span title="ValueSet/NCPDPRejectCode">NCPDP Reject Code Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Code indicating the error encountered. Contains exception definitions for use when transaction processing cannot be completed. (NCPDP ECL 511-FB).</p>
+
+<p>Link to information about the code system - including how to obtain the content: <a href="https://standards.ncpdp.org/Access-to-Standards.aspx">https://standards.ncpdp.org/Access-to-Standards.aspx</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-FDANDCOrCompound.html" title="ValueSet/FDANDCOrCompound">
+                  <span title="ValueSet/FDANDCOrCompound">NDC or Compound Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Values will be the NDC Codes when the Compound Code value is 0 or 1.  When the Compound Code value = 2, the value will be the literal, ‘compound’</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AHANUBCPatientDischargeStatus.html"
+                  title="ValueSet/AHANUBCPatientDischargeStatus">
+                  <span title="ValueSet/AHANUBCPatientDischargeStatus">NUBC Patient Discharge Status Codes Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The UB-04 Data File contains the complete set of NUBC codes. Every code in the range of possible codes is accounted for sequentially. There are no gaps because all used and unused codes are identified.</p>
+
+<p>This code system consists of the following:</p>
+
+<ul>
+  <li>FL 17 - Patient Discharge Status</li>
+</ul>
+
+<p>These codes are used to convey the patient discharge status and are the property of the American Hospital Association.</p>
+
+<p>To obtain the underlying code systems, please see information <a href="https://www.nubc.org/subscription-information">here</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AHANUBCPointOfOriginForAdmissionOrVisit.html"
+                  title="ValueSet/AHANUBCPointOfOriginForAdmissionOrVisit">
+                  <span title="ValueSet/AHANUBCPointOfOriginForAdmissionOrVisit">NUBC Point Of Origin Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The UB-04 Data File contains the complete set of NUBC codes. Every code in the range of possible codes is accounted for sequentially. There are no gaps because all used and unused codes are identified.</p>
+
+<p>This code system consists of the following:</p>
+
+<ul>
+  <li>FL 15 - Point of Origin for Admission or Visit</li>
+</ul>
+
+<p>These codes are used to convey the patient point of origin for an admission or visit and are the property of the American Hospital Association</p>
+
+<p>To obtain the underlying code systems, please see information <a href="https://www.nubc.org/subscription-information">here</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AHANUBCPriorityTypeOfAdmissionOrVisit.html"
+                  title="ValueSet/AHANUBCPriorityTypeOfAdmissionOrVisit">
+                  <span title="ValueSet/AHANUBCPriorityTypeOfAdmissionOrVisit">NUBC Priority (Type) of Admission or Visit Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The UB-04 Data File contains the complete set of NUBC codes. Every code in the range of possible codes is accounted for sequentially. There are no gaps because all used and unused codes are identified.</p>
+
+<p>This code system consists of the following:</p>
+
+<ul>
+  <li>FL 14 - Priority (Type) of Admission or Visit</li>
+</ul>
+
+<p>These codes are used to convey the priority of an admission or visit and are the property of the American Hospital Association.</p>
+
+<p>To obtain the underlying code systems, please see information <a href="https://www.nubc.org/subscription-information">here</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AHANUBCRevenueCodes.html"
+                  title="ValueSet/AHANUBCRevenueCodes">
+                  <span title="ValueSet/AHANUBCRevenueCodes">NUBC Revenue Codes Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The UB-04 Data File contains the complete set of NUBC codes. Every code in the range of possible codes is accounted for sequentially. There are no gaps because all used and unused codes are identified.</p>
+
+<p>This code system consists of the following:</p>
+
+<ul>
+  <li>FL 42 - Revenue Codes</li>
+</ul>
+
+<p>These codes are used to convey the revenue code and are the property of the American Hospital Association.</p>
+
+<p>To obtain the underlying code systems, please see information <a href="https://www.nubc.org/subscription-information">here</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AHANUBCTypeOfBill.html"
+                  title="ValueSet/AHANUBCTypeOfBill">
+                  <span title="ValueSet/AHANUBCTypeOfBill">NUBC Type of Bill Codes Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The UB-04 Data File contains the complete set of NUBC codes. Every code in the range of possible codes is accounted for sequentially. There are no gaps because all used and unused codes are identified.</p>
+
+<p>This code system consists of the following:</p>
+
+<ul>
+  <li>FL 04 - Type of Bill Facility Codes</li>
+  <li>FL 04 - Type of Bill Frequency Codes</li>
+</ul>
+
+<p>A code indicating the specific Type of Bill (TOB), e.g., hospital inpatient, outpatient, replacements, voids, etc. The first digit is a leading zero*. The fourth digit defines the frequency of the bill for the institutional and electronic professional claim.</p>
+
+<p>Note that with the advent of UB-04, the matrix methodology of constructing the first component of TOB codes according to digit position was abandoned in favor of specifying valid discrete codes. As a result, the first three digits in TOB have no underlying meaning.</p>
+
+<p>To obtain the underlying code systems, please see information <a href="https://www.nubc.org/subscription-information">here</a></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-FDANationalDrugCode.html"
+                  title="ValueSet/FDANationalDrugCode">
+                  <span title="ValueSet/FDANationalDrugCode">National Drug Code (NDC) Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The Drug Listing Act of 1972 requires registered drug establishments to provide the Food and Drug Administration (FDA) with a current list of all drugs manufactured, prepared, propagated, compounded, or processed by it for commercial distribution.  (See Section 510 of the Federal Food, Drug, and Cosmetic Act (Act) (21 U.S.C. § 360)). Drug products are identified and reported using a unique, three-segment number, called the National Drug Code (NDC), which serves as a universal product identifier for drugs. FDA publishes the listed NDC numbers and the information submitted as part of the listing information in the NDC Directory which is updated daily.</p>
+
+<p>The information submitted as part of the listing process, the NDC number, and the NDC Directory are used in the implementation and enforcement of the Act.</p>
+
+<p>Users should note:</p>
+
+<p>Starting June 1, 2011, only drugs for which electronic listings (SPL) have been submitted to FDA are included in the NDC Directory. Drugs for which listing information was last submitted to FDA on paper forms, prior to June 2009, are included on a separate file and will not be updated after June 2012.</p>
+
+<p>Information regarding the FDA published NDC Directory can be found <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory">here</a></p>
+
+<p>Users should note a few important items</p>
+
+<ul>
+  <li>The NDC Directory is updated daily.</li>
+  <li>The new NDC Directory contains ONLY information on final marketed drugs submitted to FDA in SPL electronic listing files by labelers.</li>
+  <li>The NDC Directory does not contain all listed drugs. The new version includes the final marketed drugs which listing information were submitted electronically. It does not include animal drugs, blood products, or human drugs that are not in final marketed form, such as Active Pharmaceutical Ingredients(APIs), drugs for further processing, drugs manufactured exclusively for a private label distributor, or drugs that are marketed solely as part of a kit or combination product or inner layer of a multi-level packaged product not marketed individually. For more information about how certain kits or multi-level packaged drugs are addressed in the new NDC Directory, see the NDC Directory Package File definitions document. For the FDA Online Label Repository page and additional resources go to: <a href="https://labels.fda.gov/">FDA Online Label Repository</a></li>
+</ul>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-OralBodySite.html" title="ValueSet/OralBodySite">
+                  <span title="ValueSet/OralBodySite">Oral Body Site Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>Oral Body Site indicating tooth numbers and area of oral cavity.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBEOBInstitutionalProcedureCodes.html"
+                  title="ValueSet/C4BBEOBInstitutionalProcedureCodes">
+                  <span title="ValueSet/C4BBEOBInstitutionalProcedureCodes">Procedure Codes - AMA CPT - CMS HCPCS - CMS HIPPS Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The Value Set is a combination of three Code Systems: CPT (HCPCS I), HCPCS II procedure codes, and HIPPS rate codes. They are submitted by providers to payers to convey the specific procedure performed. Procedure Codes leverage US Core Procedure Codes composition.</p>
+
+<p>The target set for this value set are the procedure codes from the CPT and HCPCS files and the rate codes from the HIPPS files.</p>
+
+<p>The Current Procedural Terminology (CPT) code set, created and maintained by the American Medical Association, is the language of medicine today and the code to its future. This system of terminology is the most widely accepted medical nomenclature used to report medical procedures and services under public and private health insurance programs. CPT coding is also used for administrative management purposes such as claims processing and developing guidelines for medical care review. Each year, via a rigorous, evidence-based and transparent process, the independent CPT Editorial Panel revises, creates or deletes hundreds of codes in order to reflect current medical practice.</p>
+
+<p>Designated by the U.S. Department of Health and Human Services under the Health Insurance Portability and Accountability Act (HIPAA) as a national coding set for physician and other health care professional services and procedures, CPT’s evidence-based codes accurately encompass the full range of health care services.</p>
+
+<p>All CPT codes are five-digits and can be either numeric or alphanumeric, depending on the category. CPT code descriptors are clinically focused and utilize common standards so that a diverse set of users can have common understanding across the clinical health care paradigm.</p>
+
+<p>There are various types of CPT codes:</p>
+
+<p><strong>Category I:</strong> These codes have descriptors that correspond to a procedure or service. Codes range from 00100–99499 and are generally ordered into sub-categories based on procedure/service type and anatomy.</p>
+
+<p><strong>Category II:</strong> These alphanumeric tracking codes are supplemental codes used for performance measurement. Using them is optional and not required for correct coding.</p>
+
+<p><strong>Category III:</strong> These are temporary alphanumeric codes for new and developing technology, procedures and services. They were created for data collection, assessment and in some instances, payment of new services and procedures that currently don’t meet the criteria for a Category I code.</p>
+
+<p><strong>Proprietary Laboratory Analyses (PLA) codes:</strong> Recently added to the CPT code set, these codes describe proprietary clinical laboratory analyses and can be either provided by a single (solesource) laboratory or licensed or marketed to multiple providing laboratories that are cleared or approved by the Food and Drug Administration (FDA)). This category includes but is not limited to Advanced Diagnostic Laboratory Tests (ADLTs) and Clinical Diagnostic Laboratory Tests (CDLTs), as defined under the Protecting Access to Medicare Act of 2014 (PAMA).</p>
+
+<p>To obtain CPT, please see the license request form <a href="http://info.commerce.ama-assn.org/ama-data-file-request-2020">here</a></p>
+
+<p>The Level II HCPCS codes, which are established by CMS's Alpha-Numeric Editorial Panel, primarily represent items and supplies and non-physician services not covered by the American Medical Association's Current Procedural Terminology-4 (CPT-4) codes; Medicare, Medicaid, and private health insurers use HCPCS procedure and modifier codes for claims processing.  Level II alphanumeric procedure and modifier codes comprise the A to V range.</p>
+
+<p>General information can be found here: <a href="https://www.cms.gov/Medicare/Coding/MedHCPCSGenInfo">https://www.cms.gov/Medicare/Coding/MedHCPCSGenInfo</a></p>
+
+<p>Releases can be found here: <a href="https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets">https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets</a></p>
+
+<p>These files contain the Level II alphanumeric HCPCS procedure and modifier codes, their long and short descriptions, and applicable Medicare administrative, coverage and pricing data.</p>
+
+<p>The Health Insurance Prospective Payment System (HIPPS) rate codes represent specific sets
+of patient characteristics (or case-mix groups) health insurers use to make payment
+determinations under several prospective payment systems. Case-mix groups are
+developed based on research into utilization patterns among various provider types. For
+the payment systems that use HIPPS codes, clinical assessment data is the basic input. A
+standard patient assessment instrument is interpreted by case-mix grouping software
+algorithms, which assign the case mix group. For payment purposes, at least one HIPPS
+code is defined to represent each case-mix group. These HIPPS codes are reported on
+claims to insurers.
+Institutional providers use HIPPS codes on claims in association with special revenue
+codes. One revenue code is defined for each prospective payment system that requires
+HIPPS codes. HIPPS codes are placed in data element SV202 on the electronic 837
+institutional claims transaction, using an HP qualifier, or in Form Locator (FL) 44
+("HCPCS/rate") on a paper UB-04 claims form. The associated revenue code is placed in
+data element SV201 or in FL 42. In certain circumstances, multiple HIPPS codes may
+appear on separate lines of a single claim.</p>
+
+<p>HIPPS codes are alpha-numeric codes of five digits. Each code contains intelligence,
+with certain positions of the code indicating the case mix group itself, and other positions
+providing additional information. The additional information varies among HIPPS codes
+pertaining to different payment systems, but often provides information about the clinical
+assessment used to arrive at the code. Which positions of the code carry the case mix
+group information may also vary by payment systems.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AMACPTCMSHCPCSProcedureCodes.html"
+                  title="ValueSet/AMACPTCMSHCPCSProcedureCodes">
+                  <span title="ValueSet/AMACPTCMSHCPCSProcedureCodes">Procedure Codes - AMA CPT - CMS HCPCS Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The Value Set is a combination of two Code Systems: CPT (HCPCS I) and HCPCS II procedure codes. They are submitted by providers to payers to convey the specific procedure performed. Procedure Codes leverage US Core Procedure Codes composition.</p>
+
+<p>The target set for this value set are the procedure codes from the CPT and HCPCS files.</p>
+
+<p>The Current Procedural Terminology (CPT) code set, created and maintained by the American Medical Association, is the language of medicine today and the code to its future. This system of terminology is the most widely accepted medical nomenclature used to report medical procedures and services under public and private health insurance programs. CPT coding is also used for administrative management purposes such as claims processing and developing guidelines for medical care review. Each year, via a rigorous, evidence-based and transparent process, the independent CPT Editorial Panel revises, creates or deletes hundreds of codes in order to reflect current medical practice.</p>
+
+<p>Designated by the U.S. Department of Health and Human Services under the Health Insurance Portability and Accountability Act (HIPAA) as a national coding set for physician and other health care professional services and procedures, CPT’s evidence-based codes accurately encompass the full range of health care services.</p>
+
+<p>All CPT codes are five-digits and can be either numeric or alphanumeric, depending on the category. CPT code descriptors are clinically focused and utilize common standards so that a diverse set of users can have common understanding across the clinical health care paradigm.</p>
+
+<p>There are various types of CPT codes:</p>
+
+<p><strong>Category I:</strong> These codes have descriptors that correspond to a procedure or service. Codes range from 00100–99499 and are generally ordered into sub-categories based on procedure/service type and anatomy.</p>
+
+<p><strong>Category II:</strong> These alphanumeric tracking codes are supplemental codes used for performance measurement. Using them is optional and not required for correct coding.</p>
+
+<p><strong>Category III:</strong> These are temporary alphanumeric codes for new and developing technology, procedures and services. They were created for data collection, assessment and in some instances, payment of new services and procedures that currently don’t meet the criteria for a Category I code.</p>
+
+<p><strong>Proprietary Laboratory Analyses (PLA) codes:</strong> Recently added to the CPT code set, these codes describe proprietary clinical laboratory analyses and can be either provided by a single (solesource) laboratory or licensed or marketed to multiple providing laboratories that are cleared or approved by the Food and Drug Administration (FDA)). This category includes but is not limited to Advanced Diagnostic Laboratory Tests (ADLTs) and Clinical Diagnostic Laboratory Tests (CDLTs), as defined under the Protecting Access to Medicare Act of 2014 (PAMA).</p>
+
+<p>To obtain CPT, please see the license request form <a href="http://info.commerce.ama-assn.org/ama-data-file-request-2020">here</a></p>
+
+<p>The Level II HCPCS codes, which are established by CMS's Alpha-Numeric Editorial Panel, primarily represent items and supplies and non-physician services not covered by the American Medical Association's Current Procedural Terminology-4 (CPT-4) codes; Medicare, Medicaid, and private health insurers use HCPCS procedure and modifier codes for claims processing.  Level II alphanumeric procedure and modifier codes comprise the A to V range.</p>
+
+<p>General information can be found here: <a href="https://www.cms.gov/Medicare/Coding/MedHCPCSGenInfo">https://www.cms.gov/Medicare/Coding/MedHCPCSGenInfo</a></p>
+
+<p>Releases can be found here: <a href="https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets">https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets</a></p>
+
+<p>These files contain the Level II alphanumeric HCPCS procedure and modifier codes, their long and short descriptions, and applicable Medicare administrative, coverage and pricing data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-CMSICD910PCSProcedureCodes.html"
+                  title="ValueSet/CMSICD910PCSProcedureCodes">
+                  <span title="ValueSet/CMSICD910PCSProcedureCodes">Procedure Codes - International Classification of Diseases, Ninth Revision, Clinical Modification (ICD-9-CM) - ICD-10 Procedure Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The Value Set is a combination of values from volume 3 from the Code System International Classification of Diseases, Ninth Revision, Clinical Modification (ICD-9-CM) and values in the Code System ICD-10 Procedure Coding System.</p>
+
+<p>The International Classification of Diseases, Ninth Revision, Clinical Modification (ICD-9-CM) is based on the World Health Organization’s Ninth Revision, International Classification of Diseases (ICD-9). ICD-9-CM was the official system of assigning codes to diagnoses and procedures associated with hospital utilization in the United States.</p>
+
+<p>The ICD-9-CM consists of:</p>
+
+<ul>
+  <li>a tabular list containing a numerical list of the disease code numbers in tabular form;</li>
+  <li>an alphabetical index to the disease entries; and</li>
+  <li>a classification system for surgical, diagnostic, and therapeutic procedures (alphabetic index and tabular list).</li>
+</ul>
+
+<p>The National Center for Health Statistics (NCHS) and the <a href="http://www.cms.hhs.gov/">Centers for Medicare and Medicaid Services</a> are the U.S. governmental agencies responsible for overseeing all changes and modifications to the ICD-9-CM.</p>
+
+<p>The ICD-10-PCS is the replacement for ICD-9-CM, volume 3, effective October 1, 2015.</p>
+
+<p>The ICD-10-PCS is a procedure classification published by the United States Centers for Medicare &amp; Medicaid Services (CMS) (<a href="https://www.cms.gov/">https://www.cms.gov</a>) for classifying procedures
+performed in hospital inpatient health care settings.</p>
+
+<p>Current and previous releases of ICD-9-CM are available here: <a href="https://www.cdc.gov/nchs/icd/icd9cm.htm">https://www.cdc.gov/nchs/icd/icd9cm.htm</a></p>
+
+<p>Most files are provided in compressed zip format for ease in downloading. These files have been created by the National Center for Health Statistics (NCHS), under authorization by the World Health Organization. Any questions regarding typographical or other errors noted on this release may be reported to <a href="mailto:nchsicd10cm@cdc.gov">nchsicd10cm@cdc.gov</a>.</p>
+
+<p>A link to information about the ICD-10-PCS code system - including how to obtain the content - is available at <a href="https://www.cms.gov/Medicare/Coding/ICD10">https://www.cms.gov/Medicare/Coding/ICD10.</a></p>
+
+<p>Note: CMS is the owner of the ICD-10-PCS code system. CMS is NOT the owner of ICD-10-CM. CMS republishes the ICD-10-CM codes system on their website for convenience only. For authoritative information on ICD-10-CM, users should refer to the National Center for Health Statistics (NCHS) site located <a href="https://www.cdc.gov/nchs/icd/icd10cm.htm">here</a>.</p>
+
+<p>When using ICD-10-CM codes, only non-header codes shoul be used. Header codes are non-billable organizational categories and should not be used for coding actual patient diagnoses.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AMACPTCMSHCPCSModifiers.html"
+                  title="ValueSet/AMACPTCMSHCPCSModifiers">
+                  <span title="ValueSet/AMACPTCMSHCPCSModifiers">Procedure Modifier Codes - AMA CPT - CMS HCPCS Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>The Value Set is a combination of two Code Systems: CPT (HCPCS I) and HCPCS II procedure code modifiers. Modifiers help further describe a procedure code without changing its definition.</p>
+
+<p>The target set for this value set are the procedure code modifiers from the CPT and HCPCS files.</p>
+
+<p>The Current Procedural Terminology (CPT) code set, created and maintained by the American Medical Association, is the language of medicine today and the code to its future. This system of terminology is the most widely accepted medical nomenclature used to report medical procedures and services under public and private health insurance programs. CPT coding is also used for administrative management purposes such as claims processing and developing guidelines for medical care review. Each year, via a rigorous, evidence-based and transparent process, the independent CPT Editorial Panel revises, creates or deletes hundreds of codes in order to reflect current medical practice.</p>
+
+<p>Designated by the U.S. Department of Health and Human Services under the Health Insurance Portability and Accountability Act (HIPAA) as a national coding set for physician and other health care professional services and procedures, CPT’s evidence-based codes accurately encompass the full range of health care services.</p>
+
+<p>All CPT codes are five-digits and can be either numeric or alphanumeric, depending on the category. CPT code descriptors are clinically focused and utilize common standards so that a diverse set of users can have common understanding across the clinical health care paradigm.</p>
+
+<p>There are various types of CPT codes:</p>
+
+<p><strong>Category I:</strong> These codes have descriptors that correspond to a procedure or service. Codes range from 00100–99499 and are generally ordered into sub-categories based on procedure/service type and anatomy.</p>
+
+<p><strong>Category II:</strong> These alphanumeric tracking codes are supplemental codes used for performance measurement. Using them is optional and not required for correct coding.</p>
+
+<p><strong>Category III:</strong> These are temporary alphanumeric codes for new and developing technology, procedures and services. They were created for data collection, assessment and in some instances, payment of new services and procedures that currently don’t meet the criteria for a Category I code.</p>
+
+<p><strong>Proprietary Laboratory Analyses (PLA) codes:</strong> Recently added to the CPT code set, these codes describe proprietary clinical laboratory analyses and can be either provided by a single (solesource) laboratory or licensed or marketed to multiple providing laboratories that are cleared or approved by the Food and Drug Administration (FDA)). This category includes but is not limited to Advanced Diagnostic Laboratory Tests (ADLTs) and Clinical Diagnostic Laboratory Tests (CDLTs), as defined under the Protecting Access to Medicare Act of 2014 (PAMA).</p>
+
+<p>To obtain CPT, please see the license request form <a href="http://info.commerce.ama-assn.org/ama-data-file-request-2020">here</a></p>
+
+<p>The Level II HCPCS codes, which are established by CMS's Alpha-Numeric Editorial Panel, primarily represent items and supplies and non-physician services not covered by the American Medical Association's Current Procedural Terminology-4 (CPT-4) codes; Medicare, Medicaid, and private health insurers use HCPCS procedure and modifier codes for claims processing.  Level II alphanumeric procedure and modifier codes comprise the A to V range.</p>
+
+<p>General information can be found here: <a href="https://www.cms.gov/Medicare/Coding/MedHCPCSGenInfo">https://www.cms.gov/Medicare/Coding/MedHCPCSGenInfo</a></p>
+
+<p>Releases can be found here: <a href="https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets">https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets</a></p>
+
+<p>These files contain the Level II alphanumeric HCPCS procedure and modifier codes, their long and short descriptions, and applicable Medicare administrative, coverage and pricing data.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-C4BBSurfaceCodes.html" title="ValueSet/C4BBSurfaceCodes">
+                  <span title="ValueSet/C4BBSurfaceCodes">US Surface Codes Set Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>This value set includes FDI tooth surface codes localized for the US Realm.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-X12ClaimAdjustmentReasonCodesCMSRemittanceAdviceRemarkCodes.html"
+                  title="ValueSet/X12ClaimAdjustmentReasonCodesCMSRemittanceAdviceRemarkCodes">
+                  <span title="ValueSet/X12ClaimAdjustmentReasonCodesCMSRemittanceAdviceRemarkCodes">X12 Claim Adjustment Reason Codes - Remittance Advice Remark Codes Value Set
+</span>
+               </a>
+            </td>
+            <td>
+<p>X12, chartered by the American National Standards Institute for more than 40 years, develops and maintains EDI standards and XML schemas which drive business processes globally. X12's diverse membership includes technologists and business process experts in health care, insurance, transportation, finance, government, supply chain and other industries.</p>
+
+<p>The X12 Claim Adjustment Reason Codes describe why a claim or service line was paid differently than it was billed. These codes are listed within an X12 implementation guide (TR3) and maintained by X12.</p>
+
+<p>Remittance Advice Remark Codes (RARCs) are used to provide additional explanation for an adjustment already described by a Claim Adjustment Reason Code (CARC) or to convey information about remittance processing.</p>
+
+<p>Each RARC identifies a specific message as shown in the Remittance Advice Remark Code List. There are two types of RARCs, supplemental and informational. The majority of the RARCs are supplemental; these are generally referred to as RARCs without further distinction. Supplemental RARCs provide additional explanation for an adjustment already described by a CARC. The second type of RARC is informational; these RARCs are all prefaced with Alert: and are often referred to as Alerts. Alerts are used to convey information about remittance processing and are never related to a specific adjustment or CARC.</p>
+
+<p>External code lists maintained by X12 and external code lists maintained by others and distributed by WPC on behalf of the maintainer can be found here:</p>
+
+<p><a href="https://x12.org/codes">https://x12.org/codes</a></p>
+
+<p>Click on the name of any external code list to access more information about the code list, view the codes, or submit a maintenance request. These external code lists were previously published on either <a href="http://www.wpc-edi.com/reference">www.wpc-edi.com/reference</a> or <a href="http://www.x12.org/codes">www.x12.org/codes</a>.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="7"> </a>
+   <h3>Terminology: Code Systems </h3>
+    <p>These define new code systems used by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBAdjudication.html"
+                  title="CodeSystem/C4BBAdjudication">
+                  <span title="CodeSystem/C4BBAdjudication">C4BB Adjudication Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Describes the various amount fields used when payers receive and adjudicate a claim.  It complements the values defined in http://terminology.hl7.org/CodeSystem/adjudication.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBAdjudicationDiscriminator.html"
+                  title="CodeSystem/C4BBAdjudicationDiscriminator">
+                  <span title="CodeSystem/C4BBAdjudicationDiscriminator">C4BB Adjudication Discriminator Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Used as the discriminator for the data elements in adjudication and item.adjudication.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBClaimCareTeamRole.html"
+                  title="CodeSystem/C4BBClaimCareTeamRole">
+                  <span title="CodeSystem/C4BBClaimCareTeamRole">C4BB Claim Care Team Role Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Describes functional roles of the care team members.  Complements http://terminology.hl7.org/CodeSystem/claimcareteamrole.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBClaimDiagnosisType.html"
+                  title="CodeSystem/C4BBClaimDiagnosisType">
+                  <span title="CodeSystem/C4BBClaimDiagnosisType">C4BB Claim Diagnosis Type Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if the institutional diagnosis is admitting, principal, secondary, other, an external cause of injury or a patient reason for visit.  Complements http://terminology.hl7.org/CodeSystem/ex-diagnosistype.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBClaimProcedureType.html"
+                  title="CodeSystem/C4BBClaimProcedureType">
+                  <span title="CodeSystem/C4BBClaimProcedureType">C4BB Claim Procedure Type Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if the inpatient institutional procedure (ICD-PCS) is the principal procedure or another procedure.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBCompoundLiteral.html"
+                  title="CodeSystem/C4BBCompoundLiteral">
+                  <span title="CodeSystem/C4BBCompoundLiteral">C4BB Compound Literal Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>CodeSystem for a Literal 'compound' value.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBIdentifierType.html"
+                  title="CodeSystem/C4BBIdentifierType">
+                  <span title="CodeSystem/C4BBIdentifierType">C4BB Identifier Type Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Identifier Type codes that extend those defined in http://terminology.hl7.org/CodeSystem/v2-0203 to define the type of identifier payers and providers assign to claims and patients.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBInstitutionalClaimSubType.html"
+                  title="CodeSystem/C4BBInstitutionalClaimSubType">
+                  <span title="CodeSystem/C4BBInstitutionalClaimSubType">C4BB Institutional Claim SubType Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates if institutional ExplanationOfBenefit is inpatient or outpatient.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBPayeeType.html" title="CodeSystem/C4BBPayeeType">
+                  <span title="CodeSystem/C4BBPayeeType">C4BB Payee Type Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Indicates that a payee type may be a beneficiary.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBPayerAdjudicationStatus.html"
+                  title="CodeSystem/C4BBPayerAdjudicationStatus">
+                  <span title="CodeSystem/C4BBPayerAdjudicationStatus">C4BB Payer Adjudication Status Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Describes the various status fields used when payers adjudicate a claim, such as whether the claim was adjudicated in or out of network, if the provider was in or not in network for the service.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBRelatedClaimRelationshipCodes.html"
+                  title="CodeSystem/C4BBRelatedClaimRelationshipCodes">
+                  <span title="CodeSystem/C4BBRelatedClaimRelationshipCodes">C4BB Related Claim Relationship Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Identifies if the current claim represents a claim that has been adjusted and was given a prior claim number or if the current claim has been adjusted; i.e., replaced by or merged to another claim number.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-C4BBSupportingInfoType.html"
+                  title="CodeSystem/C4BBSupportingInfoType">
+                  <span title="CodeSystem/C4BBSupportingInfoType">C4BB Supporting Info Type Code System
+</span>
+               </a>
+            </td>
+            <td>
+<p>Claim Information Category - Used as the discriminator for supportingInfo.</p>
+
+<p>This is a code system defined locally by the CARIN BlueButton IG. As this IG matures, it is expected that this CodeSystem will be migrated to THO (terminology.hl7.org). The current CodeSystem url should be considered temporary and subject to change in a future version.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="8"> </a>
+   <h3>Example: Example Instances </h3>
+    <p>These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBOral1-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBOral1-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBOral1-nonfinancial">BB-EOBOral1-nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Oral Example 1 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBOral2-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBOral2-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBOral2-nonfinancial">BB-EOBOral2-nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Oral Example 2 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBPharmacy1-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBPharmacy1-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBPharmacy1-nonfinancial">BB-EOBPharmacy1-nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Pharmacy Example 1 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Coverage-Coverage1.html" title="Coverage/Coverage1">
+                  <span title="Coverage/Coverage1">Coverage Example 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Coverage Example1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Coverage-Coverage2.html" title="Coverage/Coverage2">
+                  <span title="Coverage/Coverage2">Coverage Example 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>Coverage Example 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Coverage-Coverage3.html" title="Coverage/Coverage3">
+                  <span title="Coverage/Coverage3">Coverage Example 3
+</span>
+               </a>
+            </td>
+            <td>
+<p>Coverage Example 3</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Coverage-CoverageDental1.html" title="Coverage/CoverageDental1">
+                  <span title="Coverage/CoverageDental1">Dental Coverage Example1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Dental Coverage Example1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-DentalPayer1.html" title="Organization/DentalPayer1">
+                  <span title="Organization/DentalPayer1">Dental Payer1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Dental Payer1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-PractitionerDentalProvider1.html"
+                  title="Practitioner/PractitionerDentalProvider1">
+                  <span title="Practitioner/PractitionerDentalProvider1">Dental Provider 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Dental Provider 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBInpatient2.html"
+                  title="ExplanationOfBenefit/EOBInpatient2">
+                  <span title="ExplanationOfBenefit/EOBInpatient2">EOB Inpatient Example 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Inpatient Example 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBInpatient1.html"
+                  title="ExplanationOfBenefit/EOBInpatient1">
+                  <span title="ExplanationOfBenefit/EOBInpatient1">EOB Inpatient Example1
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Inpatient Example 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBInpatient1-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBInpatient1-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBInpatient1-nonfinancial">EOB Inpatient Institutional - Example 1 - Nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Inpatient Institutional - Example 1 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBInpatient2-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBInpatient2-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBInpatient2-nonfinancial">EOB Inpatient Institutional - Example 2 - Nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Inpatient Institutional - Example 2 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBOral1.html"
+                  title="ExplanationOfBenefit/EOBOral1">
+                  <span title="ExplanationOfBenefit/EOBOral1">EOB Oral Example 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Oral Example 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBOral2.html"
+                  title="ExplanationOfBenefit/EOBOral2">
+                  <span title="ExplanationOfBenefit/EOBOral2">EOB Oral Example 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Oral Example 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBOutpatient1.html"
+                  title="ExplanationOfBenefit/EOBOutpatient1">
+                  <span title="ExplanationOfBenefit/EOBOutpatient1">EOB Outpatient Institutional - Example 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Outpatient Institutional - Example 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBOutpatient1-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBOutpatient1-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBOutpatient1-nonfinancial">EOB Outpatient Institutional - Example 1 - Nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Outpatient Institutional - Example 1 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBOutpatient2.html"
+                  title="ExplanationOfBenefit/EOBOutpatient2">
+                  <span title="ExplanationOfBenefit/EOBOutpatient2">EOB Outpatient Institutional - Example 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Outpatient Institutional - Example 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBOutpatient2-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBOutpatient2-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBOutpatient2-nonfinancial">EOB Outpatient Institutional - Example 2 - Nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Outpatient Institutional - Example 2 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBPharmacy1.html"
+                  title="ExplanationOfBenefit/EOBPharmacy1">
+                  <span title="ExplanationOfBenefit/EOBPharmacy1">EOB Pharmacy Example1
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Pharmacy Example1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBProfessional1.html"
+                  title="ExplanationOfBenefit/EOBProfessional1">
+                  <span title="ExplanationOfBenefit/EOBProfessional1">EOB Professional - Example 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Professional - Example 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBProfessional1-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBProfessional1-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBProfessional1-nonfinancial">EOB Professional - Example 1 - Nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Professional Example 1 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBProfessional2.html"
+                  title="ExplanationOfBenefit/EOBProfessional2">
+                  <span title="ExplanationOfBenefit/EOBProfessional2">EOB Professional - Example 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Professional - Example 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBProfessional2-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBProfessional2-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBProfessional2-nonfinancial">EOB Professional - Example 2 - Nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Professional - Example 2 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-EOBProfessionalTransportation1.html"
+                  title="ExplanationOfBenefit/EOBProfessionalTransportation1">
+                  <span title="ExplanationOfBenefit/EOBProfessionalTransportation1">EOB Professional - Transportation 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Professional - Transportation 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ExplanationOfBenefit-BB-EOBProfessionalTransportation1-nonfinancial.html"
+                  title="ExplanationOfBenefit/BB-EOBProfessionalTransportation1-nonfinancial">
+                  <span title="ExplanationOfBenefit/BB-EOBProfessionalTransportation1-nonfinancial">EOB Professional - Transportation 1 - Nonfinancial
+</span>
+               </a>
+            </td>
+            <td>
+<p>EOB Professional - Transportation Services Example 1 - Nonfinancial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-Patient1.html" title="Patient/Patient1">
+                  <span title="Patient/Patient1">Patient Example 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Patient Example 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-Patient2.html" title="Patient/Patient2">
+                  <span title="Patient/Patient2">Patient Example 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>Patient Example 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-Payer1.html" title="Organization/Payer1">
+                  <span title="Organization/Payer1">Payer 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Payer 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-Payer2.html" title="Organization/Payer2">
+                  <span title="Organization/Payer2">Payer 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>Payer 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-Practitioner1.html"
+                  title="Practitioner/Practitioner1">
+                  <span title="Practitioner/Practitioner1">Practitioner Example 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Practitioner Example 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-Practitioner2.html"
+                  title="Practitioner/Practitioner2">
+                  <span title="Practitioner/Practitioner2">Practitioner Example 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>Practitioner Example 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-Practitioner3.html"
+                  title="Practitioner/Practitioner3">
+                  <span title="Practitioner/Practitioner3">Practitioner Example 3
+</span>
+               </a>
+            </td>
+            <td>
+<p>Practitioner Example 3</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-Practitioner4.html"
+                  title="Practitioner/Practitioner4">
+                  <span title="Practitioner/Practitioner4">Practitioner4
+</span>
+               </a>
+            </td>
+            <td>
+<p>Practitioner 4</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-ProviderOrganization1.html"
+                  title="Organization/ProviderOrganization1">
+                  <span title="Organization/ProviderOrganization1">Provider Organization 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provider Organization 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-ProviderOrganization2.html"
+                  title="Organization/ProviderOrganization2">
+                  <span title="Organization/ProviderOrganization2">Provider Organization 2
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provider Organization 2</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-ProviderOrganization3.html"
+                  title="Organization/ProviderOrganization3">
+                  <span title="Organization/ProviderOrganization3">Provider Organization 3
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provider Organization 3</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-ProviderOrganization4.html"
+                  title="Organization/ProviderOrganization4">
+                  <span title="Organization/ProviderOrganization4">Provider Organization 4
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provider Organization 4</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-ProviderOrganization5.html"
+                  title="Organization/ProviderOrganization5">
+                  <span title="Organization/ProviderOrganization5">Provider Organization 5
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provider Organization 5</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-ProviderOrganization6.html"
+                  title="Organization/ProviderOrganization6">
+                  <span title="Organization/ProviderOrganization6">Provider Organization 6
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provider Organization 6</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-ProviderTransportationOrganization1.html"
+                  title="Organization/ProviderTransportationOrganization1">
+                  <span title="Organization/ProviderTransportationOrganization1">Provider Transportation Organization Example 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provider Transportation Organization Example 1</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="RelatedPerson-RelatedPerson1.html"
+                  title="RelatedPerson/RelatedPerson1">
+                  <span title="RelatedPerson/RelatedPerson1">Related Person 1
+</span>
+               </a>
+            </td>
+            <td>
+<p>Related Person 1</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/fm">HL7 International / Financial Management</a>.  
+          Package hl7.fhir.us.carin-bb#2.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-03-27 18:06:00 +1100">
+    2026-03-27
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/us/carin-bb/STU2.2/qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir/us/carin-bb/history.html">Version History</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

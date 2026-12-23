@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta name="robots" content="noindex"/><link rel="canonical" href="https://fhir.ch/ig/ch-core/7.0.0/en/profiles.html"/><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Profiles - CH Core (R4) v7.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    
+    
+    
+    
+    <style>
+    
+
+    
+
+    
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body><div style="background:#1d2733;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px;position:relative;z-index:5">Unofficial copy of Swiss Core, made to show clinical views in a guide. <a href="https://fhir.ch/ig/ch-core/7.0.0/en/profiles.html" style="color:#bcd9f5;text-decoration:underline">Original page</a> &#160; <a href="../../../index.html" style="color:#bcd9f5;text-decoration:underline">All guides</a></div>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"5"}
+    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="fhir-logo-www.png" />
+	</a>
+</div>
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="hl7-logo" no-external="true" href="http://www.hl7.ch">
+        <img alt="visit the hl7 website" height="50" src="hl7-logo.png" />
+    </a>            
+</div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH Core (R4)</span>
+            <br/>
+            <span style="display:inline-block;">7.0.0 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usage-swiss-core-artifacts.html">Usage of Swiss Core Artifacts</a>
+      </li>
+      <li>
+        <a href="sct-swiss-ext.html">SNOMED CT Swiss Extension</a>
+      </li>
+      <li>
+        <a href="readable-representation-epr-docs.html">Readable Representation of EPR Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="extensions.html">Extensions</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Profiles</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  
+  <h2>Profiles</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#resource-profiles" id="markdown-toc-resource-profiles">Resource Profiles</a></li>
+  <li><a href="#data-type-profiles" id="markdown-toc-data-type-profiles">Data Type Profiles</a></li>
+</ul>
+
+</div>
+<h3 id="resource-profiles">Resource Profiles</h3>
+<p>The following profiles set the minimum expectations to record, search and fetch health data associated with a Patient:</p>
+
+<li><a href="StructureDefinition-ch-core-allergyintolerance.html">CH Core AllergyIntolerance</a> <p>Base definition of the AllergyIntolerance resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-claim.html">CH Core Claim</a> <p>Base definition of the claim resource for the representation of a list of professional services (e.g. doctor's visit) and products (e.g. medication) that have been or are to be provided for a patient. The profile defines general basic elements that can occur in Swiss use cases. In Switzerland, the content of invoices between service providers and payers is defined by the XML standards of the Forum Datenaustausch; a mapping to the 'Generelle Rechnung 5.0' (generalInvoice 5.0) is provided (see Mappings).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-composition.html">CH Core Composition</a> <p>Base definition of the Composition resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-composition-epr.html">CH Core Composition EPR</a> <p>Definition of the Composition resource for use in the context of the electronic patient record (EPR).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-condition.html">CH Core Condition</a> <p>Base definition of the Condition resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-CHCoreConsent.html">CH Core Consent</a> <p>Base definition of the Consent resource for use in Swiss specific use cases. Uses the cross-version profile from hl7.fhir.uv.xver-r5.r4 to expose R5 Consent fields (grantor, manager, controller, decision, ...) as extensions on R4 Consent. Warning: the use of the R5 decision extension on R4 is under discussion (FHIR-59913, https://github.com/hl7ch/ch-core/issues/490) and may change in a future version.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-coverage.html">CH Core Coverage</a> <p>Base definition of the Coverage resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-document.html">CH Core Document</a> <p>Base definition of the Bundle resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-document-epr.html">CH Core Document EPR</a> <p>Definition of the Bundle resource for use in the context of the electronic patient record (EPR).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-documentreference.html">CH Core DocumentReference</a> <p>Base definition of the DocumentReference resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-epr-consent.html">CH Core EPR-Consent</a> <p>Definition of the Consent resource to document in an external system (outside the EPR) that a patient has an electronic patient record (EPR) in Switzerland.
+This profile is used by healthcare organizations to track which patients have an EPR. Optionally, specific encounters can be excluded from EPR publication by referencing them in the provision element, documenting the patient's request that certain information should not be published to their EPR. Each excluded encounter is expressed as a nested provision (provision.provision) with type deny.</p>
+<p>Note: This profile is NOT used to manage actual consent conditions within the EPR itself - those are managed through proper PPQ Consents (see CH EPR FHIR IG).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-encounter.html">CH Core Encounter</a> <p>Base definition of the Encounter resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-CHCoreGeneralConsent.html">CH Core General Consent</a> <p>Specialization of CHCoreConsent for the Unimedsuisse Generalkonsent (GC). Warning: the use of the R5 decision extension on R4 is under discussion (FHIR-59913, https://github.com/hl7ch/ch-core/issues/490) and may change in a future version.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-immunization.html">CH Core Immunization</a> <p>Base definition of the Immunization resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-immunization-recommendation.html">CH Core Immunization Recommendation</a> <p>Base definition of the ImmunizationRecommendation resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-location.html">CH Core Location</a> <p>Base definition of the Location resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-medication.html">CH Core Medication</a> <p>Base definition of the Medication resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-medicationadministration.html">CH Core MedicationAdministration</a> <p>Base definition of the MedicationAdministration resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-medicationdispense.html">CH Core MedicationDispense</a> <p>Base definition of the MedicationDispense resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-medicationrequest.html">CH Core MedicationRequest</a> <p>Base definition of the MedicationRequest resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-medicationstatement.html">CH Core MedicationStatement</a> <p>Base definition of the MedicationStatement resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-organization.html">CH Core Organization</a> <p>Base definition of the Organization resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-organization-epr.html">CH Core Organization EPR</a> <p>Definition of the Organization resource for use in the context of the electronic patient record (EPR).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-patient.html">CH Core Patient</a> <p>Base definition of the Patient resource for use in Swiss specific use cases. Relevant are definitions by the eCH-0010 V7.0 data standard mailing address and eCH-0011 V8.1 data standard personal data.
+The CH Core Patient is based upon the core FHIR Patient Resource and designed to meet the applicable patient demographic data elements in Switzerland.
+See also <a href="https://www.bfs.admin.ch/bfs/de/home/register/personenregister/registerharmonisierung/nomenklaturen.html">BFS</a> for further information</p>
+</li>
+<li><a href="StructureDefinition-ch-core-patient-epr.html">CH Core Patient EPR</a> <p>Definition of the Patient resource for use in the context of the electronic patient record (EPR). It is used to include the patient in an EPR document (referenced in Composition/DocumentReference).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-practitioner.html">CH Core Practitioner</a> <p>Base definition of the Practitioner resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-practitioner-epr.html">CH Core Practitioner EPR</a> <p>Definition of the Practitioner resource for use in the context of the electronic patient record (EPR).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-practitionerrole.html">CH Core PractitionerRole</a> <p>Base definition of the PractitionerRole resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-practitionerrole-epr.html">CH Core PractitionerRole EPR</a> <p>Definition of the PractitionerRole resource for use in the context of the electronic patient record (EPR).</p>
+</li>
+<li><a href="StructureDefinition-ch-core-relatedperson.html">CH Core RelatedPerson</a> <p>Base definition of the RelatedPerson resource for use in Swiss specific use cases.</p>
+</li>
+<li><a href="StructureDefinition-ch-core-servicerequest.html">CH Core ServiceRequest</a> <p>Base definition of the ServiceRequest resource for use in Swiss specific use cases.</p>
+</li>
+
+<h3 id="data-type-profiles">Data Type Profiles</h3>
+<p>These define constraints on FHIR data types for systems conforming to this implementation guide:</p>
+
+<div>
+<li>
+      <a href="StructureDefinition-ch-core-address-ech-10.html">CH Core Postal Address</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-address-ech-11-placeofbirth.html">Address for Place of Birth</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-address-ech-11-placeoforigin.html">Address for Place of Origin</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-address.html">CH Core Address</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-ahvn13-identifier.html">AHVN13 / NAVS13 Identifier</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-ber-identifier.html">BER Identifier</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-contactpoint-ech-46-email.html">CH Core ContactPoint eCH-0046 Email</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-contactpoint-ech-46-internet.html">CH Core ContactPoint eCH-0046 Internet</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-contactpoint-ech-46-phone.html">CH Core ContactPoint eCH-0046 Phone</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-dosage.html">CH Core Dosage</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-epr-spid-identifier.html">EPR-SPID Identifier</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-gln-identifier.html">GLN Identifier</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-humanname.html">Human Name</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-quantity-with-emed-units.html">CH Core Quantity with EMED Units</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-range-with-emed-units.html">CH Core Range with EMED Units</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-uidb-identifier.html">UIDB Identifier</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-veka-identifier.html">Insurance Card Number (Identifier)</a>
+    </li><li>
+      <a href="StructureDefinition-ch-core-zsr-identifier.html">ZSR Identifier</a>
+    </li><li>
+      <a href="StructureDefinition-ch-emed-ratio-with-emed-units.html">CH EMED Ratio with EMED Units</a>
+    </li></div>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.hl7.ch/">HL7 Switzerland</a>.  
+          Package ch.fhir.ig.ch-core#7.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-17 20:17:00 +0000">
+    2026-12-17
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="https://fhir.ch/ig/ch-core/7.0.0/qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-core%237.0.0&amp;page=/en/profiles.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+
