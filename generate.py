@@ -3299,9 +3299,12 @@ class Profile:
         names = [fold(str(u).split('|')[0].rstrip('/').rpartition('/')[2], True) for t in e.get('type', []) if t.get('code') == 'Extension' for u in t.get('profile') or []]
         named_ext = lambda x: len(x.split()) <= 6 and any(m and (fold(x, True) == m or len(m) >= 8 and fold(x, True).endswith(m) and re.search(r'\b[A-Z]{2,}\b', x))
                                                           for m in names)
-        # a short that is a code list or in another script than the definition gives way to the definition
-        order = [definition, short] if re.search(r' \| |｜', short) or foreign_script(short) and not foreign_script(definition) else [short, definition]
         core = self.core_element(e) if self.types(e) != ['Extension'] else {}
+        # a short that is a code list or in another script than the definition gives way to the definition,
+        # unless the profile wrote the short, naming the element before the list, and left the definition as the base resource has it
+        named_list = re.match(r'[^|｜:：]+[:：]\s+(.+)', short)
+        own_short = named_list and CODE_LIST.match(named_list.group(1)) and text_key(definition) == text_key(core.get('definition')) and text_key(short) != text_key(core.get('short'))
+        order = [definition, short] if re.search(r' \| |｜', short) and not own_short or foreign_script(short) and not foreign_script(definition) else [short, definition]
         # when the profile's own texts say nothing, its binding's description or the base resource's
         # (not for a resource held inline, as a Bundle entry's: its base texts say only that it is a resource)
         rest = [(e.get('binding') or {}).get('description')] + ([] if held else [core.get('short'), core.get('definition')])
