@@ -79,6 +79,10 @@ I'm adding the same views to the IG Publisher as an opt-in feature (not released
 
 The publisher makes only the per-profile tabs, so keep the script if you want the `--page` listing or use-case views.
 
+## Collaboration
+
+I'd love to work on this with others - ideas, feedback, bug reports, translation reviews and pull requests are all welcome. [Open an issue](https://github.com/vadi2/fhir-clinical-views/issues), or email me at [fhir@vadimperetok.in](mailto:fhir@vadimperetok.in).
+
 ## License
 
 Apache 2.0, see [LICENSE](LICENSE).
