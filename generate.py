@@ -5574,11 +5574,13 @@ def views_for(b, cfg, args):
                 if 'snapshot' in sd:
                     views.append(auto_view(b, sd))
                 else:
-                    bare.append(sd['id'])
-        bare = [x for x in bare if not args.only or x in args.only.split(',')]
+                    bare.append((sd['id'], sd.get('kind') == 'logical'))
+        bare = [x for x in bare if not args.only or x[0] in args.only.split(',')]
         if bare:
-            warn(f"{len(bare)} resource profiles have no snapshot and get no view (build the guide to make one):"
-                 + ''.join(f'\n  {named(x)}' for x in sorted(bare)))
+            logical = sum(x[1] for x in bare)
+            what = ('logical model' if logical == len(bare) else 'resource profiles and logical model' if logical else 'resource profile') + (
+                ' has no snapshot and gets' if len(bare) == 1 else 's have no snapshot and get')
+            warn(f"{len(bare)} {what} no view (build the guide to make one):" + ''.join(f'\n  {named(x)}' for x, _ in sorted(bare)))
     if args.only:
         keep = set(args.only.split(','))
         views = [v for v in views if v['id'] in keep or v['profile'] in keep]
